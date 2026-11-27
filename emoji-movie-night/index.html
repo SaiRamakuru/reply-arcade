@@ -402,7 +402,8 @@ function dailyPicks(n) {
     const pool = POOLS[d], k = MIX[d], start = (n * k) % pool.length;
     pick[d] = Array.from({ length: k }, (_, i) => pool[(start + i) % pool.length]);
   }
-  return ORDER.map(d => pick[d].shift());
+  // same shuffled order for everyone today
+  return shuffle(ORDER.map(d => pick[d].shift()), mulberry(n * 7919 + 101 + CIN.seed));
 }
 function freePicks() {
   const seen = new Set(store.get("seen", []));
@@ -412,7 +413,7 @@ function freePicks() {
     if (pool.length < MIX[d]) pool = MOVIES.filter(m => m.d === d);
     pick[d] = shuffle(pool).slice(0, MIX[d]);
   }
-  return ORDER.map(d => pick[d].shift());
+  return shuffle(ORDER.map(d => pick[d].shift()));
 }
 function streakNow() {
   const s = store.get("streak", { n: 0, last: null, best: 0 });
