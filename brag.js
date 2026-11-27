@@ -1,0 +1,149 @@
+/* Pickle Arcade brag bar.
+   Watches for a game's results share box, then adds a brag line and share buttons under it.
+   Reads the game's own share text and never touches game state, scoring or localStorage.
+   No third-party scripts: share links are plain URLs. Load with <script src="../brag.js" data-game="slug" defer>. */
+(function () {
+  "use strict";
+  var me = document.currentScript;
+  var slug = (me && me.getAttribute("data-game")) || location.pathname.split("/").filter(Boolean)[0] || "";
+
+  function frac(t, re) { var m = t.match(re); return m ? { n: +m[1], d: +m[2] } : null; }
+  function greens(t) { return (t.match(/🟩/g) || []).length; }
+  function squares(t) { return (t.match(/🟩|🟥|🟨/g) || []).length; }
+
+  var GAMES = {
+    "real-or-fake": { box: "#sharebox", hide: ["#share"], name: function () { return "Real or Fake"; },
+      score: function (t) { var f = frac(t, /(\d+)\/(10)\b/); return f && { r: f.n / f.d, s: f.n + "/" + f.d }; } },
+    "fandom-trivia": { box: "textarea#share", hide: ["#copy"],
+      name: function (t) { var m = t.match(/Fandom Trivia 📺 (.+)/); return m ? "Fandom Trivia (" + m[1].trim() + ")" : "Fandom Trivia"; },
+      score: function (t) { var f = frac(t, /(\d+)\/(\d+) pts/); return f && { r: f.n / f.d, s: f.n + "/" + f.d }; } },
+    "emoji-movie-night": { box: "#sb", hide: ["#copy"], name: function () { return "Emoji Movie Night"; },
+      score: function (t) { var f = frac(t, /(\d+)\/(\d+) points/); return f && { r: f.n / f.d, s: f.n + "/" + f.d }; } },
+    "higher-or-lower": { box: "#sh", hide: ["#cp", "#cpd"], name: function () { return "Higher or Lower"; },
+      score: function (t) { var f = frac(t, /(\d+)\/(\d+)\s*\n/); return f && { r: f.n / f.d, s: f.n + "/" + f.d, v: "called" }; } },
+    "who-said-it": { box: "#sh", hide: ["#cp", "#cpd"], name: function () { return "Who Said It?"; },
+      score: function (t) { var m = t.match(/(\d+) pts/), g = greens(t), q = squares(t);
+        return m && { r: q ? g / q : 0, s: m[1] + " pts (" + g + "/" + q + " right)" }; } }
+  };
+  var G = GAMES[slug];
+  if (!G) return;
+
+  function bragLine(t) {
+    var name = G.name(t), sc = G.score(t);
+    if (!sc) return "I just played " + name + " on Pickle Arcade 🥒 Can you beat me?";
+    if (sc.r >= 1) return "I aced " + name + " with " + sc.s + " 🥒 Beat that.";
+    if (sc.r < 0.4) return "I got into a pickle on " + name + " with " + sc.s + " 🥒 Can you do better?";
+    return "I " + (sc.v || "scored") + " " + sc.s + " on " + name + " 🥒 Can you beat me?";
+  }
+
+  var CSS = ".pk-brag{display:flex;flex-direction:column;gap:10px;width:100%;margin:4px 0 2px;text-align:left}" +
+    ".pk-brag .pk-h{font-family:var(--f-pixel,monospace);font-size:11px;color:var(--lime,#A3E635);letter-spacing:0;margin:0;text-transform:uppercase}" +
+    ".pk-brag .pk-line{font-family:var(--f-display,system-ui);font-weight:700;font-size:18px;line-height:1.3;color:var(--gold,#FFC83D);margin:0}" +
+    ".pk-brag .pk-main{display:grid;grid-template-columns:1fr 1fr;gap:10px}" +
+    ".pk-brag .pk-main .btn{width:100%;margin:0}" +
+    ".pk-brag .pk-soc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}" +
+    "@media (max-width:420px){.pk-brag .pk-soc{grid-template-columns:1fr 1fr}}" +
+    ".pk-brag .pk-s{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 6px;border:2px solid var(--line,#7E62AE);border-radius:8px;background:var(--paper,#2C1650);color:var(--ink,#F6F1FF);" +
+      "font-family:var(--f-display,system-ui);font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 3px 0 var(--hard,#0B0414);transition:transform .08s}" +
+    ".pk-brag .pk-s:hover{border-color:var(--lime,#A3E635)}" +
+    ".pk-brag .pk-s:active{transform:translateY(2px);box-shadow:0 1px 0 var(--hard,#0B0414)}" +
+    ".pk-brag .pk-s i{width:10px;height:10px;flex:none;box-shadow:2px 2px 0 var(--hard,#0B0414)}" +
+    ".pk-brag .pk-ok{font-family:var(--f-mono,monospace);font-size:13px;color:var(--ok,#6EE7A0);min-height:1.2em;margin:0}" +
+    "@media (prefers-reduced-motion:reduce){.pk-brag .pk-s{transition:none}}";
+
+  function addStyle() {
+    if (document.getElementById("pk-brag-css")) return;
+    var s = document.createElement("style"); s.id = "pk-brag-css"; s.textContent = CSS; document.head.appendChild(s);
+  }
+
+  function copy(text, box, done) {
+    function fallback() {
+      try { box.focus(); box.select(); if (document.execCommand("copy")) return done("Copied. Paste it anywhere."); } catch (e) {}
+      done("Selected. Press copy on your keyboard or phone.");
+    }
+    try { navigator.clipboard.writeText(text).then(function () { done("Copied. Paste it anywhere."); }, fallback); } catch (e) { fallback(); }
+  }
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function enhance(box) {
+    if (box.getAttribute("data-brag")) return;
+    box.setAttribute("data-brag", "1");
+    var base = box.value.trim();
+    var links = base.match(/https?:\/\/\S+/g) || [];
+    var link = links.length ? links[links.length - 1] : location.href.split(/[?#]/)[0];
+    var brag = bragLine(base);
+    var full = brag + "\n" + base;
+    var enc = encodeURIComponent;
+
+    box.value = full;
+    box.rows = Math.max(box.rows || 3, full.split("\n").length);
+
+    // The bar's Copy replaces the game's own copy button, so hide that one (and let its row-mates fill the row).
+    G.hide.forEach(function (sel) {
+      var b = document.querySelector(sel);
+      if (!b || b === box) return;
+      b.style.display = "none";
+      var row = b.parentNode;
+      if (row && row.classList && row.classList.contains("row2")) {
+        [].forEach.call(row.children, function (c) { if (c.style.display !== "none") c.style.gridColumn = "1 / -1"; });
+      }
+      if (row && row.classList && row.classList.contains("row") && ![].some.call(row.children, function (c) { return c.style.display !== "none" && !c.hidden; })) row.style.display = "none";
+    });
+
+    var wrap = el("div", { "class": "pk-brag", role: "group", "aria-label": "Share your score" });
+    wrap.appendChild(el("p", { "class": "pk-h" }, "Brag about it"));
+    wrap.appendChild(el("p", { "class": "pk-line" }, brag));
+
+    var main = el("div", { "class": "pk-main" });
+    var shareBtn = el("button", { type: "button", "class": "btn" }, "📲 Share");
+    var copyBtn = el("button", { type: "button", "class": "btn alt" }, "📋 Copy");
+    main.appendChild(shareBtn); main.appendChild(copyBtn);
+    wrap.appendChild(main);
+
+    var soc = el("div", { "class": "pk-soc" });
+    [
+      ["X", "#F6F1FF", "https://twitter.com/intent/tweet?text=" + enc(full)],
+      ["WhatsApp", "#25D366", "https://wa.me/?text=" + enc(full)],
+      ["Facebook", "#4C8DF6", "https://www.facebook.com/sharer/sharer.php?u=" + enc(link)],
+      ["Reddit", "#FF5700", "https://www.reddit.com/submit?url=" + enc(link) + "&title=" + enc(brag)]
+    ].forEach(function (s) {
+      var a = el("a", { "class": "pk-s", href: s[2], target: "_blank", rel: "noopener noreferrer", "aria-label": "Share on " + s[0] });
+      var dot = el("i", { "aria-hidden": "true" }); dot.style.background = s[1];
+      a.appendChild(dot); a.appendChild(document.createTextNode(s[0]));
+      soc.appendChild(a);
+    });
+    wrap.appendChild(soc);
+
+    var ok = el("p", { "class": "pk-ok", role: "status", "aria-live": "polite" });
+    wrap.appendChild(ok);
+    function say(m) { ok.textContent = m; }
+
+    copyBtn.addEventListener("click", function () { copy(full, box, say); });
+    shareBtn.addEventListener("click", function () {
+      if (navigator.share) {
+        navigator.share({ text: full }).then(function () { say("Shared. Nice."); }, function (e) {
+          if (!e || e.name !== "AbortError") copy(full, box, say);
+        });
+      } else copy(full, box, say);
+    });
+
+    box.parentNode.insertBefore(wrap, box.nextSibling);
+  }
+
+  function scan() {
+    var b = document.querySelector(G.box);
+    if (b && b.tagName === "TEXTAREA" && !b.getAttribute("data-brag")) enhance(b);
+  }
+
+  function start() {
+    addStyle(); scan();
+    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();

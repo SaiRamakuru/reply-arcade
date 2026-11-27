@@ -11,7 +11,7 @@
 <!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Higher or Lower · Pickle Arcade"><meta property="og:description" content="Which blockbuster made more at the worldwide box office? A daily Higher or Lower game on Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/higher-or-lower/"><meta property="og:image" content="https://pickle-arcade.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Arcade: a pixel pickle in sunglasses on an arcade joystick"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Higher or Lower · Pickle Arcade"><meta name="twitter:description" content="Which blockbuster made more at the worldwide box office? A daily Higher or Lower game on Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og.png"><link rel="canonical" href="https://pickle-arcade.com/higher-or-lower/"><!-- /pickle-og -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: one phone-first column. Pixel masthead, mode switch, then two gold-framed film cabinets stacked (known on top, mystery below) with Higher / Lower buttons; a gold result card ends the round. */
 :root{
@@ -109,7 +109,8 @@ button{font:inherit;color:inherit}
   --shadow:4px 4px 0 var(--hard);
   --f-pixel:"Press Start 2P",ui-monospace,monospace;
   --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
-  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:dark;
 }
@@ -174,6 +175,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 .sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
 .lvl,.tag{border-radius:2px!important}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
 </style>
 </head>
 <body>
@@ -346,5 +356,6 @@ chips();
 start();
 </script>
 
+<script src="../brag.js" data-game="higher-or-lower" defer></script>
 </body>
 </html>
