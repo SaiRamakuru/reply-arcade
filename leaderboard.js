@@ -429,11 +429,14 @@
     if (hotHost) hotHost.appendChild(hotPanel(10));
     ORDER.forEach(function (game) {
       var s = document.createElement("section"); s.className = "pk-lb";
-      s.innerHTML = '<h3><a href="../' + (GAMES[game].page || game + "/") + '" style="color:inherit;text-decoration:none">' + esc(GAMES[game].name) + ' ▸</a></h3><div class="pk-list"></div>';
+      var ic = BOARD_ART[game] ? '<img src="../emoji-movie-night/img/' + BOARD_ART[game] + '-' + portraitN() + '.webp" alt="" width="28" height="28" style="width:28px;height:28px;object-fit:cover;object-position:50% 15%;border:2px solid #FFC83D;border-radius:4px;vertical-align:middle;margin-right:8px">' : "";
+      s.innerHTML = '<h3><a href="../' + (GAMES[game].page || game + "/") + '" style="color:inherit;text-decoration:none">' + ic + esc(GAMES[game].name) + ' ▸</a></h3><div class="pk-list"></div>';
       host.appendChild(s);
       fill(s.querySelector(".pk-list"), game, store.get(game + ":" + today(), null));
     });
   }
+  function portraitN() { var d = new Date(); return 1 + Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % 8; }
+  var BOARD_ART = {"emoji-movie-night": "hollywood", "emoji-movie-night-hindi": "hindi", "emoji-movie-night-telugu": "telugu"};
   /* Home: a small crowned pickle in the nav. Tapping it opens the Hot Pickle list (loaded on first open). */
   function px(fill, cells) { return '<path fill="' + fill + '" d="' + cells.map(function (c) { return "M" + c[0] + " " + c[1] + "h" + (c[2] || 1) + "v1h-" + (c[2] || 1) + "z"; }).join("") + '"/>'; }
   var CROWN_ICON = '<svg viewBox="0 0 16 16" width="26" height="26" shape-rendering="crispEdges" aria-hidden="true">' +
