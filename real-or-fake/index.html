@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A daily game: spot the real weird news headline next to a made-up one.">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Real or Fake Headline</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one narrow phone-first column. Masthead, ten pips, two headline slips, a reveal strip, then a results card. */
+:root {
+  --bg: #EEF0F7;
+  --paper: #FFFFFF;
+  --ink: #141A33;
+  --muted: #5A6283;
+  --line: #D6DAEA;
+  --hi: #FFE14D;
+  --hi-ink: #141A33;
+  --accent: #2B3BD6;
+  --real: #1B7F52;
+  --real-soft: #DDF3E8;
+  --fake: #C93A30;
+  --fake-soft: #FBE3E0;
+  --shadow: 0 1px 0 rgba(20,26,51,.06), 0 6px 18px -10px rgba(20,26,51,.25);
+  --f-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1122; --paper: #181C33; --ink: #EEF0FA; --muted: #9AA1C2; --line: #2B3152;
+    --hi: #F5CF2E; --hi-ink: #141A33; --accent: #8E9BFF;
+    --real: #44C98F; --real-soft: #133227; --fake: #FF7468; --fake-soft: #3A1A1A;
+    --shadow: 0 1px 0 rgba(0,0,0,.3), 0 8px 22px -12px rgba(0,0,0,.7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1122; --paper: #181C33; --ink: #EEF0FA; --muted: #9AA1C2; --line: #2B3152;
+  --hi: #F5CF2E; --hi-ink: #141A33; --accent: #8E9BFF;
+  --real: #44C98F; --real-soft: #133227; --fake: #FF7468; --fake-soft: #3A1A1A;
+  --shadow: 0 1px 0 rgba(0,0,0,.3), 0 8px 22px -12px rgba(0,0,0,.7);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+.wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* Masthead */
+.mast { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.logo { font-family: var(--f-display); font-weight: 800; font-size: clamp(34px, 9vw, 46px); line-height: .9; letter-spacing: -.02em; margin: 0; }
+.logo .or { font-weight: 600; font-size: .5em; color: var(--muted); letter-spacing: 0; margin: 0 .12em; vertical-align: .32em; }
+.logo .mark { background: linear-gradient(transparent 18%, var(--hi) 18%, var(--hi) 88%, transparent 88%); color: var(--hi-ink); padding: 0 .08em; border-radius: 2px; }
+.dateline { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-family: var(--f-mono); font-size: 12px; color: var(--ink); white-space: nowrap; }
+.chip b { font-weight: 700; }
+
+/* Progress */
+.pips { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+.pip { height: 7px; border-radius: 4px; background: var(--line); transition: background .25s; }
+.pip.now { background: var(--accent); }
+.pip.ok { background: var(--real); }
+.pip.no { background: var(--fake); }
+
+.prompt { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.prompt h2 { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 20px; text-wrap: balance; }
+.prompt .count { font-family: var(--f-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+/* Headline slips */
+.slips { display: flex; flex-direction: column; gap: 12px; }
+.slip {
+  position: relative; text-align: left; width: 100%; cursor: pointer;
+  background: var(--paper); border: 1.5px solid var(--line); border-radius: 6px;
+  padding: 18px 18px 16px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 10px; min-height: 108px;
+  transition: transform .12s ease, border-color .15s;
+}
+.slip:hover:not([disabled]) { border-color: var(--accent); transform: translateY(-1px); }
+.slip:active:not([disabled]) { transform: translateY(1px); }
+.slip[disabled] { cursor: default; }
+.kicker { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.hl { font-family: var(--f-display); font-weight: 800; font-size: clamp(19px, 5vw, 23px); line-height: 1.18; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: anywhere; }
+.slip.is-real { border-color: var(--real); background: var(--real-soft); }
+.slip.is-fake { border-color: var(--fake); background: var(--fake-soft); }
+.slip.dim { opacity: .82; }
+.stamp {
+  position: absolute; right: 12px; top: 10px; pointer-events: none;
+  font-family: var(--f-display); font-weight: 800; font-size: 22px; letter-spacing: .08em;
+  border: 3px solid currentColor; border-radius: 6px; padding: 0 8px; line-height: 1.3;
+  transform: rotate(-9deg) scale(1); opacity: 0;
+}
+.is-real .stamp { color: var(--real); }
+.is-fake .stamp { color: var(--fake); }
+.revealed .stamp { opacity: .92; animation: thump .34s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes thump { 0% { transform: rotate(-9deg) scale(2.2); opacity: 0; } 100% { transform: rotate(-9deg) scale(1); opacity: .92; } }
+.revealed .hl { padding-right: 78px; }
+.picked-tag { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+
+/* Reveal */
+.reveal { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.verdict { font-family: var(--f-display); font-weight: 800; font-size: 20px; margin: 0; }
+.verdict.ok { color: var(--real); } .verdict.no { color: var(--fake); }
+.reveal p { margin: 0; color: var(--muted); max-width: 62ch; }
+.src { font-family: var(--f-mono); font-size: 12.5px; color: var(--ink); }
+.src a { color: var(--accent); text-underline-offset: 3px; }
+.btn {
+  appearance: none; border: 0; cursor: pointer; border-radius: 6px; padding: 14px 18px;
+  font-family: var(--f-display); font-weight: 800; font-size: 18px; letter-spacing: .01em;
+  background: var(--ink); color: var(--bg); width: 100%;
+}
+.btn:hover { filter: brightness(1.12); }
+.btn.alt { background: transparent; color: var(--ink); border: 1.5px solid var(--line); font-weight: 600; font-size: 16px; }
+
+/* Results */
+.result { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 22px 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow); }
+.score { font-family: var(--f-display); font-weight: 800; font-size: 64px; line-height: 1; margin: 0; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.score small { font-size: .38em; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+.rank { font-family: var(--f-display); font-weight: 600; font-size: 20px; margin: 0; }
+.grid { font-size: 22px; letter-spacing: 2px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat { border: 1px solid var(--line); border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+.stat b { font-family: var(--f-display); font-size: 24px; font-variant-numeric: tabular-nums; }
+.stat span { font-family: var(--f-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.sharebox { width: 100%; font-family: var(--f-mono); font-size: 13px; border: 1px dashed var(--line); background: var(--bg); color: var(--ink); border-radius: 6px; padding: 10px; resize: none; }
+.toast { font-family: var(--f-mono); font-size: 12px; color: var(--real); min-height: 1.2em; margin: 0; }
+.recap { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line); }
+.recap-item { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.recap-item a { color: var(--ink); text-underline-offset: 3px; }
+.recap-item .o { display: block; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.recap h3, .archive h3 { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 8px 0 4px; font-weight: 700; }
+
+.archive { display: flex; flex-direction: column; gap: 8px; }
+.days { display: flex; flex-wrap: wrap; gap: 6px; }
+.day { border: 1.5px solid var(--line); background: var(--paper); border-radius: 6px; padding: 6px 10px; cursor: pointer; font-family: var(--f-mono); font-size: 12px; }
+.day[aria-current="true"] { border-color: var(--accent); color: var(--accent); }
+.day .s { color: var(--muted); }
+.foot { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+.foot p { margin: 0 0 6px; }
+.howto { font-size: 14px; color: var(--muted); margin: -6px 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .revealed .stamp { animation: none; }
+  .slip, .pip { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="app">
+  <header class="mast">
+    <h1 class="logo">REAL<span class="or">or</span><span class="mark">FAKE</span></h1>
+    <div class="dateline">
+      <span id="edition">No. 1</span>
+      <span class="chip" title="Days in a row you finished today's puzzle">🔥 <b id="streak">0</b> day streak</span>
+    </div>
+  </header>
+  <p class="howto">Two headlines. One really ran in the news. One we made up. Tap the real one.</p>
+  <div class="pips" id="pips" aria-hidden="true"></div>
+  <main id="stage"></main>
+  <section class="archive" aria-label="Puzzle archive">
+    <h3>This week's puzzles</h3>
+    <div class="days" id="days"></div>
+  </section>
+  <footer class="foot">
+    <p>Real headlines link to the outlet that published them. Fake headlines are made up for fun and are about no real person or company.</p>
+    <p>A new set every day. Your streak and scores stay in this browser only.</p>
+  </footer>
+</div>
+
+<script>
+const PUZZLES = [[{"real": {"headline": "Tokyo sleep competition offers 2 million yen prize to best sleeper", "outlet": "Euronews", "url": "https://www.euronews.com/video/2026/10/07/tokyo-sleep-competition-offers-2-million-yen-prize-to-best-sleeper", "date": "2026-10-07", "gist": "A mattress maker held a contest in Tokyo that paid 2 million yen to whoever slept best."}, "fake": {"headline": "Iowa farmer digs up potato shaped exactly like his home state"}}, {"real": {"headline": "Deputy wrangles fluffy 'escape artist' without incident", "outlet": "WFIE 14 News", "url": "https://www.14news.com/2026/11/18/deputy-wrangles-fluffy-escape-artist-without-incident/", "date": "2026-11-18", "gist": "An Indiana sheriff's sergeant caught an escaped alpaca, jokingly described as the suspect, and got it home safely."}, "fake": {"headline": "Sheep herd blocks country road, then crosses in a perfect single-file line"}}, {"real": {"headline": "Get smashed at 'Pumpkin RAMpage,' a new Philly punkin chunkin contest", "outlet": "The Philadelphia Inquirer", "url": "https://www.inquirer.com/life/punkin-chunkin-contest-jefferson-university-philadelphia-20261023.html", "date": "2026-10-23", "gist": "University students built catapults to see whose machine could fling a five-pound pumpkin the farthest."}, "fake": {"headline": "Dog named Sir Barks-a-Lot wins town's first-ever howling contest"}}, {"real": {"headline": "Video: Horses board bus in Detroit, city responds", "outlet": "FOX 9 Minneapolis-St. Paul", "url": "https://www.fox9.com/news/video-horses-board-bus-detroit", "date": "2026-11-13", "gist": "Detroit's transit agency confirmed that two horses rode one of its city buses after a video of it went viral."}, "fake": {"headline": "Pig escapes county fair, found napping in the judges' tent"}}, {"real": {"headline": "Boater rescues tired wallaby swimming more than 100m off Portland", "outlet": "ABC News (Australia)", "url": "https://www.abc.net.au/news/2026-10-30/wallaby-found-swimming-off-portland-coast/107327332", "date": "2026-10-30", "gist": "A visiting boater rowed a dinghy out to bring a wallaby paddling far from shore back to dry land."}, "fake": {"headline": "Heron learns to open automatic doors at seaside fish market"}}, {"real": {"headline": "Collingwood's newest tourist 'Elliot Moose' is about as Canadian as it gets", "outlet": "CTV News", "url": "https://www.ctvnews.ca/barrie/article/collingwoods-newest-tourist-elliot-moose-is-about-as-canadian-as-it-gets/", "date": "2026-09-22", "gist": "Police nicknamed a moose roaming Collingwood's waterfront trails and streets 'Elliot Moose'."}, "fake": {"headline": "Lost parrot returns home after two weeks speaking a few words of French"}}, {"real": {"headline": "Rocker the coonhound nabs Best in Show at 2026 National Dog Show", "outlet": "CBS News", "url": "https://www.cbsnews.com/news/2026-national-dog-show-winner-rocker-coonhound/", "date": "2026-11-26", "gist": "A black-and-tan coonhound named Rocker took the top prize at the National Dog Show in Philadelphia."}, "fake": {"headline": "Town library waives 112-year-old late fee in exchange for one homemade cookie"}}, {"real": {"headline": "Gold Christmas beetle wins 2026 ABC Australian Insect of the Year vote", "outlet": "ABC News (Australia)", "url": "https://www.abc.net.au/news/2026-11-10/gold-christmas-beetle-voted-2026-australian-insect-of-the-year/107344830", "date": "2026-11-10", "gist": "A shiny gold Christmas beetle topped a public poll of more than 44,000 votes for Australia's insect of the year."}, "fake": {"headline": "Engineering club's giant slingshot launches watermelon a record 600 feet"}}, {"real": {"headline": "The finger puppet wars: American woman reclaims record by adding 1,000 to collection", "outlet": "Guinness World Records", "url": "https://www.guinnessworldrecords.com/news/2026/10/the-finger-puppet-wars-american-woman-reclaims-record-by-adding-1000-to-collection", "date": "2026-10-16", "gist": "A Charlotte puppeteer won back the largest finger puppet collection title from a rival, reaching 3,451 puppets."}, "fake": {"headline": "Kansas man's collection of 14,000 snow globes sets world record"}}, {"real": {"headline": "Spider monkey in Albert Lea reunited with its owner by police", "outlet": "FOX 9 Minneapolis-St. Paul", "url": "https://www.fox9.com/news/albert-lea-police-reunite-monkey-owner-nov-14-2026", "date": "2026-11-14", "gist": "Minnesota police found a friendly spider monkey named McNugget outside, warmed her up in a squad car and returned her home."}, "fake": {"headline": "Wild turkey refuses to leave post office, staff give it its own mail slot"}}], [{"real": {"headline": "Hundreds of Comic Con-goers dress up as Spider-Man to try and break world record", "outlet": "CBS News New York", "url": "https://www.cbsnews.com/newyork/video/hundreds-of-comic-con-goers-dress-up-as-spider-man-to-try-and-break-world-record/", "date": "2026-10-09", "gist": "Hundreds of Comic Con fans suited up as Spider-Man to chase the record for the biggest Spider-Man gathering."}, "fake": {"headline": "Hundreds dress as lighthouse keepers to set world record at harbor festival"}}, {"real": {"headline": "West Beach turns wild west as horses escape Lockleys Riding Club", "outlet": "ABC News (Australia)", "url": "https://www.abc.net.au/news/2026-11-24/horses-roaming-freely-in-adelaide-western-surburbs/107420804", "date": "2026-11-24", "gist": "Five horses slipped out through an unlocked gate and trotted around suburban Adelaide streets before being herded home."}, "fake": {"headline": "Park ranger finds black bear asleep in campground's ice cream freezer"}}, {"real": {"headline": "Minnesota man drives giant pumpkin over 2,000 miles to California competition", "outlet": "CBS News Minnesota", "url": "https://www.cbsnews.com/minnesota/news/minnesota-pumpkin-california-weigh-off-competition/", "date": "2026-10-12", "gist": "A Minnesota grower hauled his pumpkin 2,150 miles to Half Moon Bay and won with a 2,389-pound entry."}, "fake": {"headline": "Woman knits sweaters for every fire hydrant in her town"}}, {"real": {"headline": "6-year-old girl from China breaks women's Rubik's Cube speed record", "outlet": "Global News", "url": "https://globalnews.ca/news/12070453/rubiks-cube-record-lian-yunzhi-china/", "date": "2026-09-23", "gist": "A six-year-old set the women's Rubik's Cube record with an average solve of 4.52 seconds, then beat it."}, "fake": {"headline": "8-year-old sets speed record for stacking 100 paper cups blindfolded"}}, {"real": {"headline": "Website tracks turkey sightings and their mood in Cambridge: \"Where did they come from?\"", "outlet": "CBS News Boston", "url": "https://www.cbsnews.com/boston/news/wild-turkeys-cambridge-sightings-website/", "date": "2026-11-25", "gist": "A Cambridge website lets people log wild turkey sightings around Harvard Square and rate the birds' mood."}, "fake": {"headline": "Escaped llama spends afternoon riding a shopping mall escalator in Oregon"}}, {"real": {"headline": "More than 200 tarantula sightings in Austria in two months", "outlet": "Euronews", "url": "https://www.euronews.com/2026/11/08/more-than-200-tarantula-sightings-in-austria-in-two-months", "date": "2026-11-08", "gist": "Austrians reported over 200 tarantula sightings since September as the spiders looked for cosy winter spots."}, "fake": {"headline": "Alpaca crashes backyard wedding, ends up in nearly every family photo"}}, {"real": {"headline": "South Africa tests 7.6-kilometre freight train in bid to break world record", "outlet": "Euronews", "url": "https://www.euronews.com/video/2026/10/28/south-africa-tests-76-kilometre-freight-train-in-bid-to-break-world-record", "date": "2026-10-28", "gist": "South Africa's rail company ran a freight train 7.6 km long on an 860 km test trip, aiming for a world record."}, "fake": {"headline": "Small town attempts world record with 2-mile-long line of shopping carts"}}, {"real": {"headline": "UK: London's Santa School trains Father Christmas performers for 2026", "outlet": "Euronews", "url": "https://www.euronews.com/video/2026/11/15/uk-londons-santa-school-trains-father-christmas-performers-for-2026", "date": "2026-11-15", "gist": "Dozens of Father Christmas performers learned sign language, toy trends and how to field tricky questions at a London Santa School."}, "fake": {"headline": "Gardener's sunflower grows tall enough to peek into neighbor's upstairs window"}}, {"real": {"headline": "Small and very scary: Rare miniature T.rex dinosaur skeleton fetches €42 million at auction", "outlet": "Euronews", "url": "https://www.euronews.com/2026/10/28/small-and-very-scary-rare-miniature-trex-dinosaur-skeleton-fetches-42-million-at-auction", "date": "2026-10-28", "gist": "A small tyrannosaur skeleton nicknamed Jodi sold for about 42.6 million euros at Sotheby's in New York."}, "fake": {"headline": "Retired couple finds 1,200 rubber ducks washed up in their backyard pond"}}, {"real": {"headline": "Fry-day night fever: Idaho spud-lovers break record with largest serving of French fries", "outlet": "Guinness World Records", "url": "https://www.guinnessworldrecords.com/news/commercial/2026/10/fry-day-night-fever-idaho-spud-lovers-break-record-with-largest-serving-of-french-fries", "date": "2026-10-14", "gist": "A Boise restaurant and the Idaho Potato Commission served up a record 1,474 pounds of fries."}, "fake": {"headline": "Diner breaks record with 900-pound serving of mac and cheese"}}], [{"real": {"headline": "Turkey Blocks Storage Facility Exit, Chases People In East Brunswick, Police Say", "outlet": "East Brunswick Patch", "url": "https://patch.com/new-jersey/eastbrunswick/turkey-blocks-exit-chases-people-east-brunswick-storage-facility-police-say", "date": "2026-11-25", "gist": "Police were called to a storage facility where a wild turkey was blocking the exit and chasing people before it wandered off."}, "fake": {"headline": "Rescue cat appointed library's official 'chief of naps,' gets a badge"}}, {"real": {"headline": "B.C.'s giant gourd grower wins by a pound", "outlet": "Langley Advance Times", "url": "https://langleyadvancetimes.com/2026/10/10/b-c-s-giant-gourd-grower-wins-by-a-pound/", "date": "2026-10-10", "gist": "A Kelowna grower won British Columbia's giant pumpkin weigh-off by just one pound."}, "fake": {"headline": "Grandma wins jalapeño-eating contest, asks judges for something spicier"}}, {"real": {"headline": "'It's the truth': Robert De Niro says he watched 1969 moon landing from a Nova Scotia hotel", "outlet": "CTV News", "url": "https://www.ctvnews.ca/atlantic/nova-scotia/article/its-the-truth-robert-de-niro-says-he-watched-1969-moon-landing-from-a-nova-scotia-hotel/", "date": "2026-11-27", "gist": "Actor Robert De Niro says he watched the Apollo 11 moon landing on TV from a hotel in Nova Scotia."}, "fake": {"headline": "Grandpa, 91, finishes jigsaw puzzle he started in 1979"}}, {"real": {"headline": "'It's the cat Rose of Tralee': Inside the Supreme Cat Show", "outlet": "The Irish Times", "url": "https://www.irishtimes.com/video/video/2026/10/11/its-the-cat-rose-of-tralee-inside-the-supreme-cat-show/", "date": "2026-10-11", "gist": "A video visit to a Dublin cat show where more than 80 owners enter their pets to be judged."}, "fake": {"headline": "Aquarium penguin picks winner of local high school football game for sixth year"}}, {"real": {"headline": "Forget the festive rush: Take on Europe's 'slowest marathon' in Vilnius this Christmas", "outlet": "Euronews", "url": "https://www.euronews.com/2026/10/22/forget-the-festive-rush-take-on-europes-slowest-marathon-in-vilnius-this-christmas", "date": "2026-10-22", "gist": "Vilnius is promoting a relaxed Christmas 'marathon' where walkers stop for treats and sights along the way."}, "fake": {"headline": "Hot air balloon shaped like a giant toaster takes off over New Mexico"}}, {"real": {"headline": "Tiny Tim could be Australia's biggest steer, rivalling Knickers", "outlet": "ABC News (Australia)", "url": "https://www.abc.net.au/news/2026-11-21/tiny-tim-could-be-australias-next-biggest-steer/107396504", "date": "2026-11-21", "gist": "A pet Holstein-Friesian steer called Tiny Tim stands 192cm tall and may be Australia's tallest living steer."}, "fake": {"headline": "Escaped pig cuts the line at elementary school cafeteria"}}, {"real": {"headline": "Special Thanksgiving 2026 menu at Ford Field includes a gummy \"Bears\" cocktail", "outlet": "CBS News Detroit", "url": "https://cbsnews.com/detroit/news/special-thanksgiving-menu-items-ford-field", "date": "2026-11-25", "gist": "Detroit's football stadium rolled out a holiday menu with a cocktail garnished with a gummy bear for the Lions-Bears game."}, "fake": {"headline": "Local bakery's 40-foot croissant sets world record, gets eaten in 9 minutes"}}, {"real": {"headline": "Snaggle-toothed rescue dog named world's weirdest", "outlet": "CBS News Miami", "url": "https://www.cbsnews.com/miami/video/snaggle-toothed-rescue-dog-named-worlds-weirdest/", "date": "2026-11-20", "gist": "A snaggle-toothed Boston rescue dog named Otis won the world's weirdest dog title and a Times Square billboard."}, "fake": {"headline": "Family discovers secret room behind kitchen pantry filled with old board games"}}, {"real": {"headline": "Frederick Flying Cows fans show up to set new world record for most people dressed as cows", "outlet": "CBS News Baltimore", "url": "https://www.cbsnews.com/baltimore/news/frederick-flying-cows-world-record-for-most-people-dressed-as-cows/", "date": "2026-10-30", "gist": "Nearly 1,900 Frederick Flying Cows fans in cow costumes beat the record for the most people dressed as cows."}, "fake": {"headline": "Hundreds dressed as bumblebees break record for largest human 'hive'"}}, {"real": {"headline": "Backpack voted Fat Bear Week 2026 winner, beating out another offspring of former champ", "outlet": "CBS News", "url": "https://www.cbsnews.com/news/fat-bear-week-2026-winner-backpack/", "date": "2026-09-29", "gist": "A brown bear named Backpack narrowly won Alaska's online Fat Bear Week vote over bear 910."}, "fake": {"headline": "Escaped peacock tours shopping mall, poses for shoppers' selfies"}}], [{"real": {"headline": "Disqualified giant pumpkin wins over polar bear in Cochrane, Ont.", "outlet": "CTV News", "url": "https://www.ctvnews.ca/northern-ontario/article/disqualified-giant-pumpkin-wins-over-polar-bear-in-cochrane-ont/", "date": "2026-10-21", "gist": "A 1,700-pound pumpkin disqualified from a contest was given to a polar bear named Ganuk as a treat."}, "fake": {"headline": "Sloth at wildlife park finishes its first 'race' in just over four hours"}}, {"real": {"headline": "Chinese siblings build 430-step 'sky ladder' for elderly mother who refuses to live in city", "outlet": "South China Morning Post", "url": "https://www.scmp.com/news/people-culture/trending-china/article/3374598/chinese-siblings-build-430-step-sky-ladder-elderly-mother-who-refuses-live-city", "date": "2026-11-16", "gist": "Five siblings in Zhejiang built a 430-step mountain path so their 86-year-old mother could easily get back to her home village."}, "fake": {"headline": "Goat's abstract paintings sell out at small-town art fair in two hours"}}, {"real": {"headline": "Two escaped cows rounded up in Waterloo after evening search", "outlet": "CTV News", "url": "https://www.ctvnews.ca/kitchener/article/search-continues-for-loose-cow-in-waterloo-after-second-animal-safely-wrangled/", "date": "2026-11-26", "gist": "Police spent an evening wrangling two runaway cows wandering a Waterloo, Ontario neighbourhood."}, "fake": {"headline": "Kangaroo spotted bouncing alongside a school bus for two kilometres"}}, {"real": {"headline": "Londoner wins World Conker Championships dressed as a tiger", "outlet": "North West Londoner", "url": "https://www.nwlondoner.co.uk/life/13102026-londoner-wins-world-conker-championships-dressed-as-a-tiger", "date": "2026-10-13", "gist": "A woman in a tiger costume won the overall title at the World Conker Championships in Northamptonshire."}, "fake": {"headline": "Grandmother, 88, wins regional skateboarding contest in Arizona"}}, {"real": {"headline": "Antarctic penguins emit up to 7 million tonnes of methane a year, study finds", "outlet": "Euronews", "url": "https://www.euronews.com/2026/10/11/antarctic-penguins-emit-up-to-7-million-tonnes-of-methane-a-year-study-finds", "date": "2026-10-11", "gist": "Researchers found chinstrap penguin droppings release surprisingly large amounts of methane."}, "fake": {"headline": "Bear caught on doorbell camera testing every porch chair on one street"}}, {"real": {"headline": "How far can you wang your welly? Enough to beat this 30-year-old record?", "outlet": "Guinness World Records", "url": "https://www.guinnessworldrecords.com/news/2026/10/how-far-can-you-wang-your-welly-enough-to-beat-this-30-year-old-record", "date": "2026-10-12", "gist": "The men's record for throwing a rubber boot, nearly 64 meters, has stood for 30 years."}, "fake": {"headline": "Hundreds dress as garden gnomes in bid for world record in Michigan"}}, {"real": {"headline": "Port Lincoln fishermen rescue kangaroo found 3km out to sea", "outlet": "ABC News (Australia)", "url": "https://www.abc.net.au/news/2026-10-21/kangaroo-rescued-from-sea-boston-bay-port-lincoln/107291116", "date": "2026-10-21", "gist": "A fishing crew found a tired kangaroo swimming 3km offshore, brought it to the beach, and it hopped away."}, "fake": {"headline": "Wisconsin man trains backyard chickens to sort his recycling by color"}}, {"real": {"headline": "London's Southwark Bridge turns into woolly parade at annual Sheep Drive charity event", "outlet": "Euronews", "url": "https://www.euronews.com/video/2026/09/28/londons-southwark-bridge-turns-into-woolly-parade-at-annual-sheep-drive-charity-event", "date": "2026-09-28", "gist": "A flock of sheep crossed London's Southwark Bridge to revive an old toll-free privilege of the City's Freemen."}, "fake": {"headline": "Moose spends three hours staring at its reflection in car dealership window"}}, {"real": {"headline": "'Mooo-ve on': Cow wanders into playground area at local elementary school", "outlet": "Killeen Daily Herald", "url": "https://kdhnews.com/news/education/mooo-ve-on-cow-wanders-into-playground-area-at-local-elementary-school/article_37b39ee0-7d11-4001-805e-ff53b791e98d.html", "date": "2026-10-01", "gist": "A cow slipped through a gap in a fence and turned up on a Texas school playground before its owner collected it."}, "fake": {"headline": "Dancing goats perform at halftime show, upstaging the marching band"}}, {"real": {"headline": "More stop-motion movie magic as Laika's Wildwood takes title as longest film in genre", "outlet": "Guinness World Records", "url": "https://www.guinnessworldrecords.com/news/2026/11/more-stop-motion-movie-magic-as-laikas-wildwood-takes-title-as-longest-film-in-genre", "date": "2026-11-24", "gist": "Laika's 130-minute Wildwood was named the longest stop-motion feature film ever made."}, "fake": {"headline": "Town's 400-foot pancake named longest ever flipped in a single pan"}}], [{"real": {"headline": "Scientists identify ancient Egyptian crocodile whose skull is missing its nose like the Sphinx", "outlet": "Euronews", "url": "https://www.euronews.com/2026/10/07/scientists-identify-ancient-egyptian-crocodile-whose-skull-is-missing-its-nose-like-the-sp", "date": "2026-10-07", "gist": "CT scans of a 45-million-year-old crocodile skull led scientists to name a new genus with a nod to the Sphinx's missing nose."}, "fake": {"headline": "Man finds his childhood teddy bear for sale at flea market 40 years later"}}, {"real": {"headline": "Equine escapee: Agencies capture horse found wandering near Colonial Heights' McDonald's", "outlet": "WTVR CBS 6", "url": "https://www.wtvr.com/news/local-news/equine-escapee-agencies-capture-horse-found-wandering-near-colonial-heights-mcdonalds", "date": "2026-11-19", "gist": "Police, animal control and a trooper caught a runaway horse named Rolo outside a Virginia McDonald's."}, "fake": {"headline": "Cow escapes farm, joins a group of morning joggers for three miles in Nebraska"}}, {"real": {"headline": "Artist builds boat out of a giant mushroom, takes it for a record-breaking 25 mile ride", "outlet": "Guinness World Records", "url": "https://www.guinnessworldrecords.com/news/2026/11/artist-builds-boat-out-of-a-giant-mushroom-takes-it-for-a-record-breaking-25-mile-ride", "date": "2026-11-10", "gist": "A Los Angeles artist paddled a boat grown from mushroom mycelium across the Catalina Channel for a record."}, "fake": {"headline": "Man breaks record for longest time spent inside an inflatable dinosaur costume"}}, {"real": {"headline": "Naughty orangutans and primping praying mantis captured in Comedy Wildlife Photography Awards", "outlet": "ABC News (Australia)", "url": "https://www.abc.net.au/news/2026-10-02/comedy-wildlife-photography-awards-finalists-announced/107221426", "date": "2026-10-02", "gist": "Finalists in the Comedy Wildlife Photography Awards show animals caught in silly moments."}, "fake": {"headline": "Man sets record for most hats worn while riding a unicycle"}}, {"real": {"headline": "Caught on video: Police capture runaway piglets", "outlet": "KALB", "url": "https://www.kalb.com/2026/11/05/caught-video-police-capture-runaway-piglets/", "date": "2026-11-05", "gist": "Officers chased two runaway piglets nicknamed Bacon Bits and returned them safely to their owner."}, "fake": {"headline": "Owl moves into family's mailbox, appears to reject all junk mail"}}, {"real": {"headline": "'Give me my 1A': Saskatoon video game takes aim at recurring overpass strikes", "outlet": "CTV News", "url": "https://www.ctvnews.ca/saskatoon/article/give-me-my-1a-saskatoon-video-game-takes-aim-at-recurring-overpass-strikes/", "date": "2026-11-26", "gist": "A Saskatoon man made a video game poking fun at the city's habit of tall trucks hitting the same overpass."}, "fake": {"headline": "Dog accidentally orders 40 pounds of kibble using owner's smart speaker"}}, {"real": {"headline": "Columbia residents gather for Halloween world record attempt", "outlet": "KRCG", "url": "https://krcgtv.com/news/local/columbia-residents-gather-for-halloween-world-record-attempt", "date": "2026-10-31", "gist": "Missouri residents in costume gathered on Halloween morning to try to set a record for most people dressed up."}, "fake": {"headline": "Remote-control toy boat crosses lake, setting hobby club distance record"}}, {"real": {"headline": "She's Baaaack! Teen roper ends monthlong Wadsworth sheep-scapade", "outlet": "News 5 Cleveland", "url": "https://www.news5cleveland.com/news/local-news/shes-baaaack-teen-roper-ends-monthlong-wadsworth-sheep-scapade", "date": "2026-11-11", "gist": "A 14-year-old on horseback lassoed an escaped sheep that had been on the run in an Ohio town for about six weeks."}, "fake": {"headline": "Escaped cows return home on their own, line up at the barn door"}}, {"real": {"headline": "Yellow labs make first leaf pile jump of fall", "outlet": "CBS News", "url": "https://www.cbsnews.com/video/yellow-labs-first-leaf-pile-jump-fall-season/", "date": "2026-10-06", "gist": "A man raked up a giant leaf pile so his two yellow Labs could make their first leap of the season."}, "fake": {"headline": "Beaver builds dam across school's drainage ditch overnight, kids name it Kevin"}}, {"real": {"headline": "Oh my gourd: Giant pumpkins to hit the water Sunday in Windsor, N.S.", "outlet": "CTV News Atlantic", "url": "https://www.ctvnews.ca/atlantic/nova-scotia/article/oh-my-gourd-giant-pumpkins-to-hit-the-water-sunday-in-windsor-ns/", "date": "2026-10-10", "gist": "Paddlers in Nova Scotia prepared to race hollowed-out giant pumpkins across a lake."}, "fake": {"headline": "Chunky tabby crowned 'Loaf of the Year' in online cat vote"}}], [{"real": {"headline": "'Astonishing and bizarre' elm in Co Down crowned tree of the year", "outlet": "The Irish Times", "url": "https://irishtimes.com/ireland/2026/10/08/bendy-elm-in-northern-ireland-crowned-tree-of-the-year", "date": "2026-10-08", "gist": "A 150-year-old wych elm in Newcastle, Co Down, whose trunk grows sideways from sea winds won the UK Tree of the Year contest."}, "fake": {"headline": "Robot vacuum escapes house, found three blocks away under a hedge"}}, {"real": {"headline": "An Egyptian farmer found \"an unusual stone.\" It led archaeologists to pieces of statues for an ancient king.", "outlet": "CBS News", "url": "https://www.cbsnews.com/news/egypt-farmer-stone-statues-ancient-king/", "date": "2026-10-15", "gist": "A farmer working his field hit a granite slab carved with Ramses II inscriptions, leading to pieces of two royal statues."}, "fake": {"headline": "Diver finds 300 rubber boots on lake bottom, no two from the same pair"}}, {"real": {"headline": "No tall tale: horse with magnificent tail swishes aside rival record of 19 years", "outlet": "Guinness World Records", "url": "https://www.guinnessworldrecords.com/news/2026/9/no-tall-tale-horse-with-magnificent-tail-swishes-aside-rival-record-of-19-years", "date": "2026-09-22", "gist": "An Ohio mare named Jenny was confirmed to have the longest horse tail in the world, at over 13.5 feet."}, "fake": {"headline": "Hundreds in hot dog costumes set record for largest 'bun run'"}}, {"real": {"headline": "Three wild turkeys crash through Bountiful family's window on Thanksgiving", "outlet": "KUTV 2News", "url": "https://kutv.com/newsletter-daily/three-wild-turkeys-crash-through-bountiful-familys-window-on-thanksgiving", "date": "2026-11-26", "gist": "Three wild turkeys flew through a Utah family's window just as Thanksgiving dinner began, ran around the living room, then flew off."}, "fake": {"headline": "Escaped emu spends the day following a mail carrier along her route"}}, {"real": {"headline": "Baltimore County Police corral cow after wild pursuit on I-695", "outlet": "The Baltimore Banner", "url": "https://www.thebanner.com/community/local-news/loose-highway-cow-wrangled-IZPETTQQTJALNISOESAOQJJNQI/", "date": "2026-10-21", "gist": "A loose cow wandered onto a Baltimore beltway, and officers used a rope from a patrol car to guide it back to safety."}, "fake": {"headline": "Seal naps on paddleboard, refuses to give it back to its owner"}}, {"real": {"headline": "City elects first-ever dog mayor from Queens", "outlet": "Queens Daily Eagle", "url": "https://queenseagle.com/all/2026/11/10/city-elects-first-ever-dog-mayor-from-queens", "date": "2026-11-10", "gist": "A three-legged Anatolian Shepherd won an online vote to become New York City's dog mayor."}, "fake": {"headline": "Couple's runaway tortoise found two miles away after four months on the lam"}}, {"real": {"headline": "Giant pumpkin breaks Durham Fair record at 2026 weigh-in", "outlet": "WTNH News 8", "url": "https://www.wtnh.com/news/connecticut/middlesex/giant-pumpkin-breaks-durham-fair-record-at-2026-weigh-in/amp", "date": "2026-09-23", "gist": "A 2,454.5-pound pumpkin set a new record at Connecticut's Durham Fair weigh-in."}, "fake": {"headline": "Ohio woman sets world record by balancing 87 spoons on her face at once"}}, {"real": {"headline": "Annual Tomkins Square Halloween Dog Parade being held Saturday", "outlet": "CBS News New York", "url": "https://www.cbsnews.com/newyork/video/annual-tomkins-square-halloween-dog-parade-being-held-saturday/", "date": "2026-10-16", "gist": "Thousands of costumed dogs and their owners were set to parade through a Manhattan park for Halloween."}, "fake": {"headline": "Ice cream truck played the wrong song for 10 years before anyone noticed"}}, {"real": {"headline": "IN PICTURES: Moose caught strolling through downtown Midland", "outlet": "CTV News", "url": "https://www.ctvnews.ca/barrie/article/watch-cellphone-footage-captures-moose-on-a-walk-in-downtown-midland/", "date": "2026-09-24", "gist": "Residents of Midland, Ontario woke up to a moose taking a morning walk through downtown."}, "fake": {"headline": "Horse wanders into fast food drive-thru, waits patiently in line for apples"}}, {"real": {"headline": "Hundreds of Italian Stallions gather in Philly for record-breaking Rocky costume meetup", "outlet": "Guinness World Records", "url": "https://www.guinnessworldrecords.com/news/commercial/2026/11/hundreds-of-italian-stallions-gather-in-philly-for-record-breaking-rocky-costume-meetup", "date": "2026-11-14", "gist": "570 fans dressed as Rocky Balboa gathered on the Philadelphia Museum of Art steps for the film's 50th anniversary, setting a record."}, "fake": {"headline": "Fans dressed as pirates storm beach for record-breaking costume meetup"}}], [{"real": {"headline": "Clever pup Java's service dog training leads to world record glory with very unique trick", "outlet": "Guinness World Records", "url": "https://www.guinnessworldrecords.com/news/2026/11/clever-pup-javas-service-dog-training-leads-to-world-record-glory-with-very-unique-trick", "date": "2026-11-04", "gist": "A Labrador named Java set a record by hanging eight clothes pegs on a washing line in one minute."}, "fake": {"headline": "Clever parrot sets world record by naming 60 fruits in one minute"}}, {"real": {"headline": "Researchers find that cats tailor their communication to get human attention", "outlet": "Euronews", "url": "https://www.euronews.com/2026/11/20/researchers-find-cats-cleverly-tailor-communication-to-win-human-attention", "date": "2026-11-20", "gist": "Studies suggest cats mix meows, purrs, slow blinks and eye contact to win people's attention."}, "fake": {"headline": "Neighborhood crow learns to say 'good morning' in English and Spanish"}}, {"real": {"headline": "Meet TeoTronico: The sassy, 53-fingered robot pianist challenging human musicians", "outlet": "Euronews", "url": "https://www.euronews.com/2026/11/25/meet-teotronico-the-sassy-53-fingered-robot-pianist-challenging-human-musicians", "date": "2026-11-25", "gist": "An AI robot pianist with 53 fingers takes on a concert pianist in musical duels."}, "fake": {"headline": "Drone show spells out marriage proposal, but the words appear in the wrong order"}}, {"real": {"headline": "Time capsule discovered inside Minnesota's oldest standing structure", "outlet": "FOX 9 Minneapolis-St. Paul", "url": "https://www.fox9.com/news/time-capsule-discovered-inside-minnesotas-oldest-standing-structure-sept-20-2026", "date": "2026-09-20", "gist": "Restoration crews found a 1970 time capsule sealed inside a thick wall of Fort Snelling's Round Tower."}, "fake": {"headline": "Fisherman reels in bowling ball with his own name already engraved on it"}}, {"real": {"headline": "13-year-old Massachusetts boy grows pumpkins weighing hundreds of pounds", "outlet": "CBS News Boston", "url": "https://www.cbsnews.com/boston/news/massachusetts-boy-massive-pumpkins-harold-harris/", "date": "2026-09-30", "gist": "A Martha's Vineyard teen grew 340- and 535-pound pumpkins from seeds he got as a Christmas present."}, "fake": {"headline": "Ferret cafe opens, sells out a month of reservations in three minutes"}}, {"real": {"headline": "Unexpected beach guest: Elephant seal draws crowds in Rio", "outlet": "Euronews", "url": "https://www.euronews.com/video/2026/10/07/unexpected-beach-guest-elephant-seal-draws-crowds-in-rio", "date": "2026-10-07", "gist": "A southern elephant seal lounged on Copacabana beach while onlookers snapped photos from behind a barrier."}, "fake": {"headline": "Squirrel hides 300 pounds of walnuts under family's car hood over one week"}}, {"real": {"headline": "Australia-wide bug hunt helps scientists find backyard creepy crawlies and rare insects", "outlet": "ABC News (Australia)", "url": "https://www.abc.net.au/news/science/2026-11-21/bug-hunt-week-discoveries-2026/107402342", "date": "2026-11-21", "gist": "Australians photographing bugs in their backyards for a national bug week helped scientists find rare species."}, "fake": {"headline": "Grocery store finds two-foot carrot that looks like a waving hand"}}, {"real": {"headline": "Mildura's Big Sultana unveiled as Australia's next big thing", "outlet": "ABC News (Australia)", "url": "https://www.abc.net.au/news/2026-10-27/mildura-big-sultana-australias-latest-big-thing/107309216", "date": "2026-10-27", "gist": "A grinning 5.25-metre fibreglass sultana was unveiled to celebrate 100 years of dried fruit in the region."}, "fake": {"headline": "Stadium unveils hot dog topped with cotton candy for holiday menu"}}, {"real": {"headline": "Deputies, experienced local wrangle loose emu in Pelzer", "outlet": "FOX Carolina", "url": "https://www.foxcarolina.com/2026/11/10/deputies-experienced-local-wrangle-loose-emu-pelzer/", "date": "2026-11-10", "gist": "South Carolina deputies and an emu-savvy neighbor caught an emu named Limu running along a highway, and it went to an emu farm."}, "fake": {"headline": "Seagull steals tourist's ice cream, comes back 20 minutes later for the cone"}}, {"real": {"headline": "Pumpkin grower sets new records at Topsfield Fair in Massachusetts", "outlet": "CBS News Boston", "url": "https://www.cbsnews.com/boston/video/pumpkin-grower-sets-new-records-at-topsfield-fair-in-massachusetts/", "date": "2026-10-03", "gist": "A 2,598-pound pumpkin at the Topsfield Fair became the biggest ever grown in Massachusetts."}, "fake": {"headline": "Man builds 30-foot snowman shaped like his favorite sandwich"}}]];
+const LAUNCH = "2026-11-27"; // puzzle No. 1
+const ROUNDS = 10;
+
+/* storage, wrapped so the game works when it is blocked */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("rof:" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("rof:" + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+function ymd(d) { const z = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
+function dayDiff(a, b) { const pa = a.split("-").map(Number), pb = b.split("-").map(Number); return Math.round((Date.UTC(pb[0], pb[1]-1, pb[2]) - Date.UTC(pa[0], pa[1]-1, pa[2])) / 864e5); }
+function addDays(s, n) { const p = s.split("-").map(Number); const d = new Date(Date.UTC(p[0], p[1]-1, p[2] + n)); return d.toISOString().slice(0, 10); }
+function niceDate(s) { const p = s.split("-").map(Number); return new Date(p[0], p[1]-1, p[2]).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }); }
+function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+const TODAY = ymd(new Date());
+const todayNo = Math.max(0, dayDiff(LAUNCH, TODAY));
+// Which set a given puzzle number plays. Cycles through the week of sets.
+function setFor(no) { return PUZZLES[((no % PUZZLES.length) + PUZZLES.length) % PUZZLES.length]; }
+function dateFor(no) { return addDays(LAUNCH, no); }
+
+/* the 7 days shown in the archive: today and the 6 before, never before launch */
+const firstNo = Math.max(0, todayNo - (PUZZLES.length - 1));
+let playNo = todayNo;
+let state;
+
+function freshState(no) {
+  const set = setFor(no);
+  // Real goes on top or bottom, fixed per puzzle and round so everyone gets the same layout.
+  const order = set.map((_, i) => hash(dateFor(no) + ":" + i) % 2 === 0);
+  return { no, round: 0, picks: [], order, done: false };
+}
+function load(no) {
+  const saved = store.get("game:" + dateFor(no), null);
+  state = (saved && saved.no === no && Array.isArray(saved.picks)) ? saved : freshState(no);
+}
+function save() { store.set("game:" + dateFor(state.no), state); }
+
+function streakInfo() { return store.get("streak", { last: null, cur: 0, best: 0, played: 0 }); }
+function bumpStreak() {
+  const s = streakInfo();
+  if (s.last === TODAY) return s;
+  s.cur = (s.last && dayDiff(s.last, TODAY) === 1) ? s.cur + 1 : 1;
+  s.best = Math.max(s.best, s.cur);
+  s.played = (s.played || 0) + 1;
+  s.last = TODAY;
+  store.set("streak", s);
+  return s;
+}
+function liveStreak() { const s = streakInfo(); return (s.last && dayDiff(s.last, TODAY) <= 1) ? s.cur : 0; }
+
+const $ = id => document.getElementById(id);
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
+
+function renderChrome() {
+  $("edition").textContent = "No. " + (state.no + 1) + " · " + niceDate(dateFor(state.no));
+  $("streak").textContent = liveStreak();
+  const pips = $("pips"); pips.innerHTML = "";
+  for (let i = 0; i < ROUNDS; i++) {
+    const d = document.createElement("div"); d.className = "pip";
+    if (i < state.picks.length) d.classList.add(state.picks[i] ? "ok" : "no");
+    else if (i === state.round && !state.done) d.classList.add("now");
+    pips.appendChild(d);
+  }
+  const days = $("days"); days.innerHTML = "";
+  for (let n = todayNo; n >= firstNo; n--) {
+    const g = store.get("game:" + dateFor(n), null);
+    const b = document.createElement("button"); b.className = "day"; b.type = "button";
+    const score = g && g.done ? g.picks.filter(Boolean).length + "/10" : (g && g.picks.length ? "…" : "");
+    b.innerHTML = (n === todayNo ? "Today" : niceDate(dateFor(n))) + (score ? ' <span class="s">' + score + "</span>" : "");
+    b.setAttribute("aria-current", n === state.no ? "true" : "false");
+    b.addEventListener("click", () => { playNo = n; load(n); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    days.appendChild(b);
+  }
+}
+
+function renderRound(revealed) {
+  const set = setFor(state.no); const r = state.round; const pair = set[r];
+  const realTop = state.order[r];
+  const items = realTop ? [["real", pair.real], ["fake", pair.fake]] : [["fake", pair.fake], ["real", pair.real]];
+  const pickedReal = revealed ? state.picks[r] : null;
+  let html = '<div class="prompt"><h2>Which one is real?</h2><span class="count">Round ' + (r + 1) + " of " + ROUNDS + "</span></div>";
+  html += '<div class="slips' + (revealed ? " revealed" : "") + '">';
+  items.forEach(([kind, h], idx) => {
+    let cls = "slip";
+    let tag = "";
+    if (revealed) {
+      cls += kind === "real" ? " is-real" : " is-fake";
+      const chosen = (kind === "real") === pickedReal;
+      if (!chosen) cls += " dim"; else tag = '<span class="picked-tag">Your pick</span>';
+    }
+    html += '<button type="button" class="' + cls + '" data-kind="' + kind + '" id="slip-' + idx + '"' + (revealed ? " disabled" : "") + ">" +
+      '<span class="kicker">Headline ' + (idx === 0 ? "A" : "B") + "</span>" +
+      '<span class="hl">' + esc(h.headline) + "</span>" + tag +
+      '<span class="stamp" aria-hidden="true">' + (kind === "real" ? "REAL" : "FAKE") + "</span></button>";
+  });
+  html += "</div>";
+  if (revealed) {
+    const ok = pickedReal;
+    const R = pair.real;
+    html += '<div class="reveal" role="status">' +
+      '<p class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? pick(["Nailed it.", "Sharp eye.", "Correct.", "You read the news."], r) : pick(["Got you.", "Fooled.", "Nope, that one's made up.", "The fake wins this round."], r)) + "</p>" +
+      "<p>" + esc(R.gist) + "</p>" +
+      '<span class="src">Real: ' + esc(R.outlet) + " · " + esc(niceDate(R.date)) + ' · <a href="' + esc(R.url) + '" target="_blank" rel="noopener noreferrer">Read the story</a></span>' +
+      "</div>" +
+      '<button type="button" class="btn" id="next">' + (r === ROUNDS - 1 ? "See my score" : "Next headline") + "</button>";
+  }
+  $("stage").innerHTML = html;
+  if (!revealed) {
+    document.querySelectorAll(".slip").forEach(b => b.addEventListener("click", () => choose(b.dataset.kind === "real")));
+  } else {
+    $("next").addEventListener("click", next);
+    $("next").focus({ preventScroll: true });
+  }
+}
+function pick(arr, i) { return arr[(i + state.no) % arr.length]; }
+
+function choose(isReal) {
+  if (state.picks.length > state.round) return;
+  state.picks.push(isReal); save(); renderChrome(); renderRound(true);
+}
+function next() {
+  if (state.round < ROUNDS - 1) { state.round++; save(); render(); }
+  else { state.done = true; save(); if (state.no === todayNo) bumpStreak(); render(); }
+}
+
+function rankFor(n) {
+  if (n === 10) return "Front page editor";
+  if (n >= 8) return "Fact-check desk";
+  if (n >= 6) return "Cub reporter";
+  if (n >= 4) return "Headline skimmer";
+  return "Tabloid's favourite reader";
+}
+function shareText() {
+  const n = state.picks.filter(Boolean).length;
+  const grid = state.picks.map(x => x ? "🟩" : "🟥").join("");
+  return "Real or Fake 🗞 No. " + (state.no + 1) + "  " + n + "/10\n" + grid + (state.no === todayNo && liveStreak() > 1 ? "\n🔥 " + liveStreak() + " day streak" : "");
+}
+
+function renderResult() {
+  const n = state.picks.filter(Boolean).length;
+  const s = streakInfo();
+  const set = setFor(state.no);
+  let html = '<section class="result" aria-label="Your result">' +
+    '<p class="score">' + n + "<small>/10</small></p>" +
+    '<p class="rank">' + rankFor(n) + "</p>" +
+    '<div class="grid" aria-label="' + n + ' right out of 10">' + state.picks.map(x => x ? "🟩" : "🟥").join("") + "</div>" +
+    '<div class="stats"><div class="stat"><b>' + liveStreak() + '</b><span>Streak</span></div><div class="stat"><b>' + (s.best || 0) + '</b><span>Best streak</span></div><div class="stat"><b>' + (s.played || 0) + '</b><span>Days played</span></div></div>' +
+    '<button type="button" class="btn" id="share">Copy my result</button>' +
+    '<textarea class="sharebox" id="sharebox" rows="3" readonly aria-label="Result to share"></textarea>' +
+    '<p class="toast" id="toast" aria-live="polite"></p>' +
+    (state.no !== todayNo ? '<button type="button" class="btn alt" id="today">Play today\'s puzzle</button>' : '<p class="howto" style="margin:0">Come back tomorrow for a new set.</p>') +
+    "</section>";
+  html += '<section class="recap"><h3>Today\'s real headlines</h3>';
+  set.forEach((p, i) => {
+    html += '<div class="recap-item"><span>' + (state.picks[i] ? "🟩" : "🟥") + '</span><span><a href="' + esc(p.real.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.real.headline) + '</a><span class="o">' + esc(p.real.outlet) + " · " + esc(niceDate(p.real.date)) + " · fake was: " + esc(p.fake.headline) + "</span></span></div>";
+  });
+  html += "</section>";
+  $("stage").innerHTML = html;
+  const box = $("sharebox"); box.value = shareText();
+  $("share").addEventListener("click", () => {
+    const t = shareText();
+    const fallback = () => { box.focus(); box.select(); $("toast").textContent = "Selected. Press copy on your keyboard or phone."; };
+    try {
+      navigator.clipboard.writeText(t).then(() => { $("toast").textContent = "Copied. Paste it anywhere."; }, fallback);
+    } catch (e) { fallback(); }
+  });
+  const t = $("today"); if (t) t.addEventListener("click", () => { playNo = todayNo; load(todayNo); render(); });
+}
+
+function render() {
+  renderChrome();
+  if (!PUZZLES.length) { $("stage").innerHTML = "<p>No puzzles loaded.</p>"; return; }
+  if (state.done) renderResult();
+  else renderRound(state.picks.length > state.round);
+}
+
+load(todayNo);
+render();
+</script>
+</body>
+</html>
