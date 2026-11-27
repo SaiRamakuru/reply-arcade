@@ -35,9 +35,14 @@
         return s == null || !id ? null : { score: s, detail: id };
       } },
     "emoji-movie-night": { name: "Emoji Movie Night", unit: "/38", max: 38, box: "#sb",
-      route: function (t) { return /(^|\n)Emoji Movie Night Telugu\b/.test(t) ? "emoji-movie-night-telugu" : null; },
+      route: function (t) { return /(^|\n)Emoji Movie Night Telugu\b/.test(t) ? "emoji-movie-night-telugu" : /(^|\n)Emoji Movie Night Hindi\b/.test(t) ? "emoji-movie-night-hindi" : null; },
       read: function (t) {
         if (!/(^|\n)Emoji Movie Night · /.test(t)) return { why: "Only today's round goes on the leaderboard, not free play." };
+        var s = num(t, /(\d+)\/38 points/); return s == null ? null : { score: s };
+      } },
+    "emoji-movie-night-hindi": { name: "Emoji Movie Night · Hindi", unit: "/38", max: 38, box: "#sb", page: "emoji-movie-night/#hindi",
+      read: function (t) {
+        if (!/(^|\n)Emoji Movie Night Hindi · /.test(t)) return { why: "Only today's round goes on the leaderboard, not free play." };
         var s = num(t, /(\d+)\/38 points/); return s == null ? null : { score: s };
       } },
     "emoji-movie-night-telugu": { name: "Emoji Movie Night · Telugu", unit: "/38", max: 38, box: "#sb", page: "emoji-movie-night/#telugu",
@@ -56,7 +61,7 @@
         var s = num(t, /(\d+) pts/); return s == null ? null : { score: s };
       } }
   };
-  var ORDER = ["real-or-fake", "emoji-movie-night", "emoji-movie-night-telugu", "higher-or-lower", "who-said-it", "fandom-trivia"];
+  var ORDER = ["real-or-fake", "emoji-movie-night", "emoji-movie-night-hindi", "emoji-movie-night-telugu", "higher-or-lower", "who-said-it", "fandom-trivia"];
 
   /* ---------- small helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }

@@ -17,7 +17,7 @@
     "fandom-trivia": { box: "textarea#share", hide: ["#copy"],
       name: function (t) { var m = t.match(/Fandom Trivia 📺 (.+)/); return m ? "Fandom Trivia (" + m[1].trim() + ")" : "Fandom Trivia"; },
       score: function (t) { var f = frac(t, /(\d+)\/(\d+) pts/); return f && { r: f.n / f.d, s: f.n + "/" + f.d }; } },
-    "emoji-movie-night": { box: "#sb", hide: ["#copy"], name: function (t) { return /^Emoji Movie Night Telugu\b/.test(t) ? "Emoji Movie Night (Telugu)" : "Emoji Movie Night"; },
+    "emoji-movie-night": { box: "#sb", hide: ["#copy"], name: function (t) { var m = /^Emoji Movie Night (Telugu|Hindi)\b/.exec(t); return m ? "Emoji Movie Night (" + m[1] + ")" : "Emoji Movie Night"; },
       score: function (t) { var f = frac(t, /(\d+)\/(\d+) points/); return f && { r: f.n / f.d, s: f.n + "/" + f.d }; } },
     "higher-or-lower": { box: "#sh", hide: ["#cp", "#cpd"], name: function () { return "Higher or Lower"; },
       score: function (t) { var f = frac(t, /(\d+)\/(\d+)\s*\n/); return f && { r: f.n / f.d, s: f.n + "/" + f.d, v: "called" }; } },
