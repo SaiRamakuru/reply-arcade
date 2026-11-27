@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%231C3A0B' d='M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z'/><path fill='%23B4EB5A' d='M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z'/><path fill='%237BC63A' d='M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z'/><path fill='%23559A22' d='M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z'/><path fill='%233E7A16' d='M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z'/><path fill='%23121016' d='M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z'/><path fill='%23FFFFFF' d='M5 5h1v1h-1zM10 5h1v1h-1z'/><path fill='%233A0D1A' d='M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z'/><path fill='%23FF7096' d='M8 9h2v1h-2z'/></svg>"><meta name="theme-color" content="#1B0B2E"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Who Said It? · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Famous movie lines. Pick who said them. A daily quote game on Pickle Arcade.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Who Said It? · Pickle Arcade"><meta property="og:description" content="Famous movie lines. Pick who said them. A daily quote game on Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/who-said-it/"><meta property="og:image" content="https://pickle-arcade.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Arcade: a pixel pickle in sunglasses on an arcade joystick"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Who Said It? · Pickle Arcade"><meta name="twitter:description" content="Famous movie lines. Pick who said them. A daily quote game on Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og.png"><link rel="canonical" href="https://pickle-arcade.com/who-said-it/"><!-- /pickle-og -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, mode switch, then a gold quote cabinet with four answer slips under it; a gold result card ends the round. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Round */
+.pips{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.pip{height:8px;border-radius:1px;background:var(--line)}
+.pip.now{background:var(--gold)}.pip.ok{background:var(--ok)}.pip.no{background:var(--no)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--f-mono);font-size:13px;color:var(--muted);margin-top:8px}
+.bar b{color:var(--gold)}
+.combo{color:var(--lime)}
+.qcab{position:relative;background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);padding:30px 18px 18px;margin-top:14px}
+.qcab::before{content:"\201C";position:absolute;left:12px;top:-6px;font-family:var(--f-pixel);font-size:34px;line-height:1;color:var(--lime);text-shadow:3px 3px 0 var(--hard)}
+.q{margin:0;font-family:var(--f-body);font-weight:800;font-size:clamp(21px,5.4vw,27px);line-height:1.25;text-wrap:balance;overflow-wrap:anywhere}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.opt{position:relative;text-align:left;width:100%;cursor:pointer;background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:11px 14px 11px 50px;box-shadow:4px 4px 0 var(--hard);display:flex;flex-direction:column;gap:1px;min-width:0}
+.opt:hover:not([disabled]){border-color:var(--lime)}
+.opt .k{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:3px;border:2px solid var(--line);display:grid;place-items:center;font-family:var(--f-pixel);font-size:10px;color:var(--muted)}
+.opt .who{font-family:var(--f-display);font-weight:700;font-size:18px;line-height:1.2}
+.opt .src{font-size:14px;color:var(--muted)}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .k{border-color:var(--ok);color:var(--ok)}
+.opt.wrong{border-color:var(--no);background:var(--no-soft)}
+.opt.wrong .k{border-color:var(--no);color:var(--no)}
+.opt.dim{opacity:.55}
+.reveal{margin-top:14px;border:2px solid var(--gold-deep);border-radius:8px;background:var(--panel-2);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.verdict{font-family:var(--f-display);font-weight:700;font-size:20px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
+.note{font-size:15px;color:var(--muted)}
+.note b{color:var(--ink)}
+.btn{cursor:pointer;border:0;background:var(--lime);color:var(--hi-ink);font-family:var(--f-display);font-weight:700;font-size:20px;line-height:1;padding:14px 18px 17px;border-radius:10px;box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard);transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--gold);box-shadow:0 4px 0 var(--hard);font-size:17px}
+.next{margin-top:12px;align-self:flex-start}
+
+/* Result */
+.result{background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);padding:18px;display:flex;flex-direction:column;gap:12px}
+.result h2{margin:0;font-family:var(--f-display);font-weight:700;font-size:24px;color:var(--lime)}
+.score{font-family:var(--f-pixel);font-size:40px;line-height:1.1;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.score small{font-size:.45em;color:var(--muted);text-shadow:none}
+.diff{margin:0;font-size:15px;color:var(--muted)}
+.share{width:100%;resize:none;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:var(--f-mono);font-size:14px;line-height:1.5;padding:10px 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.copied{font-family:var(--f-mono);font-size:13px;color:var(--ok)}
+.foot{color:var(--muted);font-size:13.5px;border-top:2px solid var(--line);padding-top:12px;margin-top:12px}
+.foot p{margin:0 0 6px}
+@media (max-width:400px){.opt{padding-left:46px}.opt .who{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+
+  <header class="mast">
+    <h1 class="logo">WHO <span class="mark">SAID IT?</span></h1>
+    <div class="chips">
+      <span class="chip" title="Days in a row you played the daily">🔥 <b id="dstreak">0</b> day streak</span>
+      <span class="chip" title="Best round score">🏆 best <b id="best">0</b> pts</span>
+    </div>
+  </header>
+  <p class="howto">Ten famous movie lines. Pick who said each one. 10 points a line, plus 5 when you're on a streak of 3 or more.</p>
+  <div class="modes" role="group" aria-label="Game mode">
+    <button class="filter" id="m-daily" aria-pressed="true">Daily #<span id="dayno">1</span></button>
+    <button class="filter" id="m-free" aria-pressed="false">Free play</button>
+  </div>
+  <main id="stage" aria-live="polite"></main>
+
+  <footer class="foot">
+    <p>Quotes, characters and actors: AFI's 100 Years...100 Movie Quotes, as listed on Wikipedia, read Nov 27, 2026. Six entries are left out: three too long for one card and three said by two characters.</p>
+    <p>An unofficial fan game. Not affiliated with, endorsed by or connected to AFI or any studio. Film titles and lines belong to their owners.</p>
+    <p>Your scores stay in this browser only.</p>
+  </footer>
+</div>
+
+<script>
+const QUOTES = [{"r":1,"q":"Frankly, my dear, I don't give a damn.","c":"Rhett Butler","a":"Clark Gable","f":"Gone with the Wind","y":1939},{"r":2,"q":"I'm gonna make him an offer he can't refuse.","c":"Vito Corleone","a":"Marlon Brando","f":"The Godfather","y":1972},{"r":4,"q":"Toto, I've a feeling we're not in Kansas anymore.","c":"Dorothy Gale","a":"Judy Garland","f":"The Wizard of Oz","y":1939},{"r":5,"q":"Here's looking at you, kid.","c":"Rick Blaine","a":"Humphrey Bogart","f":"Casablanca","y":1942},{"r":6,"q":"Go ahead, make my day.","c":"Harry Callahan","a":"Clint Eastwood","f":"Sudden Impact","y":1983},{"r":7,"q":"All right, Mr. DeMille, I'm ready for my close-up.","c":"Norma Desmond","a":"Gloria Swanson","f":"Sunset Boulevard","y":1950},{"r":8,"q":"May the Force be with you.","c":"Han Solo","a":"Harrison Ford","f":"Star Wars","y":1977},{"r":9,"q":"Fasten your seatbelts. It's going to be a bumpy night.","c":"Margo Channing","a":"Bette Davis","f":"All About Eve","y":1950},{"r":10,"q":"You talkin' to me?","c":"Travis Bickle","a":"Robert De Niro","f":"Taxi Driver","y":1976},{"r":11,"q":"What we've got here is failure to communicate.","c":"The Captain","a":"Strother Martin","f":"Cool Hand Luke","y":1967},{"r":12,"q":"I love the smell of napalm in the morning.","c":"Lt. Col. Bill Kilgore","a":"Robert Duvall","f":"Apocalypse Now","y":1979},{"r":14,"q":"The stuff that dreams are made of.","c":"Sam Spade","a":"Humphrey Bogart","f":"The Maltese Falcon","y":1941},{"r":15,"q":"E.T. phone home.","c":"E.T.","a":"Pat Welsh","f":"E.T. the Extra-Terrestrial","y":1982},{"r":16,"q":"They call me Mister Tibbs!","c":"Virgil Tibbs","a":"Sidney Poitier","f":"In the Heat of the Night","y":1967},{"r":17,"q":"Rosebud.","c":"Charles Foster Kane","a":"Orson Welles","f":"Citizen Kane","y":1941},{"r":18,"q":"Made it, Ma! Top of the world!","c":"Cody Jarrett","a":"James Cagney","f":"White Heat","y":1949},{"r":19,"q":"I'm as mad as hell, and I'm not going to take this anymore!","c":"Howard Beale","a":"Peter Finch","f":"Network","y":1976},{"r":20,"q":"Louis, I think this is the beginning of a beautiful friendship.","c":"Rick Blaine","a":"Humphrey Bogart","f":"Casablanca","y":1942},{"r":21,"q":"A census taker once tried to test me. I ate his liver with some fava beans and a nice Chianti.","c":"Hannibal Lecter","a":"Anthony Hopkins","f":"The Silence of the Lambs","y":1991},{"r":22,"q":"Bond. James Bond.","c":"James Bond","a":"Sean Connery","f":"Dr. No","y":1962},{"r":23,"q":"There's no place like home.","c":"Dorothy Gale","a":"Judy Garland","f":"The Wizard of Oz","y":1939},{"r":24,"q":"I am big! It's the pictures that got small.","c":"Norma Desmond","a":"Gloria Swanson","f":"Sunset Boulevard","y":1950},{"r":25,"q":"Show me the money!","c":"Rod Tidwell","a":"Cuba Gooding Jr.","f":"Jerry Maguire","y":1996},{"r":26,"q":"Why don't you come up sometime and see me?","c":"Lady Lou","a":"Mae West","f":"She Done Him Wrong","y":1933},{"r":27,"q":"I'm walkin' here! I'm walkin' here!","c":"Ratso Rizzo","a":"Dustin Hoffman","f":"Midnight Cowboy","y":1969},{"r":28,"q":"Play it, Sam. Play 'As Time Goes By.'","c":"Ilsa Lund","a":"Ingrid Bergman","f":"Casablanca","y":1942},{"r":29,"q":"You can't handle the truth!","c":"Col. Nathan R. Jessup","a":"Jack Nicholson","f":"A Few Good Men","y":1992},{"r":30,"q":"I want to be alone.","c":"Grusinskaya","a":"Greta Garbo","f":"Grand Hotel","y":1932},{"r":31,"q":"After all, tomorrow is another day!","c":"Scarlett O'Hara","a":"Vivien Leigh","f":"Gone with the Wind","y":1939},{"r":32,"q":"Round up the usual suspects.","c":"Capt. Louis Renault","a":"Claude Rains","f":"Casablanca","y":1942},{"r":33,"q":"I'll have what she's having.","c":"Customer at the next table","a":"Estelle Reiner","f":"When Harry Met Sally...","y":1989},{"r":34,"q":"You know how to whistle, don't you, Steve? You just put your lips together and blow.","c":"Slim Browning","a":"Lauren Bacall","f":"To Have and Have Not","y":1944},{"r":35,"q":"You're gonna need a bigger boat.","c":"Martin Brody","a":"Roy Scheider","f":"Jaws","y":1975},{"r":36,"q":"Badges? We ain't got no badges! We don't need no badges! I don't have to show you any stinking badges!","c":"Gold Hat","a":"Alfonso Bedoya","f":"The Treasure of the Sierra Madre","y":1948},{"r":37,"q":"I'll be back.","c":"The Terminator","a":"Arnold Schwarzenegger","f":"The Terminator","y":1984},{"r":38,"q":"Today, I consider myself the luckiest man on the face of the Earth.","c":"Lou Gehrig","a":"Gary Cooper","f":"The Pride of the Yankees","y":1942},{"r":39,"q":"If you build it, he will come.","c":"Shoeless Joe Jackson (voice)","a":"Ray Liotta","f":"Field of Dreams","y":1989},{"r":40,"q":"My mama always said life was like a box of chocolates. You never know what you're gonna get.","c":"Forrest Gump","a":"Tom Hanks","f":"Forrest Gump","y":1994},{"r":41,"q":"We rob banks.","c":"Clyde Barrow","a":"Warren Beatty","f":"Bonnie and Clyde","y":1967},{"r":42,"q":"Plastics.","c":"Mr. Maguire","a":"Walter Brooke","f":"The Graduate","y":1967},{"r":43,"q":"We'll always have Paris.","c":"Rick Blaine","a":"Humphrey Bogart","f":"Casablanca","y":1942},{"r":44,"q":"I see dead people.","c":"Cole Sear","a":"Haley Joel Osment","f":"The Sixth Sense","y":1999},{"r":45,"q":"Stella! Hey, Stella!","c":"Stanley Kowalski","a":"Marlon Brando","f":"A Streetcar Named Desire","y":1951},{"r":46,"q":"Oh, Jerry, don't let's ask for the moon. We have the stars.","c":"Charlotte Vale","a":"Bette Davis","f":"Now, Voyager","y":1942},{"r":47,"q":"Shane. Shane. Come back!","c":"Joey Starrett","a":"Brandon deWilde","f":"Shane","y":1953},{"r":48,"q":"Well, nobody's perfect.","c":"Osgood Fielding III","a":"Joe E. Brown","f":"Some Like It Hot","y":1959},{"r":49,"q":"It's alive! It's alive!","c":"Henry Frankenstein","a":"Colin Clive","f":"Frankenstein","y":1931},{"r":50,"q":"Houston, we have a problem.","c":"Jim Lovell","a":"Tom Hanks","f":"Apollo 13","y":1995},{"r":51,"q":"You've got to ask yourself one question: 'Do I feel lucky?' Well, do ya, punk?","c":"Harry Callahan","a":"Clint Eastwood","f":"Dirty Harry","y":1971},{"r":52,"q":"You had me at 'hello.'","c":"Dorothy Boyd","a":"Renée Zellweger","f":"Jerry Maguire","y":1996},{"r":53,"q":"One morning I shot an elephant in my pajamas. How he got in my pajamas, I don't know.","c":"Capt. Geoffrey T. Spaulding","a":"Groucho Marx","f":"Animal Crackers","y":1930},{"r":54,"q":"There's no crying in baseball!","c":"Jimmy Dugan","a":"Tom Hanks","f":"A League of Their Own","y":1992},{"r":55,"q":"La-dee-da, la-dee-da.","c":"Annie Hall","a":"Diane Keaton","f":"Annie Hall","y":1977},{"r":56,"q":"A boy's best friend is his mother.","c":"Norman Bates","a":"Anthony Perkins","f":"Psycho","y":1960},{"r":57,"q":"Greed, for lack of a better word, is good.","c":"Gordon Gekko","a":"Michael Douglas","f":"Wall Street","y":1987},{"r":58,"q":"Keep your friends close, but your enemies closer.","c":"Michael Corleone","a":"Al Pacino","f":"The Godfather Part II","y":1974},{"r":59,"q":"As God is my witness, I'll never be hungry again.","c":"Scarlett O'Hara","a":"Vivien Leigh","f":"Gone with the Wind","y":1939},{"r":60,"q":"Well, here's another nice mess you've gotten me into!","c":"Oliver","a":"Oliver Hardy","f":"Sons of the Desert","y":1933},{"r":61,"q":"Say 'hello' to my little friend!","c":"Tony Montana","a":"Al Pacino","f":"Scarface","y":1983},{"r":62,"q":"What a dump.","c":"Rosa Moline","a":"Bette Davis","f":"Beyond the Forest","y":1949},{"r":63,"q":"Mrs. Robinson, you're trying to seduce me. Aren't you?","c":"Benjamin Braddock","a":"Dustin Hoffman","f":"The Graduate","y":1967},{"r":64,"q":"Gentlemen, you can't fight in here! This is the War Room!","c":"President Merkin Muffley","a":"Peter Sellers","f":"Dr. Strangelove","y":1964},{"r":65,"q":"Elementary, my dear Watson.","c":"Sherlock Holmes","a":"Basil Rathbone","f":"The Adventures of Sherlock Holmes","y":1939},{"r":66,"q":"Take your stinking paws off me, you damned dirty ape.","c":"George Taylor","a":"Charlton Heston","f":"Planet of the Apes","y":1968},{"r":67,"q":"Of all the gin joints in all the towns in all the world, she walks into mine.","c":"Rick Blaine","a":"Humphrey Bogart","f":"Casablanca","y":1942},{"r":68,"q":"Here's Johnny!","c":"Jack Torrance","a":"Jack Nicholson","f":"The Shining","y":1980},{"r":69,"q":"They're here!","c":"Carol Anne Freeling","a":"Heather O'Rourke","f":"Poltergeist","y":1982},{"r":70,"q":"Is it safe?","c":"Dr. Christian Szell","a":"Laurence Olivier","f":"Marathon Man","y":1976},{"r":71,"q":"Wait a minute, wait a minute. You ain't heard nothin' yet!","c":"Jakie Rabinowitz / Jack Robin","a":"Al Jolson","f":"The Jazz Singer","y":1927},{"r":72,"q":"No wire hangers, ever!","c":"Joan Crawford","a":"Faye Dunaway","f":"Mommie Dearest","y":1981},{"r":73,"q":"Mother of mercy, is this the end of Rico?","c":"Rico Bandello","a":"Edward G. Robinson","f":"Little Caesar","y":1931},{"r":74,"q":"Forget it, Jake, it's Chinatown.","c":"Lawrence Walsh","a":"Joe Mantell","f":"Chinatown","y":1974},{"r":75,"q":"I have always depended on the kindness of strangers.","c":"Blanche DuBois","a":"Vivien Leigh","f":"A Streetcar Named Desire","y":1951},{"r":76,"q":"Hasta la vista, baby.","c":"The Terminator","a":"Arnold Schwarzenegger","f":"Terminator 2: Judgment Day","y":1991},{"r":77,"q":"Soylent Green is people!","c":"Det. Robert Thorn","a":"Charlton Heston","f":"Soylent Green","y":1973},{"r":78,"q":"Open the pod bay doors, HAL.","c":"Dave Bowman","a":"Keir Dullea","f":"2001: A Space Odyssey","y":1968},{"r":80,"q":"Yo, Adrian!","c":"Rocky Balboa","a":"Sylvester Stallone","f":"Rocky","y":1976},{"r":81,"q":"Hello, gorgeous.","c":"Fanny Brice","a":"Barbra Streisand","f":"Funny Girl","y":1968},{"r":82,"q":"Toga! Toga!","c":"John \"Bluto\" Blutarsky","a":"John Belushi","f":"National Lampoon's Animal House","y":1978},{"r":83,"q":"Listen to them. Children of the night. What music they make.","c":"Count Dracula","a":"Bela Lugosi","f":"Dracula","y":1931},{"r":84,"q":"Oh, no, it wasn't the airplanes. It was Beauty killed the Beast.","c":"Carl Denham","a":"Robert Armstrong","f":"King Kong","y":1933},{"r":85,"q":"My precious.","c":"Gollum","a":"Andy Serkis","f":"The Lord of the Rings: The Two Towers","y":2002},{"r":86,"q":"Attica! Attica!","c":"Sonny Wortzik","a":"Al Pacino","f":"Dog Day Afternoon","y":1975},{"r":87,"q":"Sawyer, you're going out a youngster, but you've got to come back a star!","c":"Julian Marsh","a":"Warner Baxter","f":"42nd Street","y":1933},{"r":89,"q":"Tell 'em to go out there with all they got and win just one for the Gipper.","c":"George Gipp","a":"Ronald Reagan","f":"Knute Rockne, All American","y":1940},{"r":90,"q":"A martini. Shaken, not stirred.","c":"James Bond","a":"Sean Connery","f":"Goldfinger","y":1964},{"r":91,"q":"Who's on first.","c":"Dexter","a":"Bud Abbott","f":"The Naughty Nineties","y":1945},{"r":93,"q":"Life is a banquet, and most poor suckers are starving to death!","c":"Mame Dennis","a":"Rosalind Russell","f":"Auntie Mame","y":1958},{"r":95,"q":"Carpe diem. Seize the day, boys. Make your lives extraordinary.","c":"John Keating","a":"Robin Williams","f":"Dead Poets Society","y":1989},{"r":96,"q":"Snap out of it!","c":"Loretta Castorini","a":"Cher","f":"Moonstruck","y":1987},{"r":97,"q":"My mother thanks you. My father thanks you. My sister thanks you. And I thank you.","c":"George M. Cohan","a":"James Cagney","f":"Yankee Doodle Dandy","y":1942},{"r":98,"q":"Nobody puts Baby in a corner.","c":"Johnny Castle","a":"Patrick Swayze","f":"Dirty Dancing","y":1987},{"r":99,"q":"I'll get you, my pretty, and your little dog too!","c":"Wicked Witch of the West","a":"Margaret Hamilton","f":"The Wizard of Oz","y":1939},{"r":100,"q":"I'm the king of the world!","c":"Jack Dawson","a":"Leonardo DiCaprio","f":"Titanic","y":1997}];
+const LAUNCH = [2026, 10, 27]; // Nov 27, 2026 = Daily #1 (month is 0-based)
+const N = 10, BASE = 10, BONUS = 5, BONUS_AT = 3;
+const LINK = "https://pickle-arcade.com/who-said-it/";
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("wsi:" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("wsi:" + k, JSON.stringify(v)); } catch (e) {} }
+};
+const $ = id => document.getElementById(id);
+const stage = $("stage");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function dayNumber(d = new Date()) {
+  const a = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()), b = Date.UTC(LAUNCH[0], LAUNCH[1], LAUNCH[2]);
+  return Math.max(1, Math.floor((a - b) / 864e5) + 1);
+}
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+// One answer per character in a film. Distractors never share the speaker's name, so
+// "Harry Callahan (Dirty Harry)" can't sit beside "Harry Callahan (Sudden Impact)".
+const PEOPLE = [];
+const seen = new Set();
+QUOTES.forEach(q => { const key = q.c + "|" + q.f; if (!seen.has(key)) { seen.add(key); PEOPLE.push({ c: q.c, f: q.f, y: q.y }); } });
+function options(q, r) {
+  const ok = p => p.c.toLowerCase() !== q.c.toLowerCase();
+  const same = shuffle(PEOPLE.filter(p => p.f === q.f && ok(p)), r).slice(0, 1);
+  const near = shuffle(PEOPLE.filter(p => p.f !== q.f && ok(p)), r).sort((a, b) => Math.abs(a.y - q.y) - Math.abs(b.y - q.y)).slice(0, 14);
+  const pick = same.concat(shuffle(near, r)).filter((p, i, a) => a.findIndex(x => x.c === p.c) === i).slice(0, 3);
+  return shuffle(pick.concat([{ c: q.c, f: q.f, y: q.y, right: true }]), r);
+}
+
+const DAY = dayNumber();
+$("dayno").textContent = DAY;
+let mode = "daily", g = null;
+
+function chips() {
+  $("best").textContent = store.get("best", 0);
+  const s = store.get("dstreak", { n: 0, last: 0 });
+  $("dstreak").textContent = (s.last === DAY || s.last === DAY - 1) ? s.n : 0;
+}
+function setMode(m) {
+  mode = m;
+  $("m-daily").setAttribute("aria-pressed", m === "daily");
+  $("m-free").setAttribute("aria-pressed", m === "free");
+  start();
+}
+$("m-daily").onclick = () => setMode("daily");
+$("m-free").onclick = () => setMode("free");
+
+function start() {
+  let deck, r;
+  if (mode === "daily") {
+    const done = store.get("daily", null);
+    if (done && done.day === DAY) return showResult(done.marks, done.pts);
+    const per = Math.floor(QUOTES.length / N), cycle = Math.floor((DAY - 1) / per), slot = (DAY - 1) % per;
+    deck = shuffle(QUOTES, rng(cycle * 104729 + 11)).slice(slot * N, slot * N + N);
+    r = rng(DAY * 7919 + 3);
+  } else {
+    r = rng(Date.now() % 2147483647);
+    deck = shuffle(QUOTES, r).slice(0, N);
+  }
+  g = { deck, opts: deck.map(q => options(q, r)), i: 0, marks: [], pts: 0, streak: 0 };
+  turn();
+}
+function head() {
+  return `<div class="pips" aria-label="Quote ${g.i + 1} of ${N}">` + Array.from({ length: N }, (_, k) => `<span class="pip ${k < g.marks.length ? (g.marks[k] ? "ok" : "no") : k === g.i ? "now" : ""}"></span>`).join("") +
+    `</div><div class="bar"><span>Quote ${Math.min(g.i + 1, N)} of ${N}</span><span>${g.streak >= BONUS_AT - 1 ? `<span class="combo">streak ${g.streak} · </span>` : ""}<b>${g.pts}</b> pts</span></div>`;
+}
+function turn() {
+  const q = g.deck[g.i], os = g.opts[g.i];
+  stage.innerHTML = head() + `<section class="qcab"><p class="q">${esc(q.q)}</p></section>
+    <div class="opts">${os.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span class="who">${esc(o.c)}</span><span class="src">${esc(o.f)} (${o.y})</span></button>`).join("")}</div>
+    <div id="after"></div>`;
+  stage.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.k));
+}
+document.addEventListener("keydown", e => {
+  if (!g || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = "abcd1234".indexOf(e.key.toLowerCase());
+  const btn = k >= 0 && stage.querySelector(`.opt[data-k="${k % 4}"]:not([disabled])`);
+  if (btn) btn.click();
+});
+function answer(k) {
+  const q = g.deck[g.i], os = g.opts[g.i], ok = !!os[k].right;
+  g.streak = ok ? g.streak + 1 : 0;
+  const got = ok ? BASE + (g.streak >= BONUS_AT ? BONUS : 0) : 0;
+  g.pts += got; g.marks.push(ok);
+  stage.querySelectorAll(".opt").forEach((b, j) => { b.disabled = true; b.classList.add(os[j].right ? "right" : j === k ? "wrong" : "dim"); });
+  const last = g.marks.length >= N;
+  $("after").innerHTML = `<div class="reveal"><span class="verdict ${ok ? "ok" : "no"}">${ok ? `Got it. +${got}${got > BASE ? " (streak bonus)" : ""}` : "In a pickle."}</span>
+    <span class="note"><b>${esc(q.c)}</b>, played by ${esc(q.a)}, in ${esc(q.f)} (${q.y}). No. ${q.r} on AFI's list of 100 movie quotes.</span></div>
+    <button class="btn next" id="nx">${last ? "See result" : "Next quote ▸"}</button>`;
+  $("nx").focus({ preventScroll: true });
+  $("nx").onclick = () => { if (last) return finish(); g.i++; turn(); };
+}
+function finish() {
+  if (g.pts > store.get("best", 0)) store.set("best", g.pts);
+  if (mode === "daily") {
+    store.set("daily", { day: DAY, marks: g.marks, pts: g.pts });
+    const s = store.get("dstreak", { n: 0, last: 0 });
+    if (s.last !== DAY) store.set("dstreak", { n: s.last === DAY - 1 ? s.n + 1 : 1, last: DAY });
+  }
+  chips();
+  showResult(g.marks, g.pts);
+}
+function showResult(marks, pts) {
+  const n = marks.filter(Boolean).length, daily = mode === "daily";
+  const line = `Pickle Arcade · Who Said It?${daily ? " #" + DAY : " (free play)"}\n${marks.map(m => m ? "🟩" : "🟥").join("")} ${pts} pts\n${LINK}`;
+  stage.innerHTML = `<section class="result"><h2>${daily ? `Daily #${DAY} done` : "Round done"}</h2>
+    <div class="score">${pts}<small> pts · ${n}/${N} right</small></div>
+    <p class="diff">${n === N ? "Flawless. You could teach film school." : n >= 7 ? "Big screen energy." : n >= 4 ? "Some classics got away." : "Time for a movie marathon."}${daily ? " New lines tomorrow." : ""}</p>
+    <textarea class="share" id="sh" rows="3" readonly aria-label="Your result to share">${esc(line)}</textarea>
+    <div class="row"><button class="btn" id="cp">Copy result</button><span class="copied" id="cpd" hidden>Copied</span></div>
+    <div class="row"><button class="btn alt" id="more">${daily ? "Keep playing: free play" : "Play another round"}</button></div></section>`;
+  $("cp").onclick = () => {
+    const ta = $("sh");
+    try { navigator.clipboard.writeText(ta.value).then(() => { $("cpd").hidden = false; }, () => ta.select()); } catch (e) { ta.select(); }
+  };
+  $("more").onclick = () => daily ? setMode("free") : start();
+}
+chips();
+start();
+</script>
+
+</body>
+</html>

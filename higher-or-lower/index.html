@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%231C3A0B' d='M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z'/><path fill='%23B4EB5A' d='M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z'/><path fill='%237BC63A' d='M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z'/><path fill='%23559A22' d='M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z'/><path fill='%233E7A16' d='M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z'/><path fill='%23121016' d='M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z'/><path fill='%23FFFFFF' d='M5 5h1v1h-1zM10 5h1v1h-1z'/><path fill='%233A0D1A' d='M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z'/><path fill='%23FF7096' d='M8 9h2v1h-2z'/></svg>"><meta name="theme-color" content="#1B0B2E"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Higher or Lower · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Which blockbuster made more at the worldwide box office? A daily Higher or Lower game on Pickle Arcade.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Higher or Lower · Pickle Arcade"><meta property="og:description" content="Which blockbuster made more at the worldwide box office? A daily Higher or Lower game on Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/higher-or-lower/"><meta property="og:image" content="https://pickle-arcade.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Arcade: a pixel pickle in sunglasses on an arcade joystick"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Higher or Lower · Pickle Arcade"><meta name="twitter:description" content="Which blockbuster made more at the worldwide box office? A daily Higher or Lower game on Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og.png"><link rel="canonical" href="https://pickle-arcade.com/higher-or-lower/"><!-- /pickle-og -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, mode switch, then two gold-framed film cabinets stacked (known on top, mystery below) with Higher / Lower buttons; a gold result card ends the round. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Round */
+.pips{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.pip{height:8px;border-radius:1px;background:var(--line)}
+.pip.now{background:var(--gold)}.pip.ok{background:var(--ok)}.pip.no{background:var(--no)}
+.runbar{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.runbar b{color:var(--gold)}
+.board{display:flex;flex-direction:column;gap:0}
+.cab{background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;padding:16px 16px 14px;box-shadow:6px 6px 0 var(--hard);display:flex;flex-direction:column;gap:4px;min-width:0}
+.cab.mystery{border-color:var(--lime)}
+.cab.right{border-color:var(--ok);background:linear-gradient(var(--ok-soft),var(--panel-2))}
+.cab.wrong{border-color:var(--no);background:linear-gradient(var(--no-soft),var(--panel-2))}
+.tag{font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.film{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(22px,5.6vw,28px);line-height:1.12;text-wrap:balance;overflow-wrap:anywhere}
+.yr{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.gross{font-family:var(--f-pixel);font-size:clamp(15px,4.6vw,22px);line-height:1.3;color:var(--gold);text-shadow:3px 3px 0 var(--hard);margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.gross.hidden{color:var(--lime)}
+.vs{align-self:center;margin:-6px 0;z-index:2;font-family:var(--f-pixel);font-size:12px;background:var(--lime);color:var(--hi-ink);padding:7px 9px 6px;border-radius:4px;box-shadow:3px 3px 0 var(--hard)}
+.ask{font-size:15px;color:var(--muted);margin-top:2px}
+.calls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btn{cursor:pointer;border:0;background:var(--lime);color:var(--hi-ink);font-family:var(--f-display);font-weight:700;font-size:20px;line-height:1;padding:14px 16px 17px;border-radius:10px;box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard);transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--gold);box-shadow:0 4px 0 var(--hard);font-size:17px}
+.btn[disabled]{opacity:.5;cursor:default}
+.verdict{font-family:var(--f-display);font-weight:700;font-size:20px;margin-top:10px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
+.diff{font-size:14.5px;color:var(--muted)}
+.next{margin-top:12px;align-self:flex-start}
+
+/* Result */
+.result{background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);padding:18px;display:flex;flex-direction:column;gap:12px}
+.result h2{margin:0;font-family:var(--f-display);font-weight:700;font-size:24px;color:var(--lime)}
+.score{font-family:var(--f-pixel);font-size:40px;line-height:1.1;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.score small{font-size:.45em;color:var(--muted);text-shadow:none}
+.share{width:100%;resize:none;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:var(--f-mono);font-size:14px;line-height:1.5;padding:10px 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.copied{font-family:var(--f-mono);font-size:13px;color:var(--ok)}
+.foot{color:var(--muted);font-size:13.5px;border-top:2px solid var(--line);padding-top:12px;margin-top:12px}
+.foot p{margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+
+  <header class="mast">
+    <h1 class="logo">HIGHER <span class="mark">OR LOWER</span></h1>
+    <div class="chips">
+      <span class="chip" title="Days in a row you played the daily">🔥 <b id="dstreak">0</b> day streak</span>
+      <span class="chip" title="Longest free play run">🏆 best run <b id="best">0</b></span>
+    </div>
+  </header>
+  <p class="howto">Which blockbuster made more at the worldwide box office? Call it: higher or lower.</p>
+  <div class="modes" role="group" aria-label="Game mode">
+    <button class="filter" id="m-daily" aria-pressed="true">Daily #<span id="dayno">1</span></button>
+    <button class="filter" id="m-free" aria-pressed="false">Free play</button>
+  </div>
+  <main id="stage" aria-live="polite"></main>
+
+  <footer class="foot">
+    <p>Figures: worldwide box office gross in US dollars, not adjusted for inflation, from the top 50 of Wikipedia's "List of highest-grossing films", read Nov 27, 2026. Three films still in cinemas are left out because their totals still change.</p>
+    <p>An unofficial fan game. Not affiliated with, endorsed by or connected to any studio or distributor. Film titles belong to their owners.</p>
+    <p>Your scores stay in this browser only.</p>
+  </footer>
+</div>
+
+<script>
+const FILMS = [{"t":"Avatar","g":2923710708,"y":2009},{"t":"Avengers: Endgame","g":2797501328,"y":2019},{"t":"Avatar: The Way of Water","g":2334484620,"y":2022},{"t":"Titanic","g":2257906828,"y":1997},{"t":"Ne Zha 2","g":2217758382,"y":2025},{"t":"Star Wars: The Force Awakens","g":2068223624,"y":2015},{"t":"Avengers: Infinity War","g":2048359754,"y":2018},{"t":"Spider-Man: No Way Home","g":1922598800,"y":2021},{"t":"Zootopia 2","g":1866647950,"y":2025},{"t":"Inside Out 2","g":1698863816,"y":2024},{"t":"Jurassic World","g":1671537444,"y":2015},{"t":"The Lion King","g":1656943394,"y":2019},{"t":"The Avengers","g":1518815515,"y":2012},{"t":"Furious 7","g":1515341399,"y":2015},{"t":"Top Gun: Maverick","g":1503260455,"y":2022},{"t":"Avatar: Fire and Ash","g":1485999890,"y":2025},{"t":"Frozen 2","g":1450026933,"y":2019},{"t":"Barbie","g":1447138421,"y":2023},{"t":"Avengers: Age of Ultron","g":1402809540,"y":2015},{"t":"The Super Mario Bros. Movie","g":1360783214,"y":2023},{"t":"Black Panther","g":1347280838,"y":2018},{"t":"Harry Potter and the Deathly Hallows – Part 2","g":1342139727,"y":2011},{"t":"Deadpool & Wolverine","g":1338073645,"y":2024},{"t":"Star Wars: The Last Jedi","g":1332539889,"y":2017},{"t":"Jurassic World: Fallen Kingdom","g":1308476166,"y":2018},{"t":"Frozen","g":1290000000,"y":2013},{"t":"Beauty and the Beast","g":1263521126,"y":2017},{"t":"Incredibles 2","g":1242805359,"y":2018},{"t":"The Fate of the Furious","g":1238764765,"y":2017},{"t":"Iron Man 3","g":1214811252,"y":2013},{"t":"Minions","g":1159444662,"y":2015},{"t":"Captain America: Civil War","g":1153337496,"y":2016},{"t":"Aquaman","g":1148528393,"y":2018},{"t":"The Lord of the Rings: The Return of the King","g":1147997407,"y":2003},{"t":"Spider-Man: Far From Home","g":1132679685,"y":2019},{"t":"Captain Marvel","g":1128274794,"y":2019},{"t":"Transformers: Dark of the Moon","g":1123794079,"y":2011},{"t":"Skyfall","g":1108594137,"y":2012},{"t":"Transformers: Age of Extinction","g":1104054072,"y":2014},{"t":"The Dark Knight Rises","g":1081169825,"y":2012},{"t":"Joker","g":1074458282,"y":2019},{"t":"Star Wars: The Rise of Skywalker","g":1074144248,"y":2019},{"t":"Toy Story 4","g":1073394593,"y":2019},{"t":"Toy Story 3","g":1066970811,"y":2010},{"t":"Pirates of the Caribbean: Dead Man's Chest","g":1066179747,"y":2006},{"t":"Moana 2","g":1059242164,"y":2024},{"t":"Rogue One: A Star Wars Story","g":1057420387,"y":2016}];
+const LAUNCH = [2026, 10, 27]; // Nov 27, 2026 = Daily #1 (month is 0-based)
+const CALLS = 10;
+const LINK = "https://pickle-arcade.com/higher-or-lower/";
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("hol:" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("hol:" + k, JSON.stringify(v)); } catch (e) {} }
+};
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+const stage = $("stage");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const money = n => "$" + Math.round(n).toLocaleString("en-US");
+const short = n => n >= 1e9 ? "$" + (n / 1e9).toFixed(2) + "B" : "$" + Math.round(n / 1e6) + "M";
+
+function dayNumber(d = new Date()) {
+  const a = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  const b = Date.UTC(LAUNCH[0], LAUNCH[1], LAUNCH[2]);
+  return Math.max(1, Math.floor((a - b) / 864e5) + 1);
+}
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+const DAY = dayNumber();
+$("dayno").textContent = DAY;
+let mode = "daily", g = null;
+
+function chips() {
+  $("best").textContent = store.get("best", 0);
+  const s = store.get("dstreak", { n: 0, last: 0 });
+  $("dstreak").textContent = (s.last === DAY || s.last === DAY - 1) ? s.n : 0;
+}
+function setMode(m) {
+  mode = m;
+  $("m-daily").setAttribute("aria-pressed", m === "daily");
+  $("m-free").setAttribute("aria-pressed", m === "free");
+  start();
+}
+$("m-daily").onclick = () => setMode("daily");
+$("m-free").onclick = () => setMode("free");
+
+function start() {
+  if (mode === "daily") {
+    const done = store.get("daily", null);
+    if (done && done.day === DAY) return showDailyResult(done.marks);
+    g = { deck: shuffle(FILMS, rng(DAY * 7919)).slice(0, CALLS + 1), i: 0, marks: [] };
+  } else {
+    g = { deck: shuffle(FILMS, rng(Date.now() % 2147483647)), i: 0, marks: [], run: 0 };
+  }
+  turn();
+}
+
+function cab(f, cls, label, body) {
+  return `<section class="cab ${cls}"><span class="tag">${label}</span><h2 class="film">${esc(f.t)}</h2><span class="yr">${f.y}</span>${body}</section>`;
+}
+function progress() {
+  if (mode === "daily") return `<div class="pips" aria-label="Call ${g.i + 1} of ${CALLS}">` + Array.from({ length: CALLS }, (_, k) => `<span class="pip ${k < g.marks.length ? (g.marks[k] ? "ok" : "no") : k === g.i ? "now" : ""}"></span>`).join("") + "</div>";
+  return `<div class="runbar">Run <b>${g.run}</b> · one wrong call ends it · best <b>${store.get("best", 0)}</b></div>`;
+}
+function turn() {
+  if (g.i + 1 >= g.deck.length) { g.deck = g.deck.slice(-1).concat(shuffle(FILMS.filter(f => f !== g.deck[g.deck.length - 1]), rng(Date.now() % 2147483647))); g.i = 0; }
+  const a = g.deck[g.i], b = g.deck[g.i + 1];
+  stage.innerHTML = progress() + `<div class="board" style="margin-top:12px">` +
+    cab(a, "", "Made worldwide", `<span class="gross">${money(a.g)}</span>`) +
+    `<span class="vs" aria-hidden="true">VS</span>` +
+    cab(b, "mystery", "Made…", `<span class="gross hidden" id="bg">$?,???,???,???</span><span class="ask">Higher or lower than ${esc(a.t)}?</span>
+      <div class="calls"><button class="btn" id="hi">Higher ▲</button><button class="btn" id="lo">Lower ▼</button></div><div id="after"></div>`) + `</div>`;
+  $("hi").onclick = () => call(true);
+  $("lo").onclick = () => call(false);
+}
+function countUp(el, to, done) {
+  if (reduce) { el.textContent = money(to); return done(); }
+  const t0 = performance.now(), dur = 900;
+  (function step(t) { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = money(to * e); if (p < 1) requestAnimationFrame(step); else done(); })(t0);
+}
+function call(higher) {
+  const a = g.deck[g.i], b = g.deck[g.i + 1];
+  const ok = (b.g > a.g) === higher;
+  $("hi").disabled = $("lo").disabled = true;
+  const el = $("bg"); el.classList.remove("hidden");
+  countUp(el, b.g, () => {
+    el.closest(".cab").classList.add(ok ? "right" : "wrong");
+    g.marks.push(ok);
+    const d = Math.abs(b.g - a.g);
+    const last = mode === "daily" ? g.marks.length >= CALLS : !ok;
+    if (mode === "free" && ok) { g.run++; if (g.run > store.get("best", 0)) { store.set("best", g.run); chips(); } }
+    $("after").innerHTML = `<div class="verdict ${ok ? "ok" : "no"}">${ok ? "Nailed it." : "In a pickle."} ${b.g > a.g ? "Higher" : "Lower"}, by ${short(d)}.</div>
+      <button class="btn next" id="nx">${last ? "See result" : "Next film ▸"}</button>`;
+    $("nx").focus({ preventScroll: true });
+    $("nx").onclick = () => {
+      if (mode === "daily" && last) return finishDaily();
+      if (mode === "free" && last) return showFreeResult();
+      g.i++; turn();
+    };
+  });
+}
+function finishDaily() {
+  store.set("daily", { day: DAY, marks: g.marks });
+  const s = store.get("dstreak", { n: 0, last: 0 });
+  if (s.last !== DAY) store.set("dstreak", { n: s.last === DAY - 1 ? s.n + 1 : 1, last: DAY });
+  chips();
+  showDailyResult(g.marks);
+}
+function shareBox(text) {
+  return `<textarea class="share" id="sh" rows="3" readonly aria-label="Your result to share">${esc(text)}</textarea>
+    <div class="row"><button class="btn" id="cp">Copy result</button><span class="copied" id="cpd" hidden>Copied</span></div>`;
+}
+function wireCopy() {
+  $("cp").onclick = () => {
+    const ta = $("sh");
+    const ok = () => { $("cpd").hidden = false; };
+    try { navigator.clipboard.writeText(ta.value).then(ok, () => { ta.select(); }); } catch (e) { ta.select(); }
+  };
+}
+function showDailyResult(marks) {
+  const n = marks.filter(Boolean).length;
+  const line = `Pickle Arcade · Higher or Lower #${DAY}\n${marks.map(m => m ? "🟩" : "🟥").join("")} ${n}/${CALLS}\n${LINK}`;
+  stage.innerHTML = `<section class="result"><h2>Daily #${DAY} done</h2>
+    <div class="score">${n}<small> / ${CALLS} calls right</small></div>
+    <p class="diff">${n === 10 ? "Perfect box office brain." : n >= 7 ? "You know your blockbusters." : n >= 4 ? "Decent. The billions blur together." : "Rough day at the multiplex."} New films tomorrow.</p>
+    ${shareBox(line)}
+    <div class="row"><button class="btn alt" id="gofree">Keep playing: free play</button></div></section>`;
+  wireCopy();
+  $("gofree").onclick = () => setMode("free");
+}
+function showFreeResult() {
+  const best = store.get("best", 0);
+  const line = `Pickle Arcade · Higher or Lower\nFree play run: ${g.run} 🔥 (best ${best})\n${LINK}`;
+  stage.innerHTML = `<section class="result"><h2>Run over</h2>
+    <div class="score">${g.run}<small> in a row</small></div>
+    <p class="diff">${g.run >= best && g.run > 0 ? "New best run!" : "Best run: " + best + "."}</p>
+    ${shareBox(line)}
+    <div class="row"><button class="btn alt" id="again">Play again</button></div></section>`;
+  wireCopy();
+  $("again").onclick = start;
+}
+chips();
+start();
+</script>
+
+</body>
+</html>
