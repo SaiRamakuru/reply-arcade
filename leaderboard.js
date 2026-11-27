@@ -59,9 +59,24 @@
       read: function (t) {
         if (!/Who Said It\? #\d+/.test(t)) return { why: "Only the daily round goes on the leaderboard, not free play." };
         var s = num(t, /(\d+) pts/); return s == null ? null : { score: s };
+      } },
+    "reel-pickle": { name: "Reel Pickle", unit: "/16", max: 16, box: "#sb",
+      route: function (t) { return /(^|\n)Reel Pickle Telugu #/.test(t) ? "reel-pickle-telugu" : /(^|\n)Reel Pickle Hindi #/.test(t) ? "reel-pickle-hindi" : null; },
+      read: function () { return { why: "Pick a cinema and play both of today's drops to post your day score." }; } },
+    "reel-pickle-telugu": { name: "Reel Pickle · Telugu", unit: "/16", max: 16, box: "#sb", page: "reel-pickle/#telugu",
+      read: function (t) {
+        if (/ · archive/.test(t)) return { why: "Archive plays are practice. Only today's two drops go on the leaderboard." };
+        var s = num(t, /Today: (\d+)\/16 pts/);
+        return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
+      } },
+    "reel-pickle-hindi": { name: "Reel Pickle · Hindi", unit: "/16", max: 16, box: "#sb", page: "reel-pickle/#hindi",
+      read: function (t) {
+        if (/ · archive/.test(t)) return { why: "Archive plays are practice. Only today's two drops go on the leaderboard." };
+        var s = num(t, /Today: (\d+)\/16 pts/);
+        return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
       } }
   };
-  var ORDER = ["real-or-fake", "emoji-movie-night", "emoji-movie-night-hindi", "emoji-movie-night-telugu", "higher-or-lower", "who-said-it", "fandom-trivia"];
+  var ORDER = ["real-or-fake", "emoji-movie-night", "emoji-movie-night-hindi", "emoji-movie-night-telugu", "higher-or-lower", "who-said-it", "fandom-trivia", "reel-pickle-telugu", "reel-pickle-hindi"];
 
   /* ---------- small helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
