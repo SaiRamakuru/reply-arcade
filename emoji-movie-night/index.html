@@ -287,7 +287,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   <header class="mast">
     <h1 class="logo"><a href="#" id="home">EMOJI <span class="mark">MOVIE</span> NIGHT</a></h1>
     <div class="chips">
-      <span class="chip" title="Days in a row you finished the daily round">🔥 <b id="streak">0</b> day streak</span>
+      <span class="chip" title="Drops in a row you got right">🔥 <b id="streak">0</b> streak</span>
       <span class="chip" title="Movies you have guessed">🎬 <b id="solved">0</b> solved</span>
     </div>
   </header>
@@ -299,6 +299,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   </footer>
 </div>
 
+<script src="../drops.js"></script>
 <script>
 const CINEMAS = [{"k":"hollywood","name":"Hollywood","ready":true,"sub":"500 top-rated films","pfx":"emn:","tag":"","hash":"#hollywood","url":"","seed":0,"board":"emoji-movie-night","about":"Movie list: IMDb's Top 250 as read on Nov 27, 2026, filled out to 500 with other popular, highly rated films. Spot a clue that makes no sense? Tell us."},{"k":"hindi","name":"Hindi","ready":true,"sub":"149 Hindi hits, 1951 to 2025","pfx":"emn-hi:","tag":" Hindi","hash":"#hindi","url":"#hindi","seed":11,"board":"emoji-movie-night-hindi","about":"Hindi list: 149 well-known Hindi films from 1951 to 2025, picked by us, with titles and years checked against Wikipedia. Every emoji clue is our own. Spot one that makes no sense? Tell us."},{"k":"telugu","name":"Telugu","ready":true,"sub":"142 Telugu hits, 1951 to 2025","pfx":"emn-te:","tag":" Telugu","hash":"#telugu","url":"#telugu","seed":7,"board":"emoji-movie-night-telugu","about":"Telugu list: 142 well-known Telugu films from 1951 to 2025, picked by us, with titles and years checked against Wikipedia. Every emoji clue is our own. Spot one that makes no sense? Tell us."},{"k":"tamil","name":"Tamil","ready":false},{"k":"kannada","name":"Kannada","ready":false},{"k":"malayalam","name":"Malayalam","ready":false}];
 const CINEMA_ICONS = {"hollywood":"<img class=\"cin-ic\" src=\"img/hollywood-face.webp\" alt=\"\" width=\"96\" height=\"96\">","hindi":"<img class=\"cin-ic\" src=\"img/hindi-face.webp\" alt=\"\" width=\"96\" height=\"96\">","telugu":"<img class=\"cin-ic\" src=\"img/telugu-face.webp\" alt=\"\" width=\"96\" height=\"96\">","tamil":"<img class=\"cin-ic\" src=\"img/tamil-face.webp\" alt=\"\" width=\"96\" height=\"96\">","kannada":"<img class=\"cin-ic\" src=\"img/kannada-face.webp\" alt=\"\" width=\"96\" height=\"96\">","malayalam":"<img class=\"cin-ic\" src=\"img/malayalam-face.webp\" alt=\"\" width=\"96\" height=\"96\">"};
@@ -390,79 +391,47 @@ function hintList(m) {
   out.push(["Title", mask(m.t)]);
   return out;
 }
-function worth(q) { return Math.max(1, LEVELS[q.m.d].pts - q.hints); }
+function worth(q) { return Math.max(1, DROP_MAX - q.hints); }
 
 /* ---------- days and stats ---------- */
 function dayNum(d = new Date()) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
 function dayLabel(n) { return new Date(n * 864e5).toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" }); }
 let POOLS = {};
-function dailyPicks(n) {
-  const pick = {};
-  for (const d in MIX) {
-    const pool = POOLS[d], k = MIX[d], start = (n * k) % pool.length;
-    pick[d] = Array.from({ length: k }, (_, i) => pool[(start + i) % pool.length]);
-  }
-  // same shuffled order for everyone today
-  return shuffle(ORDER.map(d => pick[d].shift()), mulberry(n * 7919 + 101 + CIN.seed));
-}
-function freePicks() {
-  const seen = new Set(store.get("seen", []));
-  const pick = {};
-  for (const d in MIX) {
-    let pool = MOVIES.filter(m => m.d === d && !seen.has(key(m)));
-    if (pool.length < MIX[d]) pool = MOVIES.filter(m => m.d === d);
-    pick[d] = shuffle(pool).slice(0, MIX[d]);
-  }
-  return shuffle(ORDER.map(d => pick[d].shift()));
-}
-function streakNow() {
-  const s = store.get("streak", { n: 0, last: null, best: 0 });
-  const today = dayNum();
-  if (s.last !== today && s.last !== today - 1) return { ...s, n: 0 };
-  return s;
-}
 function refreshChips() {
-  document.getElementById("streak").textContent = streakNow().n;
   document.getElementById("solved").textContent = store.get("solved", []).length;
 }
 
 /* ---------- lobby ---------- */
+let DROPS = null;
 function lobby() {
-  round = null;
-  const today = dayNum(), done = store.get("daily", {})[today];
-  const best = store.get("best", 0), plays = store.get("plays", 0);
+  if (DROPS) DROPS.stop();
   document.querySelector(".chips").hidden = false;
   stage.innerHTML = `
     <div class="bar">
       <button class="back" id="cins">← Cinemas</button>
       <span class="cin-now">${CINEMA_ICONS[CIN.k]}${esc(CIN.name)}</span>
     </div>
-    <p class="howto">Read the emoji, name the movie. Stuck? Take a hint, but each one costs a point.</p>
-    <div class="modes">
-      <button class="mode${done ? " done" : ""}" id="daily">
-        <span class="ic" aria-hidden="true">📅</span>
-        <span class="nm">Today's round<span class="tag">${esc(dayLabel(today))}</span></span>
-        <span class="sub">${done ? `Played: ${done.s} of ${MAX_ROUND} points. See your result.` : "10 movies, the same for everyone today. One go."}</span>
-      </button>
-      <button class="mode" id="free">
-        <span class="ic" aria-hidden="true">🍿</span>
-        <span class="nm">Free play</span>
-        <span class="sub">10 random movies from all ${MOVIES.length}. Play as many rounds as you like.${plays ? ` Best: ${best} points.` : ""}</span>
-      </button>
-    </div>
+    <p class="howto">One emoji clue drops at midnight and at noon, US Central. Name the movie. It's worth 5 points, and each hint takes 1 off. Today's two drops make your day score, out of 10.</p>
+    <div id="emn-drops"></div>
     <section class="rules" aria-labelledby="rh">
       <h2 id="rh">How scoring works</h2>
       <ul>
-        <li>Easy movies are worth 3 points, medium 4, hard 5.</li>
-        <li>Each hint takes 1 point off: year, genre, a lead actor or director, then the title's first letters.</li>
+        <li>Every drop starts at 5 points.</li>
+        <li>Each hint takes 1 point off: year, genre, a lead actor or director, then the title's first letters. A right answer always scores at least 1.</li>
         <li>A wrong guess shows the next hint for free, but still costs the point.</li>
         <li>Five wrong guesses or a skip scores 0 and shows the answer.</li>
+        <li>Earlier drops are practice and don't go on the leaderboard.</li>
       </ul>
     </section>`;
-  document.getElementById("daily").onclick = () => done ? showResult(done.r, true, today) : start(true);
-  document.getElementById("free").onclick = () => start(false);
   document.getElementById("cins").onclick = picker;
-  refreshChips();
+  const c = CIN;
+  DROPS = PKDrops.mount({
+    stage: document.getElementById("emn-drops"), ns: c.pfx.slice(0, -1), title: "Emoji Movie Night" + c.tag, label: c.name,
+    boxId: "sb", max: DROP_MAX, link: "https://pickle-arcade.com/emoji-movie-night/" + c.url,
+    item: n => PKDrops.pick(MOVIES, "emoji-movie-night-" + c.k, n),
+    play: playDrop, reveal: revealDrop,
+    onView(n, today, streak) { document.getElementById("streak").textContent = streak; refreshChips(); }
+  });
 }
 
 /* ---------- cinemas ---------- */
@@ -485,11 +454,12 @@ function setHash(hs) {
 }
 function picker() {
   round = null;
+  if (DROPS) { DROPS.stop(); DROPS = null; }
   setHash("");
   document.querySelector(".chips").hidden = true;
   let last = null; try { last = localStorage.getItem("emn-cinema"); } catch (e) {}
   stage.innerHTML = `
-    <p class="howto">Pick a cinema. Each one has its own daily round, streak and leaderboard.</p>
+    <p class="howto">Pick a cinema. Each one has its own drops, streak and leaderboard.</p>
     <div class="cins">${CINEMAS.map(c => `
       <button class="cin${c.ready ? "" : " soon"}${ROT_CINEMAS.includes(c.k) ? " rot" : ""}" data-k="${c.k}"${c.ready ? "" : ' aria-disabled="true"'}${c.k === last ? ' aria-current="true"' : ""}>
         ${CINEMA_ART[c.k]}
@@ -505,40 +475,20 @@ function picker() {
   });
 }
 
-/* ---------- round ---------- */
-function start(daily) {
-  const picks = daily ? dailyPicks(dayNum()) : freePicks();
-  round = { daily, day: dayNum(), i: 0, score: 0, qs: picks.map(m => ({ m, hints: 0, wrong: 0, done: false, pts: 0 })) };
-  if (!daily) {
-    const seen = store.get("seen", []).concat(picks.map(key));
-    store.set("seen", seen.slice(-300));
-  }
+/* ---------- one movie per drop ---------- */
+const DROP_MAX = 5;
+let BYKEY = {};
+function playDrop(el, m, n, finish) {
+  round = { el, finish, q: { m, hints: 0, wrong: 0, done: false, pts: 0 } };
   renderQ(true);
 }
-function pipsHtml() {
-  return round.qs.map((q, i) => {
-    let c = "";
-    if (q.done) c = q.pts === 0 ? "no" : (q.hints ? "mid" : "ok");
-    else if (i === round.i) c = "now";
-    return `<span class="pip ${c}"></span>`;
-  }).join("");
-}
 function renderQ(pop) {
-  const q = round.qs[round.i], m = q.m, L = LEVELS[m.d], hl = hintList(m);
+  const q = round.q, m = q.m, L = LEVELS[m.d], hl = hintList(m);
   const shown = hl.slice(0, q.hints);
-  stage.innerHTML = `
-    <div class="bar">
-      <button class="back" id="quit">← Lobby</button>
-      <span class="pts" aria-live="polite">${round.score} pts</span>
-    </div>
-    <div class="pips" aria-hidden="true">${pipsHtml()}</div>
-    <div class="qhead">
-      <span class="qnum">Movie ${round.i + 1} of ${ROUND}</span>
-      <span><span class="lvl lvl-${m.d}">${L.name}</span></span>
-    </div>
+  round.el.innerHTML = `
+    <div class="qhead"><span><span class="lvl lvl-${m.d}">${L.name}</span></span></div>
     <div class="clue${pop ? " pop" : ""}" role="img" aria-label="Emoji clue: ${esc(m.c)}">${esc(m.c)}</div>
     ${shown.length ? `<ul class="hints">${shown.map(([k, v]) => `<li class="hint"><span class="k">${esc(k)}</span><span class="v${k === "Title" ? " mask" : ""}">${esc(v)}</span></li>`).join("")}</ul>` : ""}
-    ${q.done ? doneHtml(q) : `
       <p class="worth">Worth <b>${worth(q)}</b> point${worth(q) === 1 ? "" : "s"} right now</p>
       <form class="guess" id="gf" autocomplete="off">
         <input id="g" type="text" inputmode="text" enterkeyhint="go" placeholder="Type the movie title" aria-label="Your guess" aria-autocomplete="list" aria-controls="sugs" autocapitalize="words" spellcheck="false">
@@ -550,9 +500,7 @@ function renderQ(pop) {
       <div class="row2">
         <button class="btn alt" id="hint"${q.hints >= hl.length ? " disabled" : ""}>${q.hints >= hl.length ? "No hints left" : `Hint (−1)`}</button>
         <button class="btn alt" id="skip">Skip</button>
-      </div>`}`;
-  document.getElementById("quit").onclick = lobby;
-  if (q.done) { document.getElementById("next").onclick = next; document.getElementById("next").focus(); return; }
+      </div>`;
   q.flash = null;
   wireGuess(q);
   document.getElementById("hint").onclick = () => { if (q.hints < hl.length) { q.hints++; renderQ(); focusInput(); } };
@@ -594,89 +542,25 @@ function submit(q, val) {
 function finishQ(q, right) {
   q.done = true;
   q.pts = right ? worth(q) : 0;
-  round.score += q.pts;
   if (right) {
     const solved = new Set(store.get("solved", []));
     solved.add(key(q.m));
     store.set("solved", [...solved]);
   }
-  renderQ();
+  const fin = round.finish; round = null;
+  fin({ p: q.pts, g: q.pts === 0 ? "🟥" : q.hints ? "🟨" : "🟩", x: { h: q.hints, w: q.wrong } });
 }
-function doneHtml(q) {
-  const right = q.pts > 0;
-  const say = right ? (q.hints === 0 ? "Nailed it, no hints!" : `Got it with ${q.hints} hint${q.hints === 1 ? "" : "s"}.`) : (q.wrong >= MAX_WRONG ? "Out of guesses." : "Skipped.");
-  const [pk, pv] = q.m.p ? person(q.m.p) : ["", ""];
+function revealDrop(m, res) {
+  const right = res.p > 0, h = (res.x && res.x.h) || 0, w = (res.x && res.x.w) || 0;
+  const say = right ? (h === 0 ? "Nailed it, no hints!" : `Got it with ${h} hint${h === 1 ? "" : "s"}.`) : (w >= MAX_WRONG ? "Out of guesses." : "Skipped.");
+  const [pk, pv] = m.p ? person(m.p) : ["", ""];
   return `
-    <p class="verdict ${right ? "ok" : "no"}" aria-live="polite">${right ? `+${q.pts} · ` : ""}${say}</p>
+    <div class="clue" role="img" aria-label="Emoji clue: ${esc(m.c)}">${esc(m.c)}</div>
+    <p class="verdict ${right ? "ok" : "no"}">${right ? `+${res.p} · ` : ""}${say}</p>
     <div class="answer ${right ? "ok" : "no"}">
-      <span class="t">${esc(q.m.t)}</span>
-      <span class="m">${q.m.y} · ${esc(q.m.g)}${pv ? ` · ${esc(pk === "Starring" ? pv : `${pk.toLowerCase()}: ${pv}`)}` : ""}</span>
-    </div>
-    <button class="btn" id="next">${round.i + 1 < ROUND ? "Next movie →" : "See my score"}</button>`;
-}
-function next() {
-  if (round.i + 1 < ROUND) { round.i++; renderQ(true); window.scrollTo({ top: 0 }); return; }
-  const r = { s: round.score, q: round.qs.map(q => ({ k: key(q.m), p: q.pts, h: q.hints })) };
-  if (round.daily) {
-    const all = store.get("daily", {});
-    if (!all[round.day]) {
-      all[round.day] = { s: r.s, r };
-      store.set("daily", all);
-      const s = store.get("streak", { n: 0, last: null, best: 0 });
-      s.n = s.last === round.day - 1 ? s.n + 1 : (s.last === round.day ? s.n : 1);
-      s.last = round.day; s.best = Math.max(s.best || 0, s.n);
-      store.set("streak", s);
-    }
-  }
-  store.set("plays", store.get("plays", 0) + 1);
-  store.set("best", Math.max(store.get("best", 0), r.s));
-  showResult(r, round.daily, round.day);
-}
-
-/* ---------- results ---------- */
-let BYKEY = {};
-function rankFor(s) {
-  const f = s / MAX_ROUND;
-  if (f >= .9) return "Film critic. Popcorn on the house.";
-  if (f >= .7) return "Front-row regular.";
-  if (f >= .5) return "Solid movie night.";
-  if (f >= .3) return "You've seen a few.";
-  return "Time for a movie marathon.";
-}
-function showResult(r, daily, day) {
-  round = null;
-  const qs = r.q.map(x => ({ ...x, m: BYKEY[x.k] })).filter(x => x.m);
-  const grid = qs.map(x => x.p === 0 ? "🟥" : x.h ? "🟨" : "🟩").join("");
-  const st = streakNow();
-  const share = `Emoji Movie Night${CIN.tag}${daily ? " · " + dayLabel(day) : ""}\n${grid}\n${r.s}/${MAX_ROUND} points\nhttps://pickle-arcade.com/emoji-movie-night/${CIN.url}`;
-  stage.innerHTML = `
-    <div class="result">
-      <p class="qnum">${daily ? "Today's round · " + esc(dayLabel(day)) : "Free play"}</p>
-      <p class="score">${r.s}<small> / ${MAX_ROUND}</small></p>
-      <p class="rank">${rankFor(r.s)}</p>
-      ${daily ? `<p class="streak">🔥 ${st.n} day streak · best ${st.best || st.n}</p>` : ""}
-      <div class="grid" aria-label="${qs.filter(x => x.p && !x.h).length} with no hints, ${qs.filter(x => x.p && x.h).length} with hints, ${qs.filter(x => !x.p).length} missed">${grid}</div>
-      <textarea class="sharebox" rows="4" readonly id="sb" aria-label="Shareable result">${esc(share)}</textarea>
-      <div class="row2">
-        <button class="btn" id="copy">Copy result</button>
-        <button class="btn alt" id="again">${daily ? "Free play" : "Play again"}</button>
-      </div>
-      <p class="toast" id="toast" aria-live="polite"></p>
-      <div class="recap">
-        <h3>The movies</h3>
-        ${qs.map(x => `<div class="ri"><span aria-hidden="true">${x.p === 0 ? "🟥" : x.h ? "🟨" : "🟩"}</span><span><b>${esc(x.m.t)}</b> (${x.m.y})<span class="e">${esc(x.m.c)}</span></span><span class="p">${x.p} pt${x.p === 1 ? "" : "s"}</span></div>`).join("")}
-      </div>
-    </div>
-    <button class="btn alt" id="lob">Back to the lobby</button>`;
-  document.getElementById("copy").onclick = async () => {
-    const t = document.getElementById("toast");
-    try { await navigator.clipboard.writeText(share); t.textContent = "Copied. Paste it anywhere."; }
-    catch (e) { const sb = document.getElementById("sb"); sb.select(); t.textContent = "Selected. Copy it from the box."; }
-  };
-  document.getElementById("again").onclick = () => start(false);
-  document.getElementById("lob").onclick = lobby;
-  refreshChips();
-  window.scrollTo({ top: 0 });
+      <span class="t">${esc(m.t)}</span>
+      <span class="m">${m.y} · ${esc(m.g)}${pv ? ` · ${esc(pk === "Starring" ? pv : `${pk.toLowerCase()}: ${pv}`)}` : ""}</span>
+    </div>`;
 }
 
 document.getElementById("home").onclick = e => { e.preventDefault(); picker(); };

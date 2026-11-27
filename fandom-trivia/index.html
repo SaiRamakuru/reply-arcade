@@ -261,7 +261,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
     <h1 class="logo"><a href="#" id="home">FANDOM <span class="mark">TRIVIA</span></a></h1>
     <div class="chips">
       <span class="chip" title="Shows you have played">📺 <b id="played">0</b> shows</span>
-      <span class="chip" title="Shows where you got every point">⭐ <b id="perfects">0</b> perfect</span>
+      <span class="chip" title="Shows where you got every drop right">⭐ <b id="perfects">0</b> perfect</span>
     </div>
   </header>
   <main id="stage"></main>
@@ -272,6 +272,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   </footer>
 </div>
 
+<script src="../drops.js"></script>
 <script>
 const SHOWS = [{"rank":1,"id":"breaking-bad","title":"Breaking Bad","years":"2008–2013","genre":"Drama","n":253},{"rank":2,"id":"planet-earth-ii","title":"Planet Earth II","years":"2016","genre":"Documentary","n":10},{"rank":3,"id":"planet-earth","title":"Planet Earth","years":"2006","genre":"Documentary","n":10},{"rank":4,"id":"band-of-brothers","title":"Band of Brothers","years":"2001","genre":"Drama","n":10},{"rank":5,"id":"chernobyl","title":"Chernobyl","years":"2019","genre":"Drama","n":10},{"rank":6,"id":"avatar-tla","title":"Avatar: The Last Airbender","years":"2005–2008","genre":"Animation","n":327},{"rank":7,"id":"the-wire","title":"The Wire","years":"2002–2008","genre":"Drama","n":10},{"rank":8,"id":"the-sopranos","title":"The Sopranos","years":"1999–2007","genre":"Drama","n":303},{"rank":9,"id":"blue-planet-ii","title":"Blue Planet II","years":"2017","genre":"Documentary","n":10},{"rank":10,"id":"cosmos-2014","title":"Cosmos: A Spacetime Odyssey","years":"2014","genre":"Documentary","n":10},{"rank":11,"id":"cosmos-1980","title":"Cosmos","years":"1980","genre":"Documentary","n":10},{"rank":12,"id":"our-planet","title":"Our Planet","years":"2019–2023","genre":"Documentary","n":10},{"rank":13,"id":"game-of-thrones","title":"Game of Thrones","years":"2011–2019","genre":"Drama","n":383},{"rank":14,"id":"bluey","title":"Bluey","years":"2018–","genre":"Animation","n":10},{"rank":15,"id":"world-at-war","title":"The World at War","years":"1973–1974","genre":"Documentary","n":10},{"rank":16,"id":"attack-on-titan","title":"Attack on Titan","years":"2013–2023","genre":"Anime","n":238},{"rank":17,"id":"fma-brotherhood","title":"Fullmetal Alchemist: Brotherhood","years":"2009–2010","genre":"Anime","n":11},{"rank":18,"id":"life-2009","title":"Life","years":"2009","genre":"Documentary","n":10},{"rank":19,"id":"the-last-dance","title":"The Last Dance","years":"2020","genre":"Documentary","n":11},{"rank":20,"id":"twilight-zone","title":"The Twilight Zone","years":"1959–1964","genre":"Drama","n":10},{"rank":21,"id":"vietnam-war","title":"The Vietnam War","years":"2017","genre":"Documentary","n":10},{"rank":22,"id":"rick-and-morty","title":"Rick and Morty","years":"2013–","genre":"Animation","n":261},{"rank":23,"id":"sherlock","title":"Sherlock","years":"2010–2017","genre":"Drama","n":302},{"rank":24,"id":"batman-tas","title":"Batman: The Animated Series","years":"1992–1995","genre":"Animation","n":10},{"rank":25,"id":"better-call-saul","title":"Better Call Saul","years":"2015–2022","genre":"Drama","n":251},{"rank":26,"id":"the-office","title":"The Office","years":"2005–2013","genre":"Comedy","n":337},{"rank":27,"id":"arcane","title":"Arcane","years":"2021–2024","genre":"Animation","n":10},{"rank":28,"id":"the-blue-planet","title":"The Blue Planet","years":"2001","genre":"Documentary","n":10},{"rank":29,"id":"clarksons-farm","title":"Clarkson's Farm","years":"2021–","genre":"Reality","n":10},{"rank":30,"id":"hunter-x-hunter","title":"Hunter x Hunter","years":"2011–2014","genre":"Anime","n":11},{"rank":31,"id":"scam-1992","title":"Scam 1992: The Harshad Mehta Story","years":"2020","genre":"Drama","n":10},{"rank":32,"id":"frozen-planet","title":"Frozen Planet","years":"2011","genre":"Documentary","n":10},{"rank":33,"id":"only-fools","title":"Only Fools and Horses","years":"1981–2003","genre":"Comedy","n":10},{"rank":34,"id":"human-planet","title":"Human Planet","years":"2011","genre":"Documentary","n":10},{"rank":35,"id":"beatles-anthology","title":"The Beatles Anthology","years":"1995–1996","genre":"Documentary","n":10},{"rank":36,"id":"dexter-resurrection","title":"Dexter: Resurrection","years":"2025–","genre":"Drama","n":10},{"rank":37,"id":"the-civil-war","title":"The Civil War","years":"1990","genre":"Documentary","n":10},{"rank":39,"id":"gravity-falls","title":"Gravity Falls","years":"2012–2016","genre":"Animation","n":11},{"rank":40,"id":"the-pitt","title":"The Pitt","years":"2025–","genre":"Drama","n":10},{"rank":41,"id":"firefly","title":"Firefly","years":"2002–2003","genre":"Drama","n":11},{"rank":42,"id":"death-note","title":"Death Note","years":"2006–2007","genre":"Anime","n":11},{"rank":43,"id":"taskmaster","title":"Taskmaster","years":"2015–","genre":"Comedy","n":10},{"rank":44,"id":"frieren","title":"Frieren: Beyond Journey's End","years":"2023–","genre":"Anime","n":10},{"rank":45,"id":"nathan-for-you","title":"Nathan for You","years":"2013–2017","genre":"Comedy","n":10},{"rank":46,"id":"beatles-get-back","title":"The Beatles: Get Back","years":"2021","genre":"Documentary","n":10},{"rank":47,"id":"seinfeld","title":"Seinfeld","years":"1989–1998","genre":"Comedy","n":453},{"rank":48,"id":"true-detective","title":"True Detective","years":"2014–","genre":"Drama","n":10},{"rank":49,"id":"cowboy-bebop","title":"Cowboy Bebop","years":"1998–1999","genre":"Anime","n":11},{"rank":50,"id":"dekalog","title":"Dekalog","years":"1989–1990","genre":"Drama","n":10}];
 const ROUND = 10;
@@ -293,9 +294,9 @@ function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "
 const LEVELS = { e: { name: "Easy", pts: 1 }, m: { name: "Medium", pts: 2 }, h: { name: "Hard", pts: 3 } };
 const MIX = { e: 4, m: 4, h: 2 }; // per round of 10; topped up from other levels when a show has fewer
 
-function bestOf(id) { const b = store.get("pts", {})[id]; return b && typeof b.p === "number" ? b : null; }
+function bestOf(id) { const b = store.get("drops", {})[id]; return b && typeof b.p === "number" ? b : null; }
 function refreshChips() {
-  const all = store.get("pts", {});
+  const all = store.get("drops", {});
   const ids = Object.keys(all).filter(k => byId[k] && bestOf(k));
   document.getElementById("played").textContent = ids.length;
   document.getElementById("perfects").textContent = ids.filter(k => all[k].p >= all[k].max).length;
@@ -308,7 +309,7 @@ function renderShelf(keepFocus) {
   const q = norm(ui.q).trim();
   const list = SHOWS.filter(s => (ui.genre === "All" || s.genre === ui.genre) && (!q || norm(s.title).includes(q)));
   stage.innerHTML = `
-    <p class="howto">Pick a show from the top-rated TV list. Ten questions a round, fresh each time: easy ones are worth 1 point, medium 2, hard 3.</p>
+    <p class="howto">Pick a show from the top-rated TV list. Every show drops one question at midnight and at noon, US Central. A point a question, and today's two drops make your day score for that show, out of 2.</p>
     <div class="tools">
       <label for="search" class="rk" style="font-weight:500">Find a show</label>
       <input id="search" class="search" type="search" placeholder="Breaking Bad, Bluey, Seinfeld…" autocomplete="off" value="${esc(ui.q)}">
@@ -319,7 +320,7 @@ function renderShelf(keepFocus) {
     <div class="shelf" id="shelf">
       ${list.map(s => { const b = bestOf(s.id); return `
         <button class="tile" data-id="${s.id}">
-          <span class="top"><span class="rk">#${s.rank}</span>${b ? `<span class="best" title="Your best score">${b.p}/${b.max} pts</span>` : ""}</span>
+          <span class="top"><span class="rk">#${s.rank}</span>${b ? `<span class="best" title="Drops you got right">${b.p}/${b.max} right</span>` : ""}</span>
           <span class="nm">${esc(s.title)}</span>
           <span class="meta">${esc(s.years)} · ${esc(s.genre)} · ${s.n} Qs</span>
         </button>`; }).join("")}
@@ -343,55 +344,52 @@ function loadBank(id) {
   if (BANKS[id]) return Promise.resolve(BANKS[id]);
   return fetch("q/" + id + ".json?v=" + BANK_V).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(q => (BANKS[id] = q));
 }
-/* No-repeat rotation: remember which questions you've seen per show; a level starts over once you've seen all of it. */
+/* One question per show per drop, the same for everyone. Each question gets a score from the drop number
+   and the lowest wins, so adding questions to a bank only rarely changes a drop that's already out. */
 function qkey(q) { let h = 5381; for (let k = 0; k < q[0].length; k++) h = ((h * 33) ^ q[0].charCodeAt(k)) >>> 0; return h.toString(36); }
-function pickQuestions(id, all) {
-  let seen = new Set(store.get("seen:" + id, []));
-  const pools = { e: [], m: [], h: [] }, used = { e: [], m: [], h: [] };
-  shuffle(all).forEach(q => (seen.has(qkey(q)) ? used : pools)[q[5]].push(q));
-  for (const k of ["e", "m", "h"]) if (pools[k].length < MIX[k] && used[k].length) {
-    pools[k].push(...used[k]); used[k].forEach(q => seen.delete(qkey(q))); used[k] = [];
-  }
-  const out = [];
-  for (const k of ["e", "m", "h"]) out.push(...pools[k].splice(0, MIX[k]));
-  const rest = shuffle([...pools.m, ...pools.e, ...pools.h]).concat(used.m, used.e, used.h);
-  while (out.length < ROUND && rest.length) out.push(rest.shift());
-  out.forEach(q => seen.add(qkey(q)));
-  const valid = new Set(all.map(qkey));
-  store.set("seen:" + id, [...seen].filter(k => valid.has(k)));
-  const order = { e: 0, m: 1, h: 2 };
-  return shuffle(out).sort((a, b) => order[a[5]] - order[b[5]]); // easy first, hard last
+function dropQuestion(id, all, n) {
+  let best = null, bh = Infinity;
+  for (const q of all) { const h = PKDrops.rngFor("fandom|" + id + "|" + qkey(q), n)(); if (h < bh) { bh = h; best = q; } }
+  return { text: best[0], answer: best[1], opts: PKDrops.shuffle(best.slice(1, 5), PKDrops.rngFor("fandom-opts-" + id, n)), lvl: best[5] };
 }
+let DROPS = null;
+function stopDrops() { if (DROPS) { DROPS.stop(); DROPS = null; } }
 function startRound(id) {
   const show = byId[id];
-  stage.innerHTML = `<div class="bar"><button class="back" id="back">← Pick another show</button></div><h2 class="showname">${esc(show.title)}</h2><p class="howto" aria-live="polite">Loading questions…</p>`;
+  stopDrops();
+  const top = `<div class="bar"><button class="back" id="back">← Pick another show</button><span class="rk">#${show.rank} on the chart</span></div><h2 class="showname">${esc(show.title)}</h2>`;
+  stage.innerHTML = top + `<p class="howto" aria-live="polite">Loading questions…</p>`;
   document.getElementById("back").onclick = () => go("");
   loadBank(id).then(all => {
-    const qs = pickQuestions(id, all).map(q => ({ text: q[0], answer: q[1], opts: shuffle(q.slice(1, 5)), lvl: q[5], pts: LEVELS[q[5]].pts }));
     if (decodeURIComponent(location.hash.slice(1)) !== id) return; // player left while loading
-    round = { show, qs, i: 0, picks: [], max: qs.reduce((t, q) => t + q.pts, 0) };
-    renderQuestion();
+    stage.innerHTML = top + `<div id="ft-drops"></div>`;
+    document.getElementById("back").onclick = () => go("");
+    DROPS = PKDrops.mount({
+      stage: document.getElementById("ft-drops"), ns: "ft:" + id, title: "Fandom Trivia 📺 " + show.title, label: show.title,
+      boxId: "share", max: 1, link: "https://pickle-arcade.com/fandom-trivia/#" + show.id,
+      item: n => dropQuestion(id, all, n),
+      play(el, q, n, finish) {
+        el.innerHTML = qHtml(q);
+        el.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+          const ok = b.dataset.o === q.answer;
+          const t = store.get("drops", {}), r = t[id] || { p: 0, max: 0 };
+          t[id] = { p: r.p + (ok ? 1 : 0), max: r.max + 1 }; store.set("drops", t); refreshChips();
+          finish({ p: ok ? 1 : 0, g: ok ? "🟩" : "🟥", x: b.dataset.o });
+        });
+      },
+      reveal(q, res) { return qHtml(q, res.x); }
+    });
     window.scrollTo(0, 0);
   }, () => {
-    stage.innerHTML = `<div class="bar"><button class="back" id="back">← Pick another show</button></div><h2 class="showname">${esc(show.title)}</h2><p class="howto">Couldn't load the questions. Check your connection and try again.</p><button class="btn" id="retry">Try again</button>`;
+    stage.innerHTML = top + `<p class="howto">Couldn't load the questions. Check your connection and try again.</p><button class="btn" id="retry">Try again</button>`;
     document.getElementById("back").onclick = () => go("");
     document.getElementById("retry").onclick = () => startRound(id);
   });
 }
-function pointsSoFar() { return round.qs.reduce((t, q, k) => t + (round.picks[k] === q.answer ? q.pts : 0), 0); }
-
-function renderQuestion() {
-  const { show, qs, i, picks, max } = round;
-  const cur = qs[i];
-  const picked = picks[i];
-  const done = picked != null;
-  const right = done && picked === cur.answer;
-  stage.innerHTML = `
-    <div class="bar"><button class="back" id="back">← Pick another show</button><span class="pts" aria-live="polite">⚡ <b>${pointsSoFar()}</b> / ${max} pts</span></div>
-    <h2 class="showname">${esc(show.title)}</h2>
-    <div class="pips" aria-hidden="true">${qs.map((q, k) => `<span class="pip ${k < picks.length ? (picks[k] === q.answer ? "ok" : "no") : k === i ? "now" : ""}"></span>`).join("")}</div>
-    <section class="qcard" aria-live="polite">
-      <span class="qhead"><span class="qnum">Question ${i + 1} of ${qs.length}</span><span class="lvl lvl-${cur.lvl}">${LEVELS[cur.lvl].name} · ${cur.pts} pt${cur.pts > 1 ? "s" : ""}</span></span>
+function qHtml(cur, picked) {
+  const done = picked != null, right = done && picked === cur.answer;
+  return `<section class="qcard" aria-live="polite">
+      <span class="qhead"><span class="lvl lvl-${cur.lvl}">${LEVELS[cur.lvl].name}</span></span>
       <p class="q">${esc(cur.text)}</p>
       <div class="opts">
         ${cur.opts.map((o, k) => {
@@ -400,69 +398,8 @@ function renderQuestion() {
           return `<button class="opt ${cls}" data-o="${esc(o)}" ${done ? "disabled" : ""}><span class="k">${"ABCD"[k]}</span>${esc(o)}</button>`;
         }).join("")}
       </div>
-      <p class="verdict ${done ? (right ? "ok" : "no") : ""}">${done ? (right ? `Correct. +${cur.pts} pt${cur.pts > 1 ? "s" : ""}` : "Not quite. It's " + esc(cur.answer) + ".") : ""}</p>
-      ${done ? `<button class="btn" id="next">${i + 1 < qs.length ? "Next question" : "See my score"}</button>` : ""}
-    </section>
-  `;
-  document.getElementById("back").onclick = () => go("");
-  stage.querySelectorAll(".opt:not([disabled])").forEach(b => b.onclick = () => { round.picks[i] = b.dataset.o; renderQuestion(); const n = document.getElementById("next"); if (n) n.focus({ preventScroll: true }); });
-  const next = document.getElementById("next");
-  if (next) next.onclick = () => { if (round.i + 1 < qs.length) { round.i++; renderQuestion(); } else finish(); };
-}
-
-function rankFor(p, max) {
-  const r = max ? p / max : 0;
-  if (r >= 1) return "Certified superfan";
-  if (r >= .8) return "Binge-watched it twice";
-  if (r >= .6) return "Solid fan";
-  if (r >= .4) return "Caught a few episodes";
-  if (r >= .2) return "Saw the trailer";
-  return "Have you seen this show?";
-}
-
-function finish() {
-  const { show, qs, picks, max } = round;
-  const n = qs.filter((q, k) => picks[k] === q.answer).length;
-  const p = pointsSoFar();
-  const all = store.get("pts", {});
-  const prev = bestOf(show.id);
-  const isBest = !prev || p / max > prev.p / prev.max || (p / max === prev.p / prev.max && p > prev.p);
-  if (isBest) { all[show.id] = { p, max }; store.set("pts", all); }
-  refreshChips();
-  const grid = qs.map((q, k) => picks[k] === q.answer ? "🟩" : "🟥").join("");
-  const share = `Fandom Trivia 📺 ${show.title}\n${p}/${max} pts · ${n}/${qs.length} right\n${grid}\n${rankFor(p, max)}\nhttps://pickle-arcade.com/fandom-trivia/#${show.id}`;
-  const lvlLine = ["e", "m", "h"].map(k => { const t = qs.filter(q => q.lvl === k); return t.length ? `${LEVELS[k].name} ${t.filter(q => picks[qs.indexOf(q)] === q.answer).length}/${t.length}` : ""; }).filter(Boolean).join(" · ");
-  stage.innerHTML = `
-    <div class="bar"><button class="back" id="back">← Pick another show</button><span class="rk">#${show.rank} on the chart</span></div>
-    <h2 class="showname">${esc(show.title)}</h2>
-    <section class="result">
-      <p class="score">${p}<small>/${max} pts</small></p>
-      <p class="rank">${rankFor(p, max)}${isBest && p > 0 ? " · new best" : ""}</p>
-      <p class="rk">${n} of ${qs.length} right · ${lvlLine}</p>
-      <div class="grid" aria-label="${n} right out of ${qs.length}">${grid}</div>
-      <label class="rk" for="share" style="font-weight:500">Share your score</label>
-      <textarea id="share" class="sharebox" rows="5" readonly>${esc(share)}</textarea>
-      <button class="btn" id="copy">Copy result</button>
-      <p class="toast" id="toast" role="status"></p>
-      <div class="row2">
-        <button class="btn alt" id="again">Play again</button>
-        <button class="btn alt" id="pick">Pick another show</button>
-      </div>
-      <div class="recap">
-        <h3>Answers</h3>
-        ${qs.map((q, k) => `<div class="ri"><span>${picks[k] === q.answer ? "✅" : "❌"}</span><span>${esc(q.text)}<span class="a">${esc(q.answer)} · ${LEVELS[q.lvl].name}, ${picks[k] === q.answer ? "+" + q.pts : "0"} pts${picks[k] === q.answer ? "" : " · you said " + esc(picks[k])}</span></span></div>`).join("")}
-      </div>
-    </section>
-  `;
-  window.scrollTo(0, 0);
-  document.getElementById("back").onclick = () => go("");
-  document.getElementById("pick").onclick = () => go("");
-  document.getElementById("again").onclick = () => startRound(show.id);
-  document.getElementById("copy").onclick = () => {
-    const t = document.getElementById("toast"), box = document.getElementById("share");
-    const fallback = () => { box.focus(); box.select(); t.textContent = "Selected. Press copy on your keyboard."; };
-    try { navigator.clipboard.writeText(share).then(() => { t.textContent = "Copied. Paste it in your group chat."; }, fallback); } catch (e) { fallback(); }
-  };
+      ${done ? `<p class="verdict ${right ? "ok" : "no"}">${right ? "Correct." : "Not quite. It's " + esc(cur.answer) + "."}</p>` : ""}
+    </section>`;
 }
 
 /* ---------- Routing: #show-id opens that show ---------- */
@@ -472,7 +409,7 @@ function go(id) {
 }
 function route() {
   const id = decodeURIComponent(location.hash.slice(1));
-  if (id && byId[id]) startRound(id); else { round = null; renderShelf(); }
+  if (id && byId[id]) startRound(id); else { round = null; stopDrops(); renderShelf(); }
 }
 document.getElementById("home").onclick = e => { e.preventDefault(); go(""); };
 document.querySelectorAll('.ra-links a[aria-current="page"]').forEach(a => a.onclick = e => { e.preventDefault(); go(""); window.scrollTo(0, 0); });

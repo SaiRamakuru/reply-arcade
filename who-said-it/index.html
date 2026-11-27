@@ -203,15 +203,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   <header class="mast">
     <h1 class="logo">WHO <span class="mark">SAID IT?</span></h1>
     <div class="chips">
-      <span class="chip" title="Days in a row you played the daily">🔥 <b id="dstreak">0</b> day streak</span>
-      <span class="chip" title="Best round score">🏆 best <b id="best">0</b> pts</span>
+      <span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span>
+      <span class="chip" title="Drops in a row you got right">🔥 <b id="dstreak">0</b> streak</span>
     </div>
   </header>
-  <p class="howto">Ten famous movie lines. Pick who said each one. 10 points a line, plus 5 when you're on a streak of 3 or more.</p>
-  <div class="modes" role="group" aria-label="Game mode">
-    <button class="filter" id="m-daily" aria-pressed="true">Daily #<span id="dayno">1</span></button>
-    <button class="filter" id="m-free" aria-pressed="false">Free play</button>
-  </div>
+  <p class="howto">One famous movie line drops at midnight and at noon, US Central. Pick who said it. A point a line, and today's two drops make your day score, out of 2.</p>
   <main id="stage" aria-live="polite"></main>
 
   <footer class="foot">
@@ -221,6 +217,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   </footer>
 </div>
 
+<script src="../drops.js"></script>
 <script>
 const QUOTES = [{"r":1,"q":"Frankly, my dear, I don't give a damn.","c":"Rhett Butler","a":"Clark Gable","f":"Gone with the Wind","y":1939},{"r":2,"q":"I'm gonna make him an offer he can't refuse.","c":"Vito Corleone","a":"Marlon Brando","f":"The Godfather","y":1972},{"r":4,"q":"Toto, I've a feeling we're not in Kansas anymore.","c":"Dorothy Gale","a":"Judy Garland","f":"The Wizard of Oz","y":1939},{"r":5,"q":"Here's looking at you, kid.","c":"Rick Blaine","a":"Humphrey Bogart","f":"Casablanca","y":1942},{"r":6,"q":"Go ahead, make my day.","c":"Harry Callahan","a":"Clint Eastwood","f":"Sudden Impact","y":1983},{"r":7,"q":"All right, Mr. DeMille, I'm ready for my close-up.","c":"Norma Desmond","a":"Gloria Swanson","f":"Sunset Boulevard","y":1950},{"r":8,"q":"May the Force be with you.","c":"Han Solo","a":"Harrison Ford","f":"Star Wars","y":1977},{"r":9,"q":"Fasten your seatbelts. It's going to be a bumpy night.","c":"Margo Channing","a":"Bette Davis","f":"All About Eve","y":1950},{"r":10,"q":"You talkin' to me?","c":"Travis Bickle","a":"Robert De Niro","f":"Taxi Driver","y":1976},{"r":11,"q":"What we've got here is failure to communicate.","c":"The Captain","a":"Strother Martin","f":"Cool Hand Luke","y":1967},{"r":12,"q":"I love the smell of napalm in the morning.","c":"Lt. Col. Bill Kilgore","a":"Robert Duvall","f":"Apocalypse Now","y":1979},{"r":14,"q":"The stuff that dreams are made of.","c":"Sam Spade","a":"Humphrey Bogart","f":"The Maltese Falcon","y":1941},{"r":15,"q":"E.T. phone home.","c":"E.T.","a":"Pat Welsh","f":"E.T. the Extra-Terrestrial","y":1982},{"r":16,"q":"They call me Mister Tibbs!","c":"Virgil Tibbs","a":"Sidney Poitier","f":"In the Heat of the Night","y":1967},{"r":17,"q":"Rosebud.","c":"Charles Foster Kane","a":"Orson Welles","f":"Citizen Kane","y":1941},{"r":18,"q":"Made it, Ma! Top of the world!","c":"Cody Jarrett","a":"James Cagney","f":"White Heat","y":1949},{"r":19,"q":"I'm as mad as hell, and I'm not going to take this anymore!","c":"Howard Beale","a":"Peter Finch","f":"Network","y":1976},{"r":20,"q":"Louis, I think this is the beginning of a beautiful friendship.","c":"Rick Blaine","a":"Humphrey Bogart","f":"Casablanca","y":1942},{"r":21,"q":"A census taker once tried to test me. I ate his liver with some fava beans and a nice Chianti.","c":"Hannibal Lecter","a":"Anthony Hopkins","f":"The Silence of the Lambs","y":1991},{"r":22,"q":"Bond. James Bond.","c":"James Bond","a":"Sean Connery","f":"Dr. No","y":1962},{"r":23,"q":"There's no place like home.","c":"Dorothy Gale","a":"Judy Garland","f":"The Wizard of Oz","y":1939},{"r":24,"q":"I am big! It's the pictures that got small.","c":"Norma Desmond","a":"Gloria Swanson","f":"Sunset Boulevard","y":1950},{"r":25,"q":"Show me the money!","c":"Rod Tidwell","a":"Cuba Gooding Jr.","f":"Jerry Maguire","y":1996},{"r":26,"q":"Why don't you come up sometime and see me?","c":"Lady Lou","a":"Mae West","f":"She Done Him Wrong","y":1933},{"r":27,"q":"I'm walkin' here! I'm walkin' here!","c":"Ratso Rizzo","a":"Dustin Hoffman","f":"Midnight Cowboy","y":1969},{"r":28,"q":"Play it, Sam. Play 'As Time Goes By.'","c":"Ilsa Lund","a":"Ingrid Bergman","f":"Casablanca","y":1942},{"r":29,"q":"You can't handle the truth!","c":"Col. Nathan R. Jessup","a":"Jack Nicholson","f":"A Few Good Men","y":1992},{"r":30,"q":"I want to be alone.","c":"Grusinskaya","a":"Greta Garbo","f":"Grand Hotel","y":1932},{"r":31,"q":"After all, tomorrow is another day!","c":"Scarlett O'Hara","a":"Vivien Leigh","f":"Gone with the Wind","y":1939},{"r":32,"q":"Round up the usual suspects.","c":"Capt. Louis Renault","a":"Claude Rains","f":"Casablanca","y":1942},{"r":33,"q":"I'll have what she's having.","c":"Customer at the next table","a":"Estelle Reiner","f":"When Harry Met Sally...","y":1989},{"r":34,"q":"You know how to whistle, don't you, Steve? You just put your lips together and blow.","c":"Slim Browning","a":"Lauren Bacall","f":"To Have and Have Not","y":1944},{"r":35,"q":"You're gonna need a bigger boat.","c":"Martin Brody","a":"Roy Scheider","f":"Jaws","y":1975},{"r":36,"q":"Badges? We ain't got no badges! We don't need no badges! I don't have to show you any stinking badges!","c":"Gold Hat","a":"Alfonso Bedoya","f":"The Treasure of the Sierra Madre","y":1948},{"r":37,"q":"I'll be back.","c":"The Terminator","a":"Arnold Schwarzenegger","f":"The Terminator","y":1984},{"r":38,"q":"Today, I consider myself the luckiest man on the face of the Earth.","c":"Lou Gehrig","a":"Gary Cooper","f":"The Pride of the Yankees","y":1942},{"r":39,"q":"If you build it, he will come.","c":"Shoeless Joe Jackson (voice)","a":"Ray Liotta","f":"Field of Dreams","y":1989},{"r":40,"q":"My mama always said life was like a box of chocolates. You never know what you're gonna get.","c":"Forrest Gump","a":"Tom Hanks","f":"Forrest Gump","y":1994},{"r":41,"q":"We rob banks.","c":"Clyde Barrow","a":"Warren Beatty","f":"Bonnie and Clyde","y":1967},{"r":42,"q":"Plastics.","c":"Mr. Maguire","a":"Walter Brooke","f":"The Graduate","y":1967},{"r":43,"q":"We'll always have Paris.","c":"Rick Blaine","a":"Humphrey Bogart","f":"Casablanca","y":1942},{"r":44,"q":"I see dead people.","c":"Cole Sear","a":"Haley Joel Osment","f":"The Sixth Sense","y":1999},{"r":45,"q":"Stella! Hey, Stella!","c":"Stanley Kowalski","a":"Marlon Brando","f":"A Streetcar Named Desire","y":1951},{"r":46,"q":"Oh, Jerry, don't let's ask for the moon. We have the stars.","c":"Charlotte Vale","a":"Bette Davis","f":"Now, Voyager","y":1942},{"r":47,"q":"Shane. Shane. Come back!","c":"Joey Starrett","a":"Brandon deWilde","f":"Shane","y":1953},{"r":48,"q":"Well, nobody's perfect.","c":"Osgood Fielding III","a":"Joe E. Brown","f":"Some Like It Hot","y":1959},{"r":49,"q":"It's alive! It's alive!","c":"Henry Frankenstein","a":"Colin Clive","f":"Frankenstein","y":1931},{"r":50,"q":"Houston, we have a problem.","c":"Jim Lovell","a":"Tom Hanks","f":"Apollo 13","y":1995},{"r":51,"q":"You've got to ask yourself one question: 'Do I feel lucky?' Well, do ya, punk?","c":"Harry Callahan","a":"Clint Eastwood","f":"Dirty Harry","y":1971},{"r":52,"q":"You had me at 'hello.'","c":"Dorothy Boyd","a":"Renée Zellweger","f":"Jerry Maguire","y":1996},{"r":53,"q":"One morning I shot an elephant in my pajamas. How he got in my pajamas, I don't know.","c":"Capt. Geoffrey T. Spaulding","a":"Groucho Marx","f":"Animal Crackers","y":1930},{"r":54,"q":"There's no crying in baseball!","c":"Jimmy Dugan","a":"Tom Hanks","f":"A League of Their Own","y":1992},{"r":55,"q":"La-dee-da, la-dee-da.","c":"Annie Hall","a":"Diane Keaton","f":"Annie Hall","y":1977},{"r":56,"q":"A boy's best friend is his mother.","c":"Norman Bates","a":"Anthony Perkins","f":"Psycho","y":1960},{"r":57,"q":"Greed, for lack of a better word, is good.","c":"Gordon Gekko","a":"Michael Douglas","f":"Wall Street","y":1987},{"r":58,"q":"Keep your friends close, but your enemies closer.","c":"Michael Corleone","a":"Al Pacino","f":"The Godfather Part II","y":1974},{"r":59,"q":"As God is my witness, I'll never be hungry again.","c":"Scarlett O'Hara","a":"Vivien Leigh","f":"Gone with the Wind","y":1939},{"r":60,"q":"Well, here's another nice mess you've gotten me into!","c":"Oliver","a":"Oliver Hardy","f":"Sons of the Desert","y":1933},{"r":61,"q":"Say 'hello' to my little friend!","c":"Tony Montana","a":"Al Pacino","f":"Scarface","y":1983},{"r":62,"q":"What a dump.","c":"Rosa Moline","a":"Bette Davis","f":"Beyond the Forest","y":1949},{"r":63,"q":"Mrs. Robinson, you're trying to seduce me. Aren't you?","c":"Benjamin Braddock","a":"Dustin Hoffman","f":"The Graduate","y":1967},{"r":64,"q":"Gentlemen, you can't fight in here! This is the War Room!","c":"President Merkin Muffley","a":"Peter Sellers","f":"Dr. Strangelove","y":1964},{"r":65,"q":"Elementary, my dear Watson.","c":"Sherlock Holmes","a":"Basil Rathbone","f":"The Adventures of Sherlock Holmes","y":1939},{"r":66,"q":"Take your stinking paws off me, you damned dirty ape.","c":"George Taylor","a":"Charlton Heston","f":"Planet of the Apes","y":1968},{"r":67,"q":"Of all the gin joints in all the towns in all the world, she walks into mine.","c":"Rick Blaine","a":"Humphrey Bogart","f":"Casablanca","y":1942},{"r":68,"q":"Here's Johnny!","c":"Jack Torrance","a":"Jack Nicholson","f":"The Shining","y":1980},{"r":69,"q":"They're here!","c":"Carol Anne Freeling","a":"Heather O'Rourke","f":"Poltergeist","y":1982},{"r":70,"q":"Is it safe?","c":"Dr. Christian Szell","a":"Laurence Olivier","f":"Marathon Man","y":1976},{"r":71,"q":"Wait a minute, wait a minute. You ain't heard nothin' yet!","c":"Jakie Rabinowitz / Jack Robin","a":"Al Jolson","f":"The Jazz Singer","y":1927},{"r":72,"q":"No wire hangers, ever!","c":"Joan Crawford","a":"Faye Dunaway","f":"Mommie Dearest","y":1981},{"r":73,"q":"Mother of mercy, is this the end of Rico?","c":"Rico Bandello","a":"Edward G. Robinson","f":"Little Caesar","y":1931},{"r":74,"q":"Forget it, Jake, it's Chinatown.","c":"Lawrence Walsh","a":"Joe Mantell","f":"Chinatown","y":1974},{"r":75,"q":"I have always depended on the kindness of strangers.","c":"Blanche DuBois","a":"Vivien Leigh","f":"A Streetcar Named Desire","y":1951},{"r":76,"q":"Hasta la vista, baby.","c":"The Terminator","a":"Arnold Schwarzenegger","f":"Terminator 2: Judgment Day","y":1991},{"r":77,"q":"Soylent Green is people!","c":"Det. Robert Thorn","a":"Charlton Heston","f":"Soylent Green","y":1973},{"r":78,"q":"Open the pod bay doors, HAL.","c":"Dave Bowman","a":"Keir Dullea","f":"2001: A Space Odyssey","y":1968},{"r":80,"q":"Yo, Adrian!","c":"Rocky Balboa","a":"Sylvester Stallone","f":"Rocky","y":1976},{"r":81,"q":"Hello, gorgeous.","c":"Fanny Brice","a":"Barbra Streisand","f":"Funny Girl","y":1968},{"r":82,"q":"Toga! Toga!","c":"John \"Bluto\" Blutarsky","a":"John Belushi","f":"National Lampoon's Animal House","y":1978},{"r":83,"q":"Listen to them. Children of the night. What music they make.","c":"Count Dracula","a":"Bela Lugosi","f":"Dracula","y":1931},{"r":84,"q":"Oh, no, it wasn't the airplanes. It was Beauty killed the Beast.","c":"Carl Denham","a":"Robert Armstrong","f":"King Kong","y":1933},{"r":85,"q":"My precious.","c":"Gollum","a":"Andy Serkis","f":"The Lord of the Rings: The Two Towers","y":2002},{"r":86,"q":"Attica! Attica!","c":"Sonny Wortzik","a":"Al Pacino","f":"Dog Day Afternoon","y":1975},{"r":87,"q":"Sawyer, you're going out a youngster, but you've got to come back a star!","c":"Julian Marsh","a":"Warner Baxter","f":"42nd Street","y":1933},{"r":89,"q":"Tell 'em to go out there with all they got and win just one for the Gipper.","c":"George Gipp","a":"Ronald Reagan","f":"Knute Rockne, All American","y":1940},{"r":90,"q":"A martini. Shaken, not stirred.","c":"James Bond","a":"Sean Connery","f":"Goldfinger","y":1964},{"r":91,"q":"Who's on first.","c":"Dexter","a":"Bud Abbott","f":"The Naughty Nineties","y":1945},{"r":93,"q":"Life is a banquet, and most poor suckers are starving to death!","c":"Mame Dennis","a":"Rosalind Russell","f":"Auntie Mame","y":1958},{"r":95,"q":"Carpe diem. Seize the day, boys. Make your lives extraordinary.","c":"John Keating","a":"Robin Williams","f":"Dead Poets Society","y":1989},{"r":96,"q":"Snap out of it!","c":"Loretta Castorini","a":"Cher","f":"Moonstruck","y":1987},{"r":97,"q":"My mother thanks you. My father thanks you. My sister thanks you. And I thank you.","c":"George M. Cohan","a":"James Cagney","f":"Yankee Doodle Dandy","y":1942},{"r":98,"q":"Nobody puts Baby in a corner.","c":"Johnny Castle","a":"Patrick Swayze","f":"Dirty Dancing","y":1987},{"r":99,"q":"I'll get you, my pretty, and your little dog too!","c":"Wicked Witch of the West","a":"Margaret Hamilton","f":"The Wizard of Oz","y":1939},{"r":100,"q":"I'm the king of the world!","c":"Jack Dawson","a":"Leonardo DiCaprio","f":"Titanic","y":1997}];
 const LAUNCH = [2026, 10, 27]; // Nov 27, 2026 = Daily #1 (month is 0-based)
@@ -253,96 +250,26 @@ function options(q, r) {
   return shuffle(pick.concat([{ c: q.c, f: q.f, y: q.y, right: true }]), r);
 }
 
-const DAY = dayNumber();
-$("dayno").textContent = DAY;
-let mode = "daily", g = null;
-
-function chips() {
-  $("best").textContent = store.get("best", 0);
-  const s = store.get("dstreak", { n: 0, last: 0 });
-  $("dstreak").textContent = (s.last === DAY || s.last === DAY - 1) ? s.n : 0;
+// One random line per drop, the same for everyone, with the same four names.
+const D = PKDrops;
+function optsHtml(os, pick) {
+  return `<div class="opts">${os.map((o, k) => `<button class="opt${pick == null ? "" : o.right ? " right" : k === pick ? " wrong" : " dim"}" data-k="${k}"${pick == null ? "" : " disabled"}><span class="k">${"ABCD"[k]}</span><span class="who">${esc(o.c)}</span><span class="src">${esc(o.f)} (${o.y})</span></button>`).join("")}</div>`;
 }
-function setMode(m) {
-  mode = m;
-  $("m-daily").setAttribute("aria-pressed", m === "daily");
-  $("m-free").setAttribute("aria-pressed", m === "free");
-  start();
-}
-$("m-daily").onclick = () => setMode("daily");
-$("m-free").onclick = () => setMode("free");
-
-function start() {
-  let deck, r;
-  if (mode === "daily") {
-    const done = store.get("daily", null);
-    if (done && done.day === DAY) return showResult(done.marks, done.pts);
-    const per = Math.floor(QUOTES.length / N), cycle = Math.floor((DAY - 1) / per), slot = (DAY - 1) % per;
-    deck = shuffle(QUOTES, rng(cycle * 104729 + 11)).slice(slot * N, slot * N + N);
-    r = rng(DAY * 7919 + 3);
-  } else {
-    r = rng(Date.now() % 2147483647);
-    deck = shuffle(QUOTES, r).slice(0, N);
-  }
-  g = { deck, opts: deck.map(q => options(q, r)), i: 0, marks: [], pts: 0, streak: 0 };
-  turn();
-}
-function head() {
-  return `<div class="pips" aria-label="Quote ${g.i + 1} of ${N}">` + Array.from({ length: N }, (_, k) => `<span class="pip ${k < g.marks.length ? (g.marks[k] ? "ok" : "no") : k === g.i ? "now" : ""}"></span>`).join("") +
-    `</div><div class="bar"><span>Quote ${Math.min(g.i + 1, N)} of ${N}</span><span>${g.streak >= BONUS_AT - 1 ? `<span class="combo">streak ${g.streak} · </span>` : ""}<b>${g.pts}</b> pts</span></div>`;
-}
-function turn() {
-  const q = g.deck[g.i], os = g.opts[g.i];
-  stage.innerHTML = head() + `<section class="qcab"><p class="q">${esc(q.q)}</p></section>
-    <div class="opts">${os.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span class="who">${esc(o.c)}</span><span class="src">${esc(o.f)} (${o.y})</span></button>`).join("")}</div>
-    <div id="after"></div>`;
-  stage.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.k));
-}
-document.addEventListener("keydown", e => {
-  if (!g || e.metaKey || e.ctrlKey || e.altKey) return;
-  const k = "abcd1234".indexOf(e.key.toLowerCase());
-  const btn = k >= 0 && stage.querySelector(`.opt[data-k="${k % 4}"]:not([disabled])`);
-  if (btn) btn.click();
+function note(q) { return `<span class="note"><b>${esc(q.c)}</b>, played by ${esc(q.a)}, in ${esc(q.f)} (${q.y}). No. ${q.r} on AFI's list of 100 movie quotes.</span>`; }
+D.mount({
+  stage, ns: "wsi", title: "Who Said It? 🎬", label: "Who Said It", boxId: "sh", max: 1, link: LINK,
+  item(n) { const q = D.pick(QUOTES, "who-said-it", n); return { q, os: options(q, D.rngFor("who-said-it-opts", n)) }; },
+  play(el, it, n, finish) {
+    el.innerHTML = `<section class="qcab"><p class="q">${esc(it.q.q)}</p></section>` + optsHtml(it.os);
+    el.querySelectorAll(".opt").forEach(b => b.onclick = () => { const k = +b.dataset.k, ok = !!it.os[k].right; finish({ p: ok ? 1 : 0, g: ok ? "🟩" : "🟥", x: k }); });
+  },
+  reveal(it, res) {
+    const ok = res.p > 0;
+    return `<section class="qcab"><p class="q">${esc(it.q.q)}</p></section>` + optsHtml(it.os, res.x) +
+      `<div class="reveal"><span class="verdict ${ok ? "ok" : "no"}">${ok ? "Got it." : "In a pickle."}</span>${note(it.q)}</div>`;
+  },
+  onView(n, today, streak) { $("dayno").textContent = n; $("dstreak").textContent = streak; }
 });
-function answer(k) {
-  const q = g.deck[g.i], os = g.opts[g.i], ok = !!os[k].right;
-  g.streak = ok ? g.streak + 1 : 0;
-  const got = ok ? BASE + (g.streak >= BONUS_AT ? BONUS : 0) : 0;
-  g.pts += got; g.marks.push(ok);
-  stage.querySelectorAll(".opt").forEach((b, j) => { b.disabled = true; b.classList.add(os[j].right ? "right" : j === k ? "wrong" : "dim"); });
-  const last = g.marks.length >= N;
-  $("after").innerHTML = `<div class="reveal"><span class="verdict ${ok ? "ok" : "no"}">${ok ? `Got it. +${got}${got > BASE ? " (streak bonus)" : ""}` : "In a pickle."}</span>
-    <span class="note"><b>${esc(q.c)}</b>, played by ${esc(q.a)}, in ${esc(q.f)} (${q.y}). No. ${q.r} on AFI's list of 100 movie quotes.</span></div>
-    <button class="btn next" id="nx">${last ? "See result" : "Next quote ▸"}</button>`;
-  $("nx").focus({ preventScroll: true });
-  $("nx").onclick = () => { if (last) return finish(); g.i++; turn(); };
-}
-function finish() {
-  if (g.pts > store.get("best", 0)) store.set("best", g.pts);
-  if (mode === "daily") {
-    store.set("daily", { day: DAY, marks: g.marks, pts: g.pts });
-    const s = store.get("dstreak", { n: 0, last: 0 });
-    if (s.last !== DAY) store.set("dstreak", { n: s.last === DAY - 1 ? s.n + 1 : 1, last: DAY });
-  }
-  chips();
-  showResult(g.marks, g.pts);
-}
-function showResult(marks, pts) {
-  const n = marks.filter(Boolean).length, daily = mode === "daily";
-  const line = `Pickle Arcade · Who Said It?${daily ? " #" + DAY : " (free play)"}\n${marks.map(m => m ? "🟩" : "🟥").join("")} ${pts} pts\n${LINK}`;
-  stage.innerHTML = `<section class="result"><h2>${daily ? `Daily #${DAY} done` : "Round done"}</h2>
-    <div class="score">${pts}<small> pts · ${n}/${N} right</small></div>
-    <p class="diff">${n === N ? "Flawless. You could teach film school." : n >= 7 ? "Big screen energy." : n >= 4 ? "Some classics got away." : "Time for a movie marathon."}${daily ? " New lines tomorrow." : ""}</p>
-    <textarea class="share" id="sh" rows="3" readonly aria-label="Your result to share">${esc(line)}</textarea>
-    <div class="row"><button class="btn" id="cp">Copy result</button><span class="copied" id="cpd" hidden>Copied</span></div>
-    <div class="row"><button class="btn alt" id="more">${daily ? "Keep playing: free play" : "Play another round"}</button></div></section>`;
-  $("cp").onclick = () => {
-    const ta = $("sh");
-    try { navigator.clipboard.writeText(ta.value).then(() => { $("cpd").hidden = false; }, () => ta.select()); } catch (e) { ta.select(); }
-  };
-  $("more").onclick = () => daily ? setMode("free") : start();
-}
-chips();
-start();
 </script>
 
 <script data-goatcounter="https://picklearcade.goatcounter.com/count"

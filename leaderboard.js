@@ -1,5 +1,5 @@
 /* Pickle Arcade daily leaderboard.
-   One board per game per day (US Central). After a daily round, players can post a nickname and see today's top 10.
+   One board per game per day (US Central). After both of today's drops, players can post a nickname and see today's top 10.
    Reads each game's own result share box. Never touches game state, scoring or the game's localStorage keys.
    Load on a game page with a script tag: src="../leaderboard.js" data-game="slug" defer
    Load on the boards page with: src="../leaderboard.js" data-page="all" defer
@@ -22,44 +22,32 @@
   function num(t, re) { var m = t.match(re); return m ? +m[1] : null; }
   function gv(name) { try { return Function("return typeof " + name + " !== 'undefined' ? " + name + " : undefined")(); } catch (e) { return undefined; } }
 
+  /* Drop games post a day score: today's two drops added up, from the "Today: x/y pts" line. Archive plays never post. */
+  function dropDay(t, max) {
+    if (/ · archive/.test(t)) return { why: "Earlier drops are practice. Only today's two drops go on the leaderboard." };
+    var s = num(t, new RegExp("Today: (\\d+)\\/" + 2 * max + " pts"));
+    return s == null ? { why: "Play both of today's drops to post your day score." } : { score: s };
+  }
   var GAMES = {
-    "real-or-fake": { name: "Real or Fake", unit: "/10", max: 10, box: "#sharebox",
+    "real-or-fake": { name: "Real or Fake", unit: "/2", max: 2, box: "#sharebox",
+      read: function (t) { return dropDay(t, 1); } },
+    "fandom-trivia": { name: "Fandom Trivia", unit: "/2", max: 2, box: "textarea#share",
       read: function (t) {
-        var no = num(t, /No\.\s*(\d+)/), today = gv("todayNo");
-        if (no == null || (today != null && no !== today + 1)) return { why: "Only today's puzzle goes on the leaderboard." };
-        var s = num(t, /(\d+)\/10\b/); return s == null ? null : { score: s };
+        var r = dropDay(t, 1), id = (t.match(/fandom-trivia\/#([a-z0-9-]+)/) || [])[1];
+        if (r.score == null) return r;
+        return id ? { score: r.score, detail: id } : null;
       } },
-    "fandom-trivia": { name: "Fandom Trivia", unit: " pts", max: 18, box: "textarea#share",
-      read: function (t) {
-        var s = num(t, /(\d+)\/\d+ pts/), id = (t.match(/fandom-trivia\/#([a-z0-9-]+)/) || [])[1];
-        return s == null || !id ? null : { score: s, detail: id };
-      } },
-    "emoji-movie-night": { name: "Emoji Movie Night", unit: "/38", max: 38, box: "#sb",
+    "emoji-movie-night": { name: "Emoji Movie Night", unit: "/10", max: 10, box: "#sb",
       route: function (t) { return /(^|\n)Emoji Movie Night Telugu\b/.test(t) ? "emoji-movie-night-telugu" : /(^|\n)Emoji Movie Night Hindi\b/.test(t) ? "emoji-movie-night-hindi" : null; },
-      read: function (t) {
-        if (!/(^|\n)Emoji Movie Night · /.test(t)) return { why: "Only today's round goes on the leaderboard, not free play." };
-        var s = num(t, /(\d+)\/38 points/); return s == null ? null : { score: s };
-      } },
-    "emoji-movie-night-hindi": { name: "Emoji Movie Night · Hindi", unit: "/38", max: 38, box: "#sb", page: "emoji-movie-night/#hindi",
-      read: function (t) {
-        if (!/(^|\n)Emoji Movie Night Hindi · /.test(t)) return { why: "Only today's round goes on the leaderboard, not free play." };
-        var s = num(t, /(\d+)\/38 points/); return s == null ? null : { score: s };
-      } },
-    "emoji-movie-night-telugu": { name: "Emoji Movie Night · Telugu", unit: "/38", max: 38, box: "#sb", page: "emoji-movie-night/#telugu",
-      read: function (t) {
-        if (!/(^|\n)Emoji Movie Night Telugu · /.test(t)) return { why: "Only today's round goes on the leaderboard, not free play." };
-        var s = num(t, /(\d+)\/38 points/); return s == null ? null : { score: s };
-      } },
-    "higher-or-lower": { name: "Higher or Lower", unit: "/10", max: 10, box: "#sh",
-      read: function (t) {
-        if (!/Higher or Lower #\d+/.test(t)) return { why: "Only the daily round goes on the leaderboard, not free play." };
-        var s = num(t, /(\d+)\/10\s*\n/); return s == null ? null : { score: s };
-      } },
-    "who-said-it": { name: "Who Said It?", unit: " pts", max: 140, box: "#sh",
-      read: function (t) {
-        if (!/Who Said It\? #\d+/.test(t)) return { why: "Only the daily round goes on the leaderboard, not free play." };
-        var s = num(t, /(\d+) pts/); return s == null ? null : { score: s };
-      } },
+      read: function (t) { return dropDay(t, 5); } },
+    "emoji-movie-night-hindi": { name: "Emoji Movie Night · Hindi", unit: "/10", max: 10, box: "#sb", page: "emoji-movie-night/#hindi",
+      read: function (t) { return dropDay(t, 5); } },
+    "emoji-movie-night-telugu": { name: "Emoji Movie Night · Telugu", unit: "/10", max: 10, box: "#sb", page: "emoji-movie-night/#telugu",
+      read: function (t) { return dropDay(t, 5); } },
+    "higher-or-lower": { name: "Higher or Lower", unit: "/2", max: 2, box: "#sh",
+      read: function (t) { return dropDay(t, 1); } },
+    "who-said-it": { name: "Who Said It?", unit: "/2", max: 2, box: "#sh",
+      read: function (t) { return dropDay(t, 1); } },
     "reel-pickle": { name: "Reel Pickle", unit: "/16", max: 16, box: "#sb",
       route: function (t) { return /(^|\n)Reel Pickle Telugu #/.test(t) ? "reel-pickle-telugu" : /(^|\n)Reel Pickle Hindi #/.test(t) ? "reel-pickle-hindi" : /(^|\n)Reel Pickle Tamil #/.test(t) ? "reel-pickle-tamil" : null; },
       read: function () { return { why: "Pick a cinema and play both of today's drops to post your day score." }; } },

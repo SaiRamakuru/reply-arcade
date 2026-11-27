@@ -197,24 +197,21 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   <header class="mast">
     <h1 class="logo">HIGHER <span class="mark">OR LOWER</span></h1>
     <div class="chips">
-      <span class="chip" title="Days in a row you played the daily">🔥 <b id="dstreak">0</b> day streak</span>
-      <span class="chip" title="Longest free play run">🏆 best run <b id="best">0</b></span>
+      <span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span>
+      <span class="chip" title="Drops in a row you called right">🔥 <b id="dstreak">0</b> streak</span>
     </div>
   </header>
   <p class="howto">Which blockbuster made more at the worldwide box office? Call it: higher or lower.</p>
-  <div class="modes" role="group" aria-label="Game mode">
-    <button class="filter" id="m-daily" aria-pressed="true">Daily #<span id="dayno">1</span></button>
-    <button class="filter" id="m-free" aria-pressed="false">Free play</button>
-  </div>
   <main id="stage" aria-live="polite"></main>
 
   <footer class="foot">
     <p>Figures: worldwide box office gross in US dollars, not adjusted for inflation, from the top 50 of Wikipedia's "List of highest-grossing films", read Nov 27, 2026. Three films still in cinemas are left out because their totals still change.</p>
     <p>An unofficial fan game. Not affiliated with, endorsed by or connected to any studio or distributor. Film titles belong to their owners.</p>
-    <p>Your scores stay in this browser unless you post one to today's leaderboard with a nickname.</p>
+    <p>A new pair of films drops at midnight and at noon, US Central. Today's two drops make your day score, out of 2. Earlier drops wait below for practice. Your scores stay in this browser unless you post one to today's leaderboard with a nickname.</p>
   </footer>
 </div>
 
+<script src="../drops.js"></script>
 <script>
 const FILMS = [{"t":"Avatar","g":2923710708,"y":2009},{"t":"Avengers: Endgame","g":2797501328,"y":2019},{"t":"Avatar: The Way of Water","g":2334484620,"y":2022},{"t":"Titanic","g":2257906828,"y":1997},{"t":"Ne Zha 2","g":2217758382,"y":2025},{"t":"Star Wars: The Force Awakens","g":2068223624,"y":2015},{"t":"Avengers: Infinity War","g":2048359754,"y":2018},{"t":"Spider-Man: No Way Home","g":1922598800,"y":2021},{"t":"Zootopia 2","g":1866647950,"y":2025},{"t":"Inside Out 2","g":1698863816,"y":2024},{"t":"Jurassic World","g":1671537444,"y":2015},{"t":"The Lion King","g":1656943394,"y":2019},{"t":"The Avengers","g":1518815515,"y":2012},{"t":"Furious 7","g":1515341399,"y":2015},{"t":"Top Gun: Maverick","g":1503260455,"y":2022},{"t":"Avatar: Fire and Ash","g":1485999890,"y":2025},{"t":"Frozen 2","g":1450026933,"y":2019},{"t":"Barbie","g":1447138421,"y":2023},{"t":"Avengers: Age of Ultron","g":1402809540,"y":2015},{"t":"The Super Mario Bros. Movie","g":1360783214,"y":2023},{"t":"Black Panther","g":1347280838,"y":2018},{"t":"Harry Potter and the Deathly Hallows – Part 2","g":1342139727,"y":2011},{"t":"Deadpool & Wolverine","g":1338073645,"y":2024},{"t":"Star Wars: The Last Jedi","g":1332539889,"y":2017},{"t":"Jurassic World: Fallen Kingdom","g":1308476166,"y":2018},{"t":"Frozen","g":1290000000,"y":2013},{"t":"Beauty and the Beast","g":1263521126,"y":2017},{"t":"Incredibles 2","g":1242805359,"y":2018},{"t":"The Fate of the Furious","g":1238764765,"y":2017},{"t":"Iron Man 3","g":1214811252,"y":2013},{"t":"Minions","g":1159444662,"y":2015},{"t":"Captain America: Civil War","g":1153337496,"y":2016},{"t":"Aquaman","g":1148528393,"y":2018},{"t":"The Lord of the Rings: The Return of the King","g":1147997407,"y":2003},{"t":"Spider-Man: Far From Home","g":1132679685,"y":2019},{"t":"Captain Marvel","g":1128274794,"y":2019},{"t":"Transformers: Dark of the Moon","g":1123794079,"y":2011},{"t":"Skyfall","g":1108594137,"y":2012},{"t":"Transformers: Age of Extinction","g":1104054072,"y":2014},{"t":"The Dark Knight Rises","g":1081169825,"y":2012},{"t":"Joker","g":1074458282,"y":2019},{"t":"Star Wars: The Rise of Skywalker","g":1074144248,"y":2019},{"t":"Toy Story 4","g":1073394593,"y":2019},{"t":"Toy Story 3","g":1066970811,"y":2010},{"t":"Pirates of the Caribbean: Dead Man's Chest","g":1066179747,"y":2006},{"t":"Moana 2","g":1059242164,"y":2024},{"t":"Rogue One: A Star Wars Story","g":1057420387,"y":2016}];
 const LAUNCH = [2026, 10, 27]; // Nov 27, 2026 = Daily #1 (month is 0-based)
@@ -239,121 +236,44 @@ function dayNumber(d = new Date()) {
 function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-const DAY = dayNumber();
-$("dayno").textContent = DAY;
-let mode = "daily", g = null;
-
-function chips() {
-  $("best").textContent = store.get("best", 0);
-  const s = store.get("dstreak", { n: 0, last: 0 });
-  $("dstreak").textContent = (s.last === DAY || s.last === DAY - 1) ? s.n : 0;
-}
-function setMode(m) {
-  mode = m;
-  $("m-daily").setAttribute("aria-pressed", m === "daily");
-  $("m-free").setAttribute("aria-pressed", m === "free");
-  start();
-}
-$("m-daily").onclick = () => setMode("daily");
-$("m-free").onclick = () => setMode("free");
-
-function start() {
-  if (mode === "daily") {
-    const done = store.get("daily", null);
-    if (done && done.day === DAY) return showDailyResult(done.marks);
-    g = { deck: shuffle(FILMS, rng(DAY * 7919)).slice(0, CALLS + 1), i: 0, marks: [] };
-  } else {
-    g = { deck: shuffle(FILMS, rng(Date.now() % 2147483647)), i: 0, marks: [], run: 0 };
-  }
-  turn();
-}
-
+// Every pair of films, once. A drop is one random pair, the same for everyone.
+const PAIRS = [];
+FILMS.forEach((a, i) => FILMS.forEach((b, j) => { if (i < j && a.g !== b.g) PAIRS.push([i, j]); }));
+const D = PKDrops;
 function cab(f, cls, label, body) {
   return `<section class="cab ${cls}"><span class="tag">${label}</span><h2 class="film">${esc(f.t)}</h2><span class="yr">${f.y}</span>${body}</section>`;
-}
-function progress() {
-  if (mode === "daily") return `<div class="pips" aria-label="Call ${g.i + 1} of ${CALLS}">` + Array.from({ length: CALLS }, (_, k) => `<span class="pip ${k < g.marks.length ? (g.marks[k] ? "ok" : "no") : k === g.i ? "now" : ""}"></span>`).join("") + "</div>";
-  return `<div class="runbar">Run <b>${g.run}</b> · one wrong call ends it · best <b>${store.get("best", 0)}</b></div>`;
-}
-function turn() {
-  if (g.i + 1 >= g.deck.length) { g.deck = g.deck.slice(-1).concat(shuffle(FILMS.filter(f => f !== g.deck[g.deck.length - 1]), rng(Date.now() % 2147483647))); g.i = 0; }
-  const a = g.deck[g.i], b = g.deck[g.i + 1];
-  stage.innerHTML = progress() + `<div class="board" style="margin-top:12px">` +
-    cab(a, "", "Made worldwide", `<span class="gross">${money(a.g)}</span>`) +
-    `<span class="vs" aria-hidden="true">VS</span>` +
-    cab(b, "mystery", "Made…", `<span class="gross hidden" id="bg">$?,???,???,???</span><span class="ask">Higher or lower than ${esc(a.t)}?</span>
-      <div class="calls"><button class="btn" id="hi">Higher ▲</button><button class="btn" id="lo">Lower ▼</button></div><div id="after"></div>`) + `</div>`;
-  $("hi").onclick = () => call(true);
-  $("lo").onclick = () => call(false);
 }
 function countUp(el, to, done) {
   if (reduce) { el.textContent = money(to); return done(); }
   const t0 = performance.now(), dur = 900;
   (function step(t) { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = money(to * e); if (p < 1) requestAnimationFrame(step); else done(); })(t0);
 }
-function call(higher) {
-  const a = g.deck[g.i], b = g.deck[g.i + 1];
-  const ok = (b.g > a.g) === higher;
-  $("hi").disabled = $("lo").disabled = true;
-  const el = $("bg"); el.classList.remove("hidden");
-  countUp(el, b.g, () => {
-    el.closest(".cab").classList.add(ok ? "right" : "wrong");
-    g.marks.push(ok);
-    const d = Math.abs(b.g - a.g);
-    const last = mode === "daily" ? g.marks.length >= CALLS : !ok;
-    if (mode === "free" && ok) { g.run++; if (g.run > store.get("best", 0)) { store.set("best", g.run); chips(); } }
-    $("after").innerHTML = `<div class="verdict ${ok ? "ok" : "no"}">${ok ? "Nailed it." : "In a pickle."} ${b.g > a.g ? "Higher" : "Lower"}, by ${short(d)}.</div>
-      <button class="btn next" id="nx">${last ? "See result" : "Next film ▸"}</button>`;
-    $("nx").focus({ preventScroll: true });
-    $("nx").onclick = () => {
-      if (mode === "daily" && last) return finishDaily();
-      if (mode === "free" && last) return showFreeResult();
-      g.i++; turn();
+D.mount({
+  stage, ns: "hol", title: "Higher or Lower", label: "Higher or Lower", boxId: "sh", max: 1, link: LINK,
+  item(n) { const [i, j] = D.pick(PAIRS, "higher-or-lower", n); return D.rngFor("higher-or-lower-ab", n)() < 0.5 ? { a: FILMS[i], b: FILMS[j] } : { a: FILMS[j], b: FILMS[i] }; },
+  play(el, q, n, finish) {
+    const { a, b } = q;
+    el.innerHTML = `<div class="board">` + cab(a, "", "Made worldwide", `<span class="gross">${money(a.g)}</span>`) +
+      `<span class="vs" aria-hidden="true">VS</span>` +
+      cab(b, "mystery", "Made…", `<span class="gross hidden" id="bg">$?,???,???,???</span><span class="ask">Higher or lower than ${esc(a.t)}?</span>
+      <div class="calls"><button class="btn" id="hi">Higher ▲</button><button class="btn" id="lo">Lower ▼</button></div>`) + `</div>`;
+    const call = higher => {
+      const ok = (b.g > a.g) === higher;
+      $("hi").disabled = $("lo").disabled = true;
+      const g = $("bg"); g.classList.remove("hidden");
+      countUp(g, b.g, () => { g.closest(".cab").classList.add(ok ? "right" : "wrong"); setTimeout(() => finish({ p: ok ? 1 : 0, g: ok ? "🟩" : "🟥", x: higher }), reduce ? 0 : 450); });
     };
-  });
-}
-function finishDaily() {
-  store.set("daily", { day: DAY, marks: g.marks });
-  const s = store.get("dstreak", { n: 0, last: 0 });
-  if (s.last !== DAY) store.set("dstreak", { n: s.last === DAY - 1 ? s.n + 1 : 1, last: DAY });
-  chips();
-  showDailyResult(g.marks);
-}
-function shareBox(text) {
-  return `<textarea class="share" id="sh" rows="3" readonly aria-label="Your result to share">${esc(text)}</textarea>
-    <div class="row"><button class="btn" id="cp">Copy result</button><span class="copied" id="cpd" hidden>Copied</span></div>`;
-}
-function wireCopy() {
-  $("cp").onclick = () => {
-    const ta = $("sh");
-    const ok = () => { $("cpd").hidden = false; };
-    try { navigator.clipboard.writeText(ta.value).then(ok, () => { ta.select(); }); } catch (e) { ta.select(); }
-  };
-}
-function showDailyResult(marks) {
-  const n = marks.filter(Boolean).length;
-  const line = `Pickle Arcade · Higher or Lower #${DAY}\n${marks.map(m => m ? "🟩" : "🟥").join("")} ${n}/${CALLS}\n${LINK}`;
-  stage.innerHTML = `<section class="result"><h2>Daily #${DAY} done</h2>
-    <div class="score">${n}<small> / ${CALLS} calls right</small></div>
-    <p class="diff">${n === 10 ? "Perfect box office brain." : n >= 7 ? "You know your blockbusters." : n >= 4 ? "Decent. The billions blur together." : "Rough day at the multiplex."} New films tomorrow.</p>
-    ${shareBox(line)}
-    <div class="row"><button class="btn alt" id="gofree">Keep playing: free play</button></div></section>`;
-  wireCopy();
-  $("gofree").onclick = () => setMode("free");
-}
-function showFreeResult() {
-  const best = store.get("best", 0);
-  const line = `Pickle Arcade · Higher or Lower\nFree play run: ${g.run} 🔥 (best ${best})\n${LINK}`;
-  stage.innerHTML = `<section class="result"><h2>Run over</h2>
-    <div class="score">${g.run}<small> in a row</small></div>
-    <p class="diff">${g.run >= best && g.run > 0 ? "New best run!" : "Best run: " + best + "."}</p>
-    ${shareBox(line)}
-    <div class="row"><button class="btn alt" id="again">Play again</button></div></section>`;
-  wireCopy();
-  $("again").onclick = start;
-}
-chips();
-start();
+    $("hi").onclick = () => call(true);
+    $("lo").onclick = () => call(false);
+  },
+  reveal(q, res) {
+    const { a, b } = q, ok = res.p > 0, d = Math.abs(b.g - a.g);
+    return `<div class="board">` + cab(a, "", "Made worldwide", `<span class="gross">${money(a.g)}</span>`) + `<span class="vs" aria-hidden="true">VS</span>` +
+      cab(b, ok ? "right" : "wrong", "Made worldwide", `<span class="gross">${money(b.g)}</span>`) + `</div>` +
+      `<div class="verdict ${ok ? "ok" : "no"}">${ok ? "Nailed it." : "In a pickle."} You called ${res.x ? "higher" : "lower"}. It was ${b.g > a.g ? "higher" : "lower"}, by ${short(d)}.</div>`;
+  },
+  onView(n, today, streak) { $("dayno").textContent = n; $("dstreak").textContent = streak; }
+});
 </script>
 
 <script data-goatcounter="https://picklearcade.goatcounter.com/count"

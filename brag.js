@@ -11,22 +11,19 @@
   function greens(t) { return (t.match(/🟩/g) || []).length; }
   function squares(t) { return (t.match(/🟩|🟥|🟨/g) || []).length; }
 
+  // Drop games share "🟩 1/1 · Noon · Nov 27" and, once both of today's drops are done, "Today: 2/2 pts".
+  function drop(t) { var f = frac(t, /Today: (\d+)\/(\d+) pts/) || frac(t, /[🟩🟥🟨] (\d+)\/(\d+) · /); return f && { r: f.n / f.d, s: f.n + "/" + f.d }; }
   var GAMES = {
-    "real-or-fake": { box: "#sharebox", hide: ["#share"], name: function () { return "Real or Fake"; },
-      score: function (t) { var f = frac(t, /(\d+)\/(10)\b/); return f && { r: f.n / f.d, s: f.n + "/" + f.d }; } },
-    "fandom-trivia": { box: "textarea#share", hide: ["#copy"],
-      name: function (t) { var m = t.match(/Fandom Trivia 📺 (.+)/); return m ? "Fandom Trivia (" + m[1].trim() + ")" : "Fandom Trivia"; },
-      score: function (t) { var f = frac(t, /(\d+)\/(\d+) pts/); return f && { r: f.n / f.d, s: f.n + "/" + f.d }; } },
-    "emoji-movie-night": { box: "#sb", hide: ["#copy"], name: function (t) { var m = /^Emoji Movie Night (Telugu|Hindi)\b/.exec(t); return m ? "Emoji Movie Night (" + m[1] + ")" : "Emoji Movie Night"; },
-      score: function (t) { var f = frac(t, /(\d+)\/(\d+) points/); return f && { r: f.n / f.d, s: f.n + "/" + f.d }; } },
+    "real-or-fake": { box: "#sharebox", hide: ["#pkd-copy"], name: function () { return "Real or Fake"; }, score: drop },
+    "fandom-trivia": { box: "textarea#share", hide: ["#pkd-copy"],
+      name: function (t) { var m = t.match(/Fandom Trivia 📺 (.+?)(?: · Drop|$)/m); return m ? "Fandom Trivia (" + m[1].trim() + ")" : "Fandom Trivia"; }, score: drop },
+    "emoji-movie-night": { box: "#sb", hide: ["#pkd-copy"], name: function (t) { var m = /^Emoji Movie Night (Telugu|Hindi)\b/.exec(t); return m ? "Emoji Movie Night (" + m[1] + ")" : "Emoji Movie Night"; }, score: drop },
     "reel-pickle": { box: "#sb", hide: ["#copy"],
       name: function (t) { var m = /Reel Pickle (\w+) #/.exec(t); return m ? "Reel Pickle (" + m[1] + ")" : "Reel Pickle"; },
       score: function (t) { var f = frac(t, /Today: (\d+)\/(16) pts/) || frac(t, /(\d+)\/(8) pts/); return f && { r: f.n / f.d, s: f.n + "/" + f.d }; } },
-    "higher-or-lower": { box: "#sh", hide: ["#cp", "#cpd"], name: function () { return "Higher or Lower"; },
-      score: function (t) { var f = frac(t, /(\d+)\/(\d+)\s*\n/); return f && { r: f.n / f.d, s: f.n + "/" + f.d, v: "called" }; } },
-    "who-said-it": { box: "#sh", hide: ["#cp", "#cpd"], name: function () { return "Who Said It?"; },
-      score: function (t) { var m = t.match(/(\d+) pts/), g = greens(t), q = squares(t);
-        return m && { r: q ? g / q : 0, s: m[1] + " pts (" + g + "/" + q + " right)" }; } }
+    "higher-or-lower": { box: "#sh", hide: ["#pkd-copy"], name: function () { return "Higher or Lower"; },
+      score: function (t) { var f = drop(t); if (f) f.v = "called"; return f; } },
+    "who-said-it": { box: "#sh", hide: ["#pkd-copy"], name: function () { return "Who Said It?"; }, score: drop }
   };
   var G = GAMES[slug];
   if (!G) return;

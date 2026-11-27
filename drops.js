@@ -1,0 +1,199 @@
+/* Pickle Arcade drops: one new question every 12 hours, at midnight and noon US Central.
+   The latest drop sits on top with a countdown to the next one. Every earlier drop waits below in the archive for practice.
+   Your day score is today's two drops added up. Only that goes on the leaderboard, never an archive play.
+   Same timing as Reel Pickle. Load it with a script tag (src="../drops.js") before the game's own script.
+   A game calls PKDrops.mount({...}) once per category (a cinema, a show, or the whole game). */
+(function () {
+  "use strict";
+  var LAUNCH = Date.UTC(2026, 10, 21); // drop #1 landed at midnight US Central on Nov 21, 2026, so the archive starts full
+  var HALF = 432e5;                    // 12 hours
+
+  function centralNow() {              // wall-clock time in Chicago, written as a UTC timestamp
+    var d = new Date();
+    try {
+      var p = {};
+      new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
+        .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+      return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
+    } catch (e) { return d.getTime() - 6 * 36e5; }
+  }
+  function dropNow() { return Math.max(1, Math.floor((centralNow() - LAUNCH) / HALF) + 1); }
+  function msToNext() { var t = centralNow() - LAUNCH; return t < 0 ? -t : HALF - (t % HALF); }
+  function isNoon(n) { return n % 2 === 0; }
+  function firstOfDay(n) { return isNoon(n) ? n - 1 : n; }
+  function dropDate(n) { return new Date(LAUNCH + Math.floor((n - 1) / 2) * 864e5).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" }); }
+  function dropName(n) { return (isNoon(n) ? "Noon" : "Midnight") + " · " + dropDate(n); }
+  function hm(ms) { var s = Math.ceil(ms / 6e4); return Math.floor(s / 60) + "h " + String(s % 60).padStart(2, "0") + "m"; }
+  function hash(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function shuffle(arr, r) { r = r || Math.random; var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  // Drop n's item: a random order of the whole pool, the same for everyone, with no repeat until the pool runs out.
+  function pick(pool, key, n) {
+    var cycle = Math.floor((n - 1) / pool.length);
+    return shuffle(pool, rng(hash(key) + cycle * 7919))[(n - 1) % pool.length];
+  }
+  // A random stream that is the same for everyone on drop n (for answer order and the like).
+  function rngFor(key, n) { return rng(hash(key + ":" + n)); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  var CSS = ".pkd{display:flex;flex-direction:column;gap:14px}" +
+    ".pkd-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px dashed var(--line,#7E62AE);padding-bottom:8px}" +
+    ".pkd-head h2{margin:0;font-family:var(--f-display,system-ui);font-size:20px;color:var(--lime,#A3E635)}" +
+    ".pkd-head small{display:block;font-family:var(--f-body,system-ui);font-size:13px;color:var(--muted,#C9BCE6);font-weight:500}" +
+    ".pkd-tag{font-family:var(--f-mono,monospace);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--gold,#FFC83D);color:var(--gold,#FFC83D);border-radius:6px;padding:2px 7px}" +
+    ".pkd-tag.prac{border-color:var(--line,#7E62AE);color:var(--muted,#C9BCE6)}" +
+    ".pkd-cd{margin:0;font-size:14px;color:var(--muted,#C9BCE6)}.pkd-cd b{color:var(--gold,#FFC83D);font-variant-numeric:tabular-nums}" +
+    ".pkd-day{margin:0;font-size:15px}.pkd-day b{color:var(--gold,#FFC83D)}" +
+    ".pkd-res{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:left}" +
+    ".pkd-res .pkd-pts{font-family:var(--f-pixel,monospace);font-size:26px;color:var(--gold,#FFC83D);margin:0}" +
+    ".pkd-res textarea{width:100%;box-sizing:border-box;min-height:92px;font:inherit;font-size:14px;border:2px solid var(--line,#7E62AE);border-radius:8px;background:var(--paper,#2C1650);color:var(--ink,#F6F1FF);padding:8px;resize:vertical}" +
+    ".pkd-row{display:flex;flex-wrap:wrap;gap:8px}" +
+    ".pkd-btn{font-family:var(--f-display,system-ui);font-weight:700;font-size:15px;padding:9px 15px;border-radius:8px;border:2px solid var(--hard,#0B0414);background:var(--lime,#A3E635);color:var(--hi-ink,#1B0B2E);cursor:pointer}" +
+    ".pkd-btn.alt{background:var(--paper,#2C1650);color:var(--ink,#F6F1FF);border-color:var(--line,#7E62AE)}" +
+    ".pkd-arch{display:flex;flex-direction:column;gap:8px;margin-top:6px}" +
+    ".pkd-arch h3{margin:0;font-family:var(--f-display,system-ui);font-size:17px;color:var(--ink,#F6F1FF)}" +
+    ".pkd-arch .n{margin:0;font-size:13px;color:var(--muted,#C9BCE6)}" +
+    ".pkd-aday{display:grid;grid-template-columns:4.2em 1fr 1fr;gap:6px;align-items:center}" +
+    ".pkd-aday .d{font-size:13px;color:var(--muted,#C9BCE6)}" +
+    ".pkd-a{display:flex;justify-content:space-between;align-items:center;gap:6px;cursor:pointer;border:2px solid var(--line,#7E62AE);background:var(--paper,#2C1650);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;color:var(--ink,#F6F1FF);text-align:left;min-width:0}" +
+    ".pkd-a:hover{border-color:var(--lime,#A3E635)}.pkd-a[aria-current=true]{border-color:var(--gold,#FFC83D)}" +
+    ".pkd-a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pkd-a .r{font-size:12.5px;color:var(--muted,#C9BCE6);font-variant-numeric:tabular-nums}" +
+    ".pkd-a.won{border-color:var(--ok,#6EE7A0)}.pkd-a.won .r{color:var(--ink,#F6F1FF)}.pkd-a.blank{visibility:hidden}" +
+    "@media (max-width:420px){.pkd-aday{grid-template-columns:1fr 1fr}.pkd-aday .d{grid-column:1/-1}}";
+  function css() { if (document.getElementById("pkd-css")) return; var s = document.createElement("style"); s.id = "pkd-css"; s.textContent = CSS; document.head.appendChild(s); }
+
+  /* opts:
+     stage       element to draw into
+     ns          localStorage namespace for this game and category, e.g. "rof" or "emn-te"
+     title       share-text heading, e.g. "Real or Fake" or "Emoji Movie Night Telugu"
+     label       what the countdown calls a drop, e.g. "Real or Fake" or "Telugu"
+     link        URL at the end of the share text
+     boxId       id of the share textarea (the leaderboard reads it)
+     max         points one drop is worth
+     unit        " pt" style suffix for the archive badges (optional)
+     item(n)     the question for drop n
+     play(el, q, n, finish)   draw the question into el; call finish({ p: points, g: "🟩", x: anything to keep })
+     reveal(q, res, n)        HTML for the answer, shown with the result
+     onView(n, isToday)       optional: called whenever a drop is shown (games use it to update their header) */
+  function mount(o) {
+    css();
+    var DROP = dropNow(), view = DROP, archAll = false, timer = null, stop = false;
+    var store = {
+      get: function (k, d) { try { var v = localStorage.getItem(o.ns + ":" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+      set: function (k, v) { try { localStorage.setItem(o.ns + ":" + k, JSON.stringify(v)); } catch (e) {} }
+    };
+    function saved(n) { return store.get("drop:" + n, null); }
+    function isToday(n) { return n >= firstOfDay(DROP); }
+    function dayTotal() {
+      var a = firstOfDay(DROP), b = a + 1;
+      if (b > DROP) return null;
+      var x = saved(a), y = saved(b);
+      return x && y ? x.p + y.p : null;
+    }
+    function streak() { var s = store.get("streak", { n: 0, last: 0 }); return s.last >= DROP - 1 ? s.n : 0; }
+    function bump(n, won) {
+      if (!isToday(n) || n < DROP - 1) return;
+      var s = store.get("streak", { n: 0, last: 0 });
+      if (s.last === n) return;
+      store.set("streak", won ? { n: s.last === n - 1 ? s.n + 1 : 1, last: n } : { n: 0, last: n });
+    }
+    function shareText(n, res) {
+      var today = isToday(n), tot = today ? dayTotal() : null;
+      var out = [o.title + " · Drop #" + n + (today ? "" : " · archive"), res.g + " " + res.p + "/" + o.max + " · " + dropName(n)];
+      if (tot != null) out.push("Today: " + tot + "/" + (2 * o.max) + " pts");
+      out.push(o.link);
+      return out.join("\n");
+    }
+    function head(n) {
+      var today = isToday(n);
+      return '<div class="pkd-head"><h2>Drop #' + n + "<small>" + esc(dropName(n)) + "</small></h2>" +
+        (n === DROP ? '<span class="pkd-tag">Latest</span>' : today ? '<span class="pkd-tag">Today</span>' : '<span class="pkd-tag prac">Archive · practice</span>') + "</div>";
+    }
+    function cdHTML() { return '<p class="pkd-cd" id="pkd-cd"></p>'; }
+    function tick() {
+      clearTimeout(timer);
+      var el = document.getElementById("pkd-cd");
+      if (stop || !el || !o.stage.contains(el)) return;
+      el.innerHTML = "Next " + esc(o.label) + " drop (#" + (DROP + 1) + ", " + (isNoon(DROP + 1) ? "noon" : "midnight") + " Central) in <b>" + hm(msToNext()) + "</b>";
+      timer = setTimeout(tick, 30000);
+    }
+    function badge(n) { var x = saved(n); return x ? x.g + " " + x.p + "/" + o.max : n === DROP ? "new" : "play"; }
+    function archHTML() {
+      var top = DROP - 1;
+      if (top < 1) return '<section class="pkd-arch"><h3>Earlier drops</h3><p class="n">Earlier drops show up here for practice.</p></section>';
+      var rows = [], last = firstOfDay(top);
+      for (var a = last; a >= 1; a -= 2) rows.push(a);
+      var shown = archAll ? rows : rows.slice(0, 14);
+      var cell = function (n) {
+        if (n > top) return '<span class="pkd-a blank" aria-hidden="true"></span>';
+        var x = saved(n);
+        return '<button type="button" class="pkd-a' + (x && x.p > 0 ? " won" : "") + '" data-n="' + n + '" aria-current="' + (n === view) + '"><span>' + (isNoon(n) ? "Noon" : "Midnight") + " #" + n + '</span><span class="r">' + badge(n) + "</span></button>";
+      };
+      return '<section class="pkd-arch" aria-label="Earlier drops"><h3>Earlier drops</h3><p class="n">Newest first. Earlier drops are practice and don\'t go on the leaderboard, except today\'s other drop, which counts toward your day score.</p>' +
+        shown.map(function (a) { return '<div class="pkd-aday"><span class="d">' + dropDate(a) + "</span>" + cell(a) + cell(a + 1) + "</div>"; }).join("") +
+        (!archAll && rows.length > shown.length ? '<button type="button" class="pkd-btn alt" id="pkd-more">Show older drops</button>' : "") + "</section>";
+    }
+    function wireArch() {
+      o.stage.querySelectorAll(".pkd-a[data-n]").forEach(function (b) { b.onclick = function () { show(+b.dataset.n); window.scrollTo({ top: 0, behavior: "smooth" }); }; });
+      var m = document.getElementById("pkd-more"); if (m) m.onclick = function () { archAll = true; show(view); };
+    }
+    function dayLine(n) {
+      if (!isToday(n)) return "";
+      var tot = dayTotal(), a = firstOfDay(DROP), b = a + 1;
+      if (tot != null) return '<p class="pkd-day">Today: <b>' + tot + "/" + (2 * o.max) + "</b> across both drops. That's your leaderboard score.</p>";
+      if (b > DROP) return '<p class="pkd-day">Your day score is both of today\'s drops, out of ' + (2 * o.max) + ". The noon drop lands in " + hm(msToNext()) + ".</p>";
+      var other = n === a ? b : a;
+      return saved(other) ? "" : '<p class="pkd-day">Play today\'s ' + (isNoon(other) ? "noon" : "midnight") + " drop #" + other + " too. Your day score is both, out of " + (2 * o.max) + ".</p>";
+    }
+    function resultHTML(n, q, res) {
+      var a = firstOfDay(DROP), other = isToday(n) ? (n === a ? a + 1 : a) : null;
+      var otherOpen = other && other <= DROP && !saved(other);
+      return '<section class="pkd-res result" aria-label="Result"><p class="pkd-pts">' + res.p + "/" + o.max + " PTS</p>" +
+        o.reveal(q, res, n) + dayLine(n) +
+        '<label class="pkd-cd" for="' + o.boxId + '">Share your drop</label><textarea id="' + o.boxId + '" readonly rows="4">' + esc(shareText(n, res)) + "</textarea>" +
+        '<div class="pkd-row"><button type="button" class="pkd-btn" id="pkd-copy">Copy result</button>' +
+        (otherOpen ? '<button type="button" class="pkd-btn alt" id="pkd-other" data-n="' + other + '">Play ' + (isNoon(other) ? "noon" : "midnight") + " #" + other + "</button>" : "") +
+        (n !== DROP ? '<button type="button" class="pkd-btn alt" id="pkd-latest">Back to the latest drop</button>' : "") + "</div></section>";
+    }
+    function show(n) {
+      DROP = dropNow(); view = n = Math.min(n, DROP);
+      var q = o.item(n), res = saved(n), today = isToday(n);
+      o.stage.innerHTML = '<div class="pkd">' + head(n) + '<div id="pkd-play"></div>' + cdHTML() + archHTML() + "</div>";
+      var el = document.getElementById("pkd-play");
+      if (res) { el.innerHTML = resultHTML(n, q, res); wireResult(n); }
+      else o.play(el, q, n, function (r) {
+        if (saved(n)) return;
+        store.set("drop:" + n, r);
+        bump(n, r.p > 0);
+        if (o.onView) o.onView(n, today, streak());
+        el.innerHTML = resultHTML(n, q, r); wireResult(n);
+        refreshArch();
+        var b = document.getElementById("pkd-copy"); if (b) b.focus({ preventScroll: true });
+      });
+      wireArch(); tick();
+      if (o.onView) o.onView(n, today, streak());
+    }
+    function refreshArch() {
+      var old = o.stage.querySelector(".pkd-arch"); if (!old) return;
+      var t = document.createElement("div"); t.innerHTML = archHTML(); old.replaceWith(t.firstChild); wireArch();
+    }
+    function wireResult(n) {
+      var box = document.getElementById(o.boxId);
+      document.getElementById("pkd-copy").onclick = function () {
+        var b = this;
+        var done = function () { b.textContent = "Copied!"; };
+        var fall = function () { box.focus(); box.select(); try { document.execCommand("copy"); done(); } catch (e) {} };
+        try { navigator.clipboard.writeText(box.value).then(done, fall); } catch (e) { fall(); }
+      };
+      var x = document.getElementById("pkd-other"); if (x) x.onclick = function () { show(+x.dataset.n); };
+      var l = document.getElementById("pkd-latest"); if (l) l.onclick = function () { show(dropNow()); };
+    }
+    var iv = setInterval(function () { if (stop) return clearInterval(iv); var d = dropNow(); if (d !== DROP) { var wasLatest = view === DROP; DROP = d; if (wasLatest && !o.stage.querySelector("input:focus")) show(d); else refreshArch(); } }, 30000);
+    // open the latest drop; if it's done and today's other one isn't, that one comes next only when the player taps it
+    show(DROP);
+    return { show: show, stop: function () { stop = true; clearTimeout(timer); clearInterval(iv); }, streak: streak, store: store };
+  }
+
+  window.PKDrops = { mount: mount, dropNow: dropNow, msToNext: msToNext, isNoon: isNoon, firstOfDay: firstOfDay, dropName: dropName, dropDate: dropDate,
+    pick: pick, rngFor: rngFor, rng: rng, shuffle: shuffle, hash: hash, esc: esc };
+})();
