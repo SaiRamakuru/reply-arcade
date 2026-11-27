@@ -17,7 +17,7 @@
     "real-or-fake": { box: "#sharebox", hide: ["#pkd-copy"], name: function () { return "Real or Fake"; }, score: drop },
     "fandom-trivia": { box: "textarea#share", hide: ["#pkd-copy"],
       name: function (t) { var m = t.match(/Fandom Trivia 📺 (.+?)(?: · Drop|$)/m); return m ? "Fandom Trivia (" + m[1].trim() + ")" : "Fandom Trivia"; }, score: drop },
-    "emoji-movie-night": { box: "#sb", hide: ["#pkd-copy"], name: function (t) { var m = /^Emoji Movie Night (Telugu|Hindi)\b/.exec(t); return m ? "Emoji Movie Night (" + m[1] + ")" : "Emoji Movie Night"; }, score: drop },
+    "emoji-movie-night": { box: "#sb", hide: ["#pkd-copy"], name: function (t) { var m = /^Emoji Movie Night (Telugu|Hindi|Tamil)\b/.exec(t); return m ? "Emoji Movie Night (" + m[1] + ")" : "Emoji Movie Night"; }, score: drop },
     "reel-pickle": { box: "#sb", hide: ["#copy"],
       name: function (t) { var m = /Reel Pickle (\w+) #/.exec(t); return m ? "Reel Pickle (" + m[1] + ")" : "Reel Pickle"; },
       score: function (t) { var f = frac(t, /Today: (\d+)\/(16) pts/) || frac(t, /(\d+)\/(8) pts/); return f && { r: f.n / f.d, s: f.n + "/" + f.d }; } },

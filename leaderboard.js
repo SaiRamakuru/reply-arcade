@@ -38,9 +38,11 @@
         return id ? { score: r.score, detail: id } : null;
       } },
     "emoji-movie-night": { name: "Emoji Movie Night", unit: "/10", max: 10, box: "#sb",
-      route: function (t) { return /(^|\n)Emoji Movie Night Telugu\b/.test(t) ? "emoji-movie-night-telugu" : /(^|\n)Emoji Movie Night Hindi\b/.test(t) ? "emoji-movie-night-hindi" : null; },
+      route: function (t) { return /(^|\n)Emoji Movie Night Telugu\b/.test(t) ? "emoji-movie-night-telugu" : /(^|\n)Emoji Movie Night Hindi\b/.test(t) ? "emoji-movie-night-hindi" : /(^|\n)Emoji Movie Night Tamil\b/.test(t) ? "emoji-movie-night-tamil" : null; },
       read: function (t) { return dropDay(t, 5); } },
     "emoji-movie-night-hindi": { name: "Emoji Movie Night · Hindi", unit: "/10", max: 10, box: "#sb", page: "emoji-movie-night/#hindi",
+      read: function (t) { return dropDay(t, 5); } },
+    "emoji-movie-night-tamil": { name: "Emoji Movie Night · Tamil", unit: "/10", max: 10, box: "#sb", page: "emoji-movie-night/#tamil",
       read: function (t) { return dropDay(t, 5); } },
     "emoji-movie-night-telugu": { name: "Emoji Movie Night · Telugu", unit: "/10", max: 10, box: "#sb", page: "emoji-movie-night/#telugu",
       read: function (t) { return dropDay(t, 5); } },
@@ -70,7 +72,7 @@
         return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
       } }
   };
-  var ORDER = ["real-or-fake", "emoji-movie-night", "emoji-movie-night-hindi", "emoji-movie-night-telugu", "higher-or-lower", "who-said-it", "fandom-trivia", "reel-pickle-telugu", "reel-pickle-hindi", "reel-pickle-tamil"];
+  var ORDER = ["real-or-fake", "emoji-movie-night", "emoji-movie-night-hindi", "emoji-movie-night-telugu", "emoji-movie-night-tamil", "higher-or-lower", "who-said-it", "fandom-trivia", "reel-pickle-telugu", "reel-pickle-hindi", "reel-pickle-tamil"];
 
   /* ---------- small helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -445,7 +447,7 @@
     });
   }
   function portraitN() { var d = new Date(); return 1 + Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % 8; }
-  var BOARD_ART = {"emoji-movie-night": "hollywood", "emoji-movie-night-hindi": "hindi", "emoji-movie-night-telugu": "telugu"};
+  var BOARD_ART = {"emoji-movie-night": "hollywood", "emoji-movie-night-hindi": "hindi", "emoji-movie-night-telugu": "telugu", "emoji-movie-night-tamil": "tamil"};
   /* Home: a small crowned pickle in the nav. Tapping it opens the Hot Pickle list (loaded on first open). */
   function px(fill, cells) { return '<path fill="' + fill + '" d="' + cells.map(function (c) { return "M" + c[0] + " " + c[1] + "h" + (c[2] || 1) + "v1h-" + (c[2] || 1) + "z"; }).join("") + '"/>'; }
   var CROWN_ICON = '<svg viewBox="0 0 16 16" width="26" height="26" shape-rendering="crispEdges" aria-hidden="true">' +
