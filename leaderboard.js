@@ -35,8 +35,14 @@
         return s == null || !id ? null : { score: s, detail: id };
       } },
     "emoji-movie-night": { name: "Emoji Movie Night", unit: "/38", max: 38, box: "#sb",
+      route: function (t) { return /(^|\n)Emoji Movie Night Telugu\b/.test(t) ? "emoji-movie-night-telugu" : null; },
       read: function (t) {
-        if (!/^Emoji Movie Night · /.test(t)) return { why: "Only today's round goes on the leaderboard, not free play." };
+        if (!/(^|\n)Emoji Movie Night · /.test(t)) return { why: "Only today's round goes on the leaderboard, not free play." };
+        var s = num(t, /(\d+)\/38 points/); return s == null ? null : { score: s };
+      } },
+    "emoji-movie-night-telugu": { name: "Emoji Movie Night · Telugu", unit: "/38", max: 38, box: "#sb", page: "emoji-movie-night/#telugu",
+      read: function (t) {
+        if (!/(^|\n)Emoji Movie Night Telugu · /.test(t)) return { why: "Only today's round goes on the leaderboard, not free play." };
         var s = num(t, /(\d+)\/38 points/); return s == null ? null : { score: s };
       } },
     "higher-or-lower": { name: "Higher or Lower", unit: "/10", max: 10, box: "#sh",
@@ -50,7 +56,7 @@
         var s = num(t, /(\d+) pts/); return s == null ? null : { score: s };
       } }
   };
-  var ORDER = ["real-or-fake", "emoji-movie-night", "higher-or-lower", "who-said-it", "fandom-trivia"];
+  var ORDER = ["real-or-fake", "emoji-movie-night", "emoji-movie-night-telugu", "higher-or-lower", "who-said-it", "fandom-trivia"];
 
   /* ---------- small helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -235,14 +241,20 @@
   }
 
   /* The "Today's top" drawer on every game page, above the footer */
-  function drawer(game) {
+  function boardNow() { var b = document.documentElement.getAttribute("data-board"); return b && GAMES[b] ? b : slug; }
+  function drawer(base) {
+    var game = boardNow();
     var d = document.createElement("details");
     d.className = "pk-lb pk-drawer";
-    d.innerHTML = "<summary>🏆 Today's top 10 · " + esc(niceDay(today())) + '</summary><div class="pk-in"><div class="pk-list"></div><p class="pk-sub">Finish today\'s ' +
+    function label() { return "🏆 Today's top 10" + (game !== base ? " · " + GAMES[game].name.split(" · ").pop() : "") + " · " + niceDay(today()); }
+    d.innerHTML = "<summary>" + esc(label()) + '</summary><div class="pk-in"><div class="pk-list"></div><p class="pk-sub">Finish today\'s ' +
       (game === "fandom-trivia" ? "round" : "daily round") + ' to post your score. <a href="' + BOARDS + '">All leaderboards</a></p></div>';
-    var loaded = false;
-    d.addEventListener("toggle", function () {
-      if (d.open && !loaded) { loaded = true; fill(d.querySelector(".pk-list"), game, store.get(game + ":" + today(), null)); }
+    var loaded = null;
+    function load() { if (d.open && loaded !== game) { loaded = game; fill(d.querySelector(".pk-list"), game, store.get(game + ":" + today(), null)); } }
+    d.addEventListener("toggle", load);
+    document.addEventListener("pk-board", function () {
+      if (boardNow() === game) return;
+      game = boardNow(); d.querySelector("summary").textContent = label(); load();
     });
     return d;
   }
@@ -310,11 +322,12 @@
       if (box === seen) return;
       seen = box;
       var text = box.value || box.textContent || "";
-      var got = G.read(text);
+      var game = (G.route && G.route(text)) || slug;
+      var got = GAMES[game].read(text);
       if (!got) return;
       var host = box.closest(".result") || box.parentNode;
       var old = host.querySelector(".pk-lb"); if (old) old.remove();
-      host.appendChild(resultPanel(slug, got));
+      host.appendChild(resultPanel(game, got));
     }
     new MutationObserver(check).observe(stage, { childList: true, subtree: true });
     check();
@@ -328,7 +341,7 @@
     if (hotHost) hotHost.appendChild(hotPanel(10));
     ORDER.forEach(function (game) {
       var s = document.createElement("section"); s.className = "pk-lb";
-      s.innerHTML = '<h3><a href="../' + game + '/" style="color:inherit;text-decoration:none">' + esc(GAMES[game].name) + ' ▸</a></h3><div class="pk-list"></div>';
+      s.innerHTML = '<h3><a href="../' + (GAMES[game].page || game + "/") + '" style="color:inherit;text-decoration:none">' + esc(GAMES[game].name) + ' ▸</a></h3><div class="pk-list"></div>';
       host.appendChild(s);
       fill(s.querySelector(".pk-list"), game, store.get(game + ":" + today(), null));
     });
