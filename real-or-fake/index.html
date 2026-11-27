@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="A daily game: spot the real weird news headline next to a made-up one.">
-<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<style>[hidden]{display:none!important}img{max-width:100%}
+/* Shared Reply Arcade nav */
+.ra-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;padding-top:max(10px,env(safe-area-inset-top,0px));background:var(--bg);border-bottom:1px solid var(--line)}
+.ra-home{font-family:var(--f-display);font-weight:800;font-size:19px;line-height:1.1;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.ra-home span{background:linear-gradient(transparent 55%,var(--hi) 55%);padding:0 .06em}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-body);font-size:14px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--accent)}
+.ra-links a[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ra-nav a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
 <title>Real or Fake Headline</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -166,6 +176,11 @@ button { font: inherit; color: inherit; }
 <body>
 
 <div class="wrap" id="app">
+  <nav class="ra-nav" aria-label="Reply Arcade games">
+    <a class="ra-home" href="../">Reply <span>Arcade</span></a>
+    <div class="ra-links"><a href="../real-or-fake/" aria-current="page">Real or Fake</a><a href="../fandom-trivia/">Fandom Trivia</a></div>
+  </nav>
+
   <header class="mast">
     <h1 class="logo">REAL<span class="or">or</span><span class="mark">FAKE</span></h1>
     <div class="dateline">
