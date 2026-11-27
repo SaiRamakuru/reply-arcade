@@ -53,7 +53,7 @@
     "who-said-it": { name: "Who Said It?", unit: "/2", max: 2, box: "#sh",
       read: function (t) { return dropDay(t, 1); } },
     "reel-pickle": { name: "Reel Pickle", unit: "/16", max: 16, box: "#sb",
-      route: function (t) { return /(^|\n)Reel Pickle Telugu #/.test(t) ? "reel-pickle-telugu" : /(^|\n)Reel Pickle Hindi #/.test(t) ? "reel-pickle-hindi" : /(^|\n)Reel Pickle Tamil #/.test(t) ? "reel-pickle-tamil" : null; },
+      route: function (t) { return /(^|\n)Reel Pickle Telugu #/.test(t) ? "reel-pickle-telugu" : /(^|\n)Reel Pickle Hindi #/.test(t) ? "reel-pickle-hindi" : /(^|\n)Reel Pickle Tamil #/.test(t) ? "reel-pickle-tamil" : /(^|\n)Reel Pickle Kannada #/.test(t) ? "reel-pickle-kannada" : /(^|\n)Reel Pickle Malayalam #/.test(t) ? "reel-pickle-malayalam" : null; },
       read: function () { return { why: "Pick a cinema and play both of today's drops to post your day score." }; } },
     "reel-pickle-telugu": { name: "Reel Pickle · Telugu", unit: "/16", max: 16, box: "#sb", page: "reel-pickle/#telugu",
       read: function (t) {
@@ -72,9 +72,21 @@
         if (/ · archive/.test(t)) return { why: "Archive plays are practice. Only today's two drops go on the leaderboard." };
         var s = num(t, /Today: (\d+)\/16 pts/);
         return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
+      } },
+    "reel-pickle-kannada": { name: "Reel Pickle · Kannada", unit: "/16", max: 16, box: "#sb", page: "reel-pickle/#kannada",
+      read: function (t) {
+        if (/ · archive/.test(t)) return { why: "Archive plays are practice. Only today's two drops go on the leaderboard." };
+        var s = num(t, /Today: (\d+)\/16 pts/);
+        return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
+      } },
+    "reel-pickle-malayalam": { name: "Reel Pickle · Malayalam", unit: "/16", max: 16, box: "#sb", page: "reel-pickle/#malayalam",
+      read: function (t) {
+        if (/ · archive/.test(t)) return { why: "Archive plays are practice. Only today's two drops go on the leaderboard." };
+        var s = num(t, /Today: (\d+)\/16 pts/);
+        return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
       } }
   };
-  var ORDER = ["real-or-fake", "emoji-movie-night", "emoji-movie-night-hindi", "emoji-movie-night-telugu", "emoji-movie-night-tamil", "emoji-movie-night-kannada", "higher-or-lower", "who-said-it", "fandom-trivia", "reel-pickle-telugu", "reel-pickle-hindi", "reel-pickle-tamil"];
+  var ORDER = ["real-or-fake", "emoji-movie-night", "emoji-movie-night-hindi", "emoji-movie-night-telugu", "emoji-movie-night-tamil", "emoji-movie-night-kannada", "higher-or-lower", "who-said-it", "fandom-trivia", "reel-pickle-telugu", "reel-pickle-hindi", "reel-pickle-tamil", "reel-pickle-kannada", "reel-pickle-malayalam"];
 
   /* ---------- small helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
