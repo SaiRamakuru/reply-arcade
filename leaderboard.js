@@ -124,6 +124,64 @@
     return "Couldn't reach the leaderboard. Check your connection and try again.";
   }
 
+  /* ---------- funny pickle names: prefilled so posting is one tap ---------- */
+  var PUNS = ["Sir Dill-a-Lot", "Dillinator", "Gherkinator", "Dillionaire", "Big Dill", "Brinejitsu", "Count Pickula",
+    "Dilldozer", "Brinestorm", "Picklenaut", "Dilly Dally", "Cukemaster", "Dill Sergeant", "Pickle Overlord", "Relish Rebel",
+    "Brine Wizard", "Briny Bandit", "Gherkin Goblin", "Sour Supreme", "The Big Brine", "Dill Pickler", "Pickle Prince",
+    "Kosher Knight", "Spear Captain", "Crunch Lord", "Dillusional", "Brine Time", "Relish Royalty", "Pickle Pirate", "Duke of Dill"];
+  var TITLES = ["Sir", "Lady", "Lord", "Duke", "Baron", "Count", "Captain", "Chef", "Dr.", "Agent", "King", "Queen", "Lil", "DJ", "Mister", "Madam", "Professor"];
+  var ADJS = ["Salty", "Briny", "Sour", "Zesty", "Crunchy", "Spicy", "Tangy", "Funky", "Pickled", "Snappy", "Sneaky", "Mighty",
+    "Cosmic", "Turbo", "Mega", "Grumpy", "Jolly", "Chill", "Fancy", "Wobbly", "Soggy", "Feisty", "Dapper", "Rowdy"];
+  var NOUNS = ["Dill", "Brine", "Gherkin", "Pickle", "Relish", "Cuke", "Spear", "Crunch", "Cornichon", "Kimchi", "Jalapeno", "Vinegar"];
+  var ROLES = ["Lord", "Wizard", "Knight", "Goblin", "Bandit", "Rebel", "Ninja", "Pirate", "Boss", "Gremlin", "Legend", "Maestro", "Monarch", "Raccoon", "Goose", "Yeti"];
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  /* Mirrors the database's own word check, so a rolled name is never refused for wording */
+  var DB_SUB = ["fuck", "fuk", "shit", "cunt", "nigg", "nigr", "faggot", "bitch", "whore", "slut", "rape", "nazi", "hitler", "pussy", "porn", "penis", "vagina", "twat", "wank", "retard", "kike", "chink", "asshole", "bastard", "dildo", "jizz", "boob", "tits", "cocksuck", "motherf", "phuck", "wtf", "stfu", "kkk", "isis", "incel", "pedo", "molest", "anal", "sexy", "horny", "nude"];
+  var DB_WORD = ["ass", "cock", "dick", "tit", "cum", "sex", "hoe", "fag", "fap", "spic", "gook", "coon", "dyke", "homo", "jap", "piss", "crap", "damn", "hell", "arse", "knob", "prick", "poop", "pee", "nsfw", "xxx", "suck", "kill", "die", "god", "jesus", "allah"];
+  function dbOk(n) {
+    var low = n.toLowerCase().replace(/[013457@$!|]/g, function (c) { return { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s", "!": "i", "|": "i" }[c]; });
+    var squashed = low.replace(/[^a-z]/g, ""), tokens = low.replace(/[^a-z ]/g, " ").split(/\s+/);
+    for (var i = 0; i < DB_SUB.length; i++) if (squashed.indexOf(DB_SUB[i]) >= 0) return false;
+    if (DB_WORD.indexOf(squashed) >= 0) return false;
+    for (var j = 0; j < tokens.length; j++) if (DB_WORD.indexOf(tokens[j]) >= 0) return false;
+    return true;
+  }
+  function pickleName(withNum) {
+    for (var tries = 0; tries < 50; tries++) {
+      var r = Math.random(), n;
+      if (r < 0.3) n = pick(PUNS);
+      else if (r < 0.55) n = pick(TITLES) + " " + pick(NOUNS);
+      else if (r < 0.8) n = pick(ADJS) + " " + pick(NOUNS);
+      else n = pick(NOUNS) + " " + pick(ROLES);
+      if (withNum) { var k = 10 + Math.floor(Math.random() * 89); n += " " + (k >= 69 ? k + 1 : k); }
+      if (n.length <= 16 && !nameProblem(n) && dbOk(n)) return n;
+    }
+    return "Pickle " + (1000 + Math.floor(Math.random() * 9000));
+  }
+  /* A few fresh candidates, plain ones first, then numbered ones as backups */
+  function candidates(keep) {
+    var out = keep ? [keep] : [];
+    while (out.length < 8) {
+      var n = pickleName(out.length >= 3);
+      if (out.map(function (x) { return x.toLowerCase(); }).indexOf(n.toLowerCase()) < 0) out.push(n);
+    }
+    return out;
+  }
+  /* Names anyone has ever posted (any game, any day), so a rolled name is truly yours */
+  function takenOf(names) {
+    var or = names.map(function (n) { return 'nickname.ilike."' + encodeURIComponent(n) + '"'; }).join(",");
+    return get("select=nickname&or=(" + or + ")&limit=50").then(function (r) {
+      return r.rows.map(function (x) { return String(x.nickname).toLowerCase(); });
+    });
+  }
+  function freshName(keep) {
+    var list = candidates(keep);
+    return takenOf(list).then(function (taken) {
+      for (var i = 0; i < list.length; i++) if (taken.indexOf(list[i].toLowerCase()) < 0) return list[i];
+      return pickleName(true);
+    }, function () { return list[keep ? 0 : 3]; });
+  }
+
   /* ---------- styles ---------- */
   var CSS = ".pk-lb{width:100%;text-align:left;background:var(--panel-2,#22103F);border:2px solid var(--gold,#FFC83D);border-radius:10px;box-shadow:4px 4px 0 var(--hard,#0B0414);padding:14px;display:flex;flex-direction:column;gap:10px;color:var(--ink,#F6F1FF)}" +
     ".pk-lb h3{font-family:var(--f-pixel,monospace);font-weight:400;font-size:12px;line-height:1.5;color:var(--lime,#A3E635);margin:0;text-transform:uppercase;letter-spacing:0}" +
@@ -133,6 +191,8 @@
     ".pk-lb input:focus{border-color:var(--lime,#A3E635);outline:none}" +
     ".pk-lb button{font-family:var(--f-display,system-ui);font-weight:700;font-size:16px;padding:10px 16px;border-radius:8px;border:2px solid var(--hard,#0B0414);background:var(--lime,#A3E635);color:var(--hi-ink,#1B0B2E);box-shadow:3px 3px 0 var(--hard,#0B0414);cursor:pointer}" +
     ".pk-lb button:disabled{opacity:.6;cursor:default}" +
+    ".pk-lb .pk-roll{flex:none;padding:8px 12px;font-size:20px;line-height:1;background:var(--paper,#2C1650);border-color:var(--gold,#FFC83D);color:var(--ink,#F6F1FF)}" +
+    ".pk-lb .pk-roll:hover:not(:disabled){transform:rotate(-12deg)}" +
     ".pk-lb .pk-err{color:var(--no,#FF8A8A);font-size:14px;margin:0;min-height:1em}" +
     ".pk-lb ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}" +
     ".pk-lb li{display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;align-items:baseline;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,.04);font-size:15px}" +
@@ -205,13 +265,33 @@
     if (saved) { showPosted(wrap, game, saved); return wrap; }
     wrap.innerHTML = "<h3>🏆 Post to today's leaderboard</h3>" +
       '<p class="pk-sub">You scored <b>' + got.score + G.unit + "</b>" + (got.detail ? " on " + esc(showTitle(got.detail)) : "") +
-      ". Pick a nickname. No sign-up, and one post per name per day" + (game === "fandom-trivia" ? ", so post your best round." : ".") + "</p>" +
+      ". Here's your pickle name: keep it, edit it or roll a new one. No sign-up, and one post per name per day" + (game === "fandom-trivia" ? ", so post your best round." : ".") + "</p>" +
       '<form novalidate><label class="pk-sub" for="pk-name" style="position:absolute;left:-9999px">Nickname</label>' +
       '<input id="pk-name" name="nick" maxlength="16" autocomplete="nickname" autocapitalize="off" spellcheck="false" placeholder="Nickname, 3 to 16 characters">' +
-      '<button type="submit">Post my score</button></form><p class="pk-err" aria-live="polite"></p>' +
+      '<button type="button" class="pk-roll" title="Roll a new pickle name" aria-label="Roll a new pickle name">🎲</button>' +
+      '<button type="submit" class="pk-go">Post my score</button></form><p class="pk-err" aria-live="polite"></p>' +
       '<div class="pk-list"></div>';
-    var input = wrap.querySelector("input"), btn = wrap.querySelector("button"), err = wrap.querySelector(".pk-err");
-    input.value = store.get("name", "");
+    var input = wrap.querySelector("input"), btn = wrap.querySelector(".pk-go"), roll = wrap.querySelector(".pk-roll"), err = wrap.querySelector(".pk-err");
+    var auto = "", rollNo = 0;
+    function setAuto(n) { auto = n; input.value = n; if (!store.get("name", "")) store.set("auto", n); }
+    function reroll(msg) {
+      var my = ++rollNo;
+      roll.disabled = true;
+      setAuto(pickleName(Math.random() < 0.5));
+      freshName(input.value).then(function (n) {
+        if (my === rollNo && input.value === auto && n !== auto) setAuto(n);
+        if (msg) err.textContent = msg;
+      }).then(function () { roll.disabled = false; }, function () { roll.disabled = false; });
+    }
+    var mineName = store.get("name", "");
+    if (mineName) input.value = mineName;
+    else {
+      /* First visit: start with the rolled name from last time (if nobody took it since), or roll one */
+      var prev = store.get("auto", "");
+      setAuto(prev || pickleName(false));
+      freshName(input.value).then(function (n) { if (!rollNo && input.value === auto && n !== auto) setAuto(n); });
+    }
+    roll.addEventListener("click", function () { err.textContent = ""; reroll(); });
     fill(wrap.querySelector(".pk-list"), game, null);
     wrap.querySelector("form").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -227,7 +307,10 @@
         store.set(game + ":" + saved.day, entry);
         showPosted(wrap, game, entry);
       }).catch(function (e2) {
-        err.textContent = serverProblem(e2); btn.disabled = false; btn.textContent = "Post my score";
+        btn.disabled = false; btn.textContent = "Post my score";
+        /* A rolled name got snapped up today: roll a fresh one instead of making them think of one */
+        if (e2.code === "23505" && n === auto) { err.textContent = ""; reroll("That name just got taken. Here's a fresh one, tap Post again."); return; }
+        err.textContent = serverProblem(e2);
       });
     });
     return wrap;
