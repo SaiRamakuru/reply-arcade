@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pickle Shop · Pickle Arcade</title>
+<meta name="description" content="The Pickle Arcade shop is coming soon. Merch and power-ups are on the way.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Pickle Shop · Pickle Arcade"><meta property="og:description" content="The Pickle Arcade shop is coming soon. Merch and power-ups are on the way."><meta property="og:url" content="https://pickle-arcade.com/shop/"><meta property="og:image" content="https://pickle-arcade.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Arcade: a pixel pickle in sunglasses on an arcade joystick"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pickle Shop · Pickle Arcade"><meta name="twitter:description" content="The Pickle Arcade shop is coming soon. Merch and power-ups are on the way."><meta name="twitter:image" content="https://pickle-arcade.com/og.png"><link rel="canonical" href="https://pickle-arcade.com/shop/"><!-- /pickle-og -->
+<meta name="theme-color" content="#1B0B2E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%231C3A0B' d='M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z'/><path fill='%23B4EB5A' d='M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z'/><path fill='%237BC63A' d='M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z'/><path fill='%23559A22' d='M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z'/><path fill='%233E7A16' d='M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z'/><path fill='%23121016' d='M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z'/><path fill='%23FFFFFF' d='M5 5h1v1h-1zM10 5h1v1h-1z'/><path fill='%233A0D1A' d='M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z'/><path fill='%23FF7096' d='M8 9h2v1h-2z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: retro arcade lobby. Pixel nav, a hero with the pickle mascot, two gold-framed "now playing" cabinets, then a filterable grid of game tiles (live and coming soon). */
+:root{
+  --bg:#1B0B2E;--panel:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--btn-ink:#1B0B2E;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{background:radial-gradient(1000px 560px at 80% -8%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--f-body);line-height:1.5;min-height:100vh;
+  padding:8px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+main{max-width:1000px;margin:0 auto}
+button{font:inherit;color:inherit}
+svg{display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+::selection{background:var(--lime);color:var(--btn-ink)}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;padding-top:max(10px,env(safe-area-inset-top,0px));background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--panel);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--btn-ink);border-color:var(--lime)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr;gap:8px 24px;align-items:center;padding:26px 0 8px}
+@media (min-width:760px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);padding:44px 0 18px}}
+h1{font-family:var(--f-pixel);font-weight:400;text-transform:uppercase;font-size:clamp(32px,8.6vw,74px);line-height:1.12;color:var(--lime);
+  text-shadow:0 .07em 0 var(--lime-deep),.07em .07em 0 var(--lime-deep),.12em .14em 0 var(--hard)}
+h1 span{display:block}
+.tag{font-family:var(--f-display);font-weight:700;font-size:clamp(20px,3.6vw,30px);line-height:1.2;color:var(--gold);margin-top:18px;text-shadow:2px 2px 0 var(--hard)}
+.lede{color:var(--muted);margin-top:8px;font-size:17px;max-width:44ch}
+.cta-btn{display:inline-block;margin-top:22px;font-family:var(--f-display);font-weight:700;font-size:22px;line-height:1;padding:15px 34px 18px;border-radius:12px;
+  background:var(--lime);color:var(--btn-ink);text-decoration:none;box-shadow:inset 0 -6px 0 var(--lime-deep),0 5px 0 var(--hard);transition:transform .08s}
+.cta-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.cta-btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 2px 0 var(--hard)}
+.art{position:relative;width:min(70vw,300px);justify-self:center;margin-top:10px}
+@media (min-width:760px){.art{width:100%;max-width:340px;margin-top:0}}
+.mascot{width:100%;height:auto;filter:drop-shadow(6px 8px 0 rgba(11,4,20,.55))}
+.spark{position:absolute;width:6%;height:auto;animation:twinkle 2.4s steps(3) infinite}
+.spark.a{left:6%;top:6%;width:9%}.spark.b{left:-2%;top:28%;animation-delay:.8s}.spark.c{right:-4%;top:30%;width:8%;animation-delay:1.5s}.spark.d{right:10%;top:-2%;animation-delay:.4s}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.6)}}
+
+/* Section heads */
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:40px 0 14px}
+.sec h2{font-family:var(--f-pixel);font-weight:400;font-size:clamp(13px,2.6vw,16px);line-height:1.4;color:var(--lime);text-transform:uppercase}
+.sec h2::before{content:"";display:inline-block;width:.6em;height:.6em;background:var(--gold);margin-right:.7em;box-shadow:2px 2px 0 var(--hard)}
+.count{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+
+/* Gold pixel frames */
+.frame{display:flex;flex-direction:column;gap:10px;height:100%;background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;padding:12px;
+  text-decoration:none;color:inherit;box-shadow:6px 6px 0 var(--hard);transition:transform .12s}
+a.frame:hover{transform:translate(-2px,-3px);box-shadow:8px 9px 0 var(--hard)}
+.frame h3{font-family:var(--f-display);font-weight:700;color:var(--lime);line-height:1.1;text-align:center;text-shadow:2px 2px 0 var(--hard)}
+.screen{display:block;position:relative;border:3px solid var(--gold-deep);border-radius:5px;overflow:hidden;background:#2B1250}
+.screen .scene{width:100%;height:auto;image-rendering:pixelated}
+.badge{position:absolute;left:6px;top:6px;font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:3px;background:var(--gold);color:var(--btn-ink);box-shadow:2px 2px 0 var(--hard)}
+
+/* Now playing */
+.featured{display:grid;grid-template-columns:1fr;gap:20px}
+@media (min-width:720px){.featured{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.featured{grid-template-columns:repeat(3,1fr)}}
+.featured h3{font-size:clamp(26px,5vw,32px)}
+.featured p{color:var(--muted);font-size:15.5px}
+.featured .row{display:flex;justify-content:flex-end;margin-top:auto}
+.play{display:inline-block;font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1;padding:10px 16px 12px;border-radius:9px;background:var(--lime);color:var(--btn-ink);box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+
+/* Filters */
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--btn-ink);border-color:var(--lime)}
+
+/* Tile grid */
+.grid{list-style:none;padding:0;display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.grid .frame{padding:9px;gap:8px;border-width:3px;box-shadow:4px 4px 0 var(--hard)}
+.grid h3{font-size:18px}
+.grid p{font-size:13.5px;color:var(--muted);line-height:1.35}
+.grid .cta{margin-top:auto;font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--lime)}
+.frame.soon{border-style:dashed;border-color:var(--line);box-shadow:none;background:transparent}
+.frame.soon h3{color:var(--ink);text-shadow:none}
+.frame.soon .screen{border-color:var(--line)}
+.frame.soon .scene{filter:saturate(.55) brightness(.75)}
+.frame.soon .badge{background:var(--panel);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.frame.soon .cta{color:var(--muted)}
+
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:2px solid var(--line);padding-top:14px}
+footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--lime);margin-right:6px}
+@media (max-width:420px){.grid{gap:12px}.grid h3{font-size:16px}.grid .frame{padding:7px}}
+@media (prefers-reduced-motion:reduce){.spark{animation:none}.frame,.cta-btn{transition:none}}
+
+/* Shop: coming-soon screen */
+.shop .art{padding-top:64px}
+@media (max-width:759px){.shop .art{order:-1;width:min(62vw,260px)}}
+.bubble{position:absolute;left:2%;top:0;z-index:2;margin:0;font-family:var(--f-pixel);font-size:clamp(12px,2.4vw,16px);line-height:1.5;color:var(--btn-ink);
+  background:var(--gold);padding:12px 14px;border-radius:4px;box-shadow:4px 4px 0 var(--hard);text-transform:uppercase}
+.bubble::after{content:"";position:absolute;left:62%;bottom:-12px;border:12px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+</style>
+</head>
+<body>
+<main>
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="./" aria-current="page">Shop</a></div>
+  </nav>
+
+  <section class="hero shop">
+    <div class="copy">
+      <h1><span>Pickle</span><span>Shop</span></h1>
+      <p class="tag">Coming soon. The pickle is still stocking the shelves.</p>
+      <p class="lede">Merch, power-ups and other silly stuff will land here. For now, go get into a pickle.</p>
+      <a class="cta-btn" href="../">Back to the games</a>
+    </div>
+    <div class="art">
+      <p class="bubble" aria-hidden="true">Coming<br>soon!</p>
+      <svg class="mascot" viewBox="0 0 50 57" shape-rendering="crispEdges" role="img" aria-label="Pickle Arcade mascot: a grinning pickle in sunglasses working an arcade joystick"><path fill="#1C3A0B" d="M28 2h7v1h-7zM26 3h2v1h-2zM35 3h2v1h-2zM25 4h1v1h-1zM37 4h1v1h-1zM24 5h1v1h-1zM38 5h1v1h-1zM23 6h1v1h-1zM39 6h1v1h-1zM22 7h1v1h-1zM40 7h1v1h-1zM22 8h1v1h-1zM40 8h1v1h-1zM21 9h1v1h-1zM41 9h1v1h-1zM21 10h1v1h-1zM41 10h1v1h-1zM21 11h1v1h-1zM25 11h3v1h-3zM35 11h3v1h-3zM41 11h1v1h-1zM21 12h1v1h-1zM24 12h1v1h-1zM28 12h1v1h-1zM34 12h1v1h-1zM38 12h1v1h-1zM41 12h1v1h-1zM21 13h1v1h-1zM41 13h1v1h-1zM21 14h1v1h-1zM41 14h1v1h-1zM20 20h1v1h-1zM41 20h1v1h-1zM20 21h1v1h-1zM41 21h1v1h-1zM21 22h1v1h-1zM41 22h1v1h-1zM14 23h4v1h-4zM21 23h1v1h-1zM41 23h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM41 24h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM42 25h1v1h-1zM20 26h2v1h-2zM42 26h1v1h-1zM20 27h2v1h-2zM41 27h1v1h-1zM21 28h1v1h-1zM38 28h2v1h-2zM41 28h1v1h-1zM22 29h1v1h-1zM37 29h1v1h-1zM40 29h2v1h-2zM23 30h1v1h-1zM36 30h1v1h-1zM42 30h2v1h-2zM18 31h1v1h-1zM24 31h1v1h-1zM36 31h1v1h-1zM44 31h1v1h-1zM19 32h1v1h-1zM25 32h1v1h-1zM37 32h1v1h-1zM45 32h1v1h-1zM20 33h1v1h-1zM25 33h1v1h-1zM38 33h2v1h-2zM45 33h1v1h-1zM21 34h1v1h-1zM24 34h1v1h-1zM40 34h2v1h-2zM46 34h1v1h-1zM21 35h3v1h-3zM41 35h2v1h-2zM47 35h1v1h-1zM21 36h1v1h-1zM41 36h2v1h-2zM47 36h1v1h-1zM21 37h1v1h-1zM42 37h1v1h-1zM46 37h1v1h-1zM21 38h1v1h-1zM42 38h1v1h-1zM46 38h1v1h-1zM21 39h1v1h-1zM41 39h1v1h-1zM46 39h1v1h-1zM40 40h1v1h-1zM46 40h1v1h-1zM40 41h1v1h-1zM46 41h1v1h-1zM41 42h2v1h-2zM44 42h2v1h-2zM43 43h1v1h-1z"/><path fill="#7BC63A" d="M28 3h7v1h-7zM26 4h11v1h-11zM25 5h13v1h-13zM25 6h9v1h-9zM35 6h3v1h-3zM25 7h3v1h-3zM29 7h5v1h-5zM36 7h2v1h-2zM25 8h3v1h-3zM30 8h8v1h-8zM25 9h13v1h-13zM25 10h13v1h-13zM28 11h7v1h-7zM25 12h3v1h-3zM29 12h5v1h-5zM35 12h3v1h-3zM25 13h13v1h-13zM25 14h13v1h-13zM30 17h2v1h-2zM30 18h2v1h-2zM30 19h2v1h-2zM29 20h4v1h-4zM25 21h12v1h-12zM25 22h12v1h-12zM37 23h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM37 24h1v1h-1zM15 25h4v1h-4zM25 25h2v1h-2zM36 25h2v1h-2zM16 26h4v1h-4zM25 26h3v1h-3zM35 26h3v1h-3zM17 27h3v1h-3zM25 27h4v1h-4zM34 27h4v1h-4zM18 28h3v1h-3zM25 28h13v1h-13zM18 29h4v1h-4zM25 29h12v1h-12zM38 29h2v1h-2zM18 30h5v1h-5zM26 30h9v1h-9zM37 30h5v1h-5zM19 31h5v1h-5zM27 31h8v1h-8zM37 31h7v1h-7zM20 32h5v1h-5zM26 32h11v1h-11zM38 32h7v1h-7zM21 33h4v1h-4zM26 33h12v1h-12zM40 33h5v1h-5zM22 34h2v1h-2zM25 34h5v1h-5zM31 34h7v1h-7zM42 34h4v1h-4zM25 35h5v1h-5zM32 35h6v1h-6zM43 35h4v1h-4zM25 36h13v1h-13zM43 36h4v1h-4zM25 37h13v1h-13zM43 37h3v1h-3zM25 38h12v1h-12zM43 38h3v1h-3zM25 39h1v1h-1zM27 39h10v1h-10zM42 39h4v1h-4zM41 40h5v1h-5zM41 41h5v1h-5zM43 42h1v1h-1z"/><path fill="#B4EB5A" d="M24 6h1v1h-1zM34 6h1v1h-1zM23 7h2v1h-2zM28 7h1v1h-1zM23 8h2v1h-2zM22 9h3v1h-3zM22 10h3v1h-3zM22 11h3v1h-3zM22 12h2v1h-2zM22 13h3v1h-3zM22 14h3v1h-3zM21 21h4v1h-4zM37 21h1v1h-1zM22 22h1v1h-1zM22 23h4v1h-4zM15 24h2v1h-2zM22 24h3v1h-3zM22 25h3v1h-3zM22 26h3v1h-3zM22 27h3v1h-3zM22 28h3v1h-3zM23 29h2v1h-2zM24 30h2v1h-2zM35 30h1v1h-1zM30 34h1v1h-1zM24 35h1v1h-1zM22 36h3v1h-3zM22 37h3v1h-3zM22 38h3v1h-3zM37 38h1v1h-1zM22 39h3v1h-3zM26 39h1v1h-1z"/><path fill="#559A22" d="M38 6h1v1h-1zM38 7h2v1h-2zM38 8h2v1h-2zM38 9h3v1h-3zM38 10h3v1h-3zM38 11h3v1h-3zM39 12h2v1h-2zM38 13h3v1h-3zM38 14h3v1h-3zM38 21h3v1h-3zM40 22h1v1h-1zM38 23h3v1h-3zM38 24h3v1h-3zM38 25h4v1h-4zM38 26h4v1h-4zM38 27h3v1h-3zM40 28h1v1h-1zM38 34h2v1h-2zM38 35h3v1h-3zM38 36h3v1h-3zM38 37h4v1h-4zM38 38h4v1h-4zM39 39h2v1h-2z"/><path fill="#3E7A16" d="M34 7h2v1h-2zM28 8h2v1h-2zM37 22h1v1h-1zM25 24h1v1h-1zM25 31h2v1h-2zM35 31h1v1h-1zM30 35h2v1h-2zM37 39h2v1h-2z"/><path fill="#121016" d="M20 15h23v1h-23zM20 16h5v1h-5zM26 16h1v1h-1zM28 16h9v1h-9zM38 16h1v1h-1zM40 16h2v1h-2zM20 17h4v1h-4zM25 17h5v1h-5zM32 17h4v1h-4zM37 17h5v1h-5zM20 18h3v1h-3zM24 18h6v1h-6zM32 18h3v1h-3zM36 18h6v1h-6zM20 19h10v1h-10zM32 19h10v1h-10zM21 20h8v1h-8zM33 20h8v1h-8z"/><path fill="#FFFFFF" d="M25 16h1v1h-1zM27 16h1v1h-1zM37 16h1v1h-1zM39 16h1v1h-1zM24 17h1v1h-1zM36 17h1v1h-1zM23 18h1v1h-1zM35 18h1v1h-1zM27 24h9v1h-9z"/><path fill="#FF9DB5" d="M23 22h2v1h-2zM38 22h2v1h-2z"/><path fill="#3A0D1A" d="M26 23h11v1h-11zM26 24h1v1h-1zM36 24h1v1h-1zM27 25h9v1h-9zM28 26h2v1h-2zM34 26h1v1h-1zM29 27h1v1h-1zM33 27h1v1h-1z"/><path fill="#120720" d="M10 24h4v1h-4zM9 25h1v1h-1zM14 25h1v1h-1zM8 26h1v1h-1zM15 26h1v1h-1zM7 27h1v1h-1zM16 27h1v1h-1zM6 28h1v1h-1zM17 28h1v1h-1zM6 29h1v1h-1zM17 29h1v1h-1zM6 30h1v1h-1zM17 30h1v1h-1zM6 31h1v1h-1zM17 31h1v1h-1zM7 32h1v1h-1zM16 32h1v1h-1zM8 33h1v1h-1zM15 33h1v1h-1zM9 34h1v1h-1zM14 34h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM10 36h1v1h-1zM13 36h1v1h-1zM10 37h1v1h-1zM13 37h1v1h-1zM10 38h1v1h-1zM13 38h1v1h-1zM10 39h1v1h-1zM13 39h1v1h-1zM2 40h9v1h-9zM13 40h27v1h-27zM47 40h1v1h-1zM1 41h1v1h-1zM7 41h1v1h-1zM16 41h1v1h-1zM48 41h1v1h-1zM1 42h1v1h-1zM6 42h1v1h-1zM17 42h1v1h-1zM48 42h1v1h-1zM1 43h1v1h-1zM7 43h1v1h-1zM16 43h1v1h-1zM48 43h1v1h-1zM1 44h1v1h-1zM8 44h8v1h-8zM48 44h1v1h-1zM1 45h48v1h-48zM1 46h1v1h-1zM48 46h1v1h-1zM1 47h1v1h-1zM48 47h1v1h-1zM1 48h1v1h-1zM48 48h1v1h-1zM1 49h1v1h-1zM48 49h1v1h-1zM1 50h1v1h-1zM48 50h1v1h-1zM1 51h1v1h-1zM48 51h1v1h-1zM1 52h1v1h-1zM48 52h1v1h-1zM1 53h1v1h-1zM48 53h1v1h-1zM1 54h1v1h-1zM48 54h1v1h-1zM2 55h46v1h-46z"/><path fill="#E8342C" d="M10 25h4v1h-4zM9 26h6v1h-6zM8 27h2v1h-2zM12 27h4v1h-4zM7 28h2v1h-2zM10 28h7v1h-7zM7 29h2v1h-2zM10 29h7v1h-7zM7 30h10v1h-10zM7 31h9v1h-9zM8 32h7v1h-7zM9 33h5v1h-5zM10 34h2v1h-2z"/><path fill="#FF7096" d="M30 26h4v1h-4zM30 27h3v1h-3z"/><path fill="#FF8E80" d="M10 27h2v1h-2zM9 28h1v1h-1zM9 29h1v1h-1z"/><path fill="#9E1C18" d="M16 31h1v1h-1zM15 32h1v1h-1zM14 33h1v1h-1zM12 34h2v1h-2z"/><path fill="#C9C3D6" d="M11 35h1v1h-1zM11 36h1v1h-1zM11 37h1v1h-1zM11 38h1v1h-1zM11 39h1v1h-1zM11 40h1v1h-1zM11 41h1v1h-1zM11 42h1v1h-1z"/><path fill="#7A728C" d="M12 35h1v1h-1zM12 36h1v1h-1zM12 37h1v1h-1zM12 38h1v1h-1zM12 39h1v1h-1zM12 40h1v1h-1zM8 41h3v1h-3zM12 41h4v1h-4zM7 42h4v1h-4zM12 42h5v1h-5zM8 43h8v1h-8z"/><path fill="#5E5679" d="M2 41h5v1h-5zM17 41h8v1h-8zM27 41h5v1h-5zM34 41h6v1h-6zM47 41h1v1h-1zM2 42h4v1h-4zM18 42h5v1h-5zM29 42h1v1h-1zM36 42h5v1h-5zM46 42h2v1h-2zM2 43h5v1h-5zM17 43h7v1h-7zM28 43h3v1h-3zM35 43h8v1h-8zM44 43h4v1h-4zM2 44h6v1h-6zM16 44h32v1h-32zM6 49h4v1h-4zM38 49h6v1h-6z"/><path fill="#FFC83D" d="M25 41h2v1h-2zM32 41h2v1h-2zM23 42h6v1h-6zM30 42h6v1h-6z"/><path fill="#C98A12" d="M24 43h4v1h-4zM31 43h4v1h-4z"/><path fill="#3D3554" d="M2 46h46v1h-46zM2 47h46v1h-46zM2 48h46v1h-46zM2 49h4v1h-4zM10 49h28v1h-28zM44 49h4v1h-4zM2 50h46v1h-46zM2 51h46v1h-46zM2 52h46v1h-46zM2 53h46v1h-46zM2 54h46v1h-46z"/></svg>
+      <svg class="spark a" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FFC83D" d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h3v1h-3zM4 3h3v1h-3zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z"/><path fill="#FFE9A8" d="M3 3h1v1h-1z"/></svg><svg class="spark b" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FFC83D" d="M2 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1z"/><path fill="#FFE9A8" d="M2 1h1v1h-1zM1 2h3v1h-3zM2 3h1v1h-1z"/></svg><svg class="spark c" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FFC83D" d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h3v1h-3zM4 3h3v1h-3zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z"/><path fill="#FFE9A8" d="M3 3h1v1h-1z"/></svg><svg class="spark d" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FFC83D" d="M2 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1z"/><path fill="#FFE9A8" d="M2 1h1v1h-1zM1 2h3v1h-3zM2 3h1v1h-1z"/></svg>
+    </div>
+  </section>
+
+  <footer><b>Pickle Arcade</b> Nothing to buy yet. Unofficial fan games, not affiliated with any studio, network or publisher.</footer>
+</main>
+</body>
+</html>
