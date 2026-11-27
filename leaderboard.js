@@ -84,9 +84,24 @@
         if (/ · archive/.test(t)) return { why: "Archive plays are practice. Only today's two drops go on the leaderboard." };
         var s = num(t, /Today: (\d+)\/16 pts/);
         return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
+      } },
+    "cricket-cards": { name: "Cricket Cards", unit: "/16", max: 16, box: "#sb",
+      route: function (t) { return /(^|\n)Cricket Cards Men #/.test(t) ? "cricket-cards-men" : /(^|\n)Cricket Cards Women #/.test(t) ? "cricket-cards-women" : null; },
+      read: function () { return { why: "Pick men or women and play both of today's drops to post your day score." }; } },
+    "cricket-cards-men": { name: "Cricket Cards · Men", unit: "/16", max: 16, box: "#sb", page: "cricket-cards/#men",
+      read: function (t) {
+        if (/ · archive/.test(t)) return { why: "Archive plays are practice. Only today's two drops go on the leaderboard." };
+        var s = num(t, /Today: (\d+)\/16 pts/);
+        return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
+      } },
+    "cricket-cards-women": { name: "Cricket Cards · Women", unit: "/16", max: 16, box: "#sb", page: "cricket-cards/#women",
+      read: function (t) {
+        if (/ · archive/.test(t)) return { why: "Archive plays are practice. Only today's two drops go on the leaderboard." };
+        var s = num(t, /Today: (\d+)\/16 pts/);
+        return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
       } }
   };
-  var ORDER = ["real-or-fake", "emoji-movie-night", "emoji-movie-night-hindi", "emoji-movie-night-telugu", "emoji-movie-night-tamil", "emoji-movie-night-kannada", "higher-or-lower", "who-said-it", "fandom-trivia", "reel-pickle-telugu", "reel-pickle-hindi", "reel-pickle-tamil", "reel-pickle-kannada", "reel-pickle-malayalam"];
+  var ORDER = ["real-or-fake", "emoji-movie-night", "emoji-movie-night-hindi", "emoji-movie-night-telugu", "emoji-movie-night-tamil", "emoji-movie-night-kannada", "higher-or-lower", "who-said-it", "fandom-trivia", "reel-pickle-telugu", "reel-pickle-hindi", "reel-pickle-tamil", "reel-pickle-kannada", "reel-pickle-malayalam", "cricket-cards-men", "cricket-cards-women"];
 
   /* ---------- small helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }

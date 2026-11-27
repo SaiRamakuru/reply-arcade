@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%231C3A0B' d='M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z'/><path fill='%23B4EB5A' d='M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z'/><path fill='%237BC63A' d='M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z'/><path fill='%23559A22' d='M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z'/><path fill='%233E7A16' d='M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z'/><path fill='%23121016' d='M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z'/><path fill='%23FFFFFF' d='M5 5h1v1h-1zM10 5h1v1h-1z'/><path fill='%233A0D1A' d='M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z'/><path fill='%23FF7096' d='M8 9h2v1h-2z'/></svg>"><meta name="theme-color" content="#1B0B2E"><!-- /pickle-head --><!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Cricket Cards · Pickle Arcade"><meta property="og:description" content="Guess the mystery cricketer from stat tiles: country, debut, matches, runs, wickets, hundreds and teams. A daily game on Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/cricket-cards/"><meta property="og:image" content="https://pickle-arcade.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Arcade: a pixel pickle in sunglasses on an arcade joystick"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cricket Cards · Pickle Arcade"><meta name="twitter:description" content="Guess the mystery cricketer from stat tiles: country, debut, matches, runs, wickets, hundreds and teams. A daily game on Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og.png"><link rel="canonical" href="https://pickle-arcade.com/cricket-cards/"><!-- /pickle-og -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Cricket Cards · Pickle Arcade</title>
+<meta name="description" content="Guess today's mystery cricketer from stat tiles: country, debut, matches, runs, wickets, hundreds and teams. Men's and women's international cricket.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Cricket Cards. Same phone-first column as Reel Pickle: category picker, a gold player card that fills in as you guess,
+   a name box with suggestions, and a stack of guess cards (one per guess, newest first). */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-ink:#06261A;--near:#FFC83D;--near-ink:#2A1A00;--miss:#3A2560;--no:#FF8A8A;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;font-variant-ligatures:none}
+html{background:var(--bg)}
+body{margin:0;background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+::selection{background:var(--lime);color:var(--hi-ink)}
+
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-home span{background:none;padding:0}.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(20px,6.4vw,32px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.lbl{font-family:var(--f-pixel);font-size:10px;line-height:1.5;letter-spacing:0;text-transform:uppercase;color:var(--lime);margin:0}
+
+/* cinema picker */
+.cinemas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cin{cursor:pointer;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:10px 8px 9px;text-align:center;box-shadow:4px 4px 0 var(--hard);display:flex;flex-direction:column;gap:2px;align-items:center}
+.cin:hover{border-color:var(--lime)}
+.cin .nm{font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.15}
+.cin .nat{font-size:13px;color:var(--muted);line-height:1.2}
+.cin[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--hi-ink)}
+.cin[aria-pressed="true"] .nat{color:var(--hi-ink)}
+.cin .face,.casehead .face{image-rendering:pixelated;border:2px solid var(--gold);border-radius:4px;background:var(--hard);object-fit:cover;object-position:50% 15%}
+.cin .face{width:44px;height:44px;margin-bottom:3px}
+.casehead .ttl{display:flex;align-items:center;gap:10px}
+.casehead .face{width:40px;height:40px;flex:none}
+@media (max-width:420px){.cinemas{grid-template-columns:repeat(2,1fr)}}
+.cinemas.cats{grid-template-columns:repeat(2,1fr)}
+.modes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filter[disabled]{opacity:.55;cursor:default}
+.casehead h2 small{display:block;font-family:var(--f-body);font-size:12.5px;font-weight:400;letter-spacing:0;color:var(--muted);margin-top:2px}
+.daytot{font-size:15px;margin:2px 0 0}
+.daytot b{color:var(--gold)}
+.archive{display:flex;flex-direction:column;gap:8px}
+.aday{display:grid;grid-template-columns:3.6em 1fr 1fr;gap:6px;align-items:center}
+.ad{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.arch{display:flex;justify-content:space-between;align-items:center;gap:6px;cursor:pointer;border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;color:var(--ink);text-align:left;min-width:0}
+.arch:hover{border-color:var(--lime)}
+.arch span{white-space:nowrap}
+.arch .r{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.arch.won{border-color:var(--ok)} .arch.won .r{color:var(--ink)}
+.arch.lost .r{color:var(--muted)}
+.arch.on{border-style:dashed}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* case file */
+.case{background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;padding:14px;box-shadow:6px 6px 0 var(--hard);display:flex;flex-direction:column;gap:10px}
+.casehead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.casehead h2{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:0}
+.pips{display:flex;gap:4px}
+.pip{width:14px;height:14px;border-radius:2px;background:var(--line);border:2px solid var(--hard)}
+.pip.used{background:var(--no)}.pip.win{background:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{min-width:0;border:2px dashed var(--line);border-radius:8px;padding:8px 8px 9px;display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.02)}
+.slot .k{font-family:var(--f-mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.slot .v{font-weight:700;font-size:15px;line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.slot .v.q{color:var(--line);font-family:var(--f-display);font-size:20px}
+.slot.got{border-style:solid;border-color:var(--ok);background:rgba(110,231,160,.12)}
+.slot.part{border-style:solid;border-color:var(--gold);background:rgba(255,200,61,.10)}
+.slot.hinted{border-style:solid;border-color:var(--lime)}
+.slot.start{border-style:solid;border-color:var(--gold)}
+.starter{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--gold);color:var(--hi-ink);border-radius:8px;padding:9px 12px;font-size:16px;line-height:1.3;box-shadow:3px 3px 0 var(--hard)}
+.starter .sl{font-family:var(--f-pixel);font-size:9px;line-height:1.4;text-transform:uppercase;background:var(--hi-ink);color:var(--gold);border-radius:4px;padding:4px 6px}
+.starter b{font-weight:700}
+.slot .sub{font-size:12.5px;color:var(--muted);line-height:1.25;overflow-wrap:anywhere}
+.alsoin{font-size:14px;color:var(--muted);margin:0}
+.alsoin b{color:var(--ink)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.hintbtn{cursor:pointer;border:2px solid var(--gold);background:transparent;border-radius:8px;padding:6px 12px;font-family:var(--f-display);font-weight:600;font-size:15px}
+.hintbtn:hover:not([disabled]){background:rgba(255,200,61,.12)}
+.hintbtn[disabled]{opacity:.5;cursor:default}
+.note{font-size:13.5px;color:var(--muted)}
+
+/* guess box */
+.guessbox{position:relative}
+.guessbox input{width:100%;font:inherit;font-size:17px;padding:13px 14px 13px 44px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--hard)}
+.guessbox input:focus{border-color:var(--lime);outline:none}
+.guessbox .ic{position:absolute;left:14px;top:13px;font-size:18px;pointer-events:none}
+.sugs{list-style:none;margin:6px 0 0;padding:4px;border:2px solid var(--lime);border-radius:10px;background:var(--panel-2);box-shadow:4px 4px 0 var(--hard);max-height:330px;overflow:auto}
+.sugs li{margin:0}
+.sugs button{width:100%;text-align:left;cursor:pointer;border:0;background:transparent;padding:9px 10px;border-radius:6px;display:flex;justify-content:space-between;gap:10px;font-size:16px}
+.sugs button:hover,.sugs button.on{background:var(--bg);color:var(--lime)}
+.sugs .aka{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.sugs .y{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.sugs .none{padding:9px 10px;color:var(--muted);font-size:15px}
+.msg{min-height:1.2em;margin:0;font-size:14.5px;color:var(--no)}
+
+/* ticket stubs */
+.stubs{display:flex;flex-direction:column;gap:12px}
+.stub{border:2px solid var(--line);border-radius:10px;background:var(--paper);box-shadow:4px 4px 0 var(--hard);padding:10px;display:flex;flex-direction:column;gap:8px}
+.stub.win{border-color:var(--ok)}
+.stub .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stub .t{font-weight:700;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
+.stub .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.tile{min-width:0;border-radius:6px;padding:5px 6px 6px;background:var(--miss);border:2px solid var(--hard);display:flex;flex-direction:column;gap:1px}
+.tile .k{font-family:var(--f-mono);font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.8}
+.tile .v{font-size:13.5px;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.tile.ok{background:var(--ok);color:var(--ok-ink)}
+.tile.near{background:var(--near);color:var(--near-ink)}
+.tile.nodata{background:transparent;border:2px dashed var(--line);color:var(--muted)}
+.ar{font-family:var(--f-mono);font-weight:700}
+
+/* result */
+.result{background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);padding:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.verdict{margin:0;font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.2;color:var(--gold)}
+.answer{font-size:20px;font-weight:700;line-height:1.2;margin:0}
+.facts{margin:0;font-size:14.5px;color:var(--muted)}
+.facts b{color:var(--ink)}
+.score{font-family:var(--f-pixel);font-size:clamp(20px,6vw,28px);color:var(--lime);text-shadow:3px 3px 0 var(--hard);margin:4px 0}
+textarea#sb{width:100%;min-height:150px;font-family:var(--f-mono);font-size:13px;line-height:1.4;padding:10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.btn{cursor:pointer;border:0;background:var(--lime);color:var(--hi-ink);font-family:var(--f-display);font-weight:700;font-size:18px;line-height:1;padding:12px 16px 15px;border-radius:10px;box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--gold);box-shadow:0 4px 0 var(--hard);font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* how to */
+details.rules{border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 14px}
+details.rules summary{cursor:pointer;font-family:var(--f-display);font-weight:600;font-size:16px}
+details.rules ul{margin:8px 0 2px;padding-left:20px;font-size:15px;color:var(--muted)}
+details.rules li{margin:3px 0}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;border:2px solid var(--hard)}
+.foot{color:var(--muted);font-size:13.5px}
+.foot p{margin:6px 0}
+@media (prefers-reduced-motion:no-preference){.stub.new{animation:pop .35s ease-out}@keyframes pop{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}}
+</style>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+
+  <header class="mast">
+    <h1 class="logo">CRICKET <span class="mark">CARDS</span></h1>
+    <div class="chips">
+      <span class="chip" title="Drops in a row you solved in this category">🔥 <b id="streak">0</b> streak</span>
+      <span class="chip" title="Cricketers solved in this category">🏆 <b id="wins">0</b> solved</span>
+    </div>
+  </header>
+  <p class="howto">Two mystery cricketers a day, at midnight and noon US Central. Every guess fills in the player card: country, debut, matches, runs, wickets, hundreds and teams. Crack it in 8.</p>
+
+  <section aria-labelledby="pick-h">
+    <p class="lbl" id="pick-h" style="margin-bottom:8px">Pick your dressing room</p>
+    <div class="cinemas cats" id="cinemas" role="group" aria-label="Category"></div>
+  </section>
+
+  <div class="modes" role="group" aria-label="Which cricketer" id="modes" hidden></div>
+
+  <main id="stage" aria-live="polite"></main>
+
+  <details class="rules">
+    <summary>How to play</summary>
+    <ul>
+      <li>You start with one clue: the player's role (batter, bowler, all-rounder or wicketkeeper).</li>
+      <li>Type any cricketer from the list and tap a suggestion. You get 8 guesses.</li>
+      <li>Stats are international careers: Tests, ODIs and T20Is added together.</li>
+      <li><span class="sw" style="background:var(--ok)"></span> Spot on. It goes straight into the player card.</li>
+      <li><span class="sw" style="background:var(--near)"></span> Close: debut or last match within 2 years, matches, runs or wickets within 10% (at least 10 matches, 300 runs or 10 wickets), hundreds within 2, a country or a team in common.</li>
+      <li><span class="sw" style="background:var(--miss)"></span> No match. ▲ means the answer is higher or later. ▼ means lower or earlier.</li>
+      <li><span class="sw" style="border-style:dashed;background:transparent"></span> No data for that clue in our list.</li>
+      <li>Teams are franchise, county and domestic sides, not national teams.</li>
+      <li>One pickle hint per game opens a clue for you. It costs 1 point.</li>
+      <li>Points: 9 minus guesses used, minus 1 for the hint. Solve it in one for 8.</li>
+      <li>A new cricketer drops at midnight and at noon, US Central. Play both and your day score is out of 16. Older drops wait in the archive for practice.</li>
+    </ul>
+  </details>
+
+  <footer class="foot">
+    <p>Career stats are men's and women's international cricket (Tests, ODIs and T20Is added together) from ESPNcricinfo Statsguru, read Nov 27, 2026. Teams come from Wikidata (CC0) and may have gaps. The list covers 527 men and 238 women who played international cricket, picked from the leading run scorers and wicket takers.</p>
+    <p>An unofficial fan game. Not affiliated with, endorsed by or connected to any cricket board, league, team or player. Player and team names belong to their owners.</p>
+    <p>Your scores stay in this browser unless you post your day score to the leaderboard with a nickname.</p>
+  </footer>
+</div>
+
+<script type="application/json" id="d-m">{"c":["India","Sri Lanka","Australia","South Africa","England","West Indies","Pakistan","New Zealand","Samoa","Bangladesh","Zimbabwe","Ireland","Scotland","Afghanistan","Netherlands"],"t":["MCC","Mumbai Indians","Yorkshire","Mumbai","Cricket Club of India","Royal Challengers Bengaluru","Delhi","Punjab Kings","Warwickshire","Durham","Deccan Chargers","Sunrisers Hyderabad","Jamaica Tallawahs","Hobart Hurricanes","Kandurata","Nondescripts Cricket Club","Tasmania","Kolkata Knight Riders","Antigua Hawksbills","Surrey","Somerset","Delhi Capitals","Kochi Tuskers Kerala","Sussex","Adelaide Strikers","Sinhalese Sports Club","Wayamba United","Trinbago Knight Riders","Wayamba","Glamorgan","Middlesex","Cape Cobras","Western Province","Sydney Thunder","Karnataka","Kent","Northerns","Southern Rocks","Lancashire","Worcestershire","Bloomfield Cricket and Athletic Club","Ruhuna Royals","Derbyshire","Guyana Amazon Warriors","Khulna Tigers","Lahore Badshahs","Faisalabad","Hyderabad Heroes","Rawalpindi","Titans","Brisbane Heat","Barbados Tridents","Western Australia","Matabeleland Tuskers","Melbourne Renegades","Northern Districts","Gloucestershire","New South Wales","Sydney Sixers","Essex","Nottinghamshire","Dolphins","Bengal","Northamptonshire","Pune Warriors India","Victoria","Rajasthan Royals","Central Districts","South Australia","Peshawar Panthers","Peshawar","Queensland","Basnahira South","Kalutara Town Club","Singha Sports Club","Islamabad Leopards","Zarai Taraqiati Bank Ltd","Chennai Super Kings","Rising Pune Supergiant","Jharkhand","Bihar","Haryana","Leicestershire","Hampshire","Gauteng","Nagenahira Nagas","Karachi Kings","Rajshahi Division","Sylhet Division","Rajshahi Warriors","Sylhet Titans","Habib Bank Limited","Rangpur Riders","Islamabad United","Peshawar Zalmi","Bedfordshire","Essex Cricket Board","Auckland","Hyderabad","South Zone","Lahore Qalandars","Brothers Union","Basnahira North","Canterbury","Wellington","Combined Islands","Leeward Islands","Chittagong Division","Saint Lucia Kings","Chittagong Vikings","Uthura Rudras","Khulna Royal Bengals","Dhaka Capitals","Dhaka Gladiators","Khulna Division","Otago","Perth Scorchers","Delhi Giants","KwaZulu-Natal","Melbourne Stars","Lucknow Super Giants","Highveld Lions","Warwickshire Cricket Board","Colombo Cricket Club","Comilla Victorians","Sargodha","Faisalabad Wolves","Lahore Lions","St Kitts & Nevis Patriots","Durban Qalandars","Windward Islands","Sialkot Stallions","Sialkot","Gujranwala","Mashonaland","Demerara","Northern Cape","Sindh","Balochistan","Khan Research Laboratories","Sui Northern Gas Pipelines Limited","Barisal Bulls","Quetta Gladiators","Basnahira Cricket Dundee","Dhaka Division","Mid West Rhinos","Border","Staffordshire","Melbourne Cricket Club","Carlton Cricket Club","Mashonaland Eagles","Manicaland","Mountaineers","Matabeleland","Amo Region","Cambridge University Cricket Club","Rangpur Division","North Zone","Free State","Devon","Kandurata Maroons","Ruhuna","Multan Sultans","Lahore Eagles","North Western Province","University of Natal","Easterns","Impalas","Uttar Pradesh","Gujarat Lions","Punjab","Gujarat Titans","Oxford University Cricket Club","Allied Bank Limited","Saurashtra","Ragama Cricket Club","Badureliya Sports Club","Chandigarh Lions","Multan Tigers","Boland","ACT Comets","Dhaka Metropolis","Pakistan Automobiles Corporation","Cardiff MCC University","Leinster Lightning","Berbice","Pakistan Customs","Afghan Cheetahs","Kandurata Warriors","Colts Cricket Club","Combined Campuses and Colleges","Karachi Dolphins","Karachi Zebras","Chennai Superstars","Port of Karachi","Eastern Province","Kalabagan Cricket Academy","Jammu and Kashmir","Rajasthan","Mohammedan SC","Mis Ainak Region","Madhya Pradesh","Europeans","Sebastianites Cricket and Athletic Club","North West Warriors","Berkshire","Biman Bangladesh Airlines","Uva","Ahmedabad Rockets","HBL Pakistan","Sheikh Jamal Dhanmondi Club","Baroda","Uva Next","Wales Minor Counties Cricket Club","Pakistan Railways","Munster Reds","Tamil Nadu","Galle Cricket Club","Boost Region","Kabul Eagles","Takashinga Cricket Club","Loughborough MCC University","Band-e-Amir Region","Suffolk","Jaffna Kings","Barisal Division","Dhaka Warriors","Southern Punjab","Bagh Stallions","Salem Spartans","Andhra Pradesh","Chhattisgarh","Southerns","Redco Pakistan Limited","Basnahira","Kurunegala Youth Cricket Club","Moors Sports Club","Gujarat","Islamabad","Kabul Zwanan","Durban Heat","Khyber Pakhtunkhwa","Lincolnshire","Prime Bank Cricket Club","Prime Doleshwar Sporting Club","Wiltshire","Matara Sports Club","Vidarbha","Northern Punjab","Rawalpindi Rams","Federal Areas","Abbottabad Falcons","Northumberland","Punjab University","United Bank Limited","Benoni Zalmi","Sheikhupura","Port Qasim Authority","K-Electric","Moratuwa Cricket Club"],"roles":["Batter","Bowler","All-rounder","Wicketkeeper"],"p":[["Sachin Tendulkar","SR Tendulkar",[0],1989,2013,664,34357,"248*",100,201,"5/32",256,0,[0,1,2,3,4],87,0],["Virat Kohli","V Kohli",[0],2008,2026,570,28613,"254*",86,9,"1/13",348,0,[5,6],69,0],["Kumar Sangakkara","KC Sangakkara",[1],2000,2015,594,28016,"319",63,0,"-",609,139,[7,8,9,10,11,12,13,14,15],31,3],["Ricky Ponting","RT Ponting",[2],1995,2012,560,27483,"257",71,8,"1/0",364,0,[16,17,1,18,19,13,20],27,0],["Mahela Jayawardene","DPMD Jayawardene",[1],1997,2015,652,25957,"374",54,14,"2/32",440,0,[7,21,22,23,24,25,26,27,28],20,0],["Jacques Kallis","JH Kallis",[3],1995,2014,519,25534,"224",62,577,"6/54",338,0,[17,29,5,30,31,32,27,33],24,2],["Rahul Dravid","R Dravid",[0],1996,2012,509,24208,"270",48,5,"2/43",406,14,[0,5,34,35],36,0],["Joe Root","JE Root",[4],2012,2026,403,23272,"262",61,112,"5/8",336,0,[2,33],25,0],["Brian Lara","BC Lara",[5],1990,2007,430,22358,"400*",53,4,"2/5",284,0,[8,36,37],29,0],["Sanath Jayasuriya","ST Jayasuriya",[1],1989,2011,586,21032,"340",42,440,"6/29",205,0,[38,0,39,8,20,1,40,41],19,2],["Shivnarine Chanderpaul","S Chanderpaul",[5],1994,2015,454,20988,"203*",41,23,"3/18",146,0,[8,9,5,42,43,44,38],17,0],["Rohit Sharma","RG Sharma",[0],2007,2026,522,20682,"264",52,12,"2/27",247,0,[10,1,3],39,0],["Inzamam-ul-Haq","",[6],1991,2007,499,20580,"329",35,3,"1/0",194,0,[45,46,47,48,2],19,0],["AB de Villiers","",[3],2004,2018,420,20014,"278*",47,9,"2/15",463,17,[21,5,36,49,50,51],28,3],["Chris Gayle","CH Gayle",[5],1999,2021,483,19593,"333",42,260,"5/34",240,0,[39,17,5,52,53,54,33],29,2],["Kane Williamson","KS Williamson",[7],2010,2026,378,19346,"251",48,73,"4/22",217,0,[55,56,2,11,51],23,0],["David Warner","DA Warner",[2],2009,2024,383,18995,"335*",49,4,"2/45",224,0,[21,11,30,9,57,58,33],25,0],["Hashim Amla","HM Amla",[3],2004,2019,349,18672,"311*",55,0,"-",214,0,[7,59,60,42,27,19,31,61],26,0],["Sourav Ganguly","SC Ganguly",[0],1992,2008,424,18575,"239",38,132,"5/16",171,0,[17,29,62,63,38,64],27,0],["Steve Waugh","SR Waugh",[2],1985,2004,493,18496,"200",35,287,"5/28",223,0,[57,35,20],25,2],["Ross Taylor","LRPL Taylor",[7,8],2006,2025,454,18244,"290",40,3,"2/4",354,0,[5,65,21,9,66,23,64,67,27],17,0],["Steve Smith","SPD Smith",[2],2010,2026,364,17897,"239",49,64,"3/16",355,0,[5,66,39,22,57,58,18,64],26,0],["Younis Khan","",[6],2000,2017,408,17790,"313",41,15,"3/18",286,0,[66,19,68,2,60,69,70],18,0],["Allan Border","AR Border",[2],1978,1994,429,17698,"205",30,112,"7/46",283,0,[56,59,57,71],19,0],["Tillakaratne Dilshan","TM Dilshan",[1],1999,2016,497,17671,"193",39,154,"4/4",242,3,[21,55,5,72,73,74,33],21,0],["Mohammad Yousuf","",[6],1998,2010,381,17300,"223",39,1,"1/0",124,0,[38,8,75,76],14,0],["MS Dhoni","",[0],2004,2019,538,17266,"224",16,1,"1/14",634,195,[77,78,79,80],48,3],["Virender Sehwag","V Sehwag",[0],1999,2013,374,17253,"319",38,136,"5/104",186,0,[6,81,82,7,21],29,0],["Graeme Smith","GC Smith",[3],2002,2014,347,17236,"277",37,26,"3/30",292,0,[19,66,83,20,64,31,84],15,0],["Michael Clarke","MJ Clarke",[2],2003,2015,394,17112,"329*",36,94,"6/9",253,0,[83,57,64],24,0],["Mark Waugh","ME Waugh",[2],1988,2002,372,16529,"173",38,144,"5/24",289,0,[59,57],16,0],["Mushfiqur Rahim","",[9],2005,2026,484,16357,"219*",23,0,"-",400,101,[85,86,87,88,89,44,90],23,3],["Javed Miandad","",[6],1975,1996,357,16213,"280*",31,24,"3/74",164,3,[29,91,23],13,0],["Babar Azam","",[6],2015,2026,361,16203,"196",32,2,"1/1",192,0,[75,92,93,86,94,76,43,90],24,0],["Desmond Haynes","DL Haynes",[5],1978,1994,354,16135,"184",35,1,"1/2",124,0,[30],12,0],["Alastair Cook","AN Cook",[4],2006,2018,257,15737,"294",38,1,"1/6",212,0,[0,95,59,96],19,0],["Aravinda de Silva","PA de Silva",[1],1984,2003,401,15645,"267",31,135,"4/30",138,0,[35,97,15],13,0],["Mohammad Azharuddin","M Azharuddin",[0],1984,2000,433,15593,"199",29,12,"3/19",261,0,[98,42,99],21,0],["Angelo Mathews","AD Mathews",[1],2008,2025,435,15546,"200*",19,204,"6/20",158,0,[17,21,64,100,85,101,102],16,2],["Adam Gilchrist","AC Gilchrist",[2],1996,2008,396,15461,"204*",33,0,"-",813,92,[7,10,30,57,52],29,3],["Stephen Fleming","SP Fleming",[7],1994,2008,396,15319,"274*",17,1,"1/8",306,0,[77,30,2,60,103,104],16,0],["Viv Richards","IVA Richards",[5],1974,1991,308,15261,"291",35,150,"6/41",222,0,[29,20,105,106,71],21,2],["Tamim Iqbal","",[9],2007,2023,391,15249,"206",25,0,"-",106,0,[60,64,107,108,109,26,104,89],15,0],["Matthew Hayden","ML Hayden",[2],1993,2009,273,15066,"380",40,0,"-",197,0,[77,83,63,50,71],20,0],["Shakib Al Hasan","",[9],2006,2024,447,14730,"217",14,712,"7/36",120,0,[17,110,111,51,86,44,92,39,112,113,114,54,82,24],26,2],["Brendon McCullum","BB McCullum",[7],2002,2016,432,14676,"302",19,1,"1/1",496,34,[17,77,8,29,22,57,23,103,50,115],16,3],["Herschelle Gibbs","HH Gibbs",[3],1996,2010,361,14661,"228",35,0,"-",210,0,[55,10,1,29,2,31,116],14,0],["Gary Kirsten","G Kirsten",[3],1993,2004,286,14087,"275",34,2,"1/0",144,1,[],19,0],["Marvan Atapattu","MS Atapattu",[1],1990,2007,360,14036,"249",27,1,"1/9",128,0,[117,25],13,0],["Kevin Pietersen","KP Pietersen",[4],2004,2014,277,13797,"227",32,18,"3/52",116,0,[21,5,19,83,60,118,119,0],22,0],["Quinton de Kock","Q de Kock",[3],2012,2026,328,13547,"178",31,0,"-",533,48,[5,1,21,11,120,121],27,3],["Martin Guptill","MJ Guptill",[7],2009,2022,367,13463,"237*",23,12,"3/11",222,0,[1,7,38,42,33,97,43],17,0],["David Boon","DC Boon",[2],1984,1996,288,13386,"200",26,0,"-",144,0,[16,9],14,0],["Ian Bell","IR Bell",[4],2004,2015,287,13331,"235",26,7,"3/9",158,0,[0,8,122,116],18,0],["Sunil Gavaskar","SM Gavaskar",[0],1971,1987,233,13214,"236*",35,2,"1/10",130,0,[3,20],34,0],["Graham Gooch","GA Gooch",[4],1975,1995,243,13190,"333",28,59,"3/19",148,0,[59,0],12,0],["Alec Stewart","AJ Stewart",[4],1989,2003,303,13140,"190",19,0,"-",422,29,[19],9,3],["Kusal Mendis","BKG Mendis",[1],2015,2026,353,13114,"245",18,1,"1/10",281,42,[123],12,3],["Jos Buttler","JC Buttler",[4],2011,2026,424,12969,"162*",15,0,"-",495,62,[1,38,66,20,54,33,124],20,3],["Saleem Malik","",[6],1982,1999,386,12938,"237",20,94,"5/35",146,0,[59,91,125],9,0],["Saeed Anwar","",[6],1989,2003,302,12876,"194",31,6,"2/9",60,0,[],11,0],["Mohammad Hafeez","",[6],2003,2021,392,12780,"224",21,253,"4/10",160,0,[126,17,127,128,94,119,129],15,2],["Gordon Greenidge","CG Greenidge",[5],1974,1991,236,12692,"226",30,1,"1/21",141,0,[83,0],10,0],["Arjuna Ranatunga","A Ranatunga",[1],1982,2000,362,12561,"135*",8,95,"4/14",110,0,[25],14,0],["Michael Hussey","MEK Hussey",[2],2004,2013,302,12398,"195",22,9,"1/0",210,0,[77,1,56,9,63,52,116,33],13,0],["Richie Richardson","RB Richardson",[5],1983,1996,310,12197,"194",21,1,"1/4",165,0,[2,106,130,36],9,0],["Ramnaresh Sarwan","RR Sarwan",[5],2000,2013,286,11944,"291",20,41,"4/37",105,0,[56,82,43,27],8,0],["Shoaib Malik","",[6],1999,2021,446,11867,"245",12,218,"4/19",166,0,[56,13,51,131,132,133,21],19,2],["Nathan Astle","NJ Astle",[7],1995,2007,308,11866,"222",27,154,"4/43",156,0,[38,9,60,103],12,2],["Tom Latham","TWM Latham",[7],2012,2026,300,11780,"264*",25,0,"-",286,23,[9,103,35],13,3],["Yuvraj Singh","",[0],2000,2017,402,11778,"169",17,148,"5/31",137,0,[21,11,5,2,64,7],26,0],["Jonny Bairstow","JM Bairstow",[4],2011,2024,287,11581,"167*",23,0,"-",343,18,[2,94],19,3],["Andy Flower","A Flower",[10],1992,2003,276,11580,"232*",16,0,"-",292,41,[0,68,59,134],16,3],["Carl Hooper","CL Hooper",[5],1987,2003,329,11523,"233",20,307,"5/26",235,0,[38,35,135],7,2],["Dinesh Chandimal","LD Chandimal",[1],2010,2026,321,11462,"206*",20,0,"-",195,24,[66,15,41,109],13,3],["David Gower","DI Gower",[4],1978,1992,231,11401,"215",25,1,"1/1",118,0,[83,82,0],11,0],["Ben Stokes","BA Stokes",[4],2011,2026,279,11321,"258",19,352,"6/22",192,0,[66,9,78,54,103],24,2],["Andrew Strauss","AJ Strauss",[4],2003,2012,231,11315,"177",27,0,"-",179,0,[0,55,30],14,0],["Faf du Plessis","F du Plessis",[3],2011,2021,262,11198,"199",23,2,"1/8",168,0,[5,77,49,78,38,54,36],23,0],["Shahid Afridi","",[6],1996,2018,524,11196,"156",11,541,"7/12",167,0,[91,42,68,35,136,54,82,137],30,2],["Marlon Samuels","MN Samuels",[5],2000,2018,345,11134,"260",17,152,"4/13",90,0,[64,18,128,124,94,54,89],13,2],["Misbah-ul-Haq","",[6],2001,2017,276,11132,"161*",10,0,"-",130,0,[126,5,138,125,46,139,140],20,0],["VVS Laxman","",[0],1996,2012,220,11119,"281",23,2,"1/2",174,0,[10,22,38,98],20,0],["Shai Hope","SD Hope",[5],2015,2026,282,11112,"170",29,0,"-",266,22,[51],9,3],["Mahmudullah","",[9],2007,2025,430,11047,"150*",9,166,"5/51",171,1,[12,128,109,141,142,44,143,144],18,0],["Mark Taylor","MA Taylor",[2],1989,1999,217,11039,"334*",20,1,"1/11",213,0,[57],13,0],["Shane Watson","SR Watson",[2],2002,2016,307,10950,"185*",14,291,"6/33",129,0,[16,66,83,57,71,58,33,50],23,2],["Shikhar Dhawan","S Dhawan",[0],2010,2022,269,10867,"190",24,0,"-",130,0,[10,1,21,6,11],26,0],["Brendan Taylor","BRM Taylor",[10],2004,2026,311,10863,"171",20,10,"3/54",202,31,[11,104,134,109,145,110],16,3],["Eoin Morgan","EJG Morgan",[4,11],2006,2022,379,10859,"148",16,0,"-",144,0,[7,17,5,11,30,33,94],16,0],["Paul Stirling","PR Stirling",[11],2008,2026,350,10629,"177",16,63,"6/55",124,0,[30,90],12,0],["Mark Boucher","MV Boucher",[3],1997,2012,467,10469,"147*",6,1,"1/6",953,46,[17,5,146],15,3],["Dilip Vengsarkar","DB Vengsarkar",[0],1976,1992,245,10376,"166",18,0,"-",115,0,[3,147],14,0],["Marcus Trescothick","ME Trescothick",[4],2000,2006,202,10326,"219",26,5,"2/7",146,0,[20],16,0],["Gautam Gambhir","G Gambhir",[0],2003,2016,242,10324,"206",20,0,"-",85,0,[21,6,17],22,0],["KL Rahul","",[0],2014,2026,248,10259,"199",24,0,"-",202,10,[5,7,34,11,120],25,3],["Martin Crowe","MD Crowe",[7],1982,1995,220,10148,"299",21,43,"2/9",137,0,[20,97,104,67],17,0],["Grant Flower","GW Flower",[10],1992,2010,288,10028,"201*",12,129,"4/32",129,0,[],10,2],["Paul Collingwood","PD Collingwood",[4],2001,2017,301,9934,"206",15,144,"6/31",219,0,[21,66,9,116],16,2],["Ijaz Ahmed","",[6],1986,2001,310,9879,"211",22,7,"2/31",135,0,[],9,0],["Damien Martyn","DR Martyn",[2],1992,2006,279,9872,"165",18,14,"2/21",106,0,[66,2,82,52],12,0],["Dean Jones","DM Jones",[2],1984,1994,216,9699,"216",18,4,"2/34",88,0,[65,9,42,148,149],12,0],["Sikandar Raza","",[10],2013,2026,331,9627,"141",10,257,"7/113",137,0,[37,109,150],14,2],["Hamilton Masakadza","H Masakadza",[10],2001,2019,313,9543,"178*",10,57,"3/24",125,0,[151,152,90,153,134,154],8,0],["Michael Atherton","MA Atherton",[4],1989,2001,169,9519,"185*",18,2,"1/20",98,0,[0,155,38],11,0],["Clive Lloyd","CH Lloyd",[5],1966,1985,197,9492,"242*",20,18,"2/4",129,0,[38],13,0],["Travis Head","TM Head",[2],2016,2026,211,9482,"175",21,46,"4/10",67,0,[5,11,39,68,2,24],15,0],["Greg Chappell","GS Chappell",[2],1970,1984,161,9441,"247*",27,119,"5/15",145,0,[68,20,71],17,2],["Litton Das","",[9],2015,2026,289,9319,"176",13,0,"-",299,42,[156,112,157,124],16,3],["Hansie Cronje","WJ Cronje",[3],1992,2000,256,9279,"135",8,157,"5/32",106,0,[82,158],19,2],["John Wright","JG Wright",[7],1978,1993,231,9225,"185",13,0,"-",89,0,[42,55,97,103],11,0],["Geoffrey Boycott","G Boycott",[4],1964,1982,144,9196,"246*",23,12,"3/47",38,0,[2,84],15,0],["JP Duminy","",[3],2004,2019,326,9154,"166",10,132,"4/16",155,0,[21,10,1,11,93,31,159],16,2],["Graham Thorpe","GP Thorpe",[4],1993,2005,182,9124,"200*",16,2,"2/15",147,0,[19],9,0],["Upul Tharanga","WU Tharanga",[1],2005,2019,292,9112,"174*",18,0,"-",76,0,[15,74,90,160,161],13,0],["Mohammad Rizwan","",[6],2015,2026,256,9075,"171*",8,0,"-",295,29,[69,140,86,100,90,162],16,3],["Kapil Dev","N Kapil Dev",[0],1978,1994,356,9031,"175*",9,687,"9/83",135,0,[63,81,39],37,2],["Azhar Ali","",[6],2010,2022,150,8987,"302*",22,12,"2/26",74,0,[127,138,100,163],14,0],["Sean Williams","SC Williams",[10],2005,2025,273,8968,"174",14,161,"4/43",110,0,[53],13,2],["Aaron Finch","AJ Finch",[2],2011,2022,254,8804,"172",19,4,"1/2",128,0,[21,65,66,1,11,64,97,54],22,0],["Ramiz Raja","",[6],1984,1997,255,8674,"122",11,0,"-",67,0,[],11,0],["Allan Lamb","AJ Lamb",[4],1982,1992,201,8666,"142",18,1,"1/6",106,0,[63,158],9,0],["Dimuth Karunaratne","FDM Karunaratne",[1],2011,2025,150,8538,"244",17,2,"1/12",79,0,[164,25,102],11,0],["Jonty Rhodes","JN Rhodes",[3],1992,2003,297,8467,"121",5,0,"-",139,0,[165,56,118],11,0],["Daryll Cullinan","DJ Cullinan",[3],1993,2001,208,8414,"275*",17,7,"2/30",129,0,[35,42,146,166,84,167],9,0],["Ajinkya Rahane","AM Rahane",[0],2011,2023,195,8414,"188",15,0,"-",166,0,[1,3,78,66],20,0],["Hashan Tillakaratne","HP Tillakaratne",[1],1986,2004,283,8334,"204*",13,6,"1/3",211,8,[15],9,0],["Chris Cairns","CL Cairns",[7],1989,2006,279,8273,"158",9,420,"7/27",81,0,[55,60,103],12,2],["Aiden Markram","AK Markram",[3],2017,2026,220,8116,"175",12,43,"3/21",171,0,[7,49,36],16,0],["Nasser Hussain","N Hussain",[4],1989,2004,184,8096,"207",15,0,"-",107,0,[59,0],12,0],["Alistair Campbell","ADR Campbell",[10],1992,2003,248,8043,"131*",9,12,"2/20",136,0,[],9,0],["Garfield Sobers","GS Sobers",[5],1954,1974,94,8032,"365*",26,236,"6/73",110,0,[68,60],24,2],["Usman Khawaja","UT Khawaja",[2],2011,2026,137,8024,"232",18,0,"-",86,0,[42,38,57,71,33,78],19,0],["Craig McMillan","CD McMillan",[7],1997,2007,260,8010,"142",9,77,"3/20",69,0,[],9,0],["Suresh Raina","SK Raina",[0],2005,2018,322,7988,"120",7,62,"3/34",167,0,[77,168,169],24,0],["Mitchell Marsh","MR Marsh",[2],2011,2026,245,7907,"181",8,125,"5/33",109,0,[10,19,116,78,64,52],21,2],["Justin Langer","JL Langer",[2],1993,2007,113,7856,"250",23,0,"-",75,1,[30,20,52],15,0],["Shubman Gill","",[0],2019,2026,154,7760,"269",23,0,"-",85,0,[17,170,171],20,0],["Roshan Mahanama","RS Mahanama",[1],1986,1999,265,7738,"225",8,0,"-",165,0,[40,123],9,0],["Michael Vaughan","MP Vaughan",[4],1999,2008,170,7728,"197",18,22,"4/22",69,0,[2],12,0],["Michael Bevan","MG Bevan",[2],1994,2004,250,7697,"108*",6,65,"6/82",77,0,[16,68,57,2,35,82,23],10,0],["Zaheer Abbas","",[6],1969,1985,140,7634,"274",19,10,"2/21",50,0,[],11,0],["Colin Cowdrey","MC Cowdrey",[4],1954,1975,115,7625,"182",22,0,"-",120,0,[0,172,35],12,0],["Navjot Singh Sidhu","NS Sidhu",[0],1983,1999,187,7615,"201",15,0,"-",29,0,[],23,0],["Aamer Sohail","",[6],1990,2000,203,7603,"205",10,110,"4/22",85,0,[20,173,91],12,2],["Ravindra Jadeja","RA Jadeja",[0],2009,2026,377,7580,"175*",6,644,"7/42",158,0,[174,66,77,22,169],27,2],["David Miller","DA Miller",[3],2010,2026,320,7566,"142",10,0,"-",176,1,[7,9,29,2,13,118,109],21,0],["Imran Khan","",[6],1971,1992,263,7516,"136",7,544,"8/58",64,0,[],101,2],["Craig Ervine","CR Ervine",[10],2010,2026,239,7513,"206*",9,0,"-",123,0,[37],12,0],["Dhananjaya de Silva","DM de Silva",[1],2015,2026,212,7450,"173",14,109,"3/25",157,0,[175,160,176],13,2],["Daryl Mitchell","DJ Mitchell",[7],2019,2026,215,7441,"190",15,27,"3/25",163,0,[55],14,0],["Abdul Razzaq","",[6],1996,2013,343,7419,"134",6,389,"6/35",52,0,[127,39,30,76,47,54],12,2],["Shaun Pollock","SM Pollock",[3],1995,2008,423,7386,"130",3,829,"7/87",182,0,[1,61,9,8,118],17,1],["Andrew Flintoff","A Flintoff",[4],1998,2009,227,7315,"167",8,400,"5/19",104,0,[77,38,50],22,2],["Ian Botham","IT Botham",[4],1976,1992,218,7313,"208",14,528,"8/34",156,0,[39,9,20,71],23,2],["Wally Hammond","WR Hammond",[4],1927,1947,85,7249,"336*",22,83,"5/36",110,0,[56],13,1],["Cheteshwar Pujara","CA Pujara",[0],2010,2023,108,7246,"206*",19,0,"-",66,0,[7,17,5,42,174,2,60],20,0],["Graeme Hick","GA Hick",[4],1991,2001,185,7229,"178",11,53,"5/33",154,0,[55,0,97,177,39],9,0],["Glenn Maxwell","GJ Maxwell",[2],2012,2026,286,7226,"201*",10,136,"4/40",158,0,[7,21,65,83,1,19,54,119],26,2],["Geoff Marsh","GR Marsh",[2],1985,1992,167,7211,"138",13,0,"-",69,0,[52],11,0],["Harry Brook","HC Brook",[4],2022,2026,166,7201,"317",16,2,"1/7",136,0,[2,13],14,0],["Pathum Nissanka","P Nissanka",[1],2021,2026,198,7146,"210*",13,0,"-",58,0,[],14,0],["Darren Bravo","DM Bravo",[5],2009,2022,204,7052,"218",12,0,"-",91,0,[17,10,162],6,0],["Don Bradman","DG Bradman",[2],1928,1948,52,6996,"334",29,2,"1/8",32,0,[68,57],57,0],["Daniel Vettori","DL Vettori",[7],1997,2015,442,6989,"140",6,705,"7/87",155,0,[55,21,5,8,60,71,50],21,1],["Len Hutton","L Hutton",[4],1937,1955,79,6971,"364",19,3,"1/2",57,0,[0,2],17,0],["Ravi Shastri","RJ Shastri",[0],1981,1992,230,6938,"206",15,280,"5/15",76,0,[0,3,29],21,2],["Temba Bavuma","T Bavuma",[3],2014,2026,163,6934,"179",11,1,"1/29",80,0,[63,31,84,121],18,0],["Andrew Symonds","A Symonds",[2],1998,2009,238,6887,"162*",8,165,"5/18",107,0,[10,1,19,38,56,71,35],22,2],["Kamran Akmal","",[6],2002,2017,268,6871,"158*",11,0,"-",369,85,[127,66,108,27,109,94,163,178],14,3],["Marnus Labuschagne","M Labuschagne",[2],2018,2026,141,6843,"215",13,26,"3/39",95,0,[71,50],16,0],["Ken Barrington","KF Barrington",[4],1955,1968,82,6806,"256",20,29,"3/4",58,0,[19],8,0],["Jonathan Trott","IJL Trott",[4],2007,2015,127,6792,"226",13,7,"2/31",43,0,[179,115,8],10,0],["Brad Haddin","BJ Haddin",[2],2001,2015,226,6790,"169",6,0,"-",449,25,[17,58,93,180,57],17,3],["Mudassar Nazar","",[6],1976,1989,198,6767,"231",10,177,"6/32",69,0,[],8,2],["Fakhar Zaman","",[6],2017,2026,223,6760,"210*",12,1,"1/19",112,0,[70,129,50,138,100],15,0],["Kusal Perera","MDKJ Perera",[1],2013,2026,233,6749,"153*",9,0,"-",99,17,[66,161,28],14,3],["Moeen Ali","MM Ali",[4],2014,2024,298,6678,"155*",8,366,"6/53",110,0,[77,5,39,8,89],17,2],["Mohammad Ashraful","",[9],2001,2013,261,6655,"190",9,47,"3/26",64,0,[1,144,112,181,41],10,0],["Robin Smith","RA Smith",[4],1988,1996,133,6655,"175",13,0,"-",65,0,[0,83,118],7,0],["Scott Styris","SB Styris",[7],1999,2011,248,6647,"170",9,175,"6/25",104,0,[55,10,77,97,13,9,30,59,90],7,2],["Wasim Akram","",[6],1984,2003,460,6615,"257*",3,916,"7/119",132,0,[38,182,83],21,1],["Gundappa Viswanath","GR Viswanath",[0],1969,1983,116,6519,"222",14,1,"1/11",66,0,[],14,0],["Mike Gatting","MW Gatting",[4],1977,1995,171,6504,"207",11,14,"3/32",81,0,[0,30],8,0],["Andrew Balbirnie","A Balbirnie",[11],2010,2026,249,6486,"145*",10,2,"1/26",103,0,[30,183,184],10,0],["Dwayne Bravo","DJ Bravo",[5],2004,2021,295,6423,"113",5,363,"6/43",158,0,[65,1,77,58,109,35,54,119,59],13,2],["Devon Conway","DP Conway",[7],2020,2026,150,6392,"227",13,0,"-",81,6,[61,84,121],17,3],["Rohan Kanhai","RB Kanhai",[5],1957,1975,86,6391,"256",15,0,"-",54,0,[16,8,52,185,84],9,0],["Richie Berrington","RD Berrington",[12],2008,2026,251,6385,"127",8,62,"4/40",73,0,[],10,0],["Kim Hughes","KJ Hughes",[2],1977,1985,167,6383,"213",9,0,"-",77,0,[118,52],11,0],["Asanka Gurusinha","AP Gurusinha",[1],1985,1996,188,6354,"143",9,46,"2/7",82,0,[15],9,0],["Mohammad Nabi","",[13],2009,2026,339,6343,"136",2,300,"5/17",171,0,[0,11,128,109,142,90,54,186,187],22,2],["Thilan Samaraweera","TT Samaraweera",[1],1998,2013,134,6324,"231",16,26,"4/49",62,0,[28,188,39,189,14,25],8,0],["Mohinder Amarnath","M Amarnath",[0],1969,1989,154,6302,"138",13,78,"4/63",70,0,[],15,0],["Michael Slater","MJ Slater",[2],1993,2001,116,6299,"219",14,1,"1/4",42,0,[42,57],7,0],["Kraigg Brathwaite","KC Brathwaite",[5],2011,2025,110,6228,"212",12,30,"6/29",52,0,[190],8,0],["Jason Holder","JO Holder",[5],2013,2026,305,6219,"202*",3,433,"6/42",187,0,[17,77,11,58,51,142],15,2],["Asad Shafiq","",[6],2010,2020,147,6188,"137",12,3,"1/7",94,0,[191,91,192],10,0],["Adam Parore","AC Parore",[7],1990,2002,257,6179,"110",3,0,"-",313,32,[55,193,97],7,3],["Sarfaraz Ahmed","",[6],2007,2023,232,6164,"118",6,0,"-",315,56,[194,142,44,2,137],14,3],["Kepler Wessels","KC Wessels",[2,3],1982,1994,149,6155,"179",7,18,"2/16",79,0,[23,71,195,158,84,136,32],10,0],["Krishnamachari Srikkanth","K Srikkanth",[0],1981,1992,189,6153,"123",6,25,"5/27",82,0,[],13,0],["Neil Harvey","RN Harvey",[2],1948,1963,79,6149,"205",21,3,"1/8",64,0,[65,57],12,0],["Ian Healy","IA Healy",[2],1988,1999,287,6120,"161*",4,0,"-",560,68,[71],15,3],["Henry Nicholls","HM Nicholls",[7],2015,2026,167,6115,"200*",13,0,"-",80,0,[33],9,0],["Ian Chappell","IM Chappell",[2],1964,1980,91,6018,"196",14,22,"2/14",110,0,[68,38],16,0],["Ben Duckett","BM Duckett",[4],2016,2026,117,6016,"182",14,0,"-",66,0,[0,63,13,50,93],10,0],["Najmul Hossain Shanto","",[9],2017,2026,171,6009,"163",13,2,"1/10",99,0,[196],14,0],["Moin Khan","",[6],1990,2004,288,6007,"137",4,0,"-",342,93,[],10,3],["Jason Roy","JJ Roy",[4],2014,2023,185,5980,"180",12,0,"-",66,0,[21,19,116,58,33,109,100,142,169],15,0],["Ajay Jadeja","A Jadeja",[0],1992,2000,211,5935,"119",6,20,"3/3",64,0,[81,197,198],15,0],["Rishabh Pant","RR Pant",[0],2017,2026,161,5933,"159*",10,0,"-",242,30,[6,21],19,3],["Mominul Haque","",[9],2012,2026,118,5929,"181",13,19,"3/4",53,0,[107,144,141,90],9,0],["Umar Akmal","",[6],2009,2019,221,5887,"129",3,0,"-",139,15,[127,140,43,27,109,100],15,3],["Doug Walters","KD Walters",[2],1965,1981,102,5870,"250",15,53,"5/66",53,0,[57],8,0],["Rahmat Shah","",[13],2013,2026,151,5852,"234",11,16,"5/32",44,0,[187,199,200],11,0],["Kevin O'Brien","KJ O'Brien",[11],2006,2021,266,5850,"142",4,172,"4/13",107,0,[55,92,19,20,56,27,184,60],13,2],["Shreyas Iyer","SS Iyer",[0],2017,2026,178,5834,"128*",7,0,"-",71,0,[3,21],20,0],["Denis Compton","DCS Compton",[4],1937,1957,78,5807,"278",17,25,"5/70",49,0,[0,30,201,202],18,0],["Elton Chigumbura","E Chigumbura",[10],2004,2020,284,5802,"117",2,138,"5/54",100,0,[109,90,63,51,134,150],13,2],["Russel Arnold","RP Arnold",[1],1997,2007,225,5778,"123",4,51,"3/47",99,0,[],10,0],["Denesh Ramdin","D Ramdin",[5],2005,2019,284,5734,"169",6,0,"-",429,39,[43,27,100],7,3],["Andrew Jones","AH Jones",[7],1987,1995,126,5706,"186",7,5,"2/42",48,0,[],6,0],["Romesh Kaluwitharana","RS Kaluwitharana",[1],1990,2004,238,5644,"132*",5,0,"-",225,101,[189,203],10,3],["Ken Rutherford","KR Rutherford",[7],1985,1995,177,5608,"108",5,11,"2/39",73,0,[84,115],8,0],["Graeme Wood","GM Wood",[2],1978,1989,142,5593,"172",12,0,"-",58,0,[52],8,0],["Simon Katich","SM Katich",[2],2001,2010,104,5581,"157",11,21,"6/65",54,0,[7,42,2,52,9,83,57,116],9,0],["Lahiru Thirimanne","HDRL Thirimanne",[1],2010,2022,197,5573,"155*",7,3,"2/36",82,0,[72,175],12,0],["Wavell Hinds","WW Hinds",[5],1999,2010,169,5518,"213",10,44,"3/24",62,0,[42],6,0],["Matt Prior","MJ Prior",[4],2004,2014,157,5508,"131*",7,0,"-",320,24,[0,65,23,33],8,3],["Lance Klusener","L Klusener",[3],1996,2004,220,5482,"174",6,272,"8/64",69,0,[30,61,118,152,63,60],11,2],["William Porterfield","WTS Porterfield",[11],2006,2022,212,5480,"139",11,0,"-",92,0,[0,8,204,56],10,0],["Dean Elgar","D Elgar",[3],2012,2024,94,5451,"199",14,17,"4/22",96,0,[19,20,158],15,0],["Jack Hobbs","JB Hobbs",[4],1908,1930,61,5410,"211",15,1,"1/19",17,0,[19],20,0],["George Munsey","HG Munsey",[12],2015,2026,167,5375,"191",6,0,"-",81,0,[63],10,0],["Alex Carey","AT Carey",[2],2018,2026,192,5371,"156",4,0,"-",325,40,[68,24],12,3],["John Edrich","JH Edrich",[4],1963,1976,84,5361,"310*",12,0,"-",43,0,[19],9,0],["Shaun Marsh","SE Marsh",[2],2008,2019,126,5293,"182",13,0,"-",48,0,[7,116,2,52,54],17,0],["Gus Logie","AL Logie",[5],1981,1993,210,5279,"130",3,0,"-",118,0,[],6,0],["Jeff Dujon","PJL Dujon",[5],1981,1991,250,5267,"139",5,0,"-",450,26,[],6,3],["Bill Lawry","WM Lawry",[2],1961,1971,68,5261,"210",13,0,"-",31,0,[65],7,0],["Alvin Kallicharran","AI Kallicharran",[5],1972,1981,97,5225,"187",12,7,"2/10",59,0,[167,71,8,185,158,84],10,0],["Jimmy Adams","JC Adams",[5],1992,2001,181,5216,"208*",6,70,"5/17",116,5,[60,205,158],10,0],["Salman Butt","",[6],2003,2010,135,5209,"136",11,1,"1/36",35,0,[127,17,163],13,0],["Tatenda Taibu","T Taibu",[10],2001,2012,195,5198,"153",3,3,"2/42",177,43,[17,31,134],10,3],["Habibul Bashar","",[9],1995,2008,161,5194,"113",3,1,"1/31",48,0,[206,114],8,0],["Sherwin Campbell","SL Campbell",[5],1994,2002,142,5165,"208",6,8,"4/30",70,0,[9],6,0],["Chris Harris","CZ Harris",[7],1990,2004,273,5156,"130",1,219,"5/42",110,0,[42,56,103],11,2],["Chaminda Vaas","WPUJC Vaas",[1],1994,2009,439,5147,"100*",1,761,"8/19",91,0,[39,10,30,207,63,189,83],16,1],["Boeta Dippenaar","HH Dippenaar",[3],1999,2007,146,5140,"177*",7,0,"-",63,0,[158,82],7,0],["Alex Hales","AD Hales",[4],2011,2022,156,5066,"171",7,0,"-",74,0,[11,93,60,1,24,13,54,33],14,0],["Ahmad Shahzad","Ahmed Shehzad",[6],2009,2019,153,5058,"176",10,2,"1/22",46,0,[127,124,141,44,85,12,91],14,0],["Glenn Phillips","GD Phillips",[7],2017,2026,173,5055,"118",7,61,"5/45",118,2,[97,12],14,0],["Imam-ul-Haq","",[6],2017,2026,108,5038,"157",12,0,"-",39,0,[127],15,0],["Rassie van der Dussen","HE van der Dussen",[3],2018,2025,146,4968,"134",6,1,"1/3",76,0,[],14,0],["Max O'Dowd","MP O'Dowd",[14],2015,2026,167,4955,"158*",4,6,"1/7",55,0,[],9,0],["Roston Chase","RL Chase",[5],2016,2026,201,4951,"194",6,196,"8/60",84,0,[],8,2],["Neil McKenzie","ND McKenzie",[3],2000,2009,124,4948,"226",7,0,"-",75,0,[20,84,121,36,9,83],11,0],["Niroshan Dickwella","N Dickwella",[1],2014,2026,139,4937,"116",2,0,"-",195,40,[15],8,3],["Heath Streak","HH Streak",[10],1993,2005,254,4933,"127*",1,455,"6/73",63,0,[208,8,153,83],14,2],["Guy Whittall","GJ Whittall",[10],1993,2003,193,4912,"203*",4,139,"4/18",55,0,[151,153],6,2],["Bob Simpson","RB Simpson",[2],1957,1978,64,4905,"311",10,73,"5/57",114,0,[52,57],15,1],["Tom Graveney","TW Graveney",[4],1951,1969,79,4882,"258",11,1,"1/34",80,0,[39,56,71],10,0],["Darren Lehmann","DS Lehmann",[2],1996,2005,144,4876,"177",9,67,"4/7",37,0,[65,66,68,2],13,0],["Richard Hadlee","Sir RJ Hadlee",[7],1973,1990,201,4875,"151*",2,589,"9/52",66,0,[16,103,60],15,2],["Ibrahim Zadran","",[13],2019,2026,128,4875,"177",8,1,"1/13",63,0,[200],13,0],["Rod Marsh","RW Marsh",[2],1970,1984,188,4858,"132",3,0,"-",463,16,[52],12,3],["Mohammad Shahzad","",[13],2009,2023,159,4844,"131*",7,0,"-",97,53,[92,209,210,94],15,3],["Soumya Sarkar","",[9],2014,2026,193,4822,"169",4,33,"3/18",116,0,[92,99,109],11,0],["Ian Redpath","IR Redpath",[2],1964,1976,71,4783,"171",8,0,"-",85,0,[],7,0],["Mehidy Hasan Miraz","",[9],2016,2026,224,4759,"112*",4,388,"7/58",116,0,[114,89,27,196],12,2],["Hardik Pandya","HH Pandya",[0],2016,2026,243,4724,"108",1,222,"5/28",106,0,[211,1,171],26,2],["Majid Khan","",[6],1964,1983,86,4717,"167",9,40,"4/45",73,0,[],10,0],["Jacob Oram","JDP Oram",[7],2001,2012,229,4688,"133",6,252,"5/26",78,0,[109,1,66,212,77,67],9,2],["Ashwell Prince","AG Prince",[3],2002,2011,119,4688,"162*",11,1,"1/2",73,0,[38,31,195,60],8,0],["Kyle Coetzer","KJ Coetzer",[12],2008,2023,159,4687,"156",5,7,"3/25",48,0,[63,9,109],9,0],["Matthew Wade","MS Wade",[2],2011,2024,225,4682,"117",5,0,"-",240,26,[16,65,21,8,13,54,119],13,3],["Rahmanullah Gurbaz","",[13],2019,2026,157,4678,"151",10,0,"-",91,9,[],13,3],["Phil Simmons","PV Simmons",[5],1987,1999,169,4677,"122",6,87,"4/3",81,0,[82,146,166,9,213],11,0],["Roy Fredericks","RC Fredericks",[5],1968,1977,71,4645,"169",9,9,"2/10",66,0,[29],7,0],["Alan Knott","APE Knott",[4],1967,1981,115,4589,"135",5,0,"-",265,20,[0,16,35],9,3],["Glenn Turner","GM Turner",[7],1969,1983,82,4589,"259",10,0,"-",55,0,[55,0,39,115],10,0],["Larry Gomes","HA Gomes",[5],1976,1987,143,4586,"143",10,56,"4/31",32,0,[30],6,0],["Mohsin Khan","",[6],1977,1986,123,4586,"200",9,1,"1/2",47,0,[214,137,91],9,0],["Andrew Hudson","AC Hudson",[3],1991,1998,124,4566,"163",6,0,"-",54,0,[118],10,0],["Harry Tector","HT Tector",[11],2019,2026,173,4564,"140",5,18,"2/17",98,0,[215],9,0],["Herbert Sutcliffe","H Sutcliffe",[4],1924,1935,54,4555,"194",16,0,"-",23,0,[0,2],13,0],["Jeremy Coney","JV Coney",[7],1974,1987,140,4542,"174*",3,81,"4/46",104,0,[104],7,0],["Peter May","PBH May",[4],1951,1961,66,4537,"285*",13,0,"-",42,0,[155,19],10,0],["Ted Dexter","ER Dexter",[4],1958,1968,62,4502,"205",9,66,"4/10",29,0,[155,0,23],10,1],["Murali Vijay","M Vijay",[0],2008,2018,87,4490,"167",12,2,"1/12",61,0,[77,7,21,216],15,0],["Dennis Amiss","DL Amiss",[4],1966,1977,68,4471,"262*",15,0,"-",26,0,[8],11,0],["Everton Weekes","ED Weekes",[5],1948,1958,48,4455,"207",15,1,"1/8",49,0,[],15,0],["Ridley Jacobs","RD Jacobs",[5],1996,2004,212,4442,"118",3,0,"-",367,41,[106],5,3],["Dawid Malan","DJ Malan",[4],2017,2023,114,4416,"140",8,4,"2/33",46,0,[30,179,13,94],15,0],["Salman Ali Agha","Salman Agha",[6],2022,2026,140,4415,"134",7,49,"4/32",94,0,[],11,0],["BJ Watling","",[7],2009,2021,108,4401,"205",8,0,"-",290,8,[55],10,3],["Charith Asalanka","KIC Asalanka",[1],2021,2026,170,4399,"127",5,26,"4/18",46,0,[217,25,199],11,0],["Ravichandran Ashwin","R Ashwin",[0],2010,2024,287,4394,"124",6,765,"7/59",78,0,[7,39,77,216,78],24,1],["Nick Knight","NV Knight",[4],1995,2003,117,4356,"125*",6,0,"-",70,0,[],7,0],["Stuart Carlisle","SV Carlisle",[10],1995,2005,148,4355,"121*",5,0,"-",73,0,[],6,0],["Imrul Kayes","",[9],2008,2019,131,4350,"150",7,0,"-",60,0,[92,218,90,114,124],11,0],["Stuart Broad","SCJ Broad",[4],2006,2023,344,4309,"169",1,847,"8/15",103,0,[7,13,82,60],18,1],["Mark Butcher","MA Butcher",[4],1997,2004,71,4288,"173*",8,15,"4/42",61,0,[19],7,0],["Kieron Pollard","KA Pollard",[5],2007,2022,224,4275,"119",3,97,"4/25",106,0,[1,68,20,24,31,112,54,51],14,0],["Calum MacLeod","CS MacLeod",[12],2008,2022,152,4264,"175",10,16,"2/17",91,0,[8,9],12,0],["Nicholas Pooran","N Pooran",[5],2016,2024,167,4258,"118",3,6,"4/48",86,10,[1,51,27,128,93,119,44,90,162],15,3],["Asghar Afghan","",[13],2009,2021,195,4246,"164",2,4,"1/1",46,0,[154,219],14,0],["Shimron Hetmyer","SO Hetmyer",[5],2017,2026,165,4235,"139",5,0,"-",76,0,[43],11,0],["Mark Greatbatch","MJ Greatbatch",[7],1988,1996,125,4227,"146*",5,0,"-",62,0,[97,67],7,0],["Brandon King","BA King",[5],2019,2026,157,4218,"112",3,0,"-",64,0,[12],11,0],["Imran Farhat","",[6],2001,2013,105,4195,"128",4,9,"3/10",57,0,[],9,0],["Shane Warne","SK Warne",[2],1992,2007,339,4172,"99",0,1001,"8/71",205,0,[65,66,83,119],44,1],["Rachin Ravindra","R Ravindra",[7],2021,2026,117,4100,"240",10,60,"4/27",46,0,[],13,0],["Vusi Sibanda","V Sibanda",[10],2003,2016,167,4096,"116",2,3,"1/12",70,0,[145,220],11,0],["Evin Lewis","E Lewis",[5],2016,2026,137,4078,"176*",7,0,"-",44,0,[1,66,141,94,112,128],7,0],["Suryakumar Yadav","SA Yadav",[0],2021,2026,151,4053,"117",4,2,"2/5",75,0,[17,1,3],18,0],["Sanjay Manjrekar","SV Manjrekar",[0],1987,1996,111,4037,"218",5,1,"1/2",48,1,[3],12,0],["Keith Fletcher","KWR Fletcher",[4],1968,1982,83,4029,"216",8,2,"1/6",58,0,[],10,0],["Ravi Bopara","RS Bopara",[4],2007,2015,171,3981,"143",4,57,"4/10",48,0,[59,97,61,7,0,109,58],9,0],["Shoaib Mohammad","",[6],1983,1995,108,3974,"203*",8,25,"3/20",35,0,[],8,0],["Mitchell Santner","MJ Santner",[7],2015,2026,310,3937,"126",1,373,"7/53",137,0,[55,39],14,1],["Matthew Cross","MH Cross",[12],2013,2026,209,3929,"114",2,0,"-",189,28,[59,60,221],11,3],["Najibullah Zadran","",[13],2012,2026,201,3927,"104*",1,1,"1/7",85,0,[109,222],9,0],["Lou Vincent","L Vincent",[7],2001,2007,134,3919,"224",6,1,"1/0",61,0,[39,223,44,63,23,38,97],10,0],["Hanif Mohammad","",[6],1952,1969,55,3915,"337",12,1,"1/1",40,0,[],10,0],["Geoff Howarth","GP Howarth",[7],1975,1985,117,3915,"147",6,6,"1/4",45,0,[55,19,97],8,0],["Asif Iqbal","",[6],1964,1980,68,3905,"175",11,69,"5/48",43,0,[98,35],8,1],["Tony Greig","AW Greig",[4],1972,1977,80,3868,"148",8,160,"8/86",94,0,[23,195,146],15,2],["Frank Worrell","FMM Worrell",[5],1948,1963,51,3860,"261",9,69,"7/70",43,0,[],11,1],["Mushtaq Mohammad","",[6],1959,1979,67,3852,"201",10,79,"5/28",45,0,[],8,1],["Scott Edwards","SA Edwards",[14],2018,2026,164,3803,"99",0,0,"-",142,24,[],12,3],["Jacques Rudolph","JA Rudolph",[3],2003,2012,94,3802,"222*",6,4,"1/1",40,0,[36,19,29,2,12],10,0],["Clyde Walcott","CL Walcott",[5],1948,1960,44,3798,"220",15,11,"3/50",53,11,[],12,3],["Zak Crawley","Z Crawley",[4],2019,2026,73,3791,"267",5,0,"-",78,0,[35],10,0],["Bevan Congdon","BE Congdon",[7],1965,1978,72,3786,"176",8,66,"5/65",44,0,[103,67,115,104],7,1],["Daren Sammy","DJG Sammy",[5],2004,2017,232,3781,"106",1,209,"7/66",163,0,[5,11,130,108,94,89,83,13],10,1],["Bruce Edgar","BA Edgar",[7],1978,1986,103,3772,"161",4,0,"-",26,0,[],8,0],["Towhid Hridoy","",[9],2023,2026,130,3771,"242*",3,1,"1/45",43,0,[],11,0],["Will Young","WA Young",[7],2020,2026,111,3771,"125",5,0,"-",65,0,[67],13,0],["Lendl Simmons","LMP Simmons",[5],2006,2021,144,3763,"122",2,8,"4/19",68,0,[1,109,86,89,50,43],12,0],["Thisara Perera","NLTC Perera",[1],2009,2021,256,3745,"140",1,237,"6/44",93,0,[7,1,77,54,50,22,188,28,224],12,1],["Lorcan Tucker","LJ Tucker",[11],2016,2026,170,3744,"108",1,0,"-",170,17,[184],9,3],["Ollie Pope","OJ Pope",[4],2018,2025,64,3732,"205",9,0,"-",79,1,[19],9,0],["Cameron Green","C Green",[2],2020,2026,111,3708,"174*",4,74,"5/27",93,0,[52,116],12,1],["Yashasvi Jaiswal","YBK Jaiswal",[0],2023,2026,62,3705,"214*",10,0,"-",46,0,[],14,0],["Chris Woakes","CR Woakes",[4],2011,2025,217,3705,"137*",1,396,"6/17",93,0,[17,5,8,33,104],17,1],["Hashmatullah Shahidi","",[13],2013,2026,124,3703,"246",3,2,"1/31",25,0,[],13,0],["Bryan Young","BA Young",[7],1990,1999,109,3702,"267*",2,0,"-",82,0,[],7,0],["George Bailey","GJ Bailey",[2],2012,2017,125,3700,"156",3,0,"-",68,0,[16,77,83,7,23,13,119],15,0],["Dasun Shanaka","MD Shanaka",[1],2015,2026,222,3660,"108*",2,91,"5/43",79,0,[92,25],13,0],["Polly Umrigar","PR Umrigar",[0],1948,1962,59,3631,"223",12,35,"6/74",33,0,[],11,0],["Wasim Raja","",[6],1973,1985,111,3603,"125",4,72,"4/25",44,0,[],8,1],["Graham Yallop","GN Yallop",[2],1976,1984,69,3579,"268",8,4,"2/28",28,0,[65],7,0],["Harbhajan Singh","",[0],1998,2016,367,3569,"115",2,711,"8/84",120,0,[1,77,19],30,1],["Vinod Kambli","VG Kambli",[0],1991,2000,121,3561,"227",6,1,"1/7",22,0,[3],17,0],["Derek Randall","DW Randall",[4],1976,1985,96,3537,"174",7,1,"1/2",56,0,[],9,0],["Arthur Morris","AR Morris",[2],1946,1955,46,3533,"206",12,2,"1/5",15,0,[57],12,0],["Patsy Hendren","EH Hendren",[4],1920,1935,51,3525,"205*",7,1,"1/27",33,0,[],8,0],["Yasir Hameed","",[6],2003,2010,81,3519,"170",5,0,"-",34,0,[],8,0],["Shahriar Nafees","",[9],2005,2013,100,3493,"138",5,0,"-",33,0,[225,141,44,226],9,0],["Shan Masood","",[6],2013,2026,78,3484,"156",7,2,"1/6",40,0,[162,227,228,42],13,0],["Reeza Hendricks","RR Hendricks",[3],2014,2025,128,3478,"117",2,1,"1/13",64,0,[121,136],12,0],["Bruce Mitchell","B Mitchell",[3],1929,1949,42,3471,"189*",8,27,"5/87",56,0,[],8,1],["Taufeeq Umar","",[6],2001,2014,66,3467,"236",7,1,"1/49",57,0,[],8,0],["Dinesh Karthik","KD Karthik",[0],2004,2022,180,3463,"129",1,0,"-",151,21,[21,7,17,5,1,216,99,169,229],23,3],["Manoj Prabhakar","M Prabhakar",[0],1984,1996,169,3458,"120",3,253,"6/132",47,0,[],11,2],["Anil Kumble","A Kumble",[0],1990,2008,403,3444,"110*",1,956,"10/74",145,0,[5,34,19,82,63],27,1],["Brian Bennett","BJ Bennett",[10],2023,2026,106,3437,"169",5,16,"5/95",56,0,[],4,0],["John Richard Reid","JR Reid",[7],1949,1965,58,3428,"142",6,85,"6/60",43,1,[],10,1],["Kamindu Mendis","PHKD Mendis",[1],2018,2026,109,3417,"182*",6,14,"3/19",54,0,[217],10,0],["Clem Hill","C Hill",[2],1896,1912,49,3412,"191",7,0,"-",33,0,[68],14,0],["Gary Wilson","GC Wilson",[11],2007,2020,188,3385,"113",1,0,"-",119,17,[42,19],10,3],["Rovman Powell","R Powell",[5],2016,2026,176,3379,"107",2,8,"2/31",79,0,[17,190,12],11,0],["Mohammad Kaif","M Kaif",[0],2000,2006,138,3377,"148*",3,0,"-",69,0,[5,7,66,230,168,231],13,0],["Roger Twose","RG Twose",[7],1995,2001,103,3345,"103",1,7,"2/31",42,0,[55,8,67,159,104],5,0],["Chamu Chibhabha","CJ Chibhabha",[10],2005,2023,150,3316,"99",0,50,"4/25",43,0,[232,134],8,0],["James Neesham","JDS Neesham",[7],2012,2026,193,3309,"137*",2,149,"5/22",89,0,[21,35,42,97,115,43],11,1],["Ryan Burl","RP Burl",[10],2017,2026,189,3289,"83",0,85,"5/10",95,0,[150,200],9,0],["Tim Southee","TG Southee",[7],2008,2024,394,3288,"77*",0,776,"7/33",195,0,[55,66,5,1,77,30,59],17,1],["Keith Arthurton","KLT Arthurton",[5],1988,1999,138,3286,"157*",2,43,"4/31",49,0,[106],6,0],["Frank Woolley","FE Woolley",[4],1909,1934,64,3283,"154",5,83,"7/76",64,0,[35],11,1],["Ishan Kishan","",[0],2021,2026,105,3274,"210",3,0,"-",59,10,[1,79,169],17,3],["Muttiah Muralitharan","M Muralidaran",[1],1992,2011,495,1936,"67",0,1347,"9/51",203,0,[5,77,38,56,104,35,22,54],32,1],["James Anderson","JM Anderson",[4],2002,2024,401,1627,"81",0,991,"7/42",163,0,[38],21,1],["Glenn McGrath","GD McGrath",[2],1993,2007,376,761,"61",0,949,"8/24",76,0,[21,39,30,57],20,1],["Waqar Younis","",[6],1989,2003,349,1979,"45",0,789,"7/36",53,0,[173,8,233,29,48],18,1],["Mitchell Starc","MA Starc",[2],2010,2026,307,3235,"99",0,786,"7/58",123,0,[5,2,57,58],20,1],["Courtney Walsh","CA Walsh",[5],1984,2001,337,1257,"30*",0,746,"7/37",56,0,[56],15,1],["Brett Lee","B Lee",[2],1999,2012,322,2728,"64",0,718,"5/22",83,0,[7,17,104,57,115,58],22,1],["Dale Steyn","DW Steyn",[3],2004,2020,265,1637,"76",0,699,"7/51",66,0,[5,10,8,59,31,119,36,49],18,1],["Makhaya Ntini","M Ntini",[3],1998,2011,284,908,"42*",0,662,"7/37",57,0,[77,8,35,146],13,1],["Curtly Ambrose","CEL Ambrose",[5],1988,2000,274,2078,"53",0,630,"8/45",63,0,[106,63],13,1],["Kagiso Rabada","K Rabada",[3],2014,2026,262,1761,"72",0,613,"7/112",101,0,[21,35,121,84],21,1],["Trent Boult","TA Boult",[7],2011,2024,253,1033,"52*",0,611,"7/34",108,0,[55,21,17,11],21,1],["Zaheer Khan","Z Khan",[0],2000,2014,309,2036,"75",0,610,"7/87",64,0,[5,1,3,21,211,19,39],20,1],["Nathan Lyon","NM Lyon",[2],2011,2026,176,1847,"47",0,607,"8/50",76,0,[39,68,57,58,180,24],17,1],["Allan Donald","AA Donald",[3],1991,2003,236,747,"37",0,602,"8/71",46,0,[39,8,158,167],13,1],["Mitchell Johnson","MG Johnson",[2],2005,2015,256,3125,"123*",1,590,"8/61",67,0,[17,7,1,86,52,71,116],21,1],["Javagal Srinath","J Srinath",[0],1991,2003,296,1892,"76",0,551,"8/86",54,0,[],16,1],["Lasith Malinga","SL Malinga",[1],2004,2020,340,978,"64",0,546,"6/38",59,0,[1,66,234,217,119,15,41,43],21,1],["Morné Morkel","M Morkel",[3],2006,2018,247,1234,"40",0,544,"6/23",61,0,[21,17,66,116,49,50,166,2,35,108],18,1],["Josh Hazlewood","JR Hazlewood",[2],2010,2026,240,752,"39",0,540,"6/49",78,0,[1,57,58],20,1],["Pat Cummins","PJ Cummins",[2],2011,2026,225,2387,"64*",0,537,"6/23",77,0,[21,17,11,57,58,33,116],19,1],["Malcolm Marshall","MD Marshall",[5],1978,1992,217,2765,"92",0,533,"7/22",40,0,[0,83,118],15,1],["Rangana Herath","HMRKB Herath",[1],1999,2018,181,1847,"80*",0,525,"9/127",38,0,[19,83,143,235,236,28],12,1],["Jasprit Bumrah","JJ Bumrah",[0],2016,2026,245,478,"34*",0,516,"6/19",52,0,[1,237],25,1],["Saqlain Mushtaq","",[6],1995,2004,218,1638,"101*",1,496,"8/164",55,0,[19,23,238],9,1],["Craig McDermott","CJ McDermott",[2],1984,1996,209,1372,"42*",0,494,"8/97",46,0,[71],11,1],["Rashid Khan","",[13],2015,2026,253,2343,"60*",0,482,"7/18",89,0,[11,23,24,51,43,124,100,222,239,240,171],22,1],["Adil Rashid","AU Rashid",[4],2009,2026,340,1675,"69",0,477,"5/27",101,0,[68,2,24,112,0],16,1],["Darren Gough","D Gough",[4],1994,2006,219,1464,"65",0,467,"6/42",38,0,[59,2],11,1],["Mohammed Shami","",[0],2013,2025,197,981,"56*",0,462,"7/57",49,0,[21,17,62],23,1],["Dennis Lillee","DK Lillee",[2],1971,1984,133,1145,"73*",0,458,"7/83",33,0,[16,52,63],14,1],["Saeed Ajmal","",[6],2008,2015,212,866,"50",0,447,"7/55",48,0,[24,126,112,46,76],15,1],["Shoaib Akhtar","",[6],1997,2011,224,959,"47",0,444,"6/11",34,0,[17],19,1],["Kemar Roach","KAJ Roach",[5],2008,2026,197,1714,"58*",0,439,"6/27",52,0,[10,39,50,18],10,1],["Ishant Sharma","I Sharma",[0],2007,2021,199,865,"57",0,434,"7/74",46,0,[7,17,6,10,23,11,78],18,1],["Umar Gul","",[6],2003,2016,237,1199,"65*",0,427,"6/42",46,0,[17,52,241,142,162,70,91],12,1],["Shaheen Shah Afridi","",[6],2018,2026,219,994,"37",0,418,"6/35",55,0,[139,112,100],17,1],["Graeme Swann","GP Swann",[4],2000,2013,178,1974,"85",0,410,"6/65",88,0,[0,63,60],11,1],["Joel Garner","J Garner",[5],1977,1987,156,911,"60",0,405,"6/56",72,0,[20,68],12,1],["Bob Willis","RGD Willis",[4],1971,1984,154,923,"28*",0,405,"8/43",61,0,[0,19,8,36],15,1],["Jason Gillespie","JN Gillespie",[2],1996,2006,169,1531,"201*",1,402,"7/37",37,0,[68,29,2],13,1],["Michael Holding","MA Holding",[5],1975,1987,162,1192,"73",0,391,"8/92",52,0,[16,42,38,103],8,1],["Mashrafe Mortaza","",[9],2001,2020,310,2961,"79",0,390,"6/26",81,0,[17,114,112,113,92,124],20,1],["Mustafizur Rahman","",[9],2015,2026,271,378,"20",0,388,"6/10",51,0,[1,11,23,199,100,114,112,89],20,1],["Matt Henry","MJ Henry",[7],2014,2026,178,996,"72",0,384,"7/23",56,0,[7,35,39,42,103],13,1],["Kuldeep Yadav","",[0],2017,2026,200,516,"40",0,379,"6/25",40,0,[17,1,168],19,1],["Abdul Qadir","",[6],1977,1993,171,1670,"61",0,368,"9/56",36,0,[],10,1],["Adam Zampa","A Zampa",[2],2016,2026,250,519,"36",0,361,"5/19",38,0,[24,68,57,43,119,33,78],17,1],["Keshav Maharaj","KA Maharaj",[3],2016,2026,175,1804,"84",0,354,"9/129",53,0,[118],16,1],["Ajit Agarkar","AB Agarkar",[0],1998,2007,221,1855,"109*",1,349,"6/41",58,0,[21,17,3],14,1],["Mushtaq Ahmed","",[6],1989,2003,196,1055,"59",0,346,"7/56",53,0,[],9,1],["Alzarri Joseph","AS Joseph",[5],2016,2026,178,1447,"86",0,334,"5/27",56,0,[106,128],9,1],["Derek Underwood","DL Underwood",[4],1966,1982,112,990,"45*",0,329,"8/51",50,0,[35],9,1],["Kyle Mills","KD Mills",[7],2001,2015,231,1473,"57",0,327,"5/25",54,0,[30,97,242],11,1],["Nuwan Kulasekara","KMDN Kulasekara",[1],2003,2017,263,1933,"73",0,313,"5/22",71,0,[77,189,217,124],12,1],["Taskin Ahmed","",[9],2014,2026,210,895,"75",0,312,"6/64",28,0,[109,181],16,1],["Lance Gibbs","LR Gibbs",[5],1958,1976,82,488,"25",0,311,"8/38",52,0,[8,68],9,1],["Taijul Islam","",[9],2014,2026,87,1105,"47",0,309,"8/39",33,0,[87,89,243,244],10,1],["Fred Trueman","FS Trueman",[4],1952,1965,67,981,"39*",0,307,"8/31",64,0,[42,2],11,1],["Dilhara Fernando","CRD Fernando",[1],2000,2016,205,513,"39*",0,305,"6/27",40,0,[1,39,25],10,1],["Andy Caddick","AR Caddick",[4],1993,2003,116,1110,"49*",0,303,"7/46",30,0,[20,245],7,1],["Steve Harmison","SJ Harmison",[4],2002,2009,123,834,"49*",0,303,"7/12",18,0,[0,121,9,2],8,1],["Irfan Pathan","IK Pathan",[0],2003,2012,173,2821,"102",1,301,"7/59",31,0,[7,21,211,11,77,30,78,169],18,1],["Bhuvneshwar Kumar","B Kumar",[0],2012,2026,234,1177,"63*",0,295,"6/82",53,0,[5,168,11,64],22,1],["Imran Tahir","",[3],2011,2019,165,306,"29*",0,293,"7/45",40,0,[127,30,2,132,147,140],16,1],["Venkatesh Prasad","BKV Prasad",[0],1994,2001,194,424,"30*",0,292,"6/33",43,0,[34],13,1],["Jerome Taylor","JE Taylor",[5],2003,2018,166,1252,"106",1,291,"6/47",37,0,[1,82,23,64,13,41,12,108],10,1],["Andy Roberts","AME Roberts",[5],1974,1983,103,993,"68",0,289,"7/54",15,0,[83,57,82,106,105],7,1],["Suranga Lakmal","RAS Lakmal",[1],2009,2022,167,1185,"42",0,288,"5/47",45,0,[72,246],9,1],["Ajantha Mendis","BAW Mendis",[1],2008,2015,145,409,"78",0,288,"6/8",23,0,[17,20,64,33,85,28,100],15,1],["Umesh Yadav","UT Yadav",[0],2010,2023,141,561,"31",0,288,"6/88",44,0,[21,17,5,247],17,1],["Ish Sodhi","IS Sodhi",[7],2013,2026,217,1014,"65",0,287,"6/39",66,0,[55,66,60,24],13,1],["Danny Morrison","DK Morrison",[7],1987,1997,144,550,"42",0,286,"7/89",33,0,[],9,1],["Wanindu Hasaranga","PW Hasaranga",[1],2017,2026,176,2207,"80*",0,280,"7/19",62,0,[123,90],14,1],["Matthew Hoggard","MJ Hoggard",[4],2000,2008,93,490,"38",0,280,"7/61",29,0,[2,82,158],9,1],["Abdur Razzak","",[9],2004,2018,200,1068,"53*",0,279,"5/29",46,0,[5,92,114],7,1],["Ian Bishop","IR Bishop",[5],1988,1998,127,1037,"48",0,279,"6/40",20,0,[42],8,1],["Danish Kaneria","",[6],2000,2010,79,372,"29",0,276,"7/77",20,0,[59,192,91],15,1],["Blessing Muzarabani","B Muzarabani",[10],2017,2026,186,582,"59",0,275,"7/58",35,0,[],10,1],["Bishan Singh Bedi","BS Bedi",[0],1966,1979,77,687,"50*",0,273,"7/98",30,0,[6,63,248],18,1],["Mohammad Amir","",[6],2009,2024,159,1179,"73*",0,271,"6/44",23,0,[59,112,249,250,109,86],20,1],["Vernon Philander","VD Philander",[3],2007,2020,101,1944,"74",0,269,"6/21",24,0,[30,35,20,23,31,159,12],14,2],["Geoff Lawson","GF Lawson",[2],1980,1989,125,1272,"74",0,268,"8/112",28,0,[38,57],9,1],["Yasir Shah","",[6],2011,2022,75,1056,"113",1,268,"8/41",34,0,[35,251,112,241,186,140,50,100],13,1],["Ewen Chatfield","EJ Chatfield",[7],1975,1989,157,298,"21*",0,263,"6/73",26,0,[104],8,1],["Lungi Ngidi","L Ngidi",[3],2017,2026,159,282,"20*",0,263,"6/39",36,0,[77,36,49],16,1],["Hasan Ali","",[6],2016,2026,152,937,"59",0,262,"5/27",37,0,[128,124,94],13,1],["Mervyn Dillon","M Dillon",[5],1997,2005,146,776,"43",0,261,"5/29",36,0,[],5,1],["Neil Wagner","N Wagner",[7],2012,2024,64,875,"66*",0,260,"7/39",19,0,[38,59,36,115],13,1],["Shane Bond","SE Bond",[7],2001,2010,120,481,"41*",0,259,"6/19",27,0,[17,8,83,103],11,1],["Axar Patel","AR Patel",[0],2014,2026,210,2509,"84",0,259,"6/38",80,0,[7,21,1,237],20,1],["Terry Alderman","TM Alderman",[2],1981,1991,106,235,"26*",0,258,"6/47",56,0,[56,35,52],8,1],["Chris Martin","CS Martin",[7],2000,2013,97,136,"12*",0,258,"6/26",22,0,[8,59,97,103],8,1],["Phillip DeFreitas","PAJ DeFreitas",[4],1986,1997,147,1624,"88",0,255,"7/70",40,0,[42,38,82,179],6,1],["Jeff Thomson","JR Thomson",[2],1972,1985,101,860,"49",0,255,"6/46",29,0,[30,57,71],9,1],["Steven Finn","ST Finn",[4],2010,2017,126,429,"56",0,254,"6/79",29,0,[30,115,93],13,1],["Mark Wood","MA Wood",[4],2015,2025,146,1006,"52",0,253,"6/37",27,0,[77,9,252],15,1],["Brian Statham","JB Statham",[4],1951,1965,70,675,"38",0,252,"7/39",28,0,[0,38],8,1],["Merv Hughes","MG Hughes",[2],1985,1994,86,1132,"72*",0,250,"8/87",29,0,[65,59,180],9,1],["Richie Benaud","R Benaud",[2],1952,1964,63,2201,"122",3,248,"7/72",65,0,[57],16,2],["Haris Rauf","",[6],2020,2026,159,275,"35",0,248,"5/18",41,0,[119],11,1],["Graham McKenzie","GD McKenzie",[2],1961,1971,61,945,"76",0,248,"8/71",35,0,[82,52,84],8,1],["Mark Adair","MR Adair",[11],2019,2026,165,1729,"88",0,247,"5/39",75,0,[8],10,1],["B. S. Chandrasekhar","BS Chandrasekhar",[0],1964,1979,59,178,"22",0,245,"8/79",25,0,[],11,1],["Fidel Edwards","FH Edwards",[5],2003,2021,131,478,"30",0,245,"7/87",19,0,[66,10,92,83,33,27],9,1],["Peter Siddle","PM Siddle",[2],2008,2019,89,1196,"51",0,241,"6/54",20,0,[65,38,60,59,24,54],13,1],["Mohammed Siraj","",[0],2017,2026,117,277,"22",0,240,"6/15",37,0,[5,98,11],19,1],["Sarfraz Nawaz","",[6],1969,1984,100,1266,"90",0,240,"9/86",34,0,[63,214,253,254],9,1],["Wahab Riaz","",[6],2008,2020,154,1200,"54*",0,237,"5/46",40,0,[127,92,51,94,255],12,1],["Aaqib Javed","",[6],1988,1998,185,368,"45*",0,236,"7/37",26,0,[83,173,238,182,256],9,1],["Alec Bedser","AV Bedser",[4],1946,1955,51,714,"79",0,236,"7/44",26,0,[19],13,1],["Ashish Nehra","A Nehra",[0],1999,2017,164,246,"24",0,235,"6/23",27,0,[21,1,77,6,11,64],17,1],["André Nel","A Nel",[3],2001,2008,117,464,"34",0,231,"6/32",38,0,[1,19,59,63,121],8,1],["Richard Ngarava","R Ngarava",[10],2017,2026,167,562,"48",0,230,"5/32",28,0,[],12,1],["Ray Lindwall","RR Lindwall",[2],1946,1960,61,1502,"118",2,228,"7/38",26,0,[57,71],12,2],["Mohammad Sami","",[6],2001,2016,136,822,"49",0,227,"5/10",29,0,[191,23,257,141,93,89],10,1],["Mohammad Rafique","",[9],1995,2008,159,2263,"111",1,226,"6/77",35,0,[144,226,88],13,1],["Shadab Khan","",[6],2017,2026,207,2379,"113*",1,226,"4/8",68,0,[258,58,50,249,27,93],12,1],["Graeme Cremer","AG Cremer",[10],2005,2026,154,1447,"102*",1,225,"6/46",61,0,[145,36,134,124],8,1],["Jofra Archer","JC Archer",[4],2019,2026,119,732,"51",0,224,"6/40",29,0,[66,23,13,142,44],12,1],["Angus Fraser","ARC Fraser",[4],1989,1999,88,529,"38*",0,224,"8/53",14,0,[30],6,1],["John Emburey","JE Emburey",[4],1978,1995,125,2214,"75",0,223,"7/78",53,0,[30,63],6,1],["Lance Cairns","BL Cairns",[7],1974,1985,121,1915,"64",0,219,"7/74",49,0,[],7,1],["Yuzvendra Chahal","YS Chahal",[0],2016,2023,152,83,"18*",0,217,"6/25",30,0,[5,1,81],16,1],["Clarrie Grimmett","CV Grimmett",[2],1925,1936,37,557,"50",0,216,"7/40",17,0,[],11,1],["John Snow","JA Snow",[4],1965,1976,58,781,"73",0,216,"7/40",17,0,[8,23],8,1],["Mark Watt","MRJ Watt",[12],2015,2026,175,1253,"66",0,215,"5/27",49,0,[],11,1],["Stuart MacGill","SCG MacGill",[2],1998,2008,47,350,"43",0,214,"8/108",18,0,[57,60,20,52,159,58],8,1],["Paul Reiffel","PR Reiffel",[2],1992,1999,127,1458,"79*",0,210,"6/71",40,0,[65,60],10,1],["Damien Fleming","DW Fleming",[2],1994,2001,108,457,"71*",0,209,"5/30",23,0,[65,8,68],9,1],["Safyaan Sharif","SM Sharif",[12],2011,2026,175,847,"40*",0,209,"5/33",39,0,[],9,1],["Rodney Hogg","RM Hogg",[2],1978,1985,109,576,"52",0,208,"6/74",15,0,[65,68],7,1],["Kumar Dharmasena","HDPK Dharmasena",[1],1993,2004,172,2090,"69*",0,207,"6/72",48,0,[40,15,259],12,1],["George Dockrell","GH Dockrell",[11],2010,2026,300,3134,"91*",0,207,"4/20",130,0,[20,23,184],12,1],["Tendai Chatara","TL Chatara",[10],2010,2024,157,349,"23",0,206,"5/61",15,0,[152,222],8,1],["Nathan Bracken","NW Bracken",[2],2001,2009,140,284,"37",0,205,"5/47",34,0,[5,57,56],10,1],["Tim Bresnan","TT Bresnan",[4],2006,2015,142,1662,"91",0,205,"5/48",38,0,[2,13,116,90],9,1],["Dushmantha Chameera","PVD Chameera",[1],2015,2026,156,538,"29",0,202,"5/16",33,0,[66,15],12,1],["Shannon Gabriel","ST Gabriel",[5],2012,2023,86,253,"20*",0,202,"8/62",18,0,[],6,1],["Liam Plunkett","LE Plunkett",[4],2005,2019,124,926,"56",0,201,"5/52",36,0,[21,2,9,61,119,90],10,1],["Ashley Giles","AF Giles",[4],1997,2006,116,1806,"59",0,198,"5/57",55,0,[8],9,1],["Nicky Boje","N Boje",[3],1995,2006,159,2726,"129",2,197,"5/21",51,0,[63,60,158],8,1],["Ravi Rampaul","R Rampaul",[5],2003,2021,137,712,"86*",0,197,"5/49",19,0,[5,42,19,51],8,1],["Marco Jansen","M Jansen",[3],2021,2026,90,1812,"93",0,194,"7/13",62,0,[],16,2]]}</script>
+<script type="application/json" id="d-w">{"c":["India","England","New Zealand","West Indies","Australia","South Africa","Pakistan","Sri Lanka","Ireland","Bangladesh","UAE","Netherlands","Zimbabwe","Bahrain"],"t":["Railways","Hampshire Women","Kent Women","Western Australia","Southern Vipers","New South Wales Breakers","Leicestershire Women","Berkshire Women","Devon Women","Tasmanian Roar","Western Storm","Canterbury Magicians","Lancashire Thunder","Otago Sparks","South Australia","Warwickshire Women","Nottinghamshire Women","Yorkshire","Surrey Stars","ACT Meteors","Auckland Hearts","Central Districts Hinds","Surrey","Sydney Sixers","Sussex Women","Staffordshire Women","Victorian Spirit","Perth Scorchers","Queensland Fire","Northern Districts Spirit","Zarai Taraqiati Bank Limited","Somerset Women","Melbourne Stars","Karnataka","Nottinghamshire","Essex Women","Wellington Blaze","Yorkshire Women"],"roles":["Batter","Bowler","All-rounder","Wicketkeeper"],"p":[["Mithali Raj","M Raj",[0],1999,2022,321,10169,"125*",7,8,"3/4",83,0,[0],32,0],["Jhulan Goswami","J Goswami",[0],2002,2022,272,1633,"57",0,311,"6/31",92,0,[],21,1],["Charlotte Edwards","CM Edwards",[1],1997,2016,286,8597,"173*",9,63,"4/30",68,0,[1,2,3,4],9,0],["Suzie Bates","SW Bates",[2],2006,2026,370,10740,"168",14,145,"4/7",192,0,[],14,0],["Stafanie Taylor","SR Taylor",[3],2008,2026,324,10136,"171",10,258,"4/12",110,0,[],12,2],["Ellyse Perry","EA Perry",[4],2007,2026,355,7249,"112*",3,298,"7/22",110,0,[5],29,2],["Harmanpreet Kaur","H Kaur",[0],2009,2026,380,9105,"171*",9,63,"4/23",149,0,[6],28,0],["Marizanne Kapp","M Kapp",[5],2009,2026,288,5285,"121*",4,282,"5/20",56,0,[],21,2],["Heather Knight","HC Knight",[1],2010,2026,305,7028,"109",4,77,"5/26",91,0,[7,8,9,10],12,0],["Sophie Devine","SFM Devine",[2],2006,2026,317,8096,"145",10,241,"4/12",93,0,[],13,2],["Deandra Dottin","DJS Dottin",[3],2008,2026,312,7122,"150*",5,161,"5/5",98,0,[],11,2],["Mignon du Preez","M du Preez",[5],2007,2022,268,5565,"116*",2,1,"1/9",63,0,[],13,0],["Suné Luus","S Luus",[5],2012,2026,297,5013,"114",2,185,"6/36",114,0,[],13,2],["Amy Satterthwaite","AE Satterthwaite",[2],2007,2022,256,6423,"137*",7,76,"6/17",93,0,[11,9,12],10,0],["Alex Blackwell","AJ Blackwell",[4],2003,2017,239,4806,"114",3,6,"2/8",88,0,[7,5,13],14,0],["Jenny Gunn","JL Gunn",[1],2004,2019,248,2311,"73",0,211,"5/18",107,0,[14,15,3,16],8,1],["Shemaine Campbelle","SA Campbelle",[3],2009,2026,302,3816,"105",1,55,"3/7",112,44,[],9,3],["Katherine Sciver-Brunt","K Sciver-Brunt",[1],2005,2023,253,1680,"72*",0,284,"5/18",74,0,[17],13,1],["Anisa Mohammed","A Mohammed",[3],2003,2022,258,718,"31*",0,305,"7/14",72,0,[],8,1],["Tammy Beaumont","TT Beaumont",[1],2009,2025,249,6713,"168*",13,0,"-",51,8,[18,2],11,0],["Bismah Maroof","",[6],2006,2024,276,6262,"99",0,80,"4/7",77,0,[],15,0],["Trisha Chetty","T Chetty",[5],2007,2022,216,3820,"95",0,0,"-",175,79,[],16,3],["Sara McGlashan","SJ McGlashan",[2],2002,2016,210,3602,"97*",0,0,"-",66,0,[19,20,21],7,0],["Chloe Tryon","CL Tryon",[5],2010,2026,261,3853,"92",0,116,"5/34",80,0,[],15,2],["Chamari Athapaththu","AMCJK Athapaththu",[7],2009,2026,302,8564,"195*",13,153,"7/5",80,0,[],10,2],["Nat Sciver-Brunt","",[1],2013,2026,270,7541,"148*",10,178,"4/15",128,0,[22],13,2],["Laura Wolvaardt","L Wolvaardt",[5],2016,2026,237,8744,"184*",17,0,"-",83,0,[],18,0],["Shabnim Ismail","S Ismail",[5],2007,2026,246,663,"34",0,322,"6/10",80,0,[],14,1],["Deepti Sharma","DB Sharma",[0],2014,2026,287,4232,"188",2,362,"6/20",88,0,[],20,2],["Lydia Greenway","LS Greenway",[1],2003,2016,211,3746,"125*",1,0,"-",106,0,[2],7,0],["Alyssa Healy","AJ Healy",[4],2010,2026,288,6831,"170",9,0,"-",150,101,[5,23],15,3],["Sarah Taylor","SJ Taylor",[1],2006,2019,216,6233,"147",7,0,"-",110,102,[24],9,3],["Nicola Browne","NJ Browne",[2],2002,2014,179,2554,"63",0,135,"4/15",57,0,[],8,2],["Lisa Sthalekar","LC Sthalekar",[4],2001,2013,179,3497,"104*",2,206,"5/35",65,0,[5],10,2],["Smriti Mandhana","S Mandhana",[0],2013,2026,305,10366,"136",16,1,"1/13",94,0,[],31,0],["Ayabonga Khaka","A Khaka",[5],2012,2026,210,222,"18",0,232,"6/56",44,0,[],14,1],["Sana Mir","",[6],2005,2019,226,2432,"52",0,240,"5/32",68,0,[],18,1],["Danni Wyatt-Hodge","DN Wyatt",[1],2010,2026,307,5745,"129",5,73,"4/11",73,0,[25,24,16,12,4],13,0],["Debbie Hockley","DA Hockley",[2],1982,2000,118,4064,"117",4,20,"3/49",41,0,[],7,0],["Shashikala Siriwardene","HASD Siriwardene",[7],2003,2020,199,3126,"68",0,201,"4/9",57,0,[],10,2],["Javeria Khan","",[6],2008,2023,228,4903,"133*",2,28,"3/22",50,0,[],11,0],["Amy Jones","AE Jones",[1],2013,2026,252,4548,"129",2,0,"-",152,67,[15],13,3],["Megan Schutt","M Schutt",[4],2012,2026,240,140,"18",0,310,"5/15",34,0,[14],14,1],["Merissa Aguilleira","MR Aguilleira",[3],2008,2019,207,2520,"71",0,0,"-",116,60,[],5,3],["Nida Dar","",[6],2010,2024,272,3781,"87",0,252,"5/21",70,0,[],15,2],["Hayley Matthews","HK Matthews",[3],2014,2026,238,7274,"182",17,272,"4/10",110,0,[],12,2],["Dane van Niekerk","D van Niekerk",[5],2009,2026,204,4235,"102",1,203,"5/17",82,0,[],16,2],["Meg Lanning","MM Lanning",[4],2010,2023,235,8007,"152*",17,5,"2/17",98,0,[26],19,0],["Laura Marsh","LA Marsh",[1],2006,2019,170,1437,"67",0,193,"5/15",32,0,[],9,1],["Katey Martin","KJ Martin",[2],2003,2022,198,2789,"81",0,0,"-",96,43,[],9,3],["Lea Tahuhu","LMM Tahuhu",[2],2011,2026,207,689,"27",0,225,"5/37",47,0,[],11,1],["Afy Fletcher","ASS Fletcher",[3],2008,2026,218,755,"36*",0,241,"5/13",43,0,[],11,1],["Lizelle Lee","L Lee",[5],2013,2022,182,5211,"132*",4,3,"2/12",82,5,[],9,0],["Beth Mooney","BL Mooney",[4],2016,2026,228,7169,"138",8,0,"-",112,8,[27,28],20,0],["Shakera Selman","SC Selman",[3],2008,2023,196,310,"22",0,133,"5/15",57,0,[],11,1],["Maddy Green","ML Green",[2],2012,2026,228,3866,"141*",3,4,"1/5",90,2,[],10,0],["Dilani Manodara","MADD Surangika",[7],2006,2019,159,2115,"84",0,0,"-",59,39,[],7,3],["Ashleigh Gardner","A Gardner",[4],2017,2026,205,3439,"115",3,213,"5/12",81,0,[5,29],14,2],["Inoka Ranaweera","I Ranaweera",[7],2012,2026,186,287,"32*",0,198,"4/7",30,0,[],9,1],["Jess Jonassen","JL Jonassen",[4],2012,2023,198,1048,"47",0,237,"5/12",57,0,[],11,1],["Amelia Kerr","AC Kerr",[2],2016,2026,200,4809,"232*",7,242,"7/34",99,0,[],14,2],["Asmavia Iqbal","",[6],2005,2017,160,1343,"49*",0,114,"4/16",41,0,[],8,1],["Sidra Ameen","Sidra Amin",[6],2011,2026,160,3880,"176*",7,0,"-",45,0,[],10,0],["Clare Shillington","CMA Shillington",[8],1997,2018,146,2295,"95*",0,20,"3/34",42,0,[],6,0],["Eshani Kaushalya","LE Kaushalya",[7],2005,2018,157,1999,"65*",0,85,"4/18",29,0,[],5,0],["Nashra Sandhu","",[6],2017,2026,188,205,"11*",0,221,"6/7",59,0,[],8,1],["Sripali Weerakkody","SS Weerakkody",[7],2006,2018,147,931,"29*",0,89,"3/19",14,0,[],8,1],["Masabata Klaas","M Klaas",[5],2010,2026,162,227,"15",0,134,"4/21",28,0,[],14,1],["Kycia Knight","Kycia A Knight",[3],2011,2022,157,2128,"69",0,0,"-",52,16,[],9,3],["Nain Abidi","",[6],2006,2018,155,2597,"101*",1,1,"1/17",49,0,[30],11,0],["Rachel Priest","RH Priest",[2],2007,2020,162,2567,"157",2,0,"-",113,52,[21],10,3],["Aliya Riaz","",[6],2014,2026,203,3106,"81",0,32,"2/16",64,0,[],12,0],["Anya Shrubsole","A Shrubsole",[1],2008,2022,165,389,"32*",0,208,"6/46",43,0,[31],9,1],["Catherine Campbell","CA Campbell",[2],1988,2000,85,69,"12",0,78,"3/15",15,0,[],6,1],["Sophie Ecclestone","S Ecclestone",[1],2016,2026,197,794,"35",0,295,"6/36",61,0,[],11,1],["Fargana Hoque","",[9],2011,2026,167,3192,"110*",3,0,"-",39,0,[],9,0],["Sidra Nawaz","",[6],2014,2025,137,672,"47",0,0,"-",66,53,[],10,3],["Chamani Seneviratne","CR Seneviratna",[7,10],1997,2022,135,1325,"63",0,128,"5/3",44,0,[],9,1],["Isobel Joyce","IMHC Joyce",[8],1999,2018,134,1939,"67*",0,99,"4/20",40,0,[],10,1],["Rachael Haynes","RL Haynes",[4],2009,2022,161,3435,"130",2,11,"3/10",54,0,[26],13,0],["Laura Delany","L Delany",[8],2010,2026,214,3127,"109",1,127,"4/9",38,0,[],9,2],["Diana Baig","",[6],2015,2026,134,422,"38*",0,107,"4/30",47,0,[],14,1],["Stacy-Ann King","SACA King",[3],2008,2019,161,1874,"81",0,40,"3/19",67,0,[],5,0],["Katie Perkins","KT Perkins",[2],2012,2020,128,1646,"78",0,0,"-",50,0,[],9,0],["Udeshika Prabodhani","KDU Prabodhani",[7],2009,2025,179,366,"21",0,125,"3/13",31,0,[],9,1],["Holly Colvin","HL Colvin",[1],2006,2013,122,271,"29",0,161,"4/9",40,0,[],8,1],["Shamilia Connell","SS Connell",[3],2014,2024,150,189,"15*",0,102,"4/54",27,0,[],13,1],["Nigar Sultana","",[9],2015,2026,209,4526,"113*",2,0,"-",67,82,[],10,3],["Shanel Daley","SF Daley",[3],2008,2017,138,1465,"63",0,145,"5/15",38,0,[],7,1],["Kim Garth","KJ Garth",[4,8],2010,2026,145,1406,"72*",0,131,"4/11",44,1,[],11,1],["Hasini Perera","GWHM Perera",[7],2014,2026,181,2584,"95",0,0,"-",40,3,[],14,0],["Karen Smithies","K Smithies",[1],1986,2000,69,921,"110*",1,64,"3/6",21,0,[],4,1],["Gaby Lewis","GH Lewis",[8],2014,2026,195,5536,"119",2,13,"2/20",78,1,[],10,0],["Chedean Nation","CN Nation",[3],2008,2024,125,1503,"63*",0,14,"3/22",20,0,[],7,0],["Chinelle Henry","CA Henry",[3],2013,2026,147,1640,"61",0,66,"3/19",78,0,[],8,0],["Nahida Khan","",[6],2009,2022,120,2014,"79",0,1,"1/6",36,2,[],9,0],["Qanita Jalil","",[6],2005,2015,117,672,"53",0,72,"5/62",16,0,[],9,1],["Zoe Goss","ZJ Goss",[4],1987,2000,65,1099,"96*",0,64,"4/10",11,0,[],5,1],["Muneeba Ali","",[6],2016,2026,173,3580,"107",3,0,"-",60,30,[],10,3],["Nahida Akter","",[9],2015,2026,179,450,"25*",0,213,"5/8",40,0,[],10,1],["Nicola Payne","N Payne",[11,2],1988,2003,65,1178,"93",0,20,"3/20",17,0,[11],6,0],["Nadine de Klerk","N de Klerk",[5],2017,2026,151,1910,"84*",0,138,"4/32",47,0,[],10,2],["Fatima Sana","",[6],2019,2026,134,1812,"90*",0,157,"5/39",41,0,[],10,2],["Rajeshwari Gayakwad","RS Gayakwad",[0],2014,2023,122,33,"5*",0,160,"5/15",23,0,[],16,1],["Tahlia McGrath","TM McGrath",[4],2016,2026,124,2042,"91*",0,54,"3/4",38,0,[],9,0],["Jan Brittin","JA Brittin",[1],1979,1998,63,2121,"138*",5,8,"3/16",26,0,[],6,0],["Nilakshi de Silva","NND Silva",[7],2013,2026,196,2732,"63*",0,21,"3/13",81,0,[],13,0],["Jemimah Rodrigues","JI Rodrigues",[0],2018,2026,193,4634,"127*",3,6,"4/3",62,0,[],17,0],["Joanne Broadbent","J Broadbent",[4],1990,2000,60,993,"85",0,38,"5/10",14,0,[28,14],6,1],["Erin Osborne","EA Osborne",[4],2009,2016,119,437,"47*",0,116,"4/19",43,0,[5],8,1],["Ritu Moni","",[9],2012,2026,161,1279,"67*",0,76,"4/12",20,0,[],7,1],["Charlie Dean","CE Dean",[1],2021,2026,117,732,"47*",0,166,"5/31",38,0,[],7,1],["Sadia Yousuf","",[6],2008,2017,110,51,"10*",0,135,"5/35",9,0,[],7,1],["Aaliyah Alleyne","AA Alleyne",[3],2019,2026,129,951,"49*",0,81,"4/27",35,0,[],9,1],["Poonam Yadav","",[0],2013,2022,130,109,"15",0,178,"4/9",28,0,[],14,1],["Tazmin Brits","T Brits",[5],2018,2026,141,3981,"171*",8,0,"-",52,0,[],15,0],["Leah Paul","L Paul",[8],2017,2026,135,2211,"137",1,36,"4/16",28,0,[],7,0],["Tremayne Smartt","TD Smartt",[3],2009,2018,115,329,"62",0,75,"5/24",20,0,[],5,1],["Richa Ghosh","RM Ghosh",[0],2020,2026,155,2668,"96",0,0,"-",88,54,[],15,3],["Brooke Halliday","BM Halliday",[2],2021,2026,122,2146,"157*",1,16,"2/11",25,0,[],8,0],["Kathryn Leng","KM Leng",[1],1995,2003,56,711,"80",0,33,"4/31",14,0,[],5,0],["Harshitha Samarawickrama","H Samarawickrama",[7],2016,2026,163,3662,"105",2,0,"-",39,0,[],10,0],["Mary Waldron","MV Waldron",[8],2010,2023,144,1012,"55*",0,0,"-",67,44,[],8,3],["Barbara Daniels","BA Daniels",[1],1993,2000,55,1309,"142*",1,0,"-",16,0,[],5,0],["Fahima Khatun","",[9],2013,2026,162,851,"46*",0,110,"5/21",51,0,[],10,1],["Sinalo Jafta","S Jafta",[5],2016,2026,128,624,"57*",0,0,"-",83,15,[],10,3],["Shikha Pandey","S Pandey",[0],2014,2023,117,720,"59",0,118,"4/18",29,0,[],17,1],["Annabel Sutherland","A Sutherland",[4],2020,2026,113,1447,"110",3,120,"5/40",66,0,[],11,2],["Georgia Wareham","G Wareham",[4],2018,2026,140,761,"57",0,140,"3/11",56,0,[],7,1],["Katrina Keenan","KM Keenan",[2],1995,2000,54,348,"57*",0,70,"4/5",8,0,[],9,1],["Jess Kerr","JM Kerr",[2],2020,2026,114,601,"38",0,114,"4/23",33,0,[],7,1],["Nonkululeko Mlaba","N Mlaba",[5],2019,2026,137,89,"16*",0,143,"4/29",23,0,[],11,1],["Karishma Ramharack","K Ramharack",[3],2019,2026,117,194,"15*",0,102,"4/12",35,0,[],7,1],["Melissa Reynard","MA Reynard",[1],1995,2002,54,384,"46*",0,46,"4/6",3,0,[],3,1],["Anushka Sanjeewani","MAA Sanjeewani",[7],2014,2026,140,1350,"61",0,0,"-",57,45,[],11,3],["Danielle Hazell","D Hazell",[1],2009,2018,138,549,"45",0,144,"4/12",21,0,[],6,1],["Jahanara Alam","",[9],2011,2024,135,354,"23",0,108,"5/28",22,0,[],14,1],["Sophia Dunkley","SIR Dunkley",[1],2018,2026,132,2724,"119",2,2,"1/1",32,0,[],10,0],["Kyshona Knight","Kyshona A Knight",[3],2013,2022,106,1397,"88",0,1,"1/3",31,0,[],9,0],["Sugandika Kumari","BMSM Kumari",[7],2015,2026,168,349,"27",0,137,"4/39",34,0,[],10,1],["Orla Prendergast","O Prendergast",[8],2019,2026,138,3384,"122*",1,99,"4/22",63,0,[],7,1],["Jess Duffin","JE Duffin",[4],2009,2015,114,2206,"90*",0,1,"1/16",66,0,[32,26],9,0],["Rumana Ahmed","",[9],2011,2024,137,1829,"75",0,125,"4/20",30,0,[],12,2],["Britney Cooper","B Cooper",[3],2009,2023,125,1208,"61",0,0,"-",51,0,[],7,0],["Lyn Larsen","LA Larsen",[4],1984,1994,49,426,"62",0,24,"3/19",11,0,[],7,0],["Veda Krishnamurthy","V Krishnamurthy",[0],2011,2020,124,1704,"71",0,3,"2/14",58,1,[33,0],13,0],["Kavisha Dilhari","WK Dilhari",[7],2018,2026,151,1789,"84",0,139,"4/13",60,0,[],11,1],["Carole Hodges","CA Hodges",[1],1982,1993,47,1073,"113",2,58,"4/3",22,0,[],6,1],["Christina Matthews","C Matthews",[4],1984,1995,47,141,"22",0,0,"-",35,14,[],6,3],["Kathryn Ramel","KA Ramel",[2],1997,2002,47,519,"41",0,35,"3/26",13,0,[20],4,1],["Omaima Sohail","",[6],2018,2026,105,1351,"65",0,38,"5/13",24,0,[],9,0],["Amy Hunter","A Hunter",[8],2021,2026,122,3340,"121*",3,0,"-",50,30,[],5,3],["Charmaine Mason","CL Mason",[4],1997,2001,46,66,"11*",0,83,"5/9",16,0,[],4,1],["Salma Khatun","",[9],2011,2023,141,1125,"75*",0,136,"4/6",29,0,[],12,1],["Karen Gunn","KV Gunn",[2],1985,1993,45,461,"52",0,53,"5/22",14,0,[],6,1],["Julie Harris","JE Harris",[2],1987,1997,45,99,"19*",0,61,"4/8",9,0,[],7,1],["Rene Farrell","RM Farrell",[4],2007,2017,98,277,"39*",0,97,"4/15",18,0,[3,18,34,19,5],8,1],["Olivia Magno","OJ Magno",[4],1995,2001,44,258,"38",0,51,"4/10",29,0,[5,14],8,1],["Denise Annetts","DA Annetts",[4],1985,1993,43,1126,"100*",1,0,"-",23,0,[],8,0],["Karen Brown","KM Brown",[4],1985,1993,43,230,"38",0,52,"4/4",15,0,[],7,1],["Cara Murray","C Murray",[8],2018,2026,117,182,"19",0,127,"6/31",44,0,[],6,1],["Ayesha Zafar","",[6],2015,2026,98,1676,"102*",1,15,"3/13",22,0,[],8,0],["Lyn Fullston","LA Fullston",[4],1982,1988,41,134,"27",0,73,"5/27",18,0,[],6,1],["Catherine O'Neill","C O'Neill",[8],1993,2003,41,438,"45",0,45,"4/10",6,0,[],5,1],["Oshadi Ranasinghe","OU Ranasinghe",[7],2011,2024,107,771,"51*",0,98,"5/34",18,0,[],8,1],["Avril Fahey","AJ Fahey",[4],1997,2001,40,28,"12*",0,37,"3/11",5,0,[],3,1],["Kiran Baluch","",[6],1997,2004,40,570,"61",0,22,"2/13",6,0,[],9,0],["Mamatha Maben","M Maben",[0],1993,2004,40,359,"53*",0,21,"6/10",13,0,[],10,0],["Shaiza Khan","",[6],1997,2004,40,391,"38",0,63,"5/35",7,0,[],7,1],["Alice Capsey","A Capsey",[1],2022,2026,97,1619,"82",0,23,"3/22",32,2,[],8,0],["Jo Chamberlain","JM Chamberlain",[1],1987,1995,39,422,"47*",0,49,"7/8",17,0,[],4,1],["Leigh Kasperek","LM Kasperek",[2],2015,2024,91,418,"113",1,146,"6/46",24,0,[3,35,13,36],9,1],["Arlene Kelly","AN Kelly",[8],2022,2026,110,603,"35",0,136,"5/12",42,0,[],6,1],["Sadia Iqbal","",[6],2019,2026,107,68,"8",0,135,"4/13",19,0,[],9,1],["Kirsty Flavell","KE Flavell",[2],1988,1996,38,719,"54",0,7,"2/5",5,0,[],4,0],["Janet Tedstone","JC Tedstone",[1],1979,1992,38,146,"23*",0,46,"4/17",5,0,[],5,1],["Vishmi Gunaratne","RMVD Gunaratne",[7],2022,2026,106,2143,"123",2,0,"-",21,0,[],9,0],["Belinda Haggett","BJ Haggett",[4],1986,1993,37,913,"80",0,3,"1/13",9,0,[5],7,0],["Sarah Illingworth","SL Illingworth",[2],1988,1996,37,342,"51",0,0,"-",27,21,[],5,3],["Marufa Akter","",[9],2022,2026,89,82,"15*",0,74,"4/29",19,0,[],6,1],["Mary-Pat Moore","MP Moore",[8],1987,1996,37,854,"114*",1,13,"3/16",5,0,[],4,0],["Clare O'Leary","CM O'Leary",[8],1996,2003,37,570,"53*",0,0,"-",7,0,[],2,0],["Georgia Plimmer","GE Plimmer",[2],2022,2026,94,1355,"112",1,0,"-",29,0,[],7,0],["Helen Plimmer","HC Plimmer",[1],1989,1997,37,886,"118",1,0,"-",11,0,[],6,0],["Nikki Squire","NH Squire",[8],1991,2001,37,291,"30",0,0,"-",5,0,[],3,0],["Cindy Eksteen","CE Eksteen",[5],1997,2004,36,435,"62",0,28,"4/4",7,0,[],5,1],["Susan Metcalfe","SJ Metcalfe",[1],1985,1998,36,534,"51*",0,0,"-",8,0,[],4,0],["Sobhana Mostary","S Mostary",[9],2018,2026,112,1885,"118",1,5,"1/4",28,0,[],9,0],["Modester Mupachikwa","M Mupachikwa",[12],2019,2026,126,2748,"86",0,0,"-",63,15,[],4,3],["Rabeya Khan","",[9],2019,2026,99,351,"43*",0,97,"4/8",27,0,[],5,1],["Saibh Young","SA Young",[8],1990,2001,36,196,"16",0,32,"4/24",7,0,[],4,1],["Hayley Jensen","HNK Jensen",[2],2014,2023,88,484,"53",0,76,"3/5",14,0,[11],12,1],["Lata Mondal","",[9],2011,2025,88,851,"52",0,19,"4/35",39,0,[],9,0],["Clare Nicholson","CM Nicholson",[2],1995,2000,35,195,"73*",0,38,"4/18",13,0,[],5,1],["Elizabeth Owens","E Owens",[8],1987,1995,35,358,"40",0,29,"3/24",7,0,[],3,1],["Shafali Verma","",[0],2019,2026,157,4321,"100*",1,26,"3/15",50,0,[],17,0],["Anam Amin","",[6],2014,2022,99,36,"11*",0,109,"5/35",16,0,[],10,1],["Susan Bray","S Bray",[8],1987,1996,34,29,"15*",0,35,"5/27",4,0,[],3,1],["Bronwyn Calver","BL Calver",[4],1991,1998,34,534,"81*",0,29,"4/4",8,0,[19,5],5,1],["Diana Edulji","DF Edulji",[0],1978,1993,34,211,"25",0,46,"4/12",9,0,[],17,1],["Ingrid Jagersma","ICP Jagersma",[2],1984,1990,34,453,"58*",0,4,"2/14",24,9,[],5,3],["Ama Kanchana","KADA Kanchana",[7],2013,2024,86,619,"47*",0,42,"3/22",23,0,[],7,0],["Eimear Richardson","EAJ Richardson",[8],2005,2024,109,1218,"63*",0,86,"5/13",16,0,[],7,1],["Elyse Villani","EJ Villani",[4],2009,2019,96,1972,"90*",0,7,"3/42",32,0,[3,29,25,26],10,0],["Yashoda Mendis","BYA Mendis",[7],2011,2019,89,1262,"56",0,0,"-",18,0,[],6,0],["Murshida Khatun","",[9],2018,2026,85,1483,"91*",0,0,"-",14,0,[],9,0],["Purnima Rau","P Rau",[0],1993,2000,33,516,"67*",0,50,"4/26",8,0,[],11,1],["Pooja Vastrakar","P Vastrakar",[0],2018,2024,105,917,"67",0,85,"4/13",19,0,[],13,1],["Sally Griffiths","SJ Griffiths",[4],1985,1995,32,309,"34",0,17,"3/17",6,0,[],7,0],["Dawn Holden","D Holden",[1],1999,2004,32,154,"26",0,25,"3/29",6,0,[],4,1],["Sandra Kottman","S Kottman",[11],1991,2003,32,49,"6",0,31,"4/24",1,0,[],5,1],["Rosemary Mair","RA Mair",[2],2019,2026,82,106,"13*",0,63,"5/50",11,0,[],8,1],["Jackie Clark","J Clark",[2],1985,1992,31,875,"85",0,0,"-",5,0,[],5,0],["Chanderkanta Kaul","C Kaul",[0],1993,2000,31,616,"80",0,0,"-",4,0,[],8,0],["Deepika Rasangika","HMD Rasangika",[7,13],2008,2026,103,2040,"161*",2,32,"4/38",27,0,[],7,0],["Shorna Akter","",[9],2023,2026,95,1109,"60",0,37,"5/28",34,0,[],6,0],["Gillian Smith","GA Smith",[1],1986,1993,31,13,"6*",0,41,"5/15",10,0,[],5,1],["Sharon Tredrea","SA Tredrea",[4],1973,1988,31,528,"69",0,32,"4/25",8,0,[],7,1],["Anneke Bosch","A Bosch",[5],2016,2026,87,1649,"91",0,11,"2/5",31,0,[],10,0],["Nazia Nazir","",[6],1997,2004,30,342,"30",0,14,"3/35",3,2,[],5,0],["Nomvelo Sibanda","N Sibanda",[12],2019,2026,107,289,"35*",0,84,"5/14",34,0,[],5,1],["Jennifer Turner","JA Turner",[2],1988,1994,30,54,"15",0,28,"5/5",6,0,[],5,1],["Sarah McLauchlan","S McLauchlan",[2],1992,1997,29,137,"34*",0,19,"2/6",6,0,[],6,1],["Denise Reid","DJ Reid",[5],1997,2002,29,275,"56",0,12,"3/7",2,0,[],4,0],["Renuka Singh","",[0],2021,2026,94,34,"8*",0,112,"5/15",12,0,[],19,1],["Rebecca Stokell","R Stokell",[8],2017,2026,109,1376,"60*",0,0,"-",20,0,[],6,0],["Linda Olivier","L Olivier",[5],1997,2000,28,838,"101*",1,4,"2/10",3,0,[],6,0],["Nicki Turner","NJ Turner",[2],1982,1991,28,624,"114",1,0,"-",4,0,[],5,0],["Chris Watmough","CJ Watmough",[1],1973,1985,28,593,"54*",0,5,"3/28",3,0,[],4,0],["Shauna Kavanagh","SM Kavanagh",[8],2011,2022,85,551,"37",0,1,"1/29",21,1,[],7,0],["Shubhangi Kulkarni","S Kulkarni",[0],1978,1986,27,347,"44",0,38,"4/27",4,0,[],14,1],["Debra Maybury","D Maybury",[1],1988,1995,27,275,"56",0,13,"2/7",5,0,[],4,0],["Chipo Mugeri-Tiripano","CS Mugeri-Tiripano",[12],2019,2026,113,2365,"80",0,0,"-",22,0,[],7,0],["Suthershini Sivanantham","S Sivanantham",[7],1997,2003,27,86,"36",0,35,"5/2",14,0,[],3,1],["Jet van Noortwijk","A van Noortwijk",[11],1989,1997,27,324,"52",0,24,"4/21",4,0,[37],3,1],["Trudy Anderson","TL Anderson",[2],1993,1997,26,440,"85",0,0,"-",9,0,[],7,0],["Gargi Banerjee","G Banerji",[0],1978,1986,26,409,"61",0,6,"2/23",6,0,[],16,0],["Chiedza Dhururu","CT Dhururu",[12],2019,2026,91,778,"67*",0,0,"-",32,8,[],4,3]]}</script>
+<script>
+const CATS = [
+  { code: "m", key: "men", name: "Men", nat: "Men's internationals" },
+  { code: "w", key: "women", name: "Women", nat: "Women's internationals" }
+].filter(c => document.getElementById("d-" + c.code));
+const LAUNCH = [2026, 10, 27]; // drop #1 lands at midnight US Central on this date (month is 0-based)
+const HALF = 432e5;               // a new drop every 12 hours
+const MAXG = 8;
+const LINK = "https://pickle-arcade.com/cricket-cards/";
+const SLOTS = [
+  { k: "role", label: "Role" }, { k: "cty", label: "Country" }, { k: "y0", label: "Debut" },
+  { k: "y1", label: "Last match" }, { k: "m", label: "Matches" }, { k: "r", label: "Runs" },
+  { k: "w", label: "Wickets" }, { k: "h", label: "Hundreds" }, { k: "tm", label: "Teams" }
+];
+const NUM = ["y0", "y1", "m", "r", "w", "h"];
+const HINT_ORDER = ["cty", "tm", "r", "w", "y0", "m", "h", "y1"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Number(n).toLocaleString("en-US");
+// how close counts as "close", from the guessed value (so the card can work out the window)
+function tol(k, v) {
+  if (k === "y0" || k === "y1") return 2;
+  if (k === "m") return Math.max(10, Math.round(v * 0.1));
+  if (k === "r") return Math.max(300, Math.round(v * 0.1));
+  if (k === "w") return Math.max(10, Math.round(v * 0.1));
+  if (k === "h") return 2;
+  return 0;
+}
+
+/* ---------- data ---------- */
+const DB = {};
+function load(code) {
+  if (DB[code]) return DB[code];
+  const raw = JSON.parse($("d-" + code).textContent);
+  const C = raw.c, T = raw.t, R = raw.roles;
+  const players = raw.p.map((r, i) => {
+    const p = { i, t: r[0], aka: r[1] || "", cty: r[2].map(x => C[x]), y0: r[3], y1: r[4], m: r[5], r: r[6], hs: r[7], h: r[8], w: r[9], bb: r[10], ct: r[11], st: r[12],
+      tm: r[13].map(x => T[x]), s: r[14], role: R[r[15]] };
+    p.norm = norm(p.t); p.akan = p.aka ? norm(p.aka) : ""; p.ctyS = p.cty.join(" / ");
+    return p;
+  });
+  // daily answers come from the better-known part of the list
+  const ranked = players.slice().sort((a, b) => b.s - a.s || a.i - b.i);
+  const pool = ranked.slice(0, Math.max(60, Math.round(ranked.length * 0.55)));
+  return (DB[code] = { players, pool });
+}
+function norm(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim(); }
+
+/* ---------- drops: midnight and noon, US Central ---------- */
+const L0 = Date.UTC(LAUNCH[0], LAUNCH[1], LAUNCH[2]);
+function centralNow() {        // wall-clock time in Chicago, written as a UTC timestamp
+  const d = new Date();
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(d).map(x => [x.type, x.value]));
+    return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
+  } catch (e) { return d.getTime() - 6 * 36e5; }
+}
+function dropNow() { return Math.max(1, Math.floor((centralNow() - L0) / HALF) + 1); }
+function msToNext() { const t = centralNow() - L0; return t < 0 ? -t : HALF - (t % HALF); }
+const isNoon = n => n % 2 === 0;
+const firstOfDay = n => isNoon(n) ? n - 1 : n;
+function dropDate(n) { return new Date(L0 + Math.floor((n - 1) / 2) * 864e5).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" }); }
+function dropName(n) { return (isNoon(n) ? "Noon" : "Midnight") + " · " + dropDate(n); }
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+let DROP = dropNow();
+function dailyAnswer(code, n) {
+  const { pool } = load(code);
+  const seed = 20261127 + code.charCodeAt(0) * 977;
+  const order = shuffle(pool, rng(seed));           // one pass through the pool before any repeat
+  const cycle = Math.floor((n - 1) / order.length);
+  const o2 = cycle ? shuffle(pool, rng(seed + cycle)) : order;
+  return o2[(n - 1) % order.length];
+}
+
+/* ---------- storage, per category ---------- */
+let cat = null, view = "drop", g = null;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("cc-" + cat.code + ":" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("cc-" + cat.code + ":" + k, JSON.stringify(v)); } catch (e) {} }
+};
+function chips() {
+  if (!cat) return;
+  const s = store.get("streak", { n: 0, last: 0 });
+  $("streak").textContent = s.last >= DROP - 2 ? s.n : 0;
+  $("wins").textContent = store.get("wins", 0);
+}
+
+/* ---------- compare one guess with the answer ---------- */
+const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+function cmpSet(gv, av) {
+  if (!gv.length || !av.length) return { c: "nodata", v: gv.join(", ") || "No data" };
+  const shared = gv.filter(x => av.includes(x));
+  return { c: sameSet(gv, av) ? "ok" : shared.length ? "near" : "miss", v: gv.join(", "), shared };
+}
+function compare(p, a) {
+  const out = {};
+  out.role = { c: p.role === a.role ? "ok" : "miss", v: p.role };
+  out.cty = cmpSet(p.cty, a.cty); out.cty.v = p.ctyS;
+  out.tm = cmpSet(p.tm, a.tm);
+  for (const k of NUM) {
+    const d = a[k] - p[k];
+    out[k] = { c: d === 0 ? "ok" : Math.abs(d) <= tol(k, p[k]) ? "near" : "miss", v: k === "y0" || k === "y1" ? String(p[k]) : fmt(p[k]), ar: d > 0 ? "▲" : d < 0 ? "▼" : "" };
+  }
+  return out;
+}
+
+/* ---------- what the player card knows so far ---------- */
+const BOUNDS = { y0: [1940, 2026], y1: [1950, 2026], m: [1, 1e9], r: [0, 1e9], w: [0, 1e9], h: [0, 1e9] };
+function caseFile(st) {
+  const a = st.ans, k = { lo: {}, hi: {}, got: {}, cty: new Set(), tm: new Set() };
+  for (const n of NUM) { k.lo[n] = BOUNDS[n][0]; k.hi[n] = BOUNDS[n][1]; }
+  for (const id of st.guesses) {
+    const p = DB[cat.code].players[id], c = compare(p, a);
+    for (const n of NUM) {
+      const v = p[n], t = tol(n, v), x = c[n];
+      if (x.c === "ok") { k.lo[n] = k.hi[n] = v; continue; }
+      if (x.ar === "▲") k.lo[n] = Math.max(k.lo[n], v + 1); else k.hi[n] = Math.min(k.hi[n], v - 1);
+      if (x.c === "near") { k.lo[n] = Math.max(k.lo[n], v - t); k.hi[n] = Math.min(k.hi[n], v + t); }
+      else if (x.ar === "▲") k.lo[n] = Math.max(k.lo[n], v + t + 1); else k.hi[n] = Math.min(k.hi[n], v - t - 1);
+    }
+    if (c.role.c === "ok") k.got.role = true;
+    if (c.cty.c === "ok") k.got.cty = true; else if (c.cty.shared) c.cty.shared.forEach(x => k.cty.add(x));
+    if (c.tm.c === "ok") k.got.tm = true; else if (c.tm.shared) c.tm.shared.forEach(x => k.tm.add(x));
+    if (p.i === a.i) for (const s of SLOTS) k.got[s.k] = true;
+  }
+  if (!k.got.role) k.got.role = "start";       // starter clue: the role is open from the first guess
+  if (st.hint) k.got[st.hint] = "hint";
+  for (const n of NUM) { if (k.got[n]) k.lo[n] = k.hi[n] = a[n]; if (k.lo[n] === k.hi[n]) k.got[n] = k.got[n] || true; }
+  if (k.tm.size && k.tm.size === a.tm.length) k.got.tm = k.got.tm || true;
+  if (k.cty.size && k.cty.size === a.cty.length) k.got.cty = k.got.cty || true;
+  return k;
+}
+function rangeText(n, lo, hi) {
+  const f = n === "y0" || n === "y1" ? String : fmt, B = BOUNDS[n];
+  if (lo === hi) return f(lo);
+  if (lo <= B[0] && hi >= B[1]) return null;
+  if (hi >= B[1]) return f(lo) + "+";
+  if (lo <= B[0]) return "≤ " + f(hi);
+  return f(lo) + "–" + f(hi);
+}
+function slotHTML(s, k, a) {
+  const got = k.got[s.k];
+  let v = null, sub = "", cls = got === "hint" ? "slot got hinted" : got === "start" ? "slot got start" : got ? "slot got" : "slot";
+  if (NUM.includes(s.k)) { v = rangeText(s.k, k.lo[s.k], k.hi[s.k]); if (!got && v) cls = "slot part"; }
+  else if (s.k === "role") v = a.role;
+  else if (s.k === "cty") { if (got) v = a.ctyS; else if (k.cty.size) { v = [...k.cty].join(" / ") + " +?"; cls = "slot part"; } }
+  else if (s.k === "tm") { if (got) v = a.tm.length ? a.tm.join(", ") : "No data"; else if (k.tm.size) { v = [...k.tm].join(", ") + " +?"; cls = "slot part"; } }
+  if (got === "hint") sub = "pickle hint"; else if (got === "start") sub = "starter clue";
+  return `<div class="${cls}"><span class="k">${s.label}</span>${v == null ? '<span class="v q">?</span>' : `<span class="v">${esc(v)}</span>`}${sub ? `<span class="sub">${sub}</span>` : ""}</div>`;
+}
+
+/* ---------- round state ---------- */
+function newState(ans, n) { return { ans, n, guesses: [], hint: null, done: false, win: false }; }
+const isToday = n => n >= firstOfDay(DROP);
+function saved(n) { return store.get("drop:" + n, null); }
+function saveDaily() { store.set("drop:" + g.n, { a: g.ans.i, g: g.guesses, h: g.hint, d: g.done, w: g.win }); }
+function savedPoints(n) { const x = saved(n); return x && x.d ? (x.w ? Math.max(1, MAXG + 1 - x.g.length - (x.h ? 1 : 0)) : 0) : null; }
+function dayTotal() {            // both of today's drops finished: the day score out of 16
+  const a = firstOfDay(DROP), b = a + 1;
+  if (b > DROP) return null;
+  const pa = savedPoints(a), pb = savedPoints(b);
+  return pa == null || pb == null ? null : pa + pb;
+}
+function points(st) { return st.win ? Math.max(1, MAXG + 1 - st.guesses.length - (st.hint ? 1 : 0)) : 0; }
+
+function playDrop(n) {
+  view = "drop";
+  const ans = dailyAnswer(cat.code, n), x = saved(n);
+  g = newState(ans, n);
+  if (x && x.a === ans.i) { g.guesses = x.g || []; g.hint = x.h || null; g.done = !!x.d; g.win = !!x.w; }
+  modesBar(); render(true);
+}
+
+/* ---------- render ---------- */
+const article = w => /^[aeiou]/i.test(w) ? "an" : "a";
+function render(focus) {
+  const a = g.ans, k = caseFile(g), left = MAXG - g.guesses.length;
+  const pips = Array.from({ length: MAXG }, (_, i) => `<span class="pip ${i < g.guesses.length ? (g.win && i === g.guesses.length - 1 ? "win" : "used") : ""}"></span>`).join("");
+  const hintable = HINT_ORDER.filter(s => !k.got[s] && !(s === "tm" && !a.tm.length));
+  let h = `<section class="case" aria-label="Player card">
+    <div class="casehead"><div class="ttl"><h2>${cat.name} #${g.n}<small>${dropName(g.n)}${isToday(g.n) ? "" : " · archive"}</small></h2></div>
+      <div class="pips" title="${left} of ${MAXG} guesses left" aria-label="${left} of ${MAXG} guesses left">${pips}</div></div>
+    <p class="starter"><span class="sl">Starter clue</span> It's ${article(a.role)} <b>${esc(a.role.toLowerCase())}</b>.</p>
+    <div class="grid">${SLOTS.map(s => slotHTML(s, k, a)).join("")}</div>
+    ${g.done ? "" : `<div class="tools"><span class="note">${left} guess${left === 1 ? "" : "es"} left${g.guesses.length ? "" : ". Any cricketer from the list works as a first guess."}</span>
+      <button class="hintbtn" id="hint" ${g.hint || !hintable.length ? "disabled" : ""}>🥒 ${g.hint ? "Hint used" : "Pickle hint (−1 pt)"}</button></div>`}
+  </section>`;
+  if (g.done) h += resultHTML();
+  else h += `<div class="guessbox">
+      <span class="ic" aria-hidden="true">🏏</span>
+      <input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a cricketer's name…" aria-label="Guess a cricketer" aria-autocomplete="list" aria-controls="sugs">
+      <ul class="sugs" id="sugs" role="listbox" hidden></ul>
+      <p class="msg" id="msg"></p>
+    </div>`;
+  h += `<div class="stubs">${g.guesses.slice().reverse().map((id, j) => stubHTML(id, g.guesses.length - j, j === 0)).join("")}</div>`;
+  $("stage").innerHTML = h;
+  if (!g.done) wireInput(focus);
+  if ($("hint")) $("hint").onclick = useHint;
+  if (g.done) wireResult();
+  modesBar(); chips();
+}
+function stubHTML(id, n, isNew) {
+  const p = DB[cat.code].players[id], c = compare(p, g.ans), win = p.i === g.ans.i;
+  return `<article class="stub${win ? " win" : ""}${isNew ? " new" : ""}" aria-label="Guess ${n}: ${esc(p.t)}">
+    <div class="top"><span class="t">${esc(p.t)}</span><span class="n">#${n}</span></div>
+    <div class="tiles">${SLOTS.map(s => {
+      const x = c[s.k], word = { ok: "match", near: "close", miss: "no match", nodata: "no data" }[x.c];
+      return `<div class="tile ${x.c}" title="${s.label}: ${esc(x.v)} (${word})"><span class="k">${s.label}</span><span class="v">${x.ar ? `<span class="ar" aria-label="${x.ar === "▲" ? "answer is higher" : "answer is lower"}">${x.ar}</span> ` : ""}${esc(x.v)}</span></div>`;
+    }).join("")}</div></article>`;
+}
+
+/* ---------- guessing ---------- */
+let sugIdx = 0, sugList = [];
+function search(q) {
+  const n = norm(q); if (!n) return [];
+  const toks = n.split(" "), sq = n.replace(/ /g, "");
+  const used = new Set(g.guesses), out = [];
+  for (const p of DB[cat.code].players) {
+    if (used.has(p.i)) continue;
+    const words = p.norm.split(" "), aw = p.akan ? p.akan.split(" ") : [];
+    const starts = toks.every(t => words.some(w => w.startsWith(t)));
+    const astarts = aw.length > 0 && toks.every(t => aw.some(w => w.startsWith(t)));
+    const inside = p.norm.replace(/ /g, "").includes(sq) || (p.akan && p.akan.replace(/ /g, "").includes(sq));
+    if (!starts && !astarts && !inside) continue;
+    const last = words[words.length - 1];
+    const score = p.norm.startsWith(n) ? 0 : last.startsWith(toks[0]) ? 0.5 : words[0].startsWith(toks[0]) ? 1 : starts ? 2 : astarts ? 2.5 : 3;
+    out.push({ p, score });
+  }
+  return out.sort((x, y) => x.score - y.score || y.p.s - x.p.s || x.p.t.localeCompare(y.p.t)).slice(0, 8).map(x => x.p);
+}
+function showSugs() {
+  const box = $("sugs"), q = $("q").value;
+  sugList = search(q); sugIdx = 0;
+  if (!q.trim()) { box.hidden = true; return; }
+  box.innerHTML = sugList.length
+    ? sugList.map((p, i) => `<li role="option" aria-selected="${i === 0}"><button type="button" data-i="${p.i}" class="${i === 0 ? "on" : ""}"><span>${esc(p.t)}${p.aka && p.akan !== p.norm ? `<small class="aka">${esc(p.aka)}</small>` : ""}</span><span class="y">${esc(p.cty.join("/"))} · ${p.y0}–${String(p.y1).slice(2)}</span></button></li>`).join("")
+    : `<li class="none">No cricketer in our list matches that. Try a surname or another spelling.</li>`;
+  box.hidden = false;
+  box.querySelectorAll("button").forEach(b => b.onclick = () => guess(+b.dataset.i));
+}
+function moveSug(d) {
+  const bs = $("sugs").querySelectorAll("button"); if (!bs.length) return;
+  bs[sugIdx].classList.remove("on"); sugIdx = (sugIdx + d + bs.length) % bs.length; bs[sugIdx].classList.add("on"); bs[sugIdx].scrollIntoView({ block: "nearest" });
+}
+function wireInput(focus) {
+  const q = $("q");
+  q.oninput = showSugs;
+  q.onkeydown = e => {
+    if (e.key === "ArrowDown") { e.preventDefault(); moveSug(1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); moveSug(-1); }
+    else if (e.key === "Enter") { e.preventDefault(); if (sugList[sugIdx]) guess(sugList[sugIdx].i); else if (q.value.trim()) $("msg").textContent = "Pick a cricketer from the suggestions."; }
+    else if (e.key === "Escape") $("sugs").hidden = true;
+  };
+  if (focus && matchMedia("(hover: hover)").matches) q.focus();
+}
+function guess(id) {
+  if (g.done || g.guesses.includes(id)) return;
+  g.guesses.push(id);
+  if (id === g.ans.i) { g.done = true; g.win = true; }
+  else if (g.guesses.length >= MAXG) g.done = true;
+  if (g.done) finish();
+  saveDaily();
+  render(true);
+  if (!g.done) window.scrollTo({ top: Math.max(0, $("stage").offsetTop - 70), behavior: "smooth" });
+}
+function useHint() {
+  if (g.hint || g.done) return;
+  const k = caseFile(g), s = HINT_ORDER.find(x => !k.got[x] && !(x === "tm" && !g.ans.tm.length));
+  if (!s) return;
+  g.hint = s; saveDaily(); render(false);
+}
+function finish() {
+  if (g.win) store.set("wins", store.get("wins", 0) + 1);
+  if (isToday(g.n)) {             // archive plays are practice: they don't touch the streak
+    const s = store.get("streak", { n: 0, last: 0 });
+    if (g.win) store.set("streak", { n: s.last === g.n - 1 ? s.n + 1 : s.last === g.n ? s.n : 1, last: g.n });
+    else store.set("streak", { n: 0, last: 0 });
+  }
+}
+
+/* ---------- result + share ---------- */
+function shareText() {
+  const sq = { ok: "🟩", near: "🟨", miss: "⬛", nodata: "⬜" };
+  const rows = g.guesses.map(id => { const c = compare(DB[cat.code].players[id], g.ans); return SLOTS.map(s => sq[c[s.k].c]).join(""); });
+  const today = isToday(g.n), tot = today ? dayTotal() : null;
+  const head = `Cricket Cards ${cat.name} #${g.n}` + (today ? "" : " · archive");
+  const line = g.win ? `${points(g)}/8 pts · solved in ${g.guesses.length}/${MAXG}${g.hint ? " with a hint" : ""} 🏏` : `0/8 pts · not solved in ${MAXG} 🏏`;
+  const out = [head, line, ...rows];
+  if (tot != null) out.push(`Today: ${tot}/16 pts`);
+  return [...out, LINK + "#" + cat.key].join("\n");
+}
+function resultHTML() {
+  const a = g.ans, today = isToday(g.n), tot = today ? dayTotal() : null;
+  const other = today ? (isNoon(g.n) ? g.n - 1 : g.n + 1) : null;
+  const otherOpen = other && other <= DROP && !(saved(other) || {}).d;
+  const verdicts = ["", "First ball. Clean bowled.", "Two guesses. Straight down the ground.", "Solved in three. Hat-trick ball.", "Four guesses. Boundary.", "Five guesses. A solid fifty.", "Six guesses. Over the ropes.", "Seven guesses. Last-over finish.", "Eight. Won off the final ball."];
+  const bits = [`<b>${esc(a.ctyS)}</b>`, `<b>${a.y0}–${a.y1}</b>`, `<b>${fmt(a.m)}</b> matches`, `<b>${fmt(a.r)}</b> runs${a.hs && a.hs !== "-" ? ` (best ${esc(a.hs)})` : ""}`,
+    `<b>${a.h}</b> hundred${a.h === 1 ? "" : "s"}`, `<b>${fmt(a.w)}</b> wicket${a.w === 1 ? "" : "s"}${a.bb && a.bb !== "-" ? ` (best ${esc(a.bb)})` : ""}`,
+    `<b>${fmt(a.ct)}</b> catches${a.st ? ` · <b>${fmt(a.st)}</b> stumpings` : ""}`];
+  return `<section class="result" aria-label="Result">
+    <p class="verdict">${g.win ? verdicts[g.guesses.length] : "Got into a pickle. All out."}</p>
+    <p class="answer">${esc(a.t)}</p>
+    <p class="facts">${bits.join(" · ")}${a.tm.length ? `<br>Teams: <b>${esc(a.tm.join(", "))}</b>` : ""}</p>
+    <p class="score">${points(g)}/8 PTS</p>
+    ${tot != null ? `<p class="daytot">Today: <b>${tot}/16</b> across both drops</p>` : today && !otherOpen && other > DROP ? `<p class="note">Play the noon drop too. Your day score is both drops, out of 16.</p>` : ""}
+    <label class="lbl" for="sb">Share your card</label>
+    <textarea id="sb" readonly>${esc(shareText())}</textarea>
+    <div class="row"><button class="btn" id="copy">Copy result</button>
+      ${otherOpen ? `<button class="btn alt" id="again" data-n="${other}">Play ${isNoon(other) ? "noon" : "midnight"} #${other}</button>` : `<button class="btn alt" id="again">Open the archive</button>`}</div>
+    ${today ? `<p class="note" id="cd"></p>` : ""}
+  </section>`;
+}
+function wireResult() {
+  $("copy").onclick = () => { const t = $("sb"); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => $("copy").textContent = "Copied!", () => { try { document.execCommand("copy"); $("copy").textContent = "Copied!"; } catch (e) {} }); };
+  $("again").onclick = () => $("again").dataset.n ? playDrop(+$("again").dataset.n) : showArchive();
+  if ($("cd")) tick();
+}
+let cdTimer = null;
+function tick() {
+  clearTimeout(cdTimer);
+  const el = $("cd"); if (!el) return;
+  const s = Math.floor(msToNext() / 1000);
+  el.textContent = `Next ${cat.name} drop (#${DROP + 1}, ${isNoon(DROP + 1) ? "noon" : "midnight"}) in ${Math.floor(s / 3600)}h ${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}m.`;
+  cdTimer = setTimeout(tick, 30000);
+}
+
+/* ---------- today's two drops + archive ---------- */
+function hm(ms) { const s = Math.ceil(ms / 6e4); return Math.floor(s / 60) + "h " + String(s % 60).padStart(2, "0") + "m"; }
+function badge(n) { const p = savedPoints(n); return p == null ? "" : p ? ` · ${p}/8` : " · ✗"; }
+function modesBar() {
+  const a = firstOfDay(DROP), b = a + 1, cur = view === "drop" ? g && g.n : null;
+  $("modes").innerHTML =
+    `<button class="filter" data-n="${a}" aria-pressed="${cur === a}">Midnight #${a}${badge(a)}</button>` +
+    (b <= DROP ? `<button class="filter" data-n="${b}" aria-pressed="${cur === b}">Noon #${b}${badge(b)}</button>`
+               : `<button class="filter" disabled title="Drops at noon US Central">Noon · in ${hm(msToNext())}</button>`) +
+    `<button class="filter" id="m-arch" aria-pressed="${view === "archive" || (cur != null && !isToday(cur))}">Archive</button>`;
+  $("modes").querySelectorAll("button[data-n]").forEach(x => x.onclick = () => playDrop(+x.dataset.n));
+  $("m-arch").onclick = showArchive;
+}
+let archAll = false;
+function showArchive() {
+  view = "archive"; modesBar();
+  const last = firstOfDay(DROP) - 1;
+  if (last < 1) { $("stage").innerHTML = `<p class="note">The archive fills up from tomorrow. Every past drop lands here for practice.</p>`; return; }
+  const days = [];
+  for (let n = last; n >= 1; n -= 2) days.push([n - 1, n]);
+  const shown = archAll ? days : days.slice(0, 30);
+  const cell = n => { const p = savedPoints(n), x = saved(n), st = p == null ? (x && x.g && x.g.length ? "on" : "") : p ? "won" : "lost";
+    return `<button class="arch ${st}" data-n="${n}"><span>${isNoon(n) ? "Noon" : "Midnight"} #${n}</span><span class="r">${p == null ? (st ? "in progress" : "play") : p ? p + "/8" : "missed"}</span></button>`; };
+  $("stage").innerHTML = `<section class="archive" aria-label="Archive">
+    <p class="note">Past drops, newest first. Archive plays are practice and don't go on the leaderboard.</p>
+    ${shown.map(([m, n]) => `<div class="aday"><span class="ad">${dropDate(n)}</span>${cell(m)}${cell(n)}</div>`).join("")}
+    ${!archAll && days.length > 30 ? `<button class="btn alt" id="more">Show older drops</button>` : ""}
+  </section>`;
+  $("stage").querySelectorAll(".arch").forEach(x => x.onclick = () => playDrop(+x.dataset.n));
+  if ($("more")) $("more").onclick = () => { archAll = true; showArchive(); };
+  chips();
+}
+setInterval(() => { const d = dropNow(); if (d !== DROP) { DROP = d; if (cat) { modesBar(); if (g && view === "drop") render(false); } } else if (cat && DROP === firstOfDay(DROP)) modesBar(); }, 30000);
+function pickCat(c, fromHash) {
+  cat = c;
+  document.documentElement.setAttribute("data-board", "cricket-cards-" + c.key);
+  document.dispatchEvent(new Event("pk-board"));
+  try { localStorage.setItem("cc:cat", c.key); } catch (e) {}
+  if (!fromHash && location.hash !== "#" + c.key) history.replaceState(null, "", "#" + c.key);
+  document.querySelectorAll(".cin").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === c.key));
+  $("modes").hidden = false;
+  const a = firstOfDay(DROP), b = a + 1;      // open the newest of today's drops you haven't finished
+  playDrop(b <= DROP && !(saved(b) || {}).d ? b : !(saved(a) || {}).d ? a : b <= DROP ? b : a);
+}
+$("cinemas").innerHTML = CATS.map(c => `<button class="cin" data-k="${c.key}" aria-pressed="false"><span class="nm">🏏 ${c.name}</span><span class="nat">${c.nat} · ${load(c.code).players.length}</span></button>`).join("");
+document.querySelectorAll(".cin").forEach(b => b.onclick = () => pickCat(CATS.find(c => c.key === b.dataset.k)));
+
+function fromHash() {
+  const k = location.hash.slice(1).toLowerCase();
+  let saved = null; try { saved = localStorage.getItem("cc:cat"); } catch (e) {}
+  const c = CATS.find(x => x.key === k) || CATS.find(x => x.key === saved) || CATS[0];   // first visit: open a category right away
+  if (c) pickCat(c, true);
+  else $("stage").innerHTML = `<p class="note">Pick a category above to get today's mystery cricketers.</p>`;
+}
+window.addEventListener("hashchange", fromHash);
+fromHash();
+</script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../leaderboard.js" data-game="cricket-cards" defer></script>
+<script src="../brag.js" data-game="cricket-cards" defer></script>
+</body>
+</html>
