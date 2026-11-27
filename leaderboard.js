@@ -3,6 +3,8 @@
    Reads each game's own result share box. Never touches game state, scoring or the game's localStorage keys.
    Load on a game page with a script tag: src="../leaderboard.js" data-game="slug" defer
    Load on the boards page with: src="../leaderboard.js" data-page="all" defer
+   Load on the home page with: src="leaderboard.js" data-page="home" defer (adds a crowned-pickle button to the nav that opens Hot Pickle)
+   Hot Pickle: each daily game scores up to 100 (your score as a share of that game's max), summed per nickname per day.
    Only the public project URL and publishable key live here. The database enforces score ranges, one entry per
    name per game per day, a name filter, a rate limit, and insert/read only. */
 (function () {
@@ -11,36 +13,38 @@
   var KEY = "sb_publishable_FcDEuF1AOC5HgzFGrEUmdA_giruVnns";
   var me = document.currentScript;
   var slug = (me && me.getAttribute("data-game")) || "";
-  var pageAll = me && me.getAttribute("data-page") === "all";
-  var BOARDS = "../leaderboards/";
+  var pageMode = (me && me.getAttribute("data-page")) || "";
+  var pageAll = pageMode === "all", pageHome = pageMode === "home";
+  var HOT = "https://qkvxzcrpgxivuvzptwzq.supabase.co/rest/v1/rpc/hot_pickle";
+  var BOARDS = pageHome ? "leaderboards/" : "../leaderboards/";
 
   /* ---------- per-game rules: how to read today's daily score from the share text ---------- */
   function num(t, re) { var m = t.match(re); return m ? +m[1] : null; }
   function gv(name) { try { return Function("return typeof " + name + " !== 'undefined' ? " + name + " : undefined")(); } catch (e) { return undefined; } }
 
   var GAMES = {
-    "real-or-fake": { name: "Real or Fake", unit: "/10", box: "#sharebox",
+    "real-or-fake": { name: "Real or Fake", unit: "/10", max: 10, box: "#sharebox",
       read: function (t) {
         var no = num(t, /No\.\s*(\d+)/), today = gv("todayNo");
         if (no == null || (today != null && no !== today + 1)) return { why: "Only today's puzzle goes on the leaderboard." };
         var s = num(t, /(\d+)\/10\b/); return s == null ? null : { score: s };
       } },
-    "fandom-trivia": { name: "Fandom Trivia", unit: " pts", box: "textarea#share",
+    "fandom-trivia": { name: "Fandom Trivia", unit: " pts", max: 18, box: "textarea#share",
       read: function (t) {
         var s = num(t, /(\d+)\/\d+ pts/), id = (t.match(/fandom-trivia\/#([a-z0-9-]+)/) || [])[1];
         return s == null || !id ? null : { score: s, detail: id };
       } },
-    "emoji-movie-night": { name: "Emoji Movie Night", unit: "/38", box: "#sb",
+    "emoji-movie-night": { name: "Emoji Movie Night", unit: "/38", max: 38, box: "#sb",
       read: function (t) {
         if (!/^Emoji Movie Night · /.test(t)) return { why: "Only today's round goes on the leaderboard, not free play." };
         var s = num(t, /(\d+)\/38 points/); return s == null ? null : { score: s };
       } },
-    "higher-or-lower": { name: "Higher or Lower", unit: "/10", box: "#sh",
+    "higher-or-lower": { name: "Higher or Lower", unit: "/10", max: 10, box: "#sh",
       read: function (t) {
         if (!/Higher or Lower #\d+/.test(t)) return { why: "Only the daily round goes on the leaderboard, not free play." };
         var s = num(t, /(\d+)\/10\s*\n/); return s == null ? null : { score: s };
       } },
-    "who-said-it": { name: "Who Said It?", unit: " pts", box: "#sh",
+    "who-said-it": { name: "Who Said It?", unit: " pts", max: 140, box: "#sh",
       read: function (t) {
         if (!/Who Said It\? #\d+/.test(t)) return { why: "Only the daily round goes on the leaderboard, not free play." };
         var s = num(t, /(\d+) pts/); return s == null ? null : { score: s };
@@ -138,7 +142,14 @@
     "details.pk-lb{padding:0}details.pk-lb>summary{cursor:pointer;padding:12px 14px;font-family:var(--f-pixel,monospace);font-size:12px;line-height:1.5;color:var(--gold,#FFC83D);text-transform:uppercase;list-style:none}" +
     "details.pk-lb>summary::-webkit-details-marker{display:none}details.pk-lb>summary::after{content:' ▸'}details.pk-lb[open]>summary::after{content:' ▾'}" +
     "details.pk-lb>.pk-in{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}" +
-    ".pk-boards{display:grid;gap:16px}";
+    ".pk-boards{display:grid;gap:16px}" +
+    ".pk-hot .pk-crown{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;border:2px dashed var(--gold,#FFC83D);background:rgba(255,200,61,.08)}" +
+    ".pk-hot .pk-crown .b{font-size:28px;line-height:1;flex:none}" +
+    ".pk-hot .pk-crown .t{min-width:0;display:flex;flex-direction:column;gap:2px}" +
+    ".pk-hot .pk-crown .k{font-family:var(--f-pixel,monospace);font-size:10px;line-height:1.5;color:var(--gold,#FFC83D);text-transform:uppercase}" +
+    ".pk-hot .pk-crown .w{font-family:var(--f-display,system-ui);font-weight:700;font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    ".pk-hot .pk-lead{font-size:15px;margin:0}.pk-hot .pk-lead b{color:var(--lime,#A3E635)}" +
+    "#pk-hot{margin:0 0 16px}";
   function addCss() {
     if (document.getElementById("pk-lb-css")) return;
     var s = document.createElement("style"); s.id = "pk-lb-css"; s.textContent = CSS; document.head.appendChild(s);
@@ -217,7 +228,7 @@
   }
   function showPosted(wrap, game, entry) {
     wrap.innerHTML = "<h3>🏆 Today's top</h3><p class=\"pk-you\" aria-live=\"polite\"></p><div class=\"pk-list\"></div>" +
-      '<p class="pk-sub">Posted as <b>' + esc(entry.nickname) + "</b>. New board tomorrow. <a href=\"" + BOARDS + '">All leaderboards</a></p>';
+      '<p class="pk-sub">Posted as <b>' + esc(entry.nickname) + "</b>. It counts toward today's Hot Pickle. <a href=\"" + BOARDS + '">All leaderboards</a></p>';
     fill(wrap.querySelector(".pk-list"), game, entry).then(function (r) {
       if (r && r.rank) wrap.querySelector(".pk-you").textContent = "You're #" + r.rank + " of " + r.total + " today 🥒";
     });
@@ -234,6 +245,55 @@
       if (d.open && !loaded) { loaded = true; fill(d.querySelector(".pk-list"), game, store.get(game + ":" + today(), null)); }
     });
     return d;
+  }
+
+  /* ---------- Hot Pickle: best combined score of the day ---------- */
+  function hot(day, n) {
+    return fetch(HOT + "?d=" + day + "&lim=" + (n || 10), { headers: headers() }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    });
+  }
+  function dayBefore(d) { var p = d.split("-").map(Number); return new Date(Date.UTC(p[0], p[1] - 1, p[2] - 1)).toISOString().slice(0, 10); }
+  function myTotal(day) {
+    var name = store.get("name", ""), pts = 0, games = 0;
+    ORDER.forEach(function (g) {
+      var e = store.get(g + ":" + day, null);
+      if (e && name && e.nickname && e.nickname.toLowerCase() === name.toLowerCase()) { pts += Math.min(100, Math.round(100 * e.score / GAMES[g].max)); games++; }
+    });
+    return { name: name, pts: pts, games: games };
+  }
+  function hotRows(rows, mine) {
+    return "<ol>" + rows.map(function (r) {
+      var isMe = mine && r.nickname.toLowerCase() === mine.toLowerCase();
+      return '<li class="' + (isMe ? "me" : "") + '"><span class="r">#' + r.rank + '</span><span class="n">' + esc(r.nickname) +
+        "<small>" + r.games + (r.games === 1 ? " game" : " games") + '</small></span><span class="s">' + r.points + " pts</span></li>";
+    }).join("") + "</ol>";
+  }
+  function hotPanel(n) {
+    var s = document.createElement("section");
+    s.className = "pk-lb pk-hot"; s.setAttribute("aria-label", "Hot Pickle of the day");
+    s.innerHTML = (pageAll ? "<h3>Hot Pickle: best combined score today</h3>" : "") + '<div class="pk-crown"><span class="b" aria-hidden="true">🥒🔥</span><span class="t"><span class="k">Yesterday\'s Hot Pickle</span><span class="w">…</span></span></div>' +
+      '<p class="pk-lead" aria-live="polite">Loading today\'s race…</p><div class="pk-list"></div><p class="pk-you" hidden></p>' +
+      '<p class="pk-sub">Every daily game is worth up to 100 points: your score as a share of that game\'s max. Use the same nickname in each game. A perfect day is 500.' +
+      (pageAll ? "" : ' <a href="' + BOARDS + '">All leaderboards</a>') + "</p>";
+    var day = today(), mine = myTotal(day), win = s.querySelector(".w"), lead = s.querySelector(".pk-lead"), you = s.querySelector(".pk-you"), list = s.querySelector(".pk-list");
+    hot(dayBefore(day), 1).then(function (rows) {
+      win.textContent = rows.length ? rows[0].nickname + " · " + rows[0].points + " pts" : "No winner yet. Today it could be you.";
+    }).catch(function () { win.textContent = "Couldn't load right now."; });
+    hot(day, 50).then(function (rows) {
+      if (!rows.length) lead.textContent = "Nobody's on the board today. Finish a daily game and post a nickname to take the lead.";
+      else {
+        lead.innerHTML = "Leading today: <b>" + esc(rows[0].nickname) + "</b> with " + rows[0].points + " pts. Whoever's on top at midnight US Central takes the crown.";
+        list.innerHTML = hotRows(rows.slice(0, n), mine.name);
+      }
+      if (mine.games) {
+        var at = rows.filter(function (r) { return r.nickname.toLowerCase() === mine.name.toLowerCase(); })[0];
+        you.textContent = "Your total today: " + (at ? at.points : mine.pts) + " pts from " + (at ? at.games : mine.games) + " of 5 games" + (at ? ", #" + at.rank : "") + " 🥒";
+        you.hidden = false;
+      }
+    }).catch(function () { lead.textContent = "Couldn't load the Hot Pickle right now."; });
+    return s;
   }
 
   /* ---------- boot ---------- */
@@ -264,6 +324,8 @@
     var host = document.getElementById("pk-boards"); if (!host) return;
     var dayEl = document.getElementById("pk-day"); if (dayEl) dayEl.textContent = niceDay(today());
     host.className = "pk-boards";
+    var hotHost = document.getElementById("pk-hot");
+    if (hotHost) hotHost.appendChild(hotPanel(10));
     ORDER.forEach(function (game) {
       var s = document.createElement("section"); s.className = "pk-lb";
       s.innerHTML = '<h3><a href="../' + game + '/" style="color:inherit;text-decoration:none">' + esc(GAMES[game].name) + ' ▸</a></h3><div class="pk-list"></div>';
@@ -271,6 +333,62 @@
       fill(s.querySelector(".pk-list"), game, store.get(game + ":" + today(), null));
     });
   }
-  function boot() { if (pageAll) bootAll(); else bootGame(); }
+  /* Home: a small crowned pickle in the nav. Tapping it opens the Hot Pickle list (loaded on first open). */
+  function px(fill, cells) { return '<path fill="' + fill + '" d="' + cells.map(function (c) { return "M" + c[0] + " " + c[1] + "h" + (c[2] || 1) + "v1h-" + (c[2] || 1) + "z"; }).join("") + '"/>'; }
+  var CROWN_ICON = '<svg viewBox="0 0 16 16" width="26" height="26" shape-rendering="crispEdges" aria-hidden="true">' +
+    px("#FFC83D", [[4, 0], [8, 0], [12, 0], [4, 1, 2], [7, 1, 3], [11, 1, 2], [4, 2, 9], [4, 3, 4], [9, 3, 4]]) +
+    px("#E8456B", [[8, 3]]) +
+    px("#1C3A0B", [[5, 4, 7], [4, 5], [12, 5], [4, 6], [12, 6], [4, 7], [12, 7], [4, 8], [12, 8], [4, 9], [12, 9], [4, 10], [12, 10], [4, 11], [12, 11], [4, 12], [12, 12], [4, 13], [12, 13], [5, 14], [11, 14], [6, 15, 5]]) +
+    px("#4F8A12", [[5, 5, 7], [7, 6, 5], [7, 7, 2], [10, 7, 2], [6, 8, 6], [5, 9, 2], [8, 9, 4], [6, 10, 6], [6, 11, 3], [10, 11, 2], [5, 12, 7], [5, 13, 7], [6, 14, 5]]) +
+    px("#A3E635", [[5, 6, 2], [5, 7, 2], [5, 8], [5, 10], [5, 11]]) +
+    px("#2F5A0A", [[9, 7], [7, 9], [9, 11]]) + "</svg>";
+  var CROWN_CSS = ".pk-crown-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;padding:0;border-radius:8px;border:2px solid var(--gold,#FFC83D);background:var(--panel,#2C1650);cursor:pointer}" +
+    ".pk-crown-btn:hover,.pk-crown-btn[aria-expanded=true]{background:var(--panel-2,#22103F);border-color:var(--lime,#A3E635)}" +
+    ".pk-pop{position:fixed;z-index:50;right:max(16px,env(safe-area-inset-right,0px));width:min(380px,calc(100vw - 32px));max-height:min(78vh,640px);overflow:auto;border-radius:10px;box-shadow:6px 6px 0 var(--hard,#0B0414)}" +
+    ".pk-pop .pk-hot{box-shadow:none}" +
+    ".pk-pop .pk-top{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
+    ".pk-pop .pk-x{font:inherit;font-size:18px;line-height:1;width:32px;height:32px;padding:0;border-radius:6px;border:2px solid var(--line,#7E62AE);background:transparent;color:var(--ink,#F6F1FF);cursor:pointer;box-shadow:none}";
+  function bootHome() {
+    addCss();
+    var st = document.createElement("style"); st.textContent = CROWN_CSS; document.head.appendChild(st);
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "pk-crown-btn"; btn.innerHTML = CROWN_ICON;
+    btn.title = "Hot Pickle: today's top players";
+    btn.setAttribute("aria-label", "Hot Pickle: today's top players");
+    btn.setAttribute("aria-haspopup", "dialog"); btn.setAttribute("aria-expanded", "false");
+    var links = document.querySelector(".ra-nav .ra-links");
+    if (links) links.insertBefore(btn, links.firstChild);
+    else { btn.style.cssText = "position:fixed;z-index:50;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px))"; document.body.appendChild(btn); }
+    var pop = null;
+    function place() {
+      var nav = document.querySelector(".ra-nav"), r = (nav || btn).getBoundingClientRect();
+      pop.style.top = Math.max(8, Math.round(r.bottom + 8)) + "px";
+      if (!links) { pop.style.top = "auto"; pop.style.bottom = "64px"; }
+    }
+    function close(back) {
+      if (!pop || pop.hidden) return;
+      pop.hidden = true; btn.setAttribute("aria-expanded", "false");
+      if (back) btn.focus();
+    }
+    function open() {
+      if (!pop) {
+        pop = document.createElement("div");
+        pop.className = "pk-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Hot Pickle");
+        var panel = hotPanel(5);
+        var top = document.createElement("div"); top.className = "pk-top";
+        top.innerHTML = '<h3>Hot Pickle</h3><button type="button" class="pk-x" aria-label="Close">×</button>';
+        panel.insertBefore(top, panel.firstChild);
+        pop.appendChild(panel); document.body.appendChild(pop);
+        top.querySelector(".pk-x").addEventListener("click", function () { close(true); });
+      }
+      place(); pop.hidden = false; btn.setAttribute("aria-expanded", "true");
+      pop.querySelector(".pk-x").focus();
+    }
+    btn.addEventListener("click", function (e) { e.stopPropagation(); if (pop && !pop.hidden) close(false); else open(); });
+    document.addEventListener("click", function (e) { if (pop && !pop.hidden && !pop.contains(e.target)) close(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(true); });
+    window.addEventListener("resize", function () { if (pop && !pop.hidden) place(); });
+  }
+  function boot() { if (pageHome) bootHome(); else if (pageAll) bootAll(); else bootGame(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
