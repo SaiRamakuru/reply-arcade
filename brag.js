@@ -95,10 +95,31 @@
     return e;
   }
 
+  /* GoatCounter event "finished/<game>" once per finished drop (today's or an earlier one).
+     A replay or reload of a drop already counted on this device is not counted again.
+     Sends only the game name: no drop, score, nickname or code. */
+  function countFinished(dropKey) {
+    if (!/#\d+/.test(dropKey)) return;
+    var KEY = "pk-gc:finished", list = [], k = slug + "|" + dropKey.slice(0, 80);
+    try { list = JSON.parse(localStorage.getItem(KEY) || "[]"); if (!Array.isArray(list)) list = []; } catch (e) { list = []; }
+    if (list.indexOf(k) >= 0) return;
+    var tries = 0;
+    (function send() {
+      var gc = window.goatcounter;
+      if (!gc || typeof gc.count !== "function") { if (++tries < 20) setTimeout(send, 500); return; }
+      try {
+        gc.count({ path: "finished/" + slug, title: "Finished drop: " + G.name(""), event: true });
+        list.push(k); if (list.length > 400) list = list.slice(-400);
+        localStorage.setItem(KEY, JSON.stringify(list));
+      } catch (e) {}
+    })();
+  }
+
   function enhance(box) {
     if (box.getAttribute("data-brag")) return;
     box.setAttribute("data-brag", "1");
     var base = box.value.trim();
+    countFinished((base.split("\n")[0] || "").replace(/ · earlier drop$/, "").trim());
     var links = base.match(/https?:\/\/\S+/g) || [];
     var link = links.length ? links[links.length - 1] : location.href.split(/[?#]/)[0];
     var brag = bragLine(base);
