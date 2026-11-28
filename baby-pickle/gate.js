@@ -36,7 +36,7 @@
             '<li><strong>We collect nothing.</strong> No accounts, no names, no ads, no tracking.</li>' +
             '<li>Stars live only in this browser, on this device.</li>' +
             '<li>Read-aloud uses your device\'s own voice.</li>' +
-            '<li>One new splash a day, about five minutes.</li>' +
+            '<li>One new puzzle a day in each game, about five minutes.</li>' +
           '</ul>' +
           '<div class="row">' +
             '<a class="big-btn sky" href="/" id="bp-gate-arcade">Pickle Arcade (grown-up games)</a>' +

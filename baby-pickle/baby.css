@@ -74,6 +74,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .gate ul { padding-left: 20px; margin: 8px 0 14px; }
 .gate li { margin: 4px 0; }
 
+/* shared game screens (start, top line, result, end) */
+.top-line { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; font-weight: 700; color: var(--navy-soft); }
+.dots { display: flex; gap: 8px; }
+.dot { width: 16px; height: 16px; border-radius: 50%; background: var(--sky-soft); border: 2px solid var(--sky); }
+.dot.now { background: var(--sky); }
+.dot.star { background: var(--butter); border-color: #E7C766; }
+.dot.try { background: var(--coral); border-color: #E39E83; }
+.result { text-align: center; margin-top: 14px; }
+.result h2 { margin: 0; font-size: 28px; }
+.result p { margin: 6px 0 12px; font-size: 20px; }
+.star-pop { display: inline-block; font-size: 44px; animation: pop 0.5s ease-out; }
+@keyframes pop { 0% { transform: scale(0.2); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+.start, .end { text-align: center; }
+.start svg, .end svg { width: 130px; height: 130px; }
+.start h1 { font-size: 34px; margin: 6px 0; }
+.start p { font-size: 20px; margin: 4px 0 16px; }
+.end h2 { font-size: 32px; margin: 6px 0; }
+.end .stars { font-size: 36px; letter-spacing: 4px; margin: 6px 0 4px; }
+.end p { font-size: 20px; margin: 6px 0 16px; }
+.end .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
