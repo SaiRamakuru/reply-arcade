@@ -1,5 +1,5 @@
 /* Pickle Arcade: shared navigation.
-   Adds a bottom dock (Arcade, Games, Scores), a game switcher sheet with
+   Adds a bottom dock (Arcade, Games, Referrals), a game switcher sheet with
    quick links into each game's cinemas or teams, and a "Play another"
    strip above the footer of every game. Load it on every page with
    <script src="nav.js" defer> (or "../nav.js" from a game folder).
@@ -40,11 +40,11 @@
   function pathOf(u) { return new URL(u).pathname.replace(/index\.html$/, ""); }
   var here = location.pathname.replace(/index\.html$/, "");
   var homePath = pathOf(href(""));
-  var boardPath = pathOf(href("leaderboards"));
+  var pointsPath = pathOf(href("points"));
   var shopPath = pathOf(href("shop"));
   var current = null;
   GAMES.forEach(function (g) { if (here.indexOf(pathOf(href(g.slug))) === 0) current = g; });
-  var page = current ? "game" : here === boardPath ? "scores" : here === homePath ? "home" : here === shopPath ? "shop" : "other";
+  var page = current ? "game" : here === pointsPath ? "referrals" : here === homePath ? "home" : here === shopPath ? "shop" : "other";
 
   var css = [
     ".pa-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:45;",
@@ -58,6 +58,9 @@
     ".pa-dock [aria-current=page],.pa-dock [aria-expanded=true]{background:#A3E635;color:#1B0B2E;box-shadow:inset 0 -3px 0 #4F8A12}",
     ".pa-dock a:focus-visible,.pa-dock button:focus-visible{outline:3px solid #FFC83D;outline-offset:2px}",
     ".pa-spacer{height:96px}",
+    // Sticky top bar: solid and edge to edge, so nothing scrolls faintly behind or beside it.
+    ".ra-nav{background:#1B0B2E!important;box-shadow:0 0 0 100vmax #1B0B2E;clip-path:inset(0 -100vmax)}",
+    "[id]{scroll-margin-top:84px}",
     ".pa-scrim{position:fixed;inset:0;z-index:70;background:rgba(11,4,20,.72);opacity:0;transition:opacity .18s}",
     ".pa-scrim.pa-show{opacity:1}",
     ".pa-sheet{position:fixed;left:50%;bottom:0;z-index:71;width:min(560px,100%);max-height:86vh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;",
@@ -115,10 +118,10 @@
   var aHome = el("a", { href: href("") }, '<span class="pa-i" aria-hidden="true">🕹️</span>Arcade');
   var bGames = el("button", { type: "button", "aria-haspopup": "dialog", "aria-expanded": "false" },
     '<span class="pa-i" aria-hidden="true">🥒</span>Games');
-  var aScores = el("a", { href: href("leaderboards") }, '<span class="pa-i" aria-hidden="true">🏆</span>Scores');
+  var aRefs = el("a", { href: href("points") }, '<span class="pa-i" aria-hidden="true">🎁</span>Referrals');
   if (page === "home") aHome.setAttribute("aria-current", "page");
-  if (page === "scores") aScores.setAttribute("aria-current", "page");
-  dock.appendChild(aHome); dock.appendChild(bGames); dock.appendChild(aScores);
+  if (page === "referrals") aRefs.setAttribute("aria-current", "page");
+  dock.appendChild(aHome); dock.appendChild(bGames); dock.appendChild(aRefs);
   document.body.appendChild(el("div", { class: "pa-spacer", "aria-hidden": "true" }));
   document.body.appendChild(dock);
 
