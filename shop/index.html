@@ -120,6 +120,13 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
 .bubble{position:absolute;left:2%;top:0;z-index:2;margin:0;font-family:var(--f-pixel);font-size:clamp(12px,2.4vw,16px);line-height:1.5;color:var(--btn-ink);
   background:var(--gold);padding:12px 14px;border-radius:4px;box-shadow:4px 4px 0 var(--hard);text-transform:uppercase}
 .bubble::after{content:"";position:absolute;left:62%;bottom:-12px;border:12px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+
+/* Pickle Points credit */
+.pts{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-top:28px;padding:14px 16px;background:var(--panel-2);border:3px solid var(--gold);border-radius:10px;box-shadow:4px 4px 0 var(--hard)}
+.pts p{margin:0;font-size:16px}
+.pts b{font-family:var(--f-pixel);font-weight:400;color:var(--gold);font-size:15px}
+.pts .soon{color:var(--muted);font-size:14px}
+.pts a{font-family:var(--f-display);font-weight:700;color:var(--lime);text-decoration:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -143,8 +150,15 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
     </div>
   </section>
 
+  <section class="pts" aria-label="Your Pickle Points">
+    <p>🥒 Your Pickle Points: <b id="pts-n">0</b><br><span class="soon">Shop credit coming soon. Bring friends to earn more.</span></p>
+    <a href="../points/">My points ▸</a>
+  </section>
+
   <footer><b>Pickle Arcade</b> Nothing to buy yet. Unofficial fan games, not affiliated with any studio, network or publisher.</footer>
 </main>
+<script src="../points.js" defer></script>
+<script defer>document.addEventListener("DOMContentLoaded",function(){var P=window.PicklePoints;if(P)P.stats().then(function(s){document.getElementById("pts-n").textContent=+s.friends||0;},function(){});});</script>
 <script src="../nav.js" defer></script>
 <script src="../push.js" defer></script>
 <script data-goatcounter="https://picklearcade.goatcounter.com/count"

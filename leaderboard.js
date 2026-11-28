@@ -33,7 +33,7 @@
       read: function (t) { return dropDay(t, 1); } },
     "fandom-trivia": { name: "Fandom Trivia", unit: "/2", max: 2, box: "textarea#share",
       read: function (t) {
-        var r = dropDay(t, 1), id = (t.match(/fandom-trivia\/#([a-z0-9-]+)/) || [])[1];
+        var r = dropDay(t, 1), id = (t.match(/fandom-trivia\/(?:\?pp=[a-z0-9]+)?#([a-z0-9-]+)/) || [])[1];
         if (r.score == null) return r;
         return id ? { score: r.score, detail: id } : null;
       } },

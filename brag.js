@@ -70,6 +70,9 @@
     ".pk-brag .pk-s:active{transform:translateY(2px);box-shadow:0 1px 0 var(--hard,#0B0414)}" +
     ".pk-brag .pk-s i{width:10px;height:10px;flex:none;box-shadow:2px 2px 0 var(--hard,#0B0414)}" +
     ".pk-brag .pk-ok{font-family:var(--f-mono,monospace);font-size:13px;color:var(--ok,#6EE7A0);min-height:1.2em;margin:0}" +
+    ".pk-brag .pk-pts{font-size:14px;line-height:1.4;color:var(--muted,#C9BCE6);margin:0}" +
+    ".pk-brag .pk-pts a{color:var(--gold,#FFC83D);font-weight:700;text-decoration:none;white-space:nowrap}" +
+    ".pk-brag .pk-thx{color:var(--ink,#F6F1FF)}" +
     "@media (prefers-reduced-motion:reduce){.pk-brag .pk-s{transition:none}}";
 
   function addStyle() {
@@ -99,6 +102,12 @@
     var links = base.match(/https?:\/\/\S+/g) || [];
     var link = links.length ? links[links.length - 1] : location.href.split(/[?#]/)[0];
     var brag = bragLine(base);
+    // Pickle Points: tag the site links with this player's referral code, so friends who play count for them.
+    var PP = window.PicklePoints;
+    if (PP) {
+      base = base.replace(/https?:\/\/(?:www\.)?pickle-arcade\.com\/[^\s]*/g, function (u) { return PP.tag(u); });
+      link = PP.tag(link);
+    }
     var full = brag + "\n" + base;
     var enc = encodeURIComponent;
 
@@ -154,6 +163,19 @@
       } else copy(full, box, say);
     });
 
+    if (PP) {
+      var pts = el("p", { "class": "pk-pts" });
+      pts.appendChild(document.createTextNode("🥒 Friends who play from your link earn you Pickle Points. "));
+      pts.appendChild(el("a", { href: new URL("points/" + (PP.live ? "" : "index.html"), PP.base).href }, "My points ▸"));
+      wrap.appendChild(pts);
+      PP.finished(slug).then(function (c) {
+        if (!c) return;
+        var note = el("p", { "class": "pk-pts pk-thx" }, "🥒 You came in on " + c.by + "'s link, so they just earned a Pickle Point" +
+          (c.total ? " (" + c.total + " so far)" : "") + ". Share yours to earn your own.");
+        wrap.insertBefore(note, pts);
+      });
+      PP.register();
+    }
     box.parentNode.insertBefore(wrap, box.nextSibling);
   }
 
