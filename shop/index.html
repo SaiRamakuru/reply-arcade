@@ -178,6 +178,7 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
 .rw p{color:var(--muted);font-size:14.5px;line-height:1.35}
 .rw .rw-st{color:var(--ink);font-weight:700;font-size:15px}
 .rw .pick{margin-top:auto}
+#rw-form{scroll-margin-top:90px}
 </style>
 </head>
 <body>
@@ -341,7 +342,7 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   /* ---- Pickle Notebook (5) and Surprise gift (10) ---- */
-  var RW = { notebook: { name: "Pickle Notebook", ship: "The notebook ships once it's ready. We'll email you if anything changes." },
+  var RW = { notebook: { name: "Pickle Notebook", ship: "The notebook ships once it's ready." },
              surprise: { name: "surprise gift", ship: "Ships by hand. It's a surprise." } };
   var rws = [].slice.call(document.querySelectorAll(".rw")), rwForm = $("rw-form"), rwItem = null;
   function rwPaint(n, c) {
@@ -353,7 +354,7 @@ document.addEventListener("DOMContentLoaded", function () {
         b.onclick = function () {
           rwItem = it; $("rw-form-h").textContent = "Where should we mail your " + RW[it].name + "?";
           $("rw-fine").textContent = RW[it].ship + " One per player. Your address is only seen by the Pickle Arcade owner and only used to mail your reward.";
-          el.after(rwForm); rwForm.hidden = false; rwForm.querySelector("input").focus();
+          rwForm.hidden = false; rwForm.scrollIntoView({ block: "start" }); rwForm.querySelector("input").focus();
         };
       } else { st.textContent = n + " of " + need + " friends"; }
     });
