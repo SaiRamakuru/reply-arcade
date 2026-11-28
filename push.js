@@ -11,7 +11,7 @@
   if (!me || window.__paPush) return;
   window.__paPush = 1;
 
-  var VAPID = "__VAPID_PUBLIC_KEY__";   // public key only; the private key lives in Supabase secrets
+  var VAPID = "BBMA8YajZWdMwKn1t7TgYjEHOOOmC-Kt5aqO73wu0YnV9u5B3xwgp1D_F5-cHLgVSB42_0l02iZ21AhqBQHzqOU";   // public key only; the private key lives in Supabase secrets
   var RPC = "https://qkvxzcrpgxivuvzptwzq.supabase.co/rest/v1/rpc/";
   var KEY = "sb_publishable_FcDEuF1AOC5HgzFGrEUmdA_giruVnns";
   var root = new URL("/", me.src).href;   // the site lives at the domain root
