@@ -15,10 +15,10 @@
   var ABC = "abcdefghjkmnpqrstuvwxyz23456789";          // no i, l, o, 0, 1
   var CODE_RE = /^[a-hjkmnp-z2-9]{7}$/;
   var TIERS = [
-    { n: 2, key: "stickers", name: "Pickle Sticker Pack", what: "Pick a free sticker pack in the Shop. We mail it to you." },
-    { n: 3, key: "frame", name: "Gold name frame", what: "Your name gets a gold frame on every leaderboard." },
-    { n: 5, key: "skin", name: "Pickle skin", what: "A pickle badge next to your name, everywhere it shows." },
-    { n: 10, key: "early", name: "Early access", what: "Play new games before anyone else." }
+    { n: 2, key: "stickers", name: "Pickle Sticker Pack", what: "Pick a free sticker pack in the Shop. We mail it to you.", mail: true },
+    { n: 3, key: "soft", name: "Gold frame + pickle badge", what: "Your name gets a gold frame and a 🥒 badge on every leaderboard." },
+    { n: 5, key: "notebook", name: "Pickle Notebook", what: "A pixel pickle notebook, mailed to you. Claim it now, it ships once it's ready.", mail: true, soon: true },
+    { n: 10, key: "surprise", name: "Surprise gift", what: "A mystery gift we pick and mail by hand. Plus early access to new games.", mail: true }
   ];
   // Preview only: a pretend friend whose link you can arrive on.
   var DEMO = { code: "dpk42xa", nickname: "Dillinator" };
@@ -95,21 +95,31 @@
       }, function () { return null; });
   }
 
-  /* ---- Pickle Sticker Pack: one free physical pack at 2 friends ---- */
+  /* ---- Mailed rewards: sticker pack (2 friends), Pickle Notebook (5), Surprise gift (10). One of each per player. ---- */
   function claimStatus() {
     if (!LIVE) return Promise.resolve(S.get("mock-claim", null));
     return register().then(function () { return rpc("pp_claim_status", { p_code: mine(), p_secret: S.get("secret", "") }); })
       .then(function (c) { if (c && c.pack) S.set("claim", c.pack); return c || null; });
   }
-  function claim(pack, f) {
-    if (!LIVE) { var c = { pack: pack, status: "new", mock: true }; S.set("mock-claim", c); return Promise.resolve(c); }
-    function send() { return rpc("pp_claim", { p_code: mine(), p_secret: S.get("secret", ""), p_pack: pack,
+  function has(c, item) {   // was this reward claimed, per a claimStatus() result
+    if (!c) return false;
+    if (item === "stickers" && c.pack) return true;
+    return (c.items || []).some(function (x) { return x.item === item; });
+  }
+  function claimItem(item, pack, f) {
+    if (!LIVE) {
+      var m = S.get("mock-claim", null) || { items: [] }; m.items = (m.items || []).concat([{ item: item, status: "new" }]);
+      if (item === "stickers") { m.pack = pack; m.status = "new"; }
+      S.set("mock-claim", m); return Promise.resolve({ item: item, pack: pack, status: "new", mock: true });
+    }
+    function send() { return rpc("pp_claim_item", { p_code: mine(), p_secret: S.get("secret", ""), p_item: item, p_pack: pack || null,
         p_name: f.name, p_address: f.address, p_country: f.country, p_email: f.email }); }
     return register().then(send).catch(function (x) {
       if (!x || x.message !== "Unknown player") throw x;
       S.del("reg"); return register().then(send);
-    }).then(function () { S.set("claim", pack); return { pack: pack, status: "new" }; });
+    }).then(function () { if (item === "stickers") S.set("claim", pack); return { item: item, pack: pack, status: "new" }; });
   }
+  function claim(pack, f) { return claimItem("stickers", pack, f); }
 
   /* ---- helpers for pages ---- */
   function tag(url) {
@@ -122,7 +132,7 @@
 
   window.PicklePoints = {
     live: LIVE, tiers: TIERS, demo: DEMO,
-    code: mine, nickname: nickname, stats: stats, claimStatus: claimStatus, claim: claim, register: register, finished: finished, tag: tag,
+    code: mine, nickname: nickname, stats: stats, claimStatus: claimStatus, claim: claim, claimItem: claimItem, has: has, register: register, finished: finished, tag: tag,
     tierOf: tierOf, nextTier: nextTier, site: SITE, base: BASE,
     mock: {   // preview controls only
       add: function () { S.set("mock", S.get("mock", 0) + 1); S.set("mock-today", Math.min(10, S.get("mock-today", 0) + 1)); },

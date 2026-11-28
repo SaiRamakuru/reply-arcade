@@ -625,7 +625,7 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(true); });
     window.addEventListener("resize", function () { if (pop && !pop.hidden) place(); });
   }
-  /* ---------- Pickle Points: gold name frame (3+ friends brought in) and pickle badge (5+) ---------- */
+  /* ---------- Pickle Points: gold name frame and pickle badge (3+ friends brought in) ---------- */
   var PPT = "https://qkvxzcrpgxivuvzptwzq.supabase.co/rest/v1/rpc/pp_tiers", ppKnown = {}, ppBusy = false, ppTimer = 0;
   function ppName(el) { var t = el.firstChild; return t && t.nodeType === 3 ? t.nodeValue.trim().toLowerCase() : ""; }
   function ppApply() {
@@ -649,7 +649,7 @@
       el.setAttribute("data-pp", "1");
       var f = ppKnown[ppName(el)] || 0;
       if (f >= 3) { el.classList.add("pk-pp-gold"); el.title = "Brought " + f + " friends to Pickle Arcade"; }
-      if (f >= 5) { var b = document.createElement("span"); b.className = "pk-pp-badge"; b.textContent = "🥒"; b.setAttribute("aria-label", "Pickle skin"); el.insertBefore(b, el.firstChild.nextSibling); }
+      if (f >= 3) { var b = document.createElement("span"); b.className = "pk-pp-badge"; b.textContent = "🥒"; b.setAttribute("aria-label", "Pickle badge"); el.insertBefore(b, el.firstChild.nextSibling); }
     });
   }
   function ppWatch() {

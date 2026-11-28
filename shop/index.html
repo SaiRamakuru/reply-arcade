@@ -165,6 +165,19 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
 .claim input:focus,.claim textarea:focus{border-color:var(--lime);outline:none}
 .claim .hint,.fine{font-weight:400;color:var(--muted);font-size:13.5px}
 .done p{color:var(--muted)}
+
+/* Notebook and surprise gift */
+.rewards{list-style:none;padding:0;display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:720px){.rewards{grid-template-columns:1fr 1fr}}
+.rw{display:flex;flex-direction:column;gap:8px;background:var(--panel-2);border:3px solid var(--line);border-radius:10px;padding:12px;scroll-margin-top:90px}
+.rw.open{border-color:var(--gold)}
+.rw-art{display:flex;justify-content:center;align-items:center;background:var(--panel);border-radius:6px;padding:14px;min-height:220px}
+.rw-art img{display:block;height:200px;width:auto;image-rendering:pixelated}
+.rw h3{font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--lime);line-height:1.1}
+.rw h3 small{font-family:var(--f-mono);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-left:8px}
+.rw p{color:var(--muted);font-size:14.5px;line-height:1.35}
+.rw .rw-st{color:var(--ink);font-weight:700;font-size:15px}
+.rw .pick{margin-top:auto}
 </style>
 </head>
 <body>
@@ -178,7 +191,7 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
     <div class="copy">
       <h1><span>Pickle</span><span>Shop</span></h1>
       <p class="tag">First drop: the Pickle Sticker Pack.</p>
-      <p class="lede">Bring 2 friends, pick one pack, and we mail it to you. Free. More silly stuff lands here later.</p>
+      <p class="lede">Bring friends, get free pickle stuff in the mail: a sticker pack at 2, a Pickle Notebook at 5, a surprise gift at 10.</p>
       <a class="cta-btn" href="#stickers">See the packs</a>
     </div>
     <div class="art">
@@ -234,9 +247,38 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
     <p>Stickers ship by hand, so give it a few weeks. Keep playing in the meantime.</p>
   </section>
 
-  <footer><b>Pickle Arcade</b> Nothing to buy. Stickers are free with Pickle Points. Unofficial fan games, not affiliated with any studio, network or publisher.</footer>
+  <section class="sec" id="more"><h2>Bigger rewards</h2><span class="count">Free, mailed by hand</span></section>
+  <ul class="rewards">
+    <li class="rw" id="notebook" data-item="notebook" data-need="5">
+      <div class="rw-art"><img src="rewards/pickle-notebook.svg" alt="Pickle Notebook: a pixel pickle in sunglasses on a dark purple cover with a gold frame" width="141" height="200"></div>
+      <h3>Pickle Notebook<small>Coming soon</small></h3>
+      <p>Free at 5 friends. A pixel pickle notebook for your notes, scores and schemes. Claim it now, it ships once it's ready.</p>
+      <p class="rw-st"></p>
+      <button class="pick" type="button" disabled>Claim notebook</button>
+    </li>
+    <li class="rw" id="surprise" data-item="surprise" data-need="10">
+      <div class="rw-art"><img src="rewards/surprise-gift.svg" alt="Surprise gift: a gold pixel gift box with a lime ribbon" width="200" height="200"></div>
+      <h3>Surprise gift</h3>
+      <p>Free at 10 friends. We pick it and mail it by hand. It's a surprise. Plus early access to new games.</p>
+      <p class="rw-st"></p>
+      <button class="pick" type="button" disabled>Claim surprise</button>
+    </li>
+  </ul>
+
+  <form class="claim" id="rw-form" hidden novalidate>
+    <h3 id="rw-form-h">Where should we mail it?</h3>
+    <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+    <label>Mailing address<textarea name="address" rows="3" autocomplete="street-address" maxlength="400" placeholder="Street, apartment, city, state or region, postal code" required></textarea></label>
+    <label>Country<input name="country" autocomplete="country-name" maxlength="60" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required><span class="hint">Only used if there's a problem with your reward.</span></label>
+    <p class="fine" id="rw-fine">Ships by hand. One per player. Your address is only seen by the Pickle Arcade owner and only used to mail your reward.</p>
+    <div class="ul-btns"><button class="btn" type="submit">Claim it</button><button class="btn alt" type="button" id="rw-cancel">Not now</button></div>
+    <p class="ok err" id="rw-err" role="alert"></p>
+  </form>
+
+  <footer><b>Pickle Arcade</b> Nothing to buy. Rewards are free with Pickle Points. Unofficial fan games, not affiliated with any studio, network or publisher.</footer>
 </main>
-<script src="../points.js?v=stk2" defer></script>
+<script src="../points.js?v=lad1" defer></script>
 <script defer>
 document.addEventListener("DOMContentLoaded", function () {
   var P = window.PicklePoints; if (!P) return;
@@ -297,6 +339,43 @@ document.addEventListener("DOMContentLoaded", function () {
       var m = x && x.message; $("sk-err").textContent = m === "Already claimed" ? "This player already claimed a pack." : m === "Needs 2 friends first" ? "You need 2 friends first." : m === "Too many from here" ? "Too many tries from here today. Try again tomorrow." : "That didn't go through. Try again in a minute.";
     });
   };
+
+  /* ---- Pickle Notebook (5) and Surprise gift (10) ---- */
+  var RW = { notebook: { name: "Pickle Notebook", ship: "The notebook ships once it's ready. We'll email you if anything changes." },
+             surprise: { name: "surprise gift", ship: "Ships by hand. It's a surprise." } };
+  var rws = [].slice.call(document.querySelectorAll(".rw")), rwForm = $("rw-form"), rwItem = null;
+  function rwPaint(n, c) {
+    rws.forEach(function (el) {
+      var it = el.dataset.item, need = +el.dataset.need, b = el.querySelector(".pick"), st = el.querySelector(".rw-st");
+      if (P.has(c, it)) { el.classList.remove("open"); b.disabled = true; b.textContent = "Claimed ✓"; st.textContent = "On the list. " + RW[it].ship; return; }
+      if (n >= need) {
+        el.classList.add("open"); b.disabled = false; st.textContent = "Unlocked.";
+        b.onclick = function () {
+          rwItem = it; $("rw-form-h").textContent = "Where should we mail your " + RW[it].name + "?";
+          $("rw-fine").textContent = RW[it].ship + " One per player. Your address is only seen by the Pickle Arcade owner and only used to mail your reward.";
+          el.after(rwForm); rwForm.hidden = false; rwForm.querySelector("input").focus();
+        };
+      } else { st.textContent = n + " of " + need + " friends"; }
+    });
+  }
+  $("rw-cancel").onclick = function () { rwItem = null; rwForm.hidden = true; };
+  rwForm.onsubmit = function (e) {
+    e.preventDefault();
+    var f = {}; ["name", "address", "country", "email"].forEach(function (k) { f[k] = rwForm.elements[k].value.trim(); });
+    var err = !rwItem ? "Pick a reward first." : f.name.length < 2 ? "Add your name." : f.address.length < 8 ? "Add your full mailing address." :
+      f.country.length < 2 ? "Add your country." : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email) ? "Check your email." : "";
+    $("rw-err").textContent = err; if (err) return;
+    var btn = rwForm.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Sending…";
+    P.claimItem(rwItem, null, f).then(function () {
+      btn.disabled = false; btn.textContent = "Claim it"; rwForm.hidden = true; rwForm.reset();
+      return P.claimStatus().then(function (c) { return P.stats().then(function (s) { rwPaint(+s.friends || 0, c); }); });
+    }, function (x) {
+      btn.disabled = false; btn.textContent = "Claim it";
+      var m = x && x.message; $("rw-err").textContent = m === "Already claimed" ? "This player already claimed this one." : /^Needs/.test(m || "") ? "You need more friends first." : m === "Too many from here" ? "Too many tries from here today. Try again tomorrow." : "That didn't go through. Try again in a minute.";
+    });
+  };
+  P.claimStatus().then(function (c) { return P.stats().then(function (s) { rwPaint(+s.friends || 0, c); }); })
+    .catch(function () { P.stats().then(function (s) { rwPaint(+s.friends || 0, null); }, function () { rwPaint(0, null); }); });
   P.claimStatus().then(function (c) {
     if (c && c.pack) return claimed(c.pack);
     return P.stats().then(function (s) { open(+s.friends || 0); });
