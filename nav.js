@@ -24,7 +24,8 @@
     { slug: "who-said-it", name: "Who Said It?", icon: "💬", blurb: "Match the quote to the person." },
     { slug: "cricket-cards", name: "Cricket Cards", icon: "🏏", blurb: "Guess the cricketer from stat cards.",
       modes: [{ label: "Men", hash: "men" }, { label: "Women", hash: "women" }] },
-    { slug: "football-cards", name: "Football Cards", icon: "⚽", blurb: "Guess the footballer from stat cards." }
+    { slug: "football-cards", name: "Football Cards", icon: "⚽", blurb: "Guess the footballer from stat cards." },
+    { slug: "basketball-cards", name: "Basketball Cards", icon: "🏀", blurb: "Guess the hooper from stat cards." }
   ];
 
   var base = new URL(".", me.src);
