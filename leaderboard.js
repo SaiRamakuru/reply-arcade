@@ -332,7 +332,9 @@
     ".pk-hot .pk-crown .k{font-family:var(--f-pixel,monospace);font-size:10px;line-height:1.5;color:var(--gold,#FFC83D);text-transform:uppercase}" +
     ".pk-hot .pk-crown .w{font-family:var(--f-display,system-ui);font-weight:700;font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
     ".pk-hot .pk-lead{font-size:15px;margin:0}.pk-hot .pk-lead b{color:var(--lime,#A3E635)}" +
-    "#pk-hot{margin:0 0 16px}";
+    "#pk-hot{margin:0 0 16px}" +
+    ".pk-lb li .n.pk-pp-gold{box-shadow:inset 0 0 0 2px var(--gold,#FFC83D);border-radius:4px;padding:1px 6px}" +
+    ".pk-lb li .n .pk-pp-badge{margin-left:4px;font-size:13px}";
   function addCss() {
     if (document.getElementById("pk-lb-css")) return;
     var s = document.createElement("style"); s.id = "pk-lb-css"; s.textContent = CSS; document.head.appendChild(s);
@@ -605,6 +607,37 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(true); });
     window.addEventListener("resize", function () { if (pop && !pop.hidden) place(); });
   }
-  function boot() { if (pageHome) bootHome(); else if (pageAll) bootAll(); else bootGame(); }
+  /* ---------- Pickle Points: gold name frame (3+ friends brought in) and pickle badge (5+) ---------- */
+  var PPT = "https://qkvxzcrpgxivuvzptwzq.supabase.co/rest/v1/rpc/pp_tiers", ppKnown = {}, ppBusy = false, ppTimer = 0;
+  function ppName(el) { var t = el.firstChild; return t && t.nodeType === 3 ? t.nodeValue.trim().toLowerCase() : ""; }
+  function ppApply() {
+    var els = [].slice.call(document.querySelectorAll(".pk-lb li .n:not([data-pp])"));
+    if (!els.length) return;
+    var ask = [];
+    els.forEach(function (el) { var n = ppName(el); if (n && !(n in ppKnown) && ask.indexOf(n) < 0) ask.push(n); });
+    if (ask.length) {
+      if (ppBusy) return;
+      ppBusy = true;
+      fetch(PPT, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_names: ask.slice(0, 50) }) })
+        .then(function (r) { return r.ok ? r.json() : []; }, function () { return []; })
+        .then(function (rows) {
+          ask.slice(0, 50).forEach(function (n) { ppKnown[n] = 0; });
+          (rows || []).forEach(function (r) { ppKnown[String(r.nickname).toLowerCase()] = r.friends; });
+          ppBusy = false; ppApply();
+        });
+      return;
+    }
+    els.forEach(function (el) {
+      el.setAttribute("data-pp", "1");
+      var f = ppKnown[ppName(el)] || 0;
+      if (f >= 3) { el.classList.add("pk-pp-gold"); el.title = "Brought " + f + " friends to Pickle Arcade"; }
+      if (f >= 5) { var b = document.createElement("span"); b.className = "pk-pp-badge"; b.textContent = "🥒"; b.setAttribute("aria-label", "Pickle skin"); el.insertBefore(b, el.firstChild.nextSibling); }
+    });
+  }
+  function ppWatch() {
+    new MutationObserver(function () { clearTimeout(ppTimer); ppTimer = setTimeout(ppApply, 150); }).observe(document.body, { childList: true, subtree: true });
+    ppApply();
+  }
+  function boot() { if (pageHome) bootHome(); else if (pageAll) bootAll(); else bootGame(); try { ppWatch(); } catch (e) {} }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
