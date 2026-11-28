@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%231C3A0B' d='M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z'/><path fill='%23B4EB5A' d='M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z'/><path fill='%237BC63A' d='M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z'/><path fill='%23559A22' d='M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z'/><path fill='%233E7A16' d='M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z'/><path fill='%23121016' d='M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z'/><path fill='%23FFFFFF' d='M5 5h1v1h-1zM10 5h1v1h-1z'/><path fill='%233A0D1A' d='M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z'/><path fill='%23FF7096' d='M8 9h2v1h-2z'/></svg>"><meta name="theme-color" content="#1B0B2E"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Football Cards · Pickle Arcade</title>
+<meta name="description" content="Guess today&#x27;s mystery footballer from stat tiles: position, country, debut, caps, goals and clubs. Men&#x27;s and women&#x27;s international football.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Football Cards · Pickle Arcade"><meta property="og:description" content="Guess today&#x27;s mystery footballer from stat tiles: position, country, debut, caps, goals and clubs. Men&#x27;s and women&#x27;s international football."><meta property="og:url" content="https://pickle-arcade.com/football-cards/"><meta property="og:image" content="https://pickle-arcade.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Arcade: a pixel pickle in sunglasses on an arcade joystick"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Football Cards · Pickle Arcade"><meta name="twitter:description" content="Guess today&#x27;s mystery footballer from stat tiles: position, country, debut, caps, goals and clubs. Men&#x27;s and women&#x27;s international football."><meta name="twitter:image" content="https://pickle-arcade.com/og.png"><link rel="canonical" href="https://pickle-arcade.com/football-cards/"><!-- /pickle-og -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Football Cards. Built from the Cricket Cards page by sports-cards/src/build.py. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-ink:#06261A;--near:#FFC83D;--near-ink:#2A1A00;--miss:#3A2560;--no:#FF8A8A;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;font-variant-ligatures:none}
+html{background:var(--bg)}
+body{margin:0;background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+::selection{background:var(--lime);color:var(--hi-ink)}
+
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-home span{background:none;padding:0}.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(20px,6.4vw,32px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.lbl{font-family:var(--f-pixel);font-size:10px;line-height:1.5;letter-spacing:0;text-transform:uppercase;color:var(--lime);margin:0}
+
+/* cinema picker */
+.cinemas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cin{cursor:pointer;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:10px 8px 9px;text-align:center;box-shadow:4px 4px 0 var(--hard);display:flex;flex-direction:column;gap:2px;align-items:center}
+.cin:hover{border-color:var(--lime)}
+.cin .nm{font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.15}
+.cin .nat{font-size:13px;color:var(--muted);line-height:1.2}
+.cin[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--hi-ink)}
+.cin[aria-pressed="true"] .nat{color:var(--hi-ink)}
+.cin .face,.casehead .face{image-rendering:pixelated;border:2px solid var(--gold);border-radius:4px;background:var(--hard);object-fit:cover;object-position:50% 15%}
+.cin .face{width:44px;height:44px;margin-bottom:3px}
+.casehead .ttl{display:flex;align-items:center;gap:10px}
+.casehead .face{width:40px;height:40px;flex:none}
+@media (max-width:420px){.cinemas{grid-template-columns:repeat(2,1fr)}}
+.cinemas.cats{grid-template-columns:repeat(2,1fr)}
+.modes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filter[disabled]{opacity:.55;cursor:default}
+.casehead h2 small{display:block;font-family:var(--f-body);font-size:12.5px;font-weight:400;letter-spacing:0;color:var(--muted);margin-top:2px}
+.daytot{font-size:15px;margin:2px 0 0}
+.daytot b{color:var(--gold)}
+.nextdrop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:0;background:var(--hard);border:3px solid var(--gold);border-radius:10px;padding:9px 12px;box-shadow:4px 4px 0 var(--hard)}
+.nextdrop .l{font-family:var(--f-pixel);font-size:10px;line-height:1.5;text-transform:uppercase;color:var(--gold)}
+.nextdrop .t{font-family:var(--f-pixel);font-size:clamp(16px,5vw,20px);line-height:1.2;color:var(--lime);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.nextdrop .s{flex-basis:100%;font-size:13px;color:var(--muted)}
+.archive h3{margin:0;font-family:var(--f-display);font-size:19px;color:var(--lime)}
+#modes{scroll-margin-top:76px}
+.nx{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;width:100%;margin:0;padding:9px 12px;text-align:left;cursor:pointer;background:var(--paper,#2C1650);border:2px solid var(--line,#7E62AE);border-radius:8px;color:var(--ink);font:inherit;font-size:15px}
+.nx:hover{border-color:var(--lime)}.nx .l{font-weight:700;color:var(--lime)}.nx .s{font-size:13px;color:var(--muted,#C9BCE6)}
+.nx.done{cursor:default;background:none;border:0;padding:0}.nx.done .l{font-weight:400;color:var(--muted,#C9BCE6)}
+.go{width:100%;display:flex;flex-direction:column;gap:8px}.goline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}.goline .score{margin:0}
+.goback{font:inherit;font-size:14px;font-weight:700;color:var(--muted,#C9BCE6);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:none}.goback:hover{color:var(--lime)}
+.archive{display:flex;flex-direction:column;gap:8px}
+.aday{display:grid;grid-template-columns:3.6em 1fr 1fr;gap:6px;align-items:center}
+.ad{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.arch{display:flex;justify-content:space-between;align-items:center;gap:6px;cursor:pointer;border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;color:var(--ink);text-align:left;min-width:0}
+.arch:hover{border-color:var(--lime)}
+.arch span{white-space:nowrap}
+.arch .r{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.arch.won{border-color:var(--ok)} .arch.won .r{color:var(--ink)}
+.arch.lost .r{color:var(--muted)}
+.arch.on{border-style:dashed}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* case file */
+.case{background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;padding:14px;box-shadow:6px 6px 0 var(--hard);display:flex;flex-direction:column;gap:10px}
+.casehead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.casehead h2{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:0}
+.pips{display:flex;gap:4px}
+.pip{width:14px;height:14px;border-radius:2px;background:var(--line);border:2px solid var(--hard)}
+.pip.used{background:var(--no)}.pip.win{background:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{min-width:0;border:2px dashed var(--line);border-radius:8px;padding:8px 8px 9px;display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.02)}
+.slot .k{font-family:var(--f-mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.slot .v{font-weight:700;font-size:15px;line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.slot .v.q{color:var(--line);font-family:var(--f-display);font-size:20px}
+.slot.got{border-style:solid;border-color:var(--ok);background:rgba(110,231,160,.12)}
+.slot.part{border-style:solid;border-color:var(--gold);background:rgba(255,200,61,.10)}
+.slot.hinted{border-style:solid;border-color:var(--lime)}
+.slot.start{border-style:solid;border-color:var(--gold)}
+.starter{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--gold);color:var(--hi-ink);border-radius:8px;padding:9px 12px;font-size:16px;line-height:1.3;box-shadow:3px 3px 0 var(--hard)}
+.starter .sl{font-family:var(--f-pixel);font-size:9px;line-height:1.4;text-transform:uppercase;background:var(--hi-ink);color:var(--gold);border-radius:4px;padding:4px 6px}
+.starter b{font-weight:700}
+.slot .sub{font-size:12.5px;color:var(--muted);line-height:1.25;overflow-wrap:anywhere}
+.alsoin{font-size:14px;color:var(--muted);margin:0}
+.alsoin b{color:var(--ink)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.hintbtn{cursor:pointer;border:2px solid var(--gold);background:transparent;border-radius:8px;padding:6px 12px;font-family:var(--f-display);font-weight:600;font-size:15px}
+.hintbtn:hover:not([disabled]){background:rgba(255,200,61,.12)}
+.hintbtn[disabled]{opacity:.5;cursor:default}
+.note{font-size:13.5px;color:var(--muted)}
+
+/* guess box */
+.guessbox{position:relative}
+.guessbox input{width:100%;font:inherit;font-size:17px;padding:13px 14px 13px 44px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--hard)}
+.guessbox input:focus{border-color:var(--lime);outline:none}
+.guessbox .ic{position:absolute;left:14px;top:13px;font-size:18px;pointer-events:none}
+.sugs{list-style:none;margin:6px 0 0;padding:4px;border:2px solid var(--lime);border-radius:10px;background:var(--panel-2);box-shadow:4px 4px 0 var(--hard);max-height:330px;overflow:auto}
+.sugs li{margin:0}
+.sugs button{width:100%;text-align:left;cursor:pointer;border:0;background:transparent;padding:9px 10px;border-radius:6px;display:flex;justify-content:space-between;gap:10px;font-size:16px}
+.sugs button:hover,.sugs button.on{background:var(--bg);color:var(--lime)}
+.sugs .aka{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.sugs .y{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.sugs .none{padding:9px 10px;color:var(--muted);font-size:15px}
+.msg{min-height:1.2em;margin:0;font-size:14.5px;color:var(--no)}
+
+/* ticket stubs */
+.stubs{display:flex;flex-direction:column;gap:12px}
+.stub{border:2px solid var(--line);border-radius:10px;background:var(--paper);box-shadow:4px 4px 0 var(--hard);padding:10px;display:flex;flex-direction:column;gap:8px}
+.stub.win{border-color:var(--ok)}
+.stub .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stub .t{font-weight:700;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
+.stub .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.tile{min-width:0;border-radius:6px;padding:5px 6px 6px;background:var(--miss);border:2px solid var(--hard);display:flex;flex-direction:column;gap:1px}
+.tile .k{font-family:var(--f-mono);font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.8}
+.tile .v{font-size:13.5px;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.tile.ok{background:var(--ok);color:var(--ok-ink)}
+.tile.near{background:var(--near);color:var(--near-ink)}
+.tile.nodata{background:transparent;border:2px dashed var(--line);color:var(--muted)}
+.ar{font-family:var(--f-mono);font-weight:700}
+
+/* result */
+.result{background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);padding:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.verdict{margin:0;font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.2;color:var(--gold)}
+.answer{font-size:20px;font-weight:700;line-height:1.2;margin:0}
+.facts{margin:0;font-size:14.5px;color:var(--muted)}
+.facts b{color:var(--ink)}
+.score{font-family:var(--f-pixel);font-size:clamp(20px,6vw,28px);color:var(--lime);text-shadow:3px 3px 0 var(--hard);margin:4px 0}
+textarea#sb{width:100%;min-height:150px;font-family:var(--f-mono);font-size:13px;line-height:1.4;padding:10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.btn{cursor:pointer;border:0;background:var(--lime);color:var(--hi-ink);font-family:var(--f-display);font-weight:700;font-size:18px;line-height:1;padding:12px 16px 15px;border-radius:10px;box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--gold);box-shadow:0 4px 0 var(--hard);font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* how to */
+details.rules{border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 14px}
+details.rules summary{cursor:pointer;font-family:var(--f-display);font-weight:600;font-size:16px}
+details.rules ul{margin:8px 0 2px;padding-left:20px;font-size:15px;color:var(--muted)}
+details.rules li{margin:3px 0}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;border:2px solid var(--hard)}
+.foot{color:var(--muted);font-size:13.5px}
+.foot p{margin:6px 0}
+@media (prefers-reduced-motion:no-preference){.stub.new{animation:pop .35s ease-out}@keyframes pop{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}}
+
+/* no motion (SK: a flat experience) */
+.stub.new{animation:none}html{scroll-behavior:auto}.result a.goback{text-decoration:none}.arch.cur{border-color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+
+  <header class="mast">
+    <h1 class="logo">FOOTBALL <span class="mark">CARDS</span></h1>
+    <div class="chips">
+      <span class="chip" title="Drops in a row you solved in this category">🔥 <b id="streak">0</b> streak</span>
+      <span class="chip" title="Footballers solved in this category">🏆 <b id="wins">0</b> solved</span>
+    </div>
+  </header>
+  <p class="howto">Two mystery footballers a day, at midnight and noon US Central. Every guess fills in the player card: country, debut, caps, goals and clubs. Crack it in 8.</p>
+
+  <section aria-labelledby="pick-h" id="pick">
+    <p class="lbl" id="pick-h" style="margin-bottom:8px">Pick your dressing room</p>
+    <div class="cinemas cats" id="cinemas" role="group" aria-label="Category"></div>
+  </section>
+
+  <div class="modes" role="group" aria-label="Which footballer" id="modes" hidden></div>
+
+  <main id="stage" aria-live="polite"></main>
+
+  <details class="rules">
+    <summary>How to play</summary>
+    <ul>
+      <li>You start with one clue: the player's position (goalkeeper, defender, midfielder or forward).</li>
+      <li>Type any footballer from the list and tap a suggestion. You get 8 guesses.</li>
+      <li>Caps and goals are for the senior national team only.</li>
+      <li><span class="sw" style="background:var(--ok)"></span> Spot on. It goes straight into the player card.</li>
+      <li><span class="sw" style="background:var(--near)"></span> Close: born, debut or last cap within 2 years, caps within 10% (at least 10), goals within 10% (at least 5), or a club in common.</li>
+      <li><span class="sw" style="background:var(--miss)"></span> No match. ▲ means the answer is higher or later. ▼ means lower or earlier.</li>
+      <li><span class="sw" style="border-style:dashed;background:transparent"></span> No data for that clue in our list.</li>
+      <li>Region is the confederation the country plays in: UEFA, CONMEBOL, CONCACAF, CAF, AFC or OFC.</li>
+      <li>One pickle hint per game opens a clue for you. It costs 1 point.</li>
+      <li>Points: 9 minus guesses used, minus 1 for the hint. Solve it in one for 8.</li>
+      <li>A new footballer drops at midnight and at noon, US Central. Play both and your day score is out of 16. Older drops wait under Earlier drops for practice.</li>
+    </ul>
+  </details>
+
+  <footer class="foot">
+    <p>International caps and goals come from Wikipedia's lists of footballers with 100 or more caps and 50 or more international goals (lists updated Nov 17, 2026, read Nov 28, 2026). Positions, birth years and clubs come from Wikidata (CC0) and may have gaps. The list covers 420 men.</p>
+    <p>An unofficial fan game. Not affiliated with, endorsed by or connected to any football governing body, federation, league, club or player. Player and club names belong to their owners.</p>
+    <p>Your scores stay in this browser unless you post your day score to the leaderboard with a nickname.</p>
+  </footer>
+</div>
+<script type="application/json" id="d-m">{"f":["t","aka","s","pos","conf","cty","born","y0","y1","caps","goals","clubs"],"d":["Forward","CONMEBOL","Argentina","Barcelona","Paris Saint-Germain","Inter Miami","UEFA","Portugal","Sporting CP","Manchester United","Real Madrid","Juventus","Al-Nassr","Brazil","Santos","New York Cosmos","Al Hilal","Midfielder","France","Cannes","Bordeaux","England","Preston North End","LA Galaxy","AC Milan","Monaco","Cruzeiro","PSV Eindhoven","Inter Milan","Corinthians","Sweden","Malmö FF","Ajax","Defender","Germany","Bayern Munich","Hamburger SV","Goalkeeper","Italy","Parma","Croatia","Dinamo Zagreb","Zrinjski Mostar","Inter Zaprešić","Tottenham Hotspur","Uruguay","Nacional","Groningen","Liverpool","Atlético Madrid","Grêmio","Poland","Znicz Pruszków","Lech Poznań","Borussia Dortmund","Chicago Fire","CAF","Egypt","Al Mokawloon Al Arab","Basel","Chelsea","Roma","Fiorentina","Trabzonspor","Spain","Vissel Kobe","Emirates Club","Arsenal","New York Red Bulls","West Ham United","Swansea City","Manchester City","New York City","Porto","FC 08 Homburg","1. FC Kaiserslautern","Werder Bremen","Lazio","Everton","D.C. United","Derby County","Real Sociedad","Orlando City","Schalke 04","Norway","Bryne","Molde","Red Bull Salzburg","Leyton Orient","Norwich City","Millwall","Leicester City","Netherlands","Feyenoord","Fenerbahçe","Al Sadd","Vancouver Whitecaps","Belgium","VfL Wolfsburg","Napoli","Wales","Southampton","Los Angeles FC","Hungary","Budapest Honvéd","Lille","Senegal","Metz","Sagan Tosu","Ivory Coast","Le Mans","Guingamp","Marseille","Shanghai Shenhua","Galatasaray","CF Montréal","Phoenix Rising","Colombia","Al-Rayyan","Olympiacos","São Paulo","Rayo Vallecano","Atlético Nacional","Cameroon","Leganés","Espanyol","Mallorca","Anzhi Makhachkala","Sampdoria","Real Zaragoza","West Germany","TSV Nördlingen","Fort Lauderdale Strikers","Sevilla","Monterrey","1. FC Köln","Antalyaspor","Górnik Zabrze","Independiente","Grenoble","Istres","Tours","Montpellier","Anderlecht","West Bromwich Albion","Genk","Ukraine","Dynamo Kyiv","Eibar","VfB Stuttgart","Villarreal","Internacional","Cerezo Osaka","Peñarol","Mumbai City","Kitchee","Brescia","Reggina","Borussia Mönchengladbach","Rosario Central","Benfica","Danubio","Palermo","Valencia","Boca Juniors","Bahia","Pumas UNAM","Bayer Leverkusen","Como","Arenys de Mar","Sporting Gijón","Melbourne City","Nice","Lyon","Shabab Al Ahli","União São João","Atlético Mineiro","Palmeiras","Odisha","Melbourne Victory","Waterford United","Hajduk Split","Al-Shabab","Vasco da Gama","Flamengo","Fluminense","Adelaide United","America","AFC","South Korea","Fulham","Noordwijk","Algeria","Quimper Kerfeunteun","Le Havre","Al Ahli","Al-Shamal","Nantes","Al-Gharafa","Stuttgarter Kickers","Orange County Blue Star","Guangzhou","Sivasspor","İstanbul Başakşehir","Cerro","Cagliari","Vélez Sarsfield","Chile","Colo-Colo","Universidad de Chile","Athletico Paranaense","Marítimo","Beşiktaş","Celta Vigo","ASEC Mimosas","Beveren","Metalurh Donetsk","Qingdao","Czech Republic","Chmel Blšany","Sparta Prague","Rennes","Barcelona Esporte Clube","Pedrabranca","Juventude","Dynamo Moscow","Udinese","River Plate","Venezia","Estrela da Amadora","Aktobe","Morocco","Celtic","Hebei","Estudiantes","Livorno","Crystal Palace","Sochaux-Montbéliard","Club Brugge","Roeselare","Club Atlético Talleres de Remedios de Escalada","Banfield","CONCACAF","Costa Rica","Saprissa","Albacete","Levante","Nottingham Forest","Newell's Old Boys","Turkey","Manisaspor","Switzerland","Stoke City","Treviso","Genoa","Bari","Pisa","Union Berlin","RB Leipzig","Denmark","KB","Brøndby","Bosnia and Herzegovina","Željezničar Sarajevo","Teplice","Ústí nad Labem","Brentford","Mexico","Guadalajara","Atlético Dallas","Al-Arabi","Japan","Shimizu S-Pulse","Mainz 05","Málaga","Huesca","Cartagena","Sint-Truiden","Austria","Hoffenheim","Mantova","Kyoto Sanga","Queens Park Rangers","FC Tokyo","Cesena","Romania","Farul Constanța","Sportul Studențesc București","FCSB","Urawa Red Diamonds","1. FC Nürnberg","Eintracht Frankfurt","Real Betis","Midtjylland","Esbjerg","Racing Club","Gimnasia de la plata","Millonarios","Hannover 96","Russia","CSKA Moscow","Utrecht","Quick Boys","Soviet Union","Vorwärts Steyr","Aris Limassol","Slovakia","Slovan Bratislava","Dalian Professional","IFK Göteborg","Gladsaxe-Hero","Hvidovre IF","Aston Villa","Australia","Sydney United","Zhejiang Professional","Jamshedpur","Serbia","Srem","OFK Beograd","Lokomotiv Moscow","Zenit Saint Petersburg","Yokohama Flügels","Gamba Osaka","Júbilo Iwata","Republic of Ireland","Wolverhampton Wanderers","Coventry City","Leeds United","Cardiff City","Falkirk","Notts County","Wisła Kraków","Al-Duhail","Antwerp","Nagoya Grampus","VVV-Venlo","Qatar SC","Ghana","Liberty Professionals","Modena","Sunderland","Al Ain","Shanghai Port","Kayserispor","NorthEast United","Coritiba","Tokyo Verdy","Sydney FC","Yokohama FC","RKC Waalwijk","Standard Liège","Tianjin Tianhai","Girona","Club América","Ajaccio","Granada","Salernitana","AVS Futebol","AEL Limassol","Shakhtar Donetsk","Deportivo Cali","Real Valladolid","Independiente Medellín","Junior","Tampa Bay Mutiny","Miami Fusion","Colorado Rapids","Deportivo La Coruña Brasil","Scotland","India","Mohun Bagan","JCT","East Bengal","Dempo","Sporting Kansas City","Prayag United","Bengaluru","Churchill Brothers","Atlas","León","Hellas Verona","América Mineiro","Yokohama F. Marinos","Teleoptik","Partizan","Newcastle United","Atalanta","Rangers","United States","San Jose Earthquakes","Braga","North Jersey Imperials","Memphis 901","Bartınspor","Bursaspor","Torino","Blackburn Rovers","Karlsruher SC","Ecuador","Emelec","Pachuca","Tigres UANL","Högaborgs BK","Helsingborg","Råå IF","New England Revolution","Seattle Sounders","Finland","Reipas Lahti","HJK","MYPA","Lahti","Hansa Rostock","Portsmouth","Nordsjælland","Gifu","Sagamihara","Nigeria","JUTH","Kano Pillars","Fatih Karagümrük","Spartak Tambov","Khimki","Marsonia","Zagreb","1860 Munich","Floridsdorfer AC","Twente","Bologna","Red Star Belgrade","Montevideo Wanderers","Atlante","Lorient","Arles","NAC Breda","Bournemouth","Reading","Sharjah","Aalesunds","APOEL","Chennaiyin","Rollon","Gent","Eendracht Aalst","AGOVV Apeldoorn","San Antonio Thunder","Lecce","Alajuelense","Greece","Panathinaikos","Apollon Smyrnis","Plymouth Argyle","Bolton Wanderers","Wimbledon","Coton Sport FC de Garoua","AC Monza","Hatayspor","Neftchi Baku","Bodrum","Grasshoppers","FC Augsburg","Ipswich Town","Racing Santander","Goa","Brasiliense","Gama","Osijek","AEK Athens","Trenčín","Spartak Trnava","Queen's Park","Dundee United","Hull City","Wydad Casablanca","Lokomotiva","Rijeka","Marconi Stallions","Dynamo Dresden","Bradford City","Middlesbrough","Northern Ireland","Deportes Temuco","FC Zürich","Iran","Bank Tejarat","Persepolis","Arminia Bielefeld","Hertha BSC","Al Shabab Al Arabi","Saba Qom","Saipa","Desna Chernihiv","Sheffield United","Ferro Carril Oeste","Stella Club d'Adjamé","Deportivo La Coruña","Ferencváros","Young Fellows Juventus","Universidad Católica","Volyn Lutsk","Kairat","Znamya Truda","Krylia Sovetov Samara","Venezuela","Las Palmas","Rubin Kazan","Real Oviedo","Kuusankosken Kumu","Horadada","Piast Gliwice","Benevento","Cracovia","Mali","Lens","El Jaish","Diambars","Al-Diriyah","Zagłębie Lubin","Empoli","Waldhof Mannheim","AZ","Vitesse","Al Jazira","Sepahan","Rostov","Swindon Town","Birmingham City","AIK","IFK Eskilstuna","North Macedonia","Belasica","Spezia","Ancona","Spartak Moscow","Paraguay","Olimpia","Cruz Azul","Libertad","Nacional (Paraguay)","Tenerife","Lokeren","Heerenveen","Chievo","Toronto FC","Peru","Alianza Lima","Avaí","LDU Quito","Universidad César Vallejo","Necaxa","Veracruz","Santos Laguna","Atlético Irapuato","Dorados de Sinaloa","Lobos de la BUAP","Puebla","Vojvodina","Al-Wahda","NEC","Hradec Králové","Créteil-Lusitanos","Osasuna","Catania","FC Moscow","Reggiana","Xanthi","Stade de Reims","Krasnodar","Deportivo Alavés","Athletic Bilbao","Aretxabaleta","Dynamo České Budějovice","Viktoria Žižkov","Slavia Prague","Degerfors IF","Copenhagen","Køge","Servette","Cobreloa","Wigan Athletic","Vorskla Poltava","Admira Wacker","Rapid Wien","Israel","Maccabi Haifa","Maccabi Tel Aviv","Beitar Jerusalem","Häcken","Djurgården","Defensor Sporting","ŽP Šport Podbrezová","Ružomberok","Watford","Pobeda","Sheffield Wednesday","Vegalta Sendai","Diyarbakırspor","Mattersburg","Vietnam","Sông Lam Nghệ An","Leixões","Hanoi","Hokkaido Consadole Sapporo","Becamex Ho Chi Minh City","Gimcheon Sangmu","Pohang Steelers","Shonan Bellmare","Kashiwa Reysol","Trelleborg","Kasımpaşa","Xerez","Saudi Arabia","Iceland","Viking","Bodø/Glimt","Delfino Pescara","Adana Demirspor","Shahin Bushehr","Iranjavan","Rio Ave","Al Wasl","Plaza Colonia","Levadiakos","Cortuluá","San Lorenzo","Parseh Tehran","Damash Gilan","Brighton & Hove Albion","Dender","Excelsior Rotterdam","Winterthur","Luzern","Damietta","Al Ahly","Sion","Ismaily","Zamalek","Al-Merrikh","Al Ittihad Alexandria","Wadi Degla","Al-Taawon","Nogoom","Frosinone","Panachaiki","A.E.K.","PAOK","Atromitos","Pune City","Heidelberg United","Tractor","Panionios","AC Omonia","Aris Thessaloniki","Bulgaria","Montana","CSKA Sofia","Shamrock Rovers","KTP","Minnesota United","FC Seoul","Bristol City","Stockport County","Yeovil Town","Burnley","Valur","Brann","Hammarby","Iliria Stockholm","Afturelding","Honduras","Victoria","FC Dallas","Houston Dynamo","Fredrikstad","Göztepe","Žilina","Dubnica","Lyngby","Charlton Athletic","Saint-Étienne","Akhisar Belediyespor","Semen Padang","Racing F.C. Bafoussam","Cerro Porteño","Gençlerbirliği","MKE Ankaragücü","AEL","Albania","Brest","CFR Cluj","Akwa United","Bnei Yehuda","Heartland","Hapoel Tel Aviv","Pogoń Szczecin","Legia Warsaw","Jagiellonia Białystok","FSV Frankfurt","Pas Tehran","Aboomoslem","Esteghlal","Kuwait SC","Kavala","RB Omiya Ardija","Ulsan HD","Jaiba Brava","Toluca","Mouscron","Al-Riyadh","Austria Wien","Qatar","Eupen","LASK Linz","FC Juniors OÖ","Thailand","Raj Pracha Thailand","Muangthong United","Almería","Sanfrecce Hiroshima","BG Pathum United","Bangkok United","Air Force United","Huachipato","Morelia","Tijuana","Þór Akureyri","Al Qadsiah","Debreceni VSC","Kalba","Szombathelyi Haladás","Latvia","Liepājas Metalurgs","Skonto","Getafe","Ergotelis","Baku","Liepāja","Riga FC","Breiðablik","Al-Orobah","Al Dhafra","Elfsborg","Fath Tehran","Al-Sailiya","Steel Azin","Club Sol de América","TPS","Åbo IFK","South Africa","Jomo Cosmos","Beerschot A.C.","Bidvest Wits","Melbourne Knights","Carlton","OB","Vejle","Svendborg","Estonia","Viljandi JK Tulevik","Flora Tallinn","Vålerenga","Heracles Almelo","Paide Linnameeskond","Tallinna Kalev","Chivas USA","Cobresal","Quilmes","Unión Atlético Maracaibo","Zamora","Deportivo Táchira","Tonnerre Yaoundé","U Craiova","Steaua București","Dinamo Bucharest","Alania Vladikavkaz","Leon Saturn","Famalicão","Académica","Canada","Toronto Lynx","Vaughan Shooters","Öster","Iraq","Duhok","Al-Shorta Baghdad","Sfaxien","Al-Quwa Al-Jawiya","Umm Salal","Raja Casablanca","Al-Khor","Al-Wakrah","Pakhtakor Tashkent","Unión Española","Yeni Malatyaspor","Al Fateh","Dnipro","North Carolina","Oman","Al-Nasr","Lyn","Panama","Plaza Amador","Árabe Unido","C.S.D. Municipal","Club Juan Aurich","Sporting Cristal","Tavriya Simferopol","Ponte Preta","Vitória de Setúbal","Universitario","Darmstadt 98","Tallinna Sport","KuPS","Wil","Rapid București","Bacău","Poli Timișoara","Buriram United","Institute","Derry City","Wrexham","Slovenia","Croatia Sesvete","Olimpija Ljubljana","Triglav Kranj","Gorica","Ufa","Neuchâtel Xamax","Al Masry","Tersana","Chepo","Godoy Cruz","Nashville SC","San Diego FC","Pärnu JK Tervis","AaB","Torpedo Moscow","Roda JC Kerkrade","ADO Den Haag","AEK Larnaca","Nea Salamis","Suwon Samsung Bluewings","Jeonnam Dragons","DR Congo","Kerala Blasters","Heart of Midlothian","Motagua","Al-Feiha","Marathón","China","Shenzhen","Shandong Taishan","Halmstads BK","Vessigebro BK","Tunisia","Espérance de Tunis","Envigado","Gold Eagles","Barnsley","Al Kharaitiyat","Naft Tehran","Al-Tai","Gårda BK","José Gálvez","Al Wehda","Andorra","Polideportivo Ejido","Triestina","AC Bellinzona","Santa Coloma","Inter Club d'Escaldes","Deportivo Quito","El Nacional","Independiente Santa Fe","VfL Bochum","Bolivia","Vitória","Changchun Yatai","Independiente del Valle","Cape Verde","Alshariqa","Kocaelispor","RS Berkane","AGF","Polonia Warsaw","Hutnik Warsaw","Excelsior Mouscron","KFUM-Kameratene Oslo","Lillestrøm","Videoton","Stabæk","East Germany","1. FC Magdeburg","Real Murcia","Indy Eleven","Fénix","Sporting San Miguelito","DAC Dunajská Streda","Košice","Vila Nova","Guatemala","Giannina","Philadelphia Union","Philippines","Loyola Meralco Sparks","Mendiola","Al-Zawra'a","Al-Rasheed","Dibba Al-Hisn","Talaba","Erbil","Comunicaciones","Wuppertaler SV","MTK Budapest","Wiener AC","33","Krung Thai Bank","Police United","Perlis","Huddersfield Town","Warriors","Hoang Anh Gia Lai","Police Tebrau","Trinidad and Tobago","Columbus Crew","Zambia","Kitwe United","Kabwe Warriors","Keshavarz","United Arab Emirates","Kuwait","Qadsia","Al-Shaab CSC","Malaysia","Selangor","Maldives","Club Valencia","New Radiant","DPMM","VB Addu","PDRM","Singapore","Singapore Lions","Mitra Kukar","Kuala Lumpur","OFI Crete","Sri Pahang","Geylang United","Al-Salmiya","Indonesia","Kazma","Ajman","Malawi","Manzini Wanderers","Big Bullets","Negeri Sembilan","Persija Jakarta","PSMS Medan","Western Suburbs"],"p":[["Lionel Messi",null,228,0,1,2,1987,2005,2026,208,126,[3,4,5]],["Cristiano Ronaldo","CR7|Cristiano Ronaldo dos Santos Aveiro",215,0,6,7,1985,2003,2026,234,146,[8,9,10,11,12]],["Pelé","O Rei|Edson Arantes do Nascimento",185,0,1,13,1940,1957,1971,92,77,[14,15]],["Neymar","Neymar Jr.|Neymar Junior|Neymar Júnior|Neymar da Silva Santos Junior",160,0,1,13,1992,2010,2026,130,80,[14,3,4,16]],["Zinedine Zidane","Zinedine Yazid Zidane",147,17,6,18,1972,1994,2006,108,31,[19,20,11,10]],["David Beckham","Sir David Beckham|David Robert Joseph Beckham|Sir David Robert Joseph Beckham",140,17,6,21,1975,1996,2009,115,17,[9,22,10,23,24,4]],["Kylian Mbappé","Mbappe|Mbappé|Kylian Mbappe Lottin|Kylian Mbappé Lottin",134,0,6,18,1998,2017,2026,108,67,[25,4,10]],["Ronaldo","R9|Ronaldo Nazário",125,0,1,13,1976,1994,2011,98,62,[26,27,3,28,10,24,29]],["Zlatan Ibrahimović",null,120,0,6,30,1981,2001,2023,122,62,[31,32,11,28,3,24,4,9,23]],["Franz Beckenbauer","Der Kaiser",116,33,6,34,1945,1965,1977,103,14,[35,15,36]],["Gianluigi Buffon","Buffon|Gigi Buffon",114,37,6,38,1978,1997,2018,176,0,[39,11,4]],["Luka Modrić",null,113,17,6,40,1985,2006,2026,208,30,[41,42,43,44,10,24]],["Luis Suárez","Luis Alberto Suárez|Luis Alberto Suárez Díaz",113,0,1,45,1987,2007,2024,143,69,[46,47,32,48,3,49,50,5]],["Robert Lewandowski",null,106,0,6,51,1988,2008,2026,172,92,[52,53,54,35,3,55]],["Mohamed Salah","Mo Salah|Mohamed Salah Hamed Mahrous Ghaly",106,0,56,57,1992,2011,2026,124,70,[58,59,60,61,62,48,63]],["Andrés Iniesta",null,105,17,6,64,1984,2006,2018,131,13,[3,65,66]],["Thierry Henry","Thierry Daniel Henry",104,0,6,18,1977,1997,2010,123,51,[25,11,67,3,68]],["Frank Lampard","Frank James Lampard",104,17,6,21,1978,1999,2014,106,29,[69,70,60,71,72]],["Iker Casillas","Iker Casillas Fernández",101,37,6,64,1981,2000,2016,167,0,[10,73]],["Miroslav Klose","Klose|Miro Klose|Miroslav Josef Klose",101,0,6,34,1978,2001,2014,137,71,[74,75,76,35,77]],["Wayne Rooney","Wayne Mark Rooney",101,0,6,21,1985,2003,2018,120,53,[78,9,79,80]],["Antoine Griezmann",null,100,0,6,18,1991,2014,2024,137,44,[81,49,3,82]],["Manuel Neuer","Manuel Peter Neuer",99,37,6,34,1986,2009,2026,128,0,[83,35]],["Erling Haaland","Erling Håland|Erling Braut Håland|Erling Braut Haaland",99,0,6,84,2000,2019,null,61,68,[85,86,87,54,71]],["Harry Kane","Harry Edward Kane",98,0,6,21,1993,2015,2026,127,93,[44,88,89,90,91,35]],["Robin van Persie",null,98,0,6,92,1983,2005,2017,102,50,[93,67,9,94]],["Steven Gerrard","Steven George Gerrard",97,17,6,21,1980,2000,2014,114,21,[48,23]],["Xavi",null,96,17,6,64,1980,2000,2014,133,13,[3,95]],["Thomas Müller",null,94,0,6,34,1989,2010,2024,131,45,[35,96]],["Kevin De Bruyne",null,94,17,6,97,1991,2010,2026,129,null,[60,76,98,71,99]],["Gareth Bale","Gareth Frank Bale",94,0,6,100,1989,2006,2022,111,41,[101,44,10,102]],["Ferenc Puskás","Puskas|Ferenc Purczeld|Ferenc Purczeld Biro|Ferenc Purczeld Biró",94,0,6,103,1927,1945,1962,89,84,[104,10]],["Eden Hazard","Eden Michael Walter Lucien Hazard",93,0,6,97,1991,2008,2022,126,33,[105,60,10]],["Sadio Mané",null,92,0,56,106,1992,2012,2026,134,55,[107,87,101,48,35,12]],["Fernando Torres","Fernando José Torres Sanz",92,0,6,64,1984,2003,2014,110,38,[49,48,60,24,108]],["Didier Drogba","Didier Yves Drogba Tebily|Didier Yves Drogba Tébily",92,0,56,109,1978,2002,2014,105,65,[110,111,112,60,113,114,115,116]],["James Rodríguez","James David Rodríguez|James Rodríguez Rubio",91,0,1,117,1991,2011,2026,131,31,[73,25,10,35,78,118,119,120,121,122]],["Samuel Eto'o","Samuel Eto'o Fils",91,0,56,123,1981,1997,2014,118,56,[10,124,125,126,3,28,127,60,78,128]],["Gerard Piqué",null,91,33,6,64,1987,2009,2018,102,5,[9,129,3]],["Gerd Müller","Gerd Mueller|Gerhard Muller|Gerhard Müller",91,0,6,130,1945,1966,1974,62,68,[131,35,132]],["Sergio Ramos",null,90,33,6,64,1986,2005,2021,180,23,[133,10,4,134]],["Lukas Podolski","Łukasz Podolski|Lukas Josef Podolski|Łukasz Józef Podolski",90,0,6,34,1985,2004,2017,130,49,[135,35,67,28,114,65,136,137]],["Sergio Agüero","Kun Agüero|Sergio Leonel Agüero del Castillo",90,0,1,2,1988,2006,2021,101,41,[138,49,71,3]],["Olivier Giroud","Olivier Jonathan Giroud",89,0,6,18,1986,2011,2024,137,57,[139,140,141,142,67,60,24,102,105]],["Romelu Lukaku","Romelu Lukaku Bolingoli",89,0,6,97,1993,2010,2026,135,94,[143,60,144,78,9,28,61,99,94]],["Thibaut Courtois","Thibaut Nicolas Marc Courtois",88,37,6,97,1992,2011,2026,115,0,[145,60,49,10]],["Andriy Shevchenko","Andriy Mykolayovych Shevchenko",88,0,6,146,1976,1995,2012,111,48,[147,24,60]],["Xabi Alonso","Xabier Alonso|Xabier Alonso Olano",87,17,6,64,1981,2003,2014,114,16,[81,148,48,10,35]],["Philipp Lahm",null,87,33,6,34,1983,2004,2014,113,5,[35,149]],["Diego Forlán","Diego Forlan Corazo|Diego Forlán Corazo",87,0,1,45,1979,2002,2014,112,36,[138,9,150,49,28,151,152,153,154,155]],["Andrea Pirlo",null,86,17,6,38,1979,2002,2015,116,13,[156,28,157,24,11,72]],["Lothar Matthäus",null,85,33,6,34,1961,1980,2000,150,23,[158,35,28,68]],["Ángel Di María","Ángel Fabián Di María|Ángel Fabián Di María Hernández",85,0,1,2,1988,2008,2024,145,31,[159,160,10,9,4,11]],["Edinson Cavani",null,85,0,1,45,1987,2008,2022,136,58,[161,162,99,4,9,163,164]],["Dani Alves","Daniel Alves da Silva",85,33,1,13,1983,2006,2022,126,null,[165,133,3,11,4,120,166]],["Toni Kroos",null,85,17,6,34,1990,2010,2024,114,17,[35,167,10]],["Cesc Fàbregas","Francesc Fabregas Solr|Francesc Fàbregas Soler",85,17,6,64,1987,2006,2016,110,15,[3,67,60,25,168,169]],["David Villa","David Villa Sánchez",85,0,6,64,1981,2005,2017,98,59,[170,129,163,3,49,72,171,65]],["Hugo Lloris","Hugo Hadrien Dominique Lloris",84,37,6,18,1986,2008,2022,145,0,[172,173,44,102]],["Fabio Cannavaro",null,84,33,6,38,1973,1997,2010,136,2,[99,39,28,11,10,174]],["Roberto Carlos","Roberto Carlos da Silva Rocha",83,33,1,13,1973,1992,2006,125,10,[175,176,177,28,10,94,29,178,127]],["Bobby Charlton","Robert Charlton|Sir Bobby Charlton|Sir Robert Charlton",83,0,6,21,1937,1958,1970,106,49,[9,22,179,180]],["Raúl González","Raúl|Raúl González Blanco",83,0,6,64,1977,1996,2006,102,44,[10,83,95,15]],["Paolo Maldini","Paolo Cesare Maldini",82,33,6,38,1968,1988,2002,126,7,[24]],["Sergio Busquets","Sergio Busquets Burgos",81,17,6,64,1988,2009,2022,143,2,[3,5]],["Luís Figo",null,80,0,6,7,1972,1991,2006,127,32,[8,3,10,28]],["Ivan Rakitić",null,80,17,6,40,1988,2007,2019,106,15,[59,83,133,3,181,182]],["Romário","Romario de Souza Faria|Romário de Souza Faria",80,0,1,13,1966,1987,2005,70,55,[183,27,3,184,163,185,95,186,187,32]],["Son Heung-min","Heung-Min Son|Heung-min Son",79,0,188,189,1992,2010,2026,155,59,[36,167,44,102]],["Carles Puyol",null,79,33,6,64,1978,2000,2013,100,3,[3]],["Edwin van der Sar",null,78,37,6,92,1970,1995,2008,130,0,[32,11,190,9,191]],["Riyad Mahrez","Riyad Karim Mahrez",78,0,56,192,1991,2014,2026,120,40,[193,194,91,71,195,196]],["Didier Deschamps","Didier Claude Deschamps",78,17,6,18,1968,1989,2000,103,4,[197,112,20,11,60,163]],["Wesley Sneijder",null,77,17,6,92,1984,2003,2018,134,31,[32,10,28,114,172,198]],["Jürgen Klinsmann","Juergen Klinsmann",77,0,6,34,1964,1987,1998,108,47,[199,149,28,25,44,35,128,200]],["Robinho",null,77,0,1,13,1984,2003,2017,100,28,[14,10,71,24,201,176,202,203]],["Diego Godín","Diego Roberto Godín Leal",76,33,1,45,1986,2005,2022,161,8,[204,46,150,49,28,205,176,206]],["Arturo Vidal","Arturo Erasmo Vidal Pardo",76,17,1,207,1987,2007,2025,147,34,[208,209,11,35,3,28,184,210]],["Pepe","Kepler Pepe",76,33,6,7,1983,2007,2024,141,8,[211,73,10,212]],["David Silva","David Josué Jiménez Silva",76,0,6,64,1986,2006,2018,125,35,[163,148,213,71,81]],["Bastian Schweinsteiger",null,76,17,6,34,1984,2004,2016,121,24,[35,9,55]],["Yaya Touré","Gnégnéri Yaya Touré",76,33,56,109,1983,2004,2015,102,19,[214,215,216,119,25,3,71,217]],["Petr Čech","Cech",75,37,6,218,1982,2002,2016,124,0,[219,220,221,60,67]],["Thiago Silva","Thiago Emiliano da Silva",75,33,1,13,1984,2008,2022,113,7,[185,222,223,224,73,225,24,4,60]],["Alexis Sánchez","Alexis Alejandro Sanchez Sanchez|Alexis Alejandro Sánchez Sánchez",74,0,1,207,1988,2006,2025,168,51,[208,226,227,3,67,9,28,112,133,115]],["Lilian Thuram","Ruddy Lilian Thuram-Ulien",74,33,6,18,1972,1994,2008,142,2,[25,39,11,3]],["Nani",null,74,0,6,7,1986,2006,2017,112,24,[8,9,94,163,77,82,228,179,229,230]],["Achraf Hakimi","Achraf Hakimi Mouh",74,33,56,231,1998,2016,2026,105,null,[10,54,28,4]],["Virgil van Dijk",null,74,33,6,92,1991,2015,2026,100,14,[47,232,101,48]],["Javier Mascherano","Javier Alejandro Mascherano",73,33,1,2,1984,2003,2018,147,3,[227,29,69,48,3,233,234]],["Giorgio Chiellini",null,73,33,6,38,1984,2004,2022,117,8,[235,61,11,62,102]],["Ashley Cole",null,73,33,6,21,1980,2001,2014,107,0,[67,236,60,61,23,80]],["Patrick Vieira","Patrick Paul Vieira",73,17,6,18,1976,1997,2009,107,6,[19,24,67,11,28,71]],["Ivan Perišić",null,72,0,6,40,1989,2011,2026,163,41,[237,238,239,54,98,28,35,44,27,181]],["Javier Zanetti","Javier Adelmar Zanetti",72,33,1,2,1973,1994,2011,145,5,[240,241,28]],["Keylor Navas","Keilor Antonio Navas Gamboa|Keylor Antonio Navas Gamboa",72,37,242,243,1986,2008,2026,128,null,[244,245,246,10,4,247,248,166]],["Arda Turan",null,72,17,6,249,1987,2006,2017,100,16,[114,250,49,3,203]],["Xherdan Shaqiri",null,71,0,6,251,1991,2010,2024,125,32,[59,35,28,252,48,173,55]],["Leonardo Bonucci",null,71,33,6,38,1987,2010,2023,121,8,[28,253,254,255,256,11,24,257,94]],["Joshua Kimmich",null,71,17,6,34,1995,2016,2026,118,null,[258,35]],["Michael Laudrup",null,70,17,6,259,1964,1982,1998,103,null,[260,261,11,77,3,10,65,32,118]],["Edin Džeko",null,69,0,6,262,1986,2007,2026,152,73,[263,264,265,98,71,61,28,94,62,83]],["Christian Eriksen","Christian Dannemann Eriksen",69,17,6,259,1992,2010,2026,151,null,[32,44,28,9,266,98]],["Memphis Depay",null,69,0,6,92,1994,2013,2026,112,55,[27,9,173,3,49,29]],["Javier Hernández","Chicharito|Chicharito Hernandez",69,0,242,267,1988,2009,2019,109,52,[268,9,10,167,69,133,23,269]],["Gabriel Batistuta","Gabriel Omar Batistuta",69,0,1,2,1969,1991,2002,78,56,[248,227,164,62,61,28,270]],["Shinji Okazaki",null,68,0,188,271,1986,2008,2019,119,50,[272,149,273,91,274,275,276,277]],["David Alaba",null,68,33,6,278,1992,2009,2026,117,15,[35,279,10,226]],["Dino Zoff",null,68,37,6,38,1942,1968,1983,112,null,[226,280,99,11]],["Park Ji-sung","Jisung Park|Park Jisung|Bak Ji-seong|Ji-Sung Park",68,0,188,189,1981,2000,2011,102,null,[281,27,9,282]],["Yūto Nagatomo","Nagatomo Yuto|Nagatomo Yūto|Nagatomo Yuuto|Yuuto Nagatomo",67,33,188,271,1986,2008,2026,146,null,[283,284,28,114,112]],["Gheorghe Hagi",null,67,17,6,285,1965,1983,2000,124,null,[286,287,288,10,156,3,114]],["Makoto Hasebe",null,67,33,188,271,1984,2006,2018,114,null,[289,98,290,291]],["Rafael van der Vaart","Rafael Ferdinand van der Vaart",67,17,6,92,1983,2001,2013,109,25,[32,36,10,44,292,293,294]],["Diego Simeone","El Cholo|Simeone|Cholo Simeone|Diego P. Simeone",67,17,1,2,1970,1988,2002,106,11,[206,256,133,49,28,77,295]],["Radamel Falcao",null,67,0,1,117,1986,2007,2023,104,36,[296,227,73,49,25,9,60,114,121,297]],["Per Mertesacker",null,67,33,6,34,1984,2004,2014,104,4,[298,76,67]],["Igor Akinfeev","Igor Vladimirovich Akinfeev|Igor Vladimirovich Akinfeyev",66,37,6,299,1986,2004,2018,111,0,[300]],["Dirk Kuyt","Dirk Kuijt",66,0,6,92,1980,2004,2014,104,24,[301,93,48,94,302]],["Oleg Blokhin",null,66,0,6,303,1952,1972,1988,101,null,[147,304,305]],["Cafu","Marcos Cafu",65,33,1,13,1970,1990,2006,142,5,[120,177,129,224,61,24]],["Marek Hamšík",null,65,17,6,306,1987,2007,2023,138,26,[307,156,99,308,63,309]],["Peter Schmeichel","Peter Boleslaw Schmeichel|Peter Bolesław Schmeichel",65,37,6,259,1963,1988,2001,121,null,[310,311,261,9,8,312,71]],["Tim Cahill","Timothy Filiga Cahill",65,17,188,313,1979,2004,2018,108,50,[314,90,78,68,113,171,315,316]],["Branislav Ivanović",null,65,33,6,317,1984,2005,2018,105,13,[318,319,320,60,321,144]],["Yasuhito Endō","Endo Yasuhito|Endō Yasuhito|Endoh Yasuhito|Endou Yasuhito",64,17,188,271,1980,2002,2015,152,15,[322,281,323,324]],["Robbie Keane","Robert David Keane",64,0,6,325,1980,1998,2016,146,68,[326,327,28,328,44,48,232,69,23,312]],["Kasper Schmeichel","Kasper Peter Schmeichel",64,37,6,259,1986,2013,2025,120,0,[71,329,330,327,331,328,91,172,143,232]],["Daniele De Rossi","De Rossi",64,17,6,38,1983,2004,2017,117,21,[61,164]],["Jakub Błaszczykowski",null,64,17,6,51,1985,2006,2023,109,21,[332,54,62,98]],["Toby Alderweireld","Toby Albertine Maurits Alderweireld",63,33,6,97,1989,2009,2022,127,5,[32,49,101,44,333,334]],["Maya Yoshida","Yoshida Maya",63,33,188,271,1988,2010,2026,127,null,[335,336,101,128,83,23]],["Mateo Kovačić",null,63,17,6,40,1994,2013,2026,123,null,[41,28,10,60,71]],["Marcel Desailly","Marcel David Desailly",63,33,6,18,1968,1993,2004,116,3,[112,24,60,198,337,197]],["Bernardo Silva","Bernardo",63,null,6,7,1994,2015,2026,116,null,[160,25,71,10]],["Asamoah Gyan",null,63,0,56,338,1985,2003,2019,109,51,[226,339,340,221,341,342,343,174,344,345]],["Kazuyoshi Miura",null,63,0,188,271,1967,1990,2000,89,55,[177,14,346,347,254,41,281,65,348,349]],["Jan Vertonghen",null,62,33,6,97,1987,2007,2024,157,10,[32,350,44,160,143]],["Granit Xhaka",null,62,17,6,251,1992,2011,2026,152,18,[59,158,67,167,341]],["Claudio Bravo","Claudio Andrés Bravo Muñoz",62,37,1,207,1983,2004,2024,150,0,[208,81,3,71,292]],["Nicolás Otamendi","Nicolás Hernán Gonzalo Otamendi",62,33,1,2,1988,2009,2026,140,null,[206,73,163,176,71,160,227]],["Axel Witsel","Axel Laurent Angel Lambert Witsel",62,33,6,97,1989,2008,2026,140,12,[351,160,321,352,54,49,353,172]],["Tomáš Rosický",null,62,17,6,218,1980,2000,2016,105,23,[220,54,67]],["Kunishige Kamamoto",null,62,0,188,271,1944,1964,1977,76,75,[152]],["Guillermo Ochoa","Memo Ochoa|Francisco Guillermo Ochoa Magaña",61,37,242,267,1985,2005,2026,154,null,[354,355,274,356,351,357,358,359]],["Darijo Srna",null,61,33,6,40,1982,2002,2016,134,22,[181,360,205]],["Kolo Touré","Kolo Abib Toure|Kolo Abib Touré",61,33,56,109,1981,2000,2015,122,null,[214,67,71,48,232]],["Carlos Valderrama","Carlos Alberto Valderrama Palacio",61,17,1,117,1961,1985,1998,111,12,[297,361,142,362,363,364,365,366,367,368]],["Kenny Dalglish","Sir Kenny Dalglish|Kenneth Mathieson Dalglish|Sir Kenneth Mathieson Dalglish",61,0,6,369,1951,1971,1986,102,30,[232,48]],["Sunil Chhetri",null,60,0,188,370,1984,2005,2025,157,95,[371,372,373,374,375,376,377,378,154]],["Rafael Márquez","Rafa Márquez",60,33,242,267,1979,1997,2018,148,null,[379,25,3,68,380,381]],["Yuji Nakazawa",null,60,33,188,271,1978,1999,2010,110,17,[382,347,383]],["Aleksandar Mitrović",null,60,0,6,317,1994,2013,2026,108,64,[384,385,143,386,190,16,118]],["Rui Patrício","Rui Pedro dos Santos Patrício",60,37,6,7,1988,2010,2024,108,0,[8,326,61,387,342]],["Giovanni van Bronckhorst","Giovanni Christiaan van Bronckhorst",60,33,6,92,1975,1996,2010,106,6,[93,350,388,67,3]],["Landon Donovan","Landon Timothy Donovan",59,0,242,389,1982,2000,2014,157,57,[167,390,23,35,78,380]],["João Moutinho",null,59,17,6,7,1986,2005,2022,146,7,[8,73,25,326,391]],["Tim Howard","Timothy Matthew Howard",59,37,242,389,1979,2002,2017,121,0,[392,68,9,78,367,393]],["Hakan Şükür",null,59,0,6,249,1971,1992,2007,112,51,[394,395,114,396,28,39,397]],["Hakan Çalhanoğlu",null,59,17,6,249,1994,2013,2026,110,null,[398,36,167,24,28]],["Enner Valencia",null,59,0,1,399,1989,2012,2026,109,49,[400,69,401,78,402,94,151,164]],["Daley Blind",null,59,33,6,92,1990,2013,2024,108,3,[32,47,9,35,353]],["Henrik Larsson","Edward Henrik Larsson",59,0,6,30,1971,1993,2009,106,37,[403,404,93,232,3,9,405]],["Vedran Ćorluka",null,59,33,6,40,1986,2006,2018,103,4,[41,43,71,44,167,320]],["Clint Dempsey",null,58,0,242,389,1983,2004,2017,141,57,[406,190,44,407]],["Jari Litmanen","Jari Olavi Litmanen",58,17,6,408,1971,1989,2010,137,32,[409,410,32,411,3,48,412,31,413,190]],["Yoshikatsu Kawaguchi",null,58,37,188,271,1975,1997,2008,116,null,[383,414,415,324,416,417]],["Ahmed Musa",null,58,0,56,418,1992,2010,2025,110,null,[419,420,336,300,91,12,421,202]],["Yuri Zhirkov","Yury Zhirkov|Yuri Valentinovich Zhirkov|Yury Valentinovich Zhirkov",58,33,6,299,1983,2005,2021,105,2,[422,300,60,127,225,321,423]],["Ivica Olić",null,58,0,6,40,1979,2002,2015,104,20,[424,425,41,300,36,35,98,426]],["Marko Arnautović",null,57,0,6,278,1989,2008,2026,137,null,[427,428,28,76,252,69,343,429,430]],["Fernando Muslera","Néstor Fernando Muslera Micol",57,37,1,45,1986,2009,2026,137,0,[431,46,77,114,234]],["David Ospina","David Ospina Ramírez",57,37,1,117,1988,2007,2026,130,0,[122,172,67,99,12,432]],["André Ayew","Andre Morgan Rami|André Morgan Rami",57,0,56,338,1989,2007,2024,120,24,[112,433,434,70,69,94,95,247,194,435]],["John O'Shea","John Francis O'Shea",57,33,6,325,1981,2001,2018,118,3,[9,436,334,341,437]],["Miralem Pjanić",null,57,17,6,262,1990,2008,2024,115,18,[107,173,61,11,3,212,438,300]],["John Arne Riise","John Arne Semundseth Riise",57,33,6,84,1980,2000,2013,110,16,[439,25,48,61,190,440,178,441,442]],["Dries Mertens",null,57,0,6,97,1987,2011,2022,109,21,[443,444,445,301,27,99,114]],["Bobby Moore",null,57,33,6,21,1941,1962,1973,108,2,[69,190,446,293,407]],["Simon Kjær","Simon Kjaer|Simon Thorup Kjær|Simon Thorup Kjaer",56,33,6,259,1989,2009,2024,132,5,[293,162,98,61,105,94,133,387,24]],["Masami Ihara",null,56,33,188,271,1967,1988,1999,122,5,[383,324,289]],["Rüştü Reçber",null,56,37,6,249,1973,1994,2012,120,null,[136,94,3,212]],["Juan Cuadrado","Juan Guillermo Cuadrado|Juan Guillermo Cuadrado Bello",56,33,1,117,1988,2010,2023,116,11,[363,226,447,62,11,60,28,387,256,297]],["Frank de Boer","Franciscus de Boer",56,33,6,92,1970,1990,2004,112,13,[32,3,114,388,118,196]],["Marquinhos",null,56,33,1,13,1994,2013,2026,112,7,[29,61,4]],["Dejan Stanković",null,56,17,6,317,1978,1998,2013,103,15,[430,77,28]],["Bryan Ruiz","Bryan Jafet Ruiz González",55,0,242,243,1985,2005,2022,147,29,[448,443,428,190,27,8,14]],["Giorgos Karagounis",null,55,17,6,449,1977,1999,2014,139,10,[450,451,28,160,190]],["Peter Shilton","Peter Leslie Shilton",55,37,6,21,1949,1970,1990,125,0,[91,252,247,101,80,452,453,327,454,69]],["Vincent Aboubakar",null,55,0,56,123,1992,2010,2025,117,45,[455,456,433,73,212,12,457,458,459]],["Stephan Lichtsteiner","Lichtsteiner|Stefan Lichtsteiner",55,33,6,251,1984,2006,2019,108,8,[460,105,77,11,67,461]],["Giovani dos Santos",null,55,17,242,267,1989,2007,2018,107,null,[3,44,462,114,463,126,150,23,354]],["Lúcio",null,55,33,1,13,1978,2000,2011,105,4,[151,167,35,28,11,120,177,464,465,466]],["Domagoj Vida",null,55,33,6,40,1989,2010,2024,105,4,[467,167,41,147,212,468]],["Martin Škrtel",null,55,33,6,306,1984,2004,2019,104,6,[469,321,48,94,387,203,470]],["Andy Robertson","Andrew Henry Robertson",55,33,6,369,1994,2014,2026,103,null,[471,472,473,48,44]],["Yassine Bounou","Bono",55,37,56,231,1991,2013,2026,101,null,[474,49,129,353,133,16]],["Andrej Kramarić",null,54,0,6,40,1991,2014,2026,119,36,[41,475,476,91,279]],["Martín Cáceres","José Martín Cáceres Silva",54,33,1,45,1987,2007,2022,116,4,[150,3,11,133,101,381,77,62,205,246]],["Mark Schwarzer",null,54,37,188,313,1972,1993,2013,109,0,[477,478,75,479,480,190,60,91]],["Kalidou Koulibaly",null,54,33,56,106,1991,2015,2026,108,null,[107,145,99,60,16]],["Jonny Evans","Jonathan Grant Evans",54,33,6,481,1988,2006,2024,107,6,[9,334,482,341,144,91]],["Ricardo Rodriguez","Ricardo Ivan Rodriguez Araya",53,33,6,251,1992,2011,2026,150,null,[483,98,24,396,27,292]],["Ali Daei",null,53,0,188,484,1969,1993,2006,148,108,[485,486,95,487,35,488,489,490,491]],["Andriy Yarmolenko","Andriy Mykolayovych Yarmolenko",53,0,6,146,1989,2009,2026,127,null,[492,147,54,69,342]],["Jordan Ayew","Jordan Pierre Ayew",53,0,56,338,1991,2010,2026,126,null,[112,433,237,312,70,236,91,493]],["Roberto Ayala","Roberto Fabián Ayala",53,33,1,2,1973,1994,2007,115,7,[494,227,99,24,163,150,129,295]],["Franck Kessié","Franck Yannick Kessié",53,17,56,109,1996,2014,2026,112,null,[495,387,284,24,3,195]],["José María Giménez","José Giménez|José María Giménez de Vargas",53,33,1,45,1995,2013,2026,102,null,[161,49,496]],["Sándor Kocsis",null,53,0,6,103,1929,1948,1956,68,75,[497,104,498,3]],["Gary Medel",null,52,17,1,207,1987,2007,2023,161,7,[499,164,133,329,28,212,429,183]],["Anatoliy Tymoshchuk",null,52,17,6,146,1979,2000,2016,144,4,[500,360,321,35,501]],["Raúl Jiménez","Raúl Alonso Jiménez Rodríguez",52,0,242,267,1991,2013,2026,130,null,[354,49,160,326,190]],["Sergei Ignashevich","Sergey Nikolayevich Ignashevich",52,33,6,299,1979,2002,2018,127,8,[502,503,320,300]],["Salomón Rondón",null,52,0,1,504,1989,2008,2026,122,50,[505,274,506,321,144,386,300,78,227,507]],["Sami Hyypiä","Sami Tuomas Hyypia|Sami Tuomas Hyypiä",52,33,6,408,1973,1992,2010,105,5,[508,411,48,167]],["Kamil Glik","Kamil Jacek Glik",52,33,6,51,1988,2010,2022,103,6,[509,510,162,396,255,25,511,512]],["Alex Iwobi","Alexander Chuka Iwobi",52,17,56,418,1996,2015,2026,103,null,[67,78,190]],["Emre Belözoğlu","Emre",52,17,6,249,1980,2000,2019,101,9,[114,28,386,94,49,203]],["Seydou Keita",null,52,17,56,513,1980,1998,2015,101,null,[112,433,514,133,3,308,61,163,515]],["Andrés Guardado",null,51,null,242,267,1986,2005,2024,182,null,[379,496,163,167,27,292,380]],["Idrissa Gueye","Idrissa Gana Gueye",51,17,56,106,1989,2011,2026,143,null,[516,105,312,78,4,517]],["Piotr Zieliński","Piotr Sebastian Zielinski|Piotr Sebastian Zieliński",51,17,6,51,1994,2013,2026,114,null,[518,226,519,99,28]],["Jürgen Kohler",null,51,33,6,34,1965,1986,1998,105,2,[520,135,35,11,54]],["Phillip Cocu","Phillip John-William Cocu",51,17,6,92,1970,1996,2006,101,10,[521,522,27,3,523]],["Sardar Azmoun","Sardar Azmoon",51,0,188,484,1995,2014,null,95,58,[524,506,525,321,167,61,174]],["Shay Given","Shay John James Given",50,37,6,325,1976,1996,2016,134,0,[232,397,526,341,386,71,312,480,252]],["Sebastian Larsson","Seb Larsson|Bengt Ulf Sebastian Larsson",50,17,6,30,1985,2008,2021,133,10,[67,527,341,473,528,529]],["Goran Pandev",null,50,0,6,530,1983,2001,2021,122,null,[531,28,532,533,77,99,114,254,39]],["Stipe Pletikosa",null,50,37,6,40,1979,1999,2014,114,0,[181,360,534,44,525,496]],["Roque Santa Cruz","Roque Luis Santa Cruz Cantero",50,0,1,535,1981,1999,2016,112,32,[536,35,397,71,292,274,537,538,539]],["Joseph Yobo","Joseph Michael Yobo",50,33,56,418,1980,2001,2014,101,7,[351,112,540,78,94,89]],["Jan Koller",null,50,0,6,218,1973,1999,2009,91,55,[220,541,143,54,25,290,503,19]],["Michael Bradley","Michael Sheehan Bradley",49,17,242,389,1987,2006,2019,151,17,[68,542,158,312,543,61,544]],["Mauricio Isla","Mauricio Aníbal Isla Isla",49,33,1,207,1988,2007,2024,144,null,[226,11,282,112,205,94,184,499,138,208]],["Paolo Guerrero",null,49,0,1,545,1984,2004,2025,129,null,[546,35,36,29,184,151,547,295,548,549]],["Cuauhtémoc Blanco","Cuauhtemoc Blanco Bravo",49,0,242,267,1973,1995,2014,121,null,[354,550,362,551,55,552,553,554,555,556]],["Dušan Tadić",null,49,null,6,317,1988,2008,2026,117,null,[557,47,428,101,32,94,558,559]],["Jaroslav Plašil",null,49,17,6,218,1982,2004,2016,103,7,[560,25,561,562,20,563]],["Savo Milošević",null,49,0,6,317,1973,1994,2008,102,37,[385,312,129,39,125,213,562,506]],["Vasili Berezutski","Vasiliy Berezutskiy",49,33,6,299,1982,2003,2016,101,5,[564,300]],["Cláudio Taffarel","Cláudio André Mergen Taffarel",49,37,1,13,1966,1988,1998,101,null,[151,39,565,176,114,519,157]],["Vasilis Torosidis","Torosidis Vasilis",49,33,6,449,1985,2007,2019,101,10,[566,119,61,429]],["Grzegorz Krychowiak",null,49,17,6,51,1990,2008,2023,100,5,[20,567,197,133,4,144,320,568,468,182]],["Andoni Zubizarreta","Zubizarreta|Andoni Zubizarreta Urreta",48,37,6,64,1961,1985,1998,126,0,[81,569,570,3,163,571]],["Eduardo Vargas","el Edu Vargas|Eduardo Jesus Vargas Rojas|Eduardo Jesús Vargas Rojas",48,0,1,207,1989,2009,2025,120,45,[209,99,78,50,163,282,279,402,176,46]],["Karel Poborský",null,48,0,6,218,1972,1994,2006,118,8,[572,573,574,9,160,77,220]],["Olof Mellberg","Erik Olof Mellberg",48,33,6,30,1977,2000,2012,117,8,[575,528,463,312,11,119,150,576]],["Jon Dahl Tomasson",null,48,0,6,259,1976,1997,2010,112,52,[577,542,386,93,24,149,150]],["Jean Beausejour","Jean Andre Emanuel Beausejour Coliqueo|Jean André Emanuel Beausejour Coliqueo",48,0,1,207,1984,2004,2020,109,6,[499,578,50,443,579,354,527,580,208,209]],["Andriy Pyatov","Andriy Valeriyovych Pyatov",48,37,6,146,1984,2007,2022,102,0,[581,360]],["Marcel Sabitzer",null,48,0,6,278,1994,2012,2026,102,27,[582,583,258,87,35,9,54]],["Yossi Benayoun","Yossi Shai Benayoun",48,17,6,584,1980,1998,2017,101,null,[585,463,69,48,60,67,282,586,587,32]],["Kim Källström",null,47,17,6,30,1982,2001,2016,131,16,[588,589,221,173,534,67,460]],["Maxi Pereira","Maximiliano Pereira",47,33,1,45,1984,2005,2018,125,3,[590,160,73,153,227]],["Juraj Kucka",null,47,17,6,306,1987,2008,2024,112,14,[591,592,220,254,24,63,39,593,307]],["Goce Sedloski",null,47,33,6,530,1974,1996,2010,100,8,[594,181,595,41,596,597,598]],["Lê Công Vinh",null,47,0,188,599,1985,2004,2016,83,51,[600,601,602,603,604]],["Hong Myung-bo",null,46,33,188,189,1969,1990,2002,139,null,[605,606,607,608,23]],["Andreas Isaksson","Jan Andreas Isaksson",46,37,6,30,1981,2002,2016,133,0,[11,609,589,221,71,27,610]],["Jozy Altidore","Josmer Volmy Altidore",46,0,242,389,1989,2007,2019,115,null,[68,150,473,611,521,395,341,544,406,556]],["Salem Al-Dawsari","Salen Al Dawsari|Salem Muhamed Al-Dawsari",46,0,188,612,1991,2012,2026,114,null,[16,150]],["Birkir Bjarnason",null,46,17,6,613,1988,2010,2022,113,null,[614,615,351,616,128,59,312,270,156,617]],["Mehdi Taremi","Mehdi Taromi",46,0,188,484,1992,2015,2026,111,60,[618,619,486,198,620,73,28,119,621]],["Cristian Rodríguez","Cristian Gabriel Rodriguez Barrotti",46,17,1,45,1985,2003,2018,110,11,[153,4,160,73,49,39,50,138,622]],["Ben Davies","Benjamin Davies|Benjamin Thomas Davies",46,33,6,100,1993,2012,2026,106,null,[70,44]],["Mohamed Elneny","Mohamed Naser Elsayed Elneny",46,17,56,57,1992,2011,2025,106,null,[58,59,67,212,523,623]],["Pierre-Emile Højbjerg","Pierre-Emile Kordt Højbjerg",46,17,6,259,1995,2014,2026,103,null,[35,83,461,101,44,112]],["Mario Yepes","Mario Alberto Yepes Diaz",46,33,1,117,1976,1999,2014,102,6,[624,361,227,197,4,543,24,387,625]],["Thomas Häßler",null,46,17,6,34,1966,1988,2000,101,11,[135,11,61,398,54,426,87]],["Alireza Jahanbakhsh","Alireza Jahanbakhsh Jirandeh",46,0,188,484,1993,2013,2026,101,17,[626,627,559,521,628,93,542,629,630]],["Remo Freuler","Remo Marco Freuler",46,17,6,251,1992,2017,2026,100,null,[631,460,632,387,247,429,119]],["Essam El Hadary","Essam El-Hadary|Essam Kamal Tawfiq El Hadary|Essam Kamal Tawfiq El-Hadary",45,37,56,57,1973,1996,2018,159,0,[633,634,635,636,637,638,639,640,641,642]],["Joel Campbell","Joel Nathaniel Campbell Samuels",45,0,242,243,1992,2011,2025,150,null,[244,67,433,292,119,150,8,643,380,448]],["Héctor Moreno",null,45,33,242,267,1988,2007,2023,132,5,[166,521,125,27,61,81,198,134]],["Kostas Katsouranis",null,45,17,6,449,1979,2003,2015,116,10,[644,468,645,160,450,646,647,648,649]],["Karim Ansarifard",null,45,0,188,484,1990,2009,2024,105,null,[491,486,650,562,651,119,247,468,652,653]],["Stiliyan Petrov",null,45,17,6,654,1979,1998,2011,105,8,[655,656,232,312]],["Mathew Ryan",null,45,37,188,313,1992,2012,2026,105,0,[238,163,628,67,81,576,521,61,246,514]],["Jefferson Farfán",null,45,0,1,545,1984,2003,2021,102,27,[546,27,83,523,320]],["Angelos Basinas",null,45,17,6,449,1976,1999,2009,100,7,[450,126,468,414,434,645]],["Damien Duff","Damien Anthony Duff",45,0,6,325,1979,1998,2012,100,null,[397,60,386,190,171,657]],["Steven Davis",null,44,17,6,481,1985,2005,2022,139,null,[312,190,388,101]],["Teemu Pukki",null,44,0,6,408,1990,2009,2025,133,43,[658,133,410,83,232,261,89,659]],["Ki Sung-yueng",null,44,17,188,189,1989,2008,2019,112,null,[660,232,70,341,386,126,606]],["Wayne Hennessey",null,44,37,6,100,1987,2007,2023,109,0,[326,661,662,663,236,664,247,71]],["Edson Álvarez",null,44,33,242,267,1997,2017,2026,103,null,[354,32,69,94]],["Birkir Már Sævarsson","Birkir Savarsson|Birkir Sævarsson|Birkir Saevarsson|Birkir Mar Savarsson",44,33,6,613,1984,2007,2021,102,null,[665,666,667,668,669]],["Maynor Figueroa","Maynor Alexis Figueroa Róchez",43,33,242,670,1983,2003,2022,181,5,[671,536,580,473,367,672,673]],["Celso Borges",null,43,17,242,243,1988,2008,2026,168,null,[244,674,528,496,675,448]],["Peter Pekarík",null,43,33,6,306,1986,2006,2026,138,null,[676,677,98,344,488,572]],["Dennis Rommedahl",null,43,0,6,259,1978,2000,2013,127,null,[678,27,350,679,32,559,119,261]],["Carlos Salcido",null,43,33,242,267,1980,2004,2014,124,10,[268,27,190,402,551]],["Didier Zokora","Déguy Alain Didier Zokora",43,17,56,109,1980,2000,2014,123,1,[214,145,680,44,133,63,681,648,345,682]],["Pat Jennings",null,43,37,6,481,1945,1964,1986,119,0,[593,44,67,78]],["Geremi","Geremi Sorele Njitap Fotso",43,33,56,123,1978,1996,2010,118,13,[683,684,685,10,480,60,386,686,687]],["Elseid Hysaj","Elseid Gëzim Hysaj",43,33,6,688,1994,2013,2026,105,null,[519,99,77]],["Islam Slimani",null,43,0,56,192,1988,2012,2025,105,null,[8,91,386,94,25,173,689,346,143,690]],["Vincent Enyeama",null,43,37,56,418,1982,2002,2015,101,0,[691,692,693,694,105,586]],["Kamil Grosicki","Kamil Pawel Grosicki|Kamil Paweł Grosicki",43,null,6,51,1988,2008,2026,101,null,[695,696,635,697,202,221,473,144]],["Ehsan Hajsafi","Ehsan Hjsafi",42,33,188,484,1990,2008,2026,150,null,[524,650,698,651,119,468]],["Javad Nekounam",null,42,17,188,484,1980,2000,2015,150,null,[699,700,558,562,438,701,702,491,270]],["Theodoros Zagorakis","Thodoris Zagorakis",42,17,6,449,1971,1994,2007,119,null,[703,646,91,468,645,429]],["Kim Young-gwon","Young-Gwon Kim",42,33,188,189,1990,2010,2024,113,null,[283,704,201,323,705]],["Héctor Herrera","Héctor Miguel Herrera López",42,17,242,267,1990,2012,2023,105,10,[401,706,73,49,673,707]],["Trézéguet",null,42,0,56,57,1994,2014,2026,102,null,[634,143,708,610,312,63,203,118,709]],["Aleksandar Dragović",null,42,17,6,278,1991,2009,2022,100,null,[710,59,147,167,91,430]],["Dario Šimić",null,42,33,6,40,1975,1996,2008,100,3,[41,28,24,25]],["Almoez Ali","Ali Almoez|Almoez Abdulla|Almoez Ali Zainelabdeen Abdulla",41,0,188,711,1996,2013,2026,134,61,[333,712,713,714]],["Teerasil Dangda",null,41,0,188,715,1988,2007,2026,130,64,[716,71,717,460,718,719,272,720,721,722]],["Gonzalo Jara","Gonzalo Alejandro Jara Reyes",41,33,1,207,1985,2006,2019,115,3,[723,208,144,628,247,273,209,234,724,725]],["Aron Gunnarsson","Aron Einar Gunnarsson|Aron Malmquist Gunnarsson|Aron Einar Malmquist Gunnarsson",41,17,6,613,1989,2008,2026,113,null,[726,521,327,329,270,198,337]],["André Carrillo",null,41,0,1,545,1991,2011,2026,109,null,[546,8,160,593,16,727,29]],["Balázs Dzsudzsák",null,41,0,6,103,1986,2007,2022,109,21,[728,27,127,225,395,558,729,342]],["Gábor Király","Gábor Ferenc Király",41,37,6,103,1976,1998,2016,107,null,[730,488,236,312,69,664,167,426,190]],["Māris Verpakovskis",null,41,0,6,731,1979,1999,2014,103,null,[732,733,147,734,181,213,735,736,737,738]],["Jóhann Berg Guðmundsson","Johann Gudmundsson|Johann Berg Gudmundsson|Jóhann Berg Gudmundsson",41,0,6,613,1990,2008,2026,102,null,[739,521,679,664,740,741,190]],["Anders Svensson",null,40,17,6,30,1976,1999,2013,146,null,[742,101]],["Ali Karimi","Ali Karimi Pashaki|Mohammad Ali Karimi Pashaki",40,17,188,484,1978,1998,2012,127,38,[743,486,174,35,337,744,745,83,650]],["Justo Villar","Justo Wilmar Villar Viveros",40,37,1,535,1977,1999,2018,120,0,[746,538,248,362,234,208,539]],["Carlos Gamarra","Carlos Alberto Gamarra Pavón",40,33,1,535,1971,1993,2006,110,12,[138,151,160,29,49,184,468,28,177,536]],["Chris Gunter",null,40,33,6,100,1989,2007,2022,109,0,[329,44,247,437,679,454]],["Lukas Hradecky","Hradecky Lukas",40,37,6,408,1989,2010,2026,109,null,[747,748,294,261,291,167,25]],["Aaron Mokoena","Teboho Aaron Mokoena",40,33,56,749,1980,1999,2010,107,1,[750,167,32,751,145,397,414,752]],["Josip Šimunić",null,40,33,6,40,1978,2001,2013,105,3,[753,36,754,488,279,41]],["Thomas Sørensen",null,40,37,6,259,1976,1999,2012,101,0,[755,756,757,341,312,252,171]],["Ulf Kirsten",null,40,0,6,34,1965,1985,2000,100,34,[478,167]],["Hassan Al-Haydos","Hasan Al-Haydos|Hassan Khalid Hassan Al-Haydos",39,0,188,711,1990,2008,2026,194,null,[95]],["Ragnar Klavan",null,39,33,6,758,1985,2003,2024,129,null,[759,760,761,762,521,461,48,205,763,764]],["DaMarcus Beasley","DaMarcus Lamont Beasley",39,0,242,389,1982,2001,2017,126,17,[23,55,27,71,388,298,556,673]],["Aïssa Mandi",null,39,33,56,192,1991,2014,2026,123,null,[567,292,150,105,246]],["Carlos Bocanegra","Carlos Manuel Bocanegra",39,33,242,389,1979,2001,2012,110,14,[55,190,221,680,388,463,765]],["Billy Wright","William Ambrose Wright",39,17,6,21,1924,1946,1959,105,3,[326]],["Charles Aránguiz","Charles Aranguiz pico|Charles Mariano Aranguiz Sandoval|Charles Mariano Aránguiz Sandoval",39,17,1,207,1989,2009,2025,103,7,[579,766,208,767,209,151,167]],["Akram Afif","Akram Hassan Afif Yahya Afif",38,0,188,711,1996,2015,2026,144,null,[712,150,170,95]],["Tomás Rincón","Tomás Eduardo Rincón Hernández",38,17,1,504,1988,2008,2025,143,null,[768,769,770,36,254,11,396,128,14]],["Rigobert Song","Rigobert Song Bahanag",38,33,56,123,1976,1993,2010,137,5,[771,107,357,48,69,135,514,114,63]],["Gheorghe Popescu","Gică Popescu",38,33,6,285,1967,1988,2003,115,16,[772,288,773,27,44,3,114,447,298,774]],["Viktor Onopko","Viktor Savelyevich Onopko",38,33,6,299,1969,1992,2004,113,7,[360,147,534,507,121,775,776,525]],["Fernando Couto","Fernando Manuel Silva Couto",38,33,6,7,1969,1990,2004,110,8,[73,777,778,39,3,77]],["Atiba Hutchinson",null,38,17,242,779,1983,2003,2023,105,9,[780,781,782,404,576,27,212]],["Aymen Hussein",null,38,0,188,783,1996,2015,2026,102,null,[784,785,786,787,788,789,523,790,791,792]],["Christian Cueva",null,38,0,1,545,1991,2011,2024,100,null,[121,793,546,707,120,14,568,401,794,795]],["Ruslan Rotan",null,38,17,6,146,1981,2003,2018,100,8,[796,147,574]],["Claudio Suárez",null,37,33,242,267,1968,1992,2006,179,null,[166,268,402,765,797]],["Ali Al-Habsi","Ali Abdullah Harib Al-Habsi",37,37,188,798,1981,2001,2019,147,null,[799,800,453,580,628,437,16,144]],["Jaime Penedo",null,37,37,242,801,1981,2003,2018,137,null,[802,803,804,23,774,244]],["Luis Advíncula","Bolt Advíncula|Luis Jan Piers Advincula Castrillon",37,null,1,545,1990,2010,2025,130,null,[805,806,807,279,808,809,395,248,121,810]],["Cha Bum-kun",null,37,0,188,189,1953,1972,1986,130,58,[811,291,167]],["Mart Poom","Mart Aro Poom",37,37,6,758,1972,1992,2009,120,0,[760,812,813,814,414,80,341,67,593]],["Răzvan Raț","Dinca Razvan Rat|Dincă Răzvan Raț",37,33,6,285,1981,2002,2016,113,2,[815,816,360,69,121,646,817]],["Theerathon Bunmathan",null,37,33,188,715,1990,2010,2026,108,null,[716,818,717,65,383]],["Francisco Javier Rodríguez","Francisco Rodríguez|Francisco Javier Rodríguez Pineda",37,33,242,267,1981,2004,2015,108,1,[268,27,149,354,537,555]],["James McClean","James Joseph McClean",37,0,6,325,1989,2012,2023,103,11,[819,820,341,580,144,252,821]],["Boštjan Cesar",null,37,33,6,822,1982,2003,2018,101,null,[41,823,824,112,144,139,543,284]],["Bojan Jokić",null,37,33,6,822,1986,2006,2019,100,null,[825,826,237,543,150,247,827]],["Hossam Hassan","Hossam Hassan Hussein",36,0,56,57,1966,1985,2006,177,69,[634,646,828,342,637,829,830,639]],["Cobi Jones","Cobi N'Gai Jones",36,0,242,389,1970,1992,2004,164,15,[327,183,23]],["Aníbal Godoy","Aníbal Cesis Godoy|Anibal Casis Godoy Lemus",36,17,242,801,1990,2010,2026,160,null,[831,832,104,390,833,834]],["Sami Al-Jaber","Sami Abdullah Al-Jaber",36,0,188,612,1972,1992,2006,156,24,[16,326,342]],["Andres Oper",null,36,0,6,758,1977,1995,2014,134,38,[760,835,836,837,838,113,839,840,841]],["Lee Woon-jae",null,36,37,188,189,1973,1994,2010,133,0,[842,605,843]],["Jesús Gallardo","Jesús David Gallardo Vivero",36,0,242,267,1994,2016,2026,131,null,[166]],["Jorge Campos",null,36,37,242,267,1966,1991,2003,130,0,[432,23,537,55,166,402,556,10]],["Chancel Mbemba","Chancel|Chancel Mangulu Mbemba|Chancel Mbemba Mangulu",36,33,56,844,1994,2012,2026,118,null,[143,386,73,112,105,517]],["Aaron Hughes","Aaron William Hughes",36,33,6,481,1979,1998,2018,112,1,[386,312,190,628,282,171,845,846]],["Emilio Izaguirre","Emilio Arturo Izaguirre Girón",36,33,242,670,1986,2007,2020,111,null,[847,232,848,849]],["Zheng Zhi",null,36,17,188,850,1980,2002,2019,111,null,[851,852,679,232,201]],["Niclas Alexandersson",null,36,17,6,30,1971,1993,2008,109,7,[853,309,595,78,69,854]],["Ferjani Sassi",null,36,17,56,855,1992,2013,2026,104,null,[786,107,856,12,637,333,198]],["Felipe Baloy","Felipe Abdiel Baloy Ramírez",36,33,242,801,1981,2001,2018,103,null,[857,50,363,210,134,354,552,724,379,858]],["Andranik Teymourian","Andranik Timotian-Samarani",36,17,188,484,1983,2005,2016,101,9,[700,453,190,859,650,701,860,788,491,861]],["Mohamed Al-Deayea","Mohammed Al Deayea",35,37,188,612,1972,1993,2006,178,null,[862,16]],["Thomas Ravelli",null,35,37,6,30,1959,1981,1997,143,0,[782,309,365,863]],["Yoshimar Yotún","Yoshi Yotun|Víctor Yoshimar Yotún Flores",35,33,1,545,1990,2011,2026,139,null,[806,864,183,31,82,537]],["Osama Hawsawi",null,35,33,188,612,1984,2006,2018,138,7,[865,16,143,195]],["Ildefons Lima","Ilde Lima",35,33,6,866,1979,1997,2023,137,null,[866,505,401,867,121,868,869,870,871,125]],["Noel Valladares",null,35,37,242,670,1977,2000,2016,135,null,[847,536]],["Majed Abdullah",null,35,0,188,612,1958,1978,1994,116,72,[12]],["Édison Méndez",null,35,17,1,399,1979,2000,2014,111,18,[872,873,552,553,548,27,176,400,874]],["Mehdi Mahdavikia",null,35,17,188,484,1977,1996,2009,110,13,[486,875,36,291,745,627]],["Marcelo Martins Moreno","Marcelo Moreno|Marcelo Martins",35,0,1,876,1987,2007,2023,107,null,[877,26,360,76,580,50,184,878,684,879]],["Ryan Mendes","Ryan Mendes da Graça",35,0,56,880,1990,2010,2026,105,null,[194,105,247,344,438,881,421,882,883]],["Martin Jørgensen",null,35,17,6,259,1975,1998,2011,102,12,[884,226,62]],["Michał Żewłakow","Michał Ryszard Żewłakow",35,33,6,51,1976,1999,2011,102,3,[885,886,215,887,143,119,686,696]],["Henning Berg",null,35,33,6,84,1969,1992,2004,100,9,[888,761,889,397,9,388,800,696,890,891]],["Joachim Streich",null,35,0,6,892,1951,1969,1984,102,55,[413,893]],["Iván Hurtado",null,34,33,1,399,1974,1992,2014,168,5,[400,402,3,894,401,270,195,122,297,872]],["Gerardo Torrado","Gerardo Torrado Diez de Bonilla",34,17,242,267,1979,1999,2013,146,6,[166,540,867,133,463,537,895]],["Lee Young-pyo",null,34,33,188,189,1977,1999,2011,131,null,[27,44,54,16,96,660]],["Eric Davis","Erick Davis|Eric Javier Davis Grajales|Erick Javier Davis Grajales",34,33,242,801,1991,2010,2026,109,null,[803,896,897,898,79,899,900,802]],["Carlos Ruiz",null,33,0,242,901,1979,1998,2016,133,68,[902,23,672,536,544,653,903,551,79,556]],["Phil Younghusband","Philip James Younghusband",33,0,188,904,1987,2006,2019,107,52,[60,294,905,906]],["Ahmed Radhi","Ahmed Radhi Amaiesh Al-Salehi",32,0,188,783,1964,1982,1997,121,62,[907,908,791,270,909]],["Younis Mahmoud","Younis Mahmoud Khalaf",31,0,188,783,1983,2002,2016,149,57,[910,558,790,198,270,791,95,195,911]],["Carlos Pavón",null,31,0,242,670,1973,1993,2010,101,57,[707,362,550,724,226,99,361,537,912,23]],["Lajos Tichy",null,31,0,6,103,1935,1955,1971,72,51,[104]],["Hwang Sun-hong",null,30,0,188,189,1968,1988,2002,104,50,[167,913,606,152,608,842,843]],["Imre Schlosser",null,30,0,6,103,1889,1906,1927,68,59,[497,914,915,916]],["Kiatisuk Senamuang",null,28,0,188,715,1973,1993,2007,131,71,[917,720,716,918,919,920,921,922,923]],["Stern John",null,28,0,242,924,1976,1995,2011,108,70,[925,247,527,327,80,101,341,661,236,462]],["Godfrey Chitalu","Godfrey Ucar Chitalu",28,0,56,926,1947,1968,1980,111,79,[927,928]],["Karim Bagheri",null,28,17,188,484,1974,1993,2010,87,50,[650,929,486,487,679,881,95]],["Ali Mabkhout",null,27,0,188,930,1990,2009,2024,115,85,[523]],["Bader Al-Mutawa",null,26,0,188,931,1985,2003,2022,202,56,[932,337,12]],["Poul Nielsen","Niels Poul Nielsen",26,0,6,259,1891,1910,1925,38,52,[260]],["Adnan Al Talyani","Adnan Al-Talyani",25,0,188,930,1964,1984,1997,161,52,[933]],["Mokhtar Dahari",null,24,0,188,934,1953,1972,1985,138,89,[935]],["Ali Ashfaq",null,24,0,188,936,1985,2003,2026,101,58,[937,938,939,940,941]],["Hussein Saeed",null,22,0,188,783,1958,1977,1990,137,78,[910]],["Fandi Ahmad",null,21,17,188,942,1962,1979,1997,101,55,[943,944,47,945,946,947,948,921]],["Bashar Abdullah","Bashar Abdullah Abdul Aziz",20,0,188,931,1977,1996,2018,134,75,[949,16,118,342,702]],["Piyapong Pue-on",null,18,0,188,715,1959,1981,1997,100,70,[722,660,947]],["Abdul Kadir",null,17,0,188,950,1948,1967,1979,105,70,[]],["Yousef Nasser",null,16,0,188,931,1990,2009,2026,135,60,[951,952]],["Kinnah Phiri",null,15,0,56,953,1954,1973,1981,117,71,[954,955]],["Jasem Al-Huwaidi","Jasem Mohammed Ibrahim Al Huwaidi",14,0,188,931,1972,1992,2003,83,63,[949,489,16,118]],["Zainal Abidin Hassan","Zainal Abidin Hassan bin Ali",10,33,188,934,1961,1980,1997,116,50,[935,947]],["Abdul Ghani Minhat","Abdul Ghani bin Minhat",9,0,188,934,1935,1956,1966,71,61,[935,956]],["Iswadi Idris",null,7,17,188,950,1948,1968,1980,97,55,[957,958,959]]]}</script>
+<script>
+const CFG = Object.assign({"slug": "football-cards", "title": "Football Cards", "pre": "fbc", "emoji": "⚽", "noun": "footballer", "article": "a", "seed": 20261128, "starter": "pos", "hint": ["conf", "clubs", "cty", "goals", "caps", "y0", "born", "y1"], "bounds": {"born": [1900, 2010], "y0": [1900, 2026], "y1": [1900, 2026], "caps": [0, 1000000000], "goals": [0, 1000000000]}, "verdicts": ["", "First touch. Top bins.", "Two guesses. One-two finish.", "Solved in three. Hat-trick.", "Four guesses. Clinical.", "Five guesses. Worked the keeper.", "Six guesses. Late winner.", "Seven guesses. Stoppage time.", "Eight. Won it on penalties."], "lose": "Got into a pickle. Full time.", "link": "https://pickle-arcade.com/football-cards/", "cats": [{"code": "m", "key": "men", "name": "Men", "nat": "Men's internationals", "icon": "⚽"}], "slots": [{"k": "pos", "label": "Position", "t": "cat"}, {"k": "conf", "label": "Region", "t": "cat"}, {"k": "cty", "label": "Country", "t": "cat"}, {"k": "born", "label": "Born", "t": "year", "tol": [2, 0]}, {"k": "y0", "label": "Debut", "t": "year", "tol": [2, 0]}, {"k": "y1", "label": "Last cap", "t": "year", "tol": [2, 0]}, {"k": "caps", "label": "Caps", "t": "num", "tol": [10, 0.1]}, {"k": "goals", "label": "Goals", "t": "num", "tol": [5, 0.1]}, {"k": "clubs", "label": "Clubs", "t": "set"}], "joinSlash": ""}, {
+starterText: a => `It's a <b>${esc(a.pos.toLowerCase())}</b>.`,
+  sugMeta: p => [p.cty, p.y0 ? p.y0 + "–" + String(p.y1 || "").slice(2) : ""].filter(Boolean).join(" · "),
+  facts: a => [`<b>${esc(a.cty || "")}</b> (${esc(a.conf || "")})`, a.born ? `born <b>${a.born}</b>` : "", `<b>${a.y0}–${a.y1}</b>`,
+    `<b>${fmt(a.caps)}</b> caps`, `<b>${fmt(a.goals)}</b> goal${a.goals === 1 ? "" : "s"}`].filter(Boolean).join(" · ") + (a.clubs.length ? `<br>Clubs: <b>${esc(a.clubs.join(", "))}</b>` : "")
+});
+const CATS = CFG.cats.filter(c => document.getElementById("d-" + c.code));
+const LAUNCH = [2026, 10, 21]; // drop #1 is midnight US Central on Nov 21, 2026 (month is 0-based), the same start as the other daily games
+const HALF = 432e5;            // a new drop every 12 hours
+const MAXG = 8;
+const SLOTS = CFG.slots;
+const NUM = SLOTS.filter(s => s.t === "num" || s.t === "year").map(s => s.k);
+const SETS = SLOTS.filter(s => s.t === "set").map(s => s.k);
+const CATK = SLOTS.filter(s => s.t === "cat").map(s => s.k);
+const TYPE = Object.fromEntries(SLOTS.map(s => [s.k, s.t]));
+const SLOT0 = Object.fromEntries(SLOTS.map(s => [s.k, s]));
+const SD = k => Object.assign({}, SLOT0[k], cat && cat.ov && cat.ov[k]);   // a category can relabel a slot or change its tolerance
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Number(n).toLocaleString("en-US");
+const show = (k, v) => v == null ? "No data" : TYPE[k] === "year" ? String(v) : SD(k).dec ? Number(v).toFixed(SD(k).dec).replace(/^0(?=\.\d{3})/, "") : fmt(v);
+// how close counts as "close", from the guessed value (so the card can work out the window)
+function tol(k, v) { const t = SD(k).tol || [0, 0]; return Math.max(t[0], SD(k).dec ? +(v * t[1]).toFixed(SD(k).dec) : Math.round(v * t[1])); }
+const STEP = k => SD(k).dec ? Math.pow(10, -SD(k).dec) : 1;
+const rnd = (k, v) => SD(k).dec ? +v.toFixed(SD(k).dec) : v;
+
+/* ---------- data ---------- */
+const DB = {};
+function load(code) {
+  if (DB[code]) return DB[code];
+  const raw = JSON.parse($("d-" + code).textContent), D = raw.d, F = raw.f;
+  const players = raw.p.map((r, i) => {
+    const p = { i };
+    F.forEach((f, j) => {
+      const v = r[j];
+      if (SETS.includes(f)) p[f] = (v || []).map(x => D[x]);
+      else if (CATK.includes(f)) p[f] = v == null ? null : D[v];
+      else p[f] = v;
+    });
+    p.aka = p.aka || ""; p.norm = norm(p.t); p.akan = p.aka ? norm(p.aka) : "";
+    return p;
+  });
+  // daily answers come from the better-known part of the list
+  const ranked = players.filter(p => p[CFG.starter] != null && (CFG.need || []).every(k => p[k] != null)).sort((a, b) => b.s - a.s || a.i - b.i);
+  const pool = ranked.slice(0, Math.min(ranked.length, Math.max(60, Math.round(ranked.length * 0.55))));
+  return (DB[code] = { players, pool });
+}
+function norm(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/ø/g, "o").replace(/ł/g, "l").replace(/ß/g, "ss").replace(/&/g, " and ").replace(/[^a-z0-9|]+/g, " ").trim(); }
+
+/* ---------- drops: midnight and noon, US Central ---------- */
+const L0 = Date.UTC(LAUNCH[0], LAUNCH[1], LAUNCH[2]);
+function centralNow() {        // wall-clock time in Chicago, written as a UTC timestamp
+  const d = new Date();
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(d).map(x => [x.type, x.value]));
+    return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
+  } catch (e) { return d.getTime() - 6 * 36e5; }
+}
+function dropNow() { return Math.max(1, Math.floor((centralNow() - L0) / HALF) + 1); }
+function msToNext() { const t = centralNow() - L0; return t < 0 ? -t : HALF - (t % HALF); }
+const isNoon = n => n % 2 === 0;
+const firstOfDay = n => isNoon(n) ? n - 1 : n;
+function dropDate(n) { return new Date(L0 + Math.floor((n - 1) / 2) * 864e5).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" }); }
+function dropName(n) { return (isNoon(n) ? "Noon" : "Midnight") + " · " + dropDate(n); }
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+let DROP = dropNow();
+function dailyAnswer(code, n) {     // one full pass through the pool before any player comes round again
+  const { pool } = load(code), L = pool.length, seed = CFG.seed + code.charCodeAt(0) * 977, k = n - 1;
+  return shuffle(pool, rng(seed + Math.floor(k / L)))[k % L];
+}
+
+/* ---------- storage, per category ---------- */
+let cat = null, view = "drop", g = null;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(CFG.pre + "-" + cat.code + ":" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(CFG.pre + "-" + cat.code + ":" + k, JSON.stringify(v)); } catch (e) {} }
+};
+function chips() {
+  if (!cat) return;
+  const s = store.get("streak", { n: 0, last: 0 });
+  $("streak").textContent = s.last >= DROP - 2 ? s.n : 0;
+  $("wins").textContent = store.get("wins", 0);
+}
+
+/* ---------- compare one guess with the answer ---------- */
+const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+function cmpSet(gv, av) {
+  if (!gv.length || !av.length) return { c: "nodata", v: gv.join(", ") || "No data" };
+  const shared = gv.filter(x => av.includes(x));
+  return { c: sameSet(gv, av) ? "ok" : shared.length ? "near" : "miss", v: gv.join(", "), shared };
+}
+function compare(p, a) {
+  const out = {};
+  for (const k of CATK) out[k] = p[k] == null || a[k] == null ? { c: "nodata", v: p[k] == null ? "No data" : p[k] } : { c: p[k] === a[k] ? "ok" : "miss", v: p[k] };
+  for (const k of SETS) out[k] = cmpSet(p[k], a[k]);
+  for (const k of NUM) {
+    if (p[k] == null || a[k] == null) { out[k] = { c: "nodata", v: show(k, p[k]), ar: "" }; continue; }
+    const d = rnd(k, a[k] - p[k]);
+    out[k] = { c: d === 0 ? "ok" : Math.abs(d) <= tol(k, p[k]) ? "near" : "miss", v: show(k, p[k]), ar: d > 0 ? "▲" : d < 0 ? "▼" : "" };
+  }
+  return out;
+}
+
+/* ---------- what the player card knows so far ---------- */
+function caseFile(st) {
+  const a = st.ans, k = { lo: {}, hi: {}, got: {}, sh: {} };
+  for (const n of NUM) { k.lo[n] = CFG.bounds[n][0]; k.hi[n] = CFG.bounds[n][1]; }
+  for (const n of SETS) k.sh[n] = new Set();
+  for (const id of st.guesses) {
+    const p = DB[cat.code].players[id], c = compare(p, a);
+    for (const n of NUM) {
+      const v = p[n], x = c[n];
+      if (x.c === "nodata") continue;
+      const t = tol(n, v), e = STEP(n);
+      if (x.c === "ok") { k.lo[n] = k.hi[n] = v; continue; }
+      if (x.ar === "▲") k.lo[n] = Math.max(k.lo[n], rnd(n, v + e)); else k.hi[n] = Math.min(k.hi[n], rnd(n, v - e));
+      if (x.c === "near") { k.lo[n] = Math.max(k.lo[n], rnd(n, v - t)); k.hi[n] = Math.min(k.hi[n], rnd(n, v + t)); }
+      else if (x.ar === "▲") k.lo[n] = Math.max(k.lo[n], rnd(n, v + t + e)); else k.hi[n] = Math.min(k.hi[n], rnd(n, v - t - e));
+    }
+    for (const n of CATK) if (c[n].c === "ok") k.got[n] = true;
+    for (const n of SETS) { if (c[n].c === "ok") k.got[n] = true; else if (c[n].shared) c[n].shared.forEach(x => k.sh[n].add(x)); }
+    if (p.i === a.i) for (const s of SLOTS) k.got[s.k] = true;
+  }
+  if (!k.got[CFG.starter]) k.got[CFG.starter] = "start";       // starter clue: open from the first guess
+  if (st.hint) k.got[st.hint] = "hint";
+  for (const n of NUM) { if (a[n] == null) { k.got[n] = k.got[n] || "none"; continue; } if (k.got[n]) k.lo[n] = k.hi[n] = a[n]; if (k.lo[n] === k.hi[n]) k.got[n] = k.got[n] || true; }
+  for (const n of CATK) if (a[n] == null) k.got[n] = k.got[n] || "none";
+  for (const n of SETS) { if (!a[n].length) k.got[n] = k.got[n] || "none"; else if (k.sh[n].size && k.sh[n].size === a[n].length) k.got[n] = k.got[n] || true; }
+  return k;
+}
+function rangeText(n, lo, hi) {
+  const f = v => show(n, v), B = CFG.bounds[n];
+  if (lo === hi) return f(lo);
+  if (lo <= B[0] && hi >= B[1]) return null;
+  if (hi >= B[1]) return f(lo) + "+";
+  if (lo <= B[0]) return "≤ " + f(hi);
+  return f(lo) + "–" + f(hi);
+}
+function slotHTML(s, k, a) {
+  const got = k.got[s.k];
+  let v = null, sub = "", cls = got === "hint" ? "slot got hinted" : got === "start" ? "slot got start" : got ? "slot got" : "slot";
+  if (got === "none") { v = "No data"; cls = "slot"; }
+  else if (NUM.includes(s.k)) { v = rangeText(s.k, k.lo[s.k], k.hi[s.k]); if (!got && v) cls = "slot part"; }
+  else if (CATK.includes(s.k)) { if (got) v = a[s.k]; }
+  else if (SETS.includes(s.k)) { if (got) v = a[s.k].join(s.k === CFG.joinSlash ? " / " : ", "); else if (k.sh[s.k].size) { v = [...k.sh[s.k]].join(", ") + " +?"; cls = "slot part"; } }
+  if (got === "hint") sub = "pickle hint"; else if (got === "start") sub = "starter clue";
+  return `<div class="${cls}"><span class="k">${SD(s.k).label}</span>${v == null ? '<span class="v q">?</span>' : `<span class="v">${esc(v)}</span>`}${sub ? `<span class="sub">${sub}</span>` : ""}</div>`;
+}
+
+/* ---------- round state ---------- */
+function newState(ans, n) { return { ans, n, guesses: [], hint: null, done: false, win: false }; }
+const isToday = n => n >= firstOfDay(DROP);
+function saved(n) { return store.get("drop:" + n, null); }
+function saveDaily() { store.set("drop:" + g.n, { a: g.ans.i, g: g.guesses, h: g.hint, d: g.done, w: g.win }); }
+function savedPoints(n) { const x = saved(n); return x && x.d ? (x.w ? Math.max(1, MAXG + 1 - x.g.length - (x.h ? 1 : 0)) : 0) : null; }
+function dayTotal() {            // both of today's drops finished: the day score out of 16
+  const a = firstOfDay(DROP), b = a + 1;
+  if (b > DROP) return null;
+  const pa = savedPoints(a), pb = savedPoints(b);
+  return pa == null || pb == null ? null : pa + pb;
+}
+function points(st) { return st.win ? Math.max(1, MAXG + 1 - st.guesses.length - (st.hint ? 1 : 0)) : 0; }
+
+function playDrop(n) {
+  view = "drop";
+  const ans = dailyAnswer(cat.code, n), x = saved(n);
+  g = newState(ans, n);
+  if (x && x.a === ans.i) { g.guesses = x.g || []; g.hint = x.h || null; g.done = !!x.d; g.win = !!x.w; }
+  modesBar(); render(true);
+}
+const hintable = (k, a) => CFG.hint.filter(s => !k.got[s] && !(SETS.includes(s) ? !a[s].length : a[s] == null));
+
+/* ---------- render ---------- */
+function render(focus) {
+  const a = g.ans, k = caseFile(g), left = MAXG - g.guesses.length, hs = hintable(k, a);
+  const pips = Array.from({ length: MAXG }, (_, i) => `<span class="pip ${i < g.guesses.length ? (g.win && i === g.guesses.length - 1 ? "win" : "used") : ""}"></span>`).join("");
+  let h = `<section class="case" aria-label="Player card">
+    <div class="casehead"><div class="ttl"><h2>${cat.name} #${g.n}<small>${dropName(g.n)}${isToday(g.n) ? "" : " · earlier drop, practice"}</small></h2></div>
+      <div class="pips" title="${left} of ${MAXG} guesses left" aria-label="${left} of ${MAXG} guesses left">${pips}</div></div>
+    ${ndHTML()}
+    <p class="starter"><span class="sl">Starter clue</span> ${CFG.starterText(a)}</p>
+    <div class="grid">${SLOTS.map(s => slotHTML(s, k, a)).join("")}</div>
+    ${g.done ? "" : `<div class="tools"><span class="note">${left} guess${left === 1 ? "" : "es"} left${g.guesses.length ? "" : `. Any ${CFG.noun} from the list works as a first guess.`}</span>
+      <button class="hintbtn" id="hint" ${g.hint || !hs.length ? "disabled" : ""}>🥒 ${g.hint ? "Hint used" : "Pickle hint (−1 pt)"}</button></div>`}
+  </section>`;
+  if (g.done) h += resultHTML();
+  else h += `<div class="guessbox">
+      <span class="ic" aria-hidden="true">${CFG.emoji}</span>
+      <input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type ${CFG.article} ${CFG.noun}'s name…" aria-label="Guess ${CFG.article} ${CFG.noun}" aria-autocomplete="list" aria-controls="sugs">
+      <ul class="sugs" id="sugs" role="listbox" hidden></ul>
+      <p class="msg" id="msg"></p>
+    </div>`;
+  h += `<div class="stubs">${g.guesses.slice().reverse().map((id, j) => stubHTML(id, g.guesses.length - j, j === 0)).join("")}</div>`;
+  $("stage").innerHTML = h;
+  if (!g.done) wireInput(focus);
+  if ($("hint")) $("hint").onclick = useHint;
+  if (g.done) wireResult();
+  modesBar(); chips(); tick();
+}
+function stubHTML(id, n, isNew) {
+  const p = DB[cat.code].players[id], c = compare(p, g.ans), win = p.i === g.ans.i;
+  return `<article class="stub${win ? " win" : ""}${isNew ? " new" : ""}" aria-label="Guess ${n}: ${esc(p.t)}">
+    <div class="top"><span class="t">${esc(p.t)}</span><span class="n">#${n}</span></div>
+    <div class="tiles">${SLOTS.map(s => {
+      const x = c[s.k], word = { ok: "match", near: "close", miss: "no match", nodata: "no data" }[x.c];
+      const lb = SD(s.k).label;
+      return `<div class="tile ${x.c}" title="${lb}: ${esc(x.v)} (${word})"><span class="k">${lb}</span><span class="v">${x.ar ? `<span class="ar" aria-label="${x.ar === "▲" ? "answer is higher" : "answer is lower"}">${x.ar}</span> ` : ""}${esc(x.v)}</span></div>`;
+    }).join("")}</div></article>`;
+}
+
+/* ---------- guessing ---------- */
+let sugIdx = 0, sugList = [];
+function search(q) {
+  const n = norm(q); if (!n) return [];
+  const toks = n.split(" "), sq = n.replace(/ /g, "");
+  const used = new Set(g.guesses), out = [];
+  for (const p of DB[cat.code].players) {
+    if (used.has(p.i)) continue;
+    const words = p.norm.split(" "), aw = p.akan ? p.akan.split(/[ |]+/) : [];
+    const starts = toks.every(t => words.some(w => w.startsWith(t)));
+    const astarts = aw.length > 0 && toks.every(t => aw.some(w => w.startsWith(t)));
+    const inside = p.norm.replace(/ /g, "").includes(sq) || (p.akan && p.akan.replace(/[ |]/g, "").includes(sq));
+    if (!starts && !astarts && !inside) continue;
+    const last = words[words.length - 1];
+    const score = p.norm.startsWith(n) ? 0 : last.startsWith(toks[0]) ? 0.5 : words[0].startsWith(toks[0]) ? 1 : starts ? 2 : astarts ? 2.5 : 3;
+    out.push({ p, score });
+  }
+  return out.sort((x, y) => x.score - y.score || y.p.s - x.p.s || x.p.t.localeCompare(y.p.t)).slice(0, 8).map(x => x.p);
+}
+function showSugs() {
+  const box = $("sugs"), q = $("q").value;
+  sugList = search(q); sugIdx = 0;
+  if (!q.trim()) { box.hidden = true; return; }
+  box.innerHTML = sugList.length
+    ? sugList.map((p, i) => `<li role="option" aria-selected="${i === 0}"><button type="button" data-i="${p.i}" class="${i === 0 ? "on" : ""}"><span>${esc(p.t)}${p.aka ? `<small class="aka">${esc(p.aka.split("|")[0])}</small>` : ""}</span><span class="y">${esc(CFG.sugMeta(p))}</span></button></li>`).join("")
+    : `<li class="none">No ${CFG.noun} in our list matches that. Try a surname or another spelling.</li>`;
+  box.hidden = false;
+  box.querySelectorAll("button").forEach(b => b.onclick = () => guess(+b.dataset.i));
+}
+function moveSug(d) {
+  const bs = $("sugs").querySelectorAll("button"); if (!bs.length) return;
+  bs[sugIdx].classList.remove("on"); sugIdx = (sugIdx + d + bs.length) % bs.length; bs[sugIdx].classList.add("on"); bs[sugIdx].scrollIntoView({ block: "nearest" });
+}
+function wireInput(focus) {
+  const q = $("q");
+  q.oninput = showSugs;
+  q.onkeydown = e => {
+    if (e.key === "ArrowDown") { e.preventDefault(); moveSug(1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); moveSug(-1); }
+    else if (e.key === "Enter") { e.preventDefault(); if (sugList[sugIdx]) guess(sugList[sugIdx].i); else if (q.value.trim()) $("msg").textContent = `Pick ${CFG.article} ${CFG.noun} from the suggestions.`; }
+    else if (e.key === "Escape") $("sugs").hidden = true;
+  };
+  if (focus && matchMedia("(hover: hover)").matches) q.focus({ preventScroll: true });
+}
+function guess(id) {
+  if (g.done || g.guesses.includes(id)) return;
+  g.guesses.push(id);
+  if (id === g.ans.i) { g.done = true; g.win = true; }
+  else if (g.guesses.length >= MAXG) g.done = true;
+  if (g.done) finish();
+  saveDaily();
+  render(true);
+  if (!g.done) { const t = $("stage").getBoundingClientRect().top; if (t < 0) window.scrollTo({ top: Math.max(0, t + window.pageYOffset - 70), behavior: "instant" }); }
+}
+function useHint() {
+  if (g.hint || g.done) return;
+  const s = hintable(caseFile(g), g.ans)[0];
+  if (!s) return;
+  g.hint = s; saveDaily(); render(false);
+}
+function finish() {
+  if (g.win) store.set("wins", store.get("wins", 0) + 1);
+  if (isToday(g.n)) {             // earlier drops are practice: they don't touch the streak
+    const s = store.get("streak", { n: 0, last: 0 });
+    if (g.win) store.set("streak", { n: s.last === g.n - 1 ? s.n + 1 : s.last === g.n ? s.n : 1, last: g.n });
+    else store.set("streak", { n: 0, last: 0 });
+  }
+}
+
+/* ---------- result + share ---------- */
+function shareText() {
+  const sq = { ok: "🟩", near: "🟨", miss: "⬛", nodata: "⬜" };
+  const rows = g.guesses.map(id => { const c = compare(DB[cat.code].players[id], g.ans); return SLOTS.map(s => sq[c[s.k].c]).join(""); });
+  const today = isToday(g.n), tot = today ? dayTotal() : null;
+  const head = `${CFG.title} ${cat.name} #${g.n}` + (today ? "" : " · earlier drop");
+  const line = g.win ? `${points(g)}/8 pts · solved in ${g.guesses.length}/${MAXG}${g.hint ? " with a hint" : ""} ${CFG.emoji}` : `0/8 pts · not solved in ${MAXG} ${CFG.emoji}`;
+  const out = [head, line, ...rows];
+  if (tot != null) out.push(`Today: ${tot}/16 pts`);
+  return [...out, CFG.link + "#" + cat.key].join("\n");
+}
+function nextUnplayed() { for (let k = DROP; k >= 1; k--) if (k !== g.n && !(saved(k) || {}).d) return k; return 0; }
+function nextHTML() {          // same as Cricket Cards: Next serves the newest unplayed drop in place
+  const k = nextUnplayed();
+  if (!k) { const m = Math.ceil(msToNext() / 6e4); return `<div class="nx done"><span class="l">All caught up. The next drop lands in ${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m.</span></div>`; }
+  return `<button class="nx" id="nxt" data-n="${k}"><span class="l">Next: ${isToday(k) ? "today's other drop" : "an earlier drop"} ▸</span><span class="s">${isNoon(k) ? "Noon" : "Midnight"} #${k} · ${isToday(k) ? "today" : dropDate(k)}</span></button>`;
+}
+function todayDrop() { const a = firstOfDay(DROP), b = a + 1; return b <= DROP && !(saved(b) || {}).d ? b : !(saved(a) || {}).d ? a : b <= DROP ? b : a; }
+function archCell(n) {
+  const p = savedPoints(n), x = saved(n), st = p == null ? (x && x.g && x.g.length ? "on" : "") : p ? "won" : "lost";
+  return `<button class="arch ${st}${view === "drop" && g && n === g.n ? " cur" : ""}" data-n="${n}"><span>${isNoon(n) ? "Noon" : "Midnight"} #${n}</span><span class="r">${p == null ? (st ? "in progress" : "play") : p ? p + "/8" : "missed"}</span></button>`;
+}
+function archDays(limit) {
+  const last = firstOfDay(DROP) - 1, days = [];
+  for (let n = last; n >= 1; n -= 2) days.push([n - 1, n]);
+  return { days, html: (limit ? days.slice(0, limit) : days).map(([m, n]) => `<div class="aday"><span class="ad">${dropDate(n)}</span>${archCell(m)}${archCell(n)}</div>`).join("") };
+}
+function resultHTML() {
+  const a = g.ans, today = isToday(g.n), tot = today ? dayTotal() : null;
+  const other = today ? (isNoon(g.n) ? g.n - 1 : g.n + 1) : null;
+  const otherOpen = other && other <= DROP && !(saved(other) || {}).d;
+  return `<section class="result" aria-label="Result">
+    <p class="verdict">${g.win ? CFG.verdicts[g.guesses.length] : CFG.lose}</p>
+    <p class="answer">${esc(a.t)}</p>
+    <div class="go"><div class="goline"><p class="score">${points(g)}/8 PTS</p>${g.n !== DROP ? `<button class="goback" id="latest">◂ Back to the latest drop</button>` : `<a class="goback" href="../">◂ All games</a>`}</div>
+    ${nextHTML()}</div>
+    <p class="facts">${CFG.facts(a)}</p>
+    ${tot != null ? `<p class="daytot">Today: <b>${tot}/16</b> across both drops</p>` : today && !otherOpen && other > DROP ? `<p class="note">Play the noon drop too. Your day score is both drops, out of 16.</p>` : ""}
+    <label class="lbl" for="sb">Share your card</label>
+    <textarea id="sb" readonly>${esc(shareText())}</textarea>
+    <div class="row"><button class="btn" id="copy">Copy result</button>
+      ${firstOfDay(DROP) > 1 ? `<button class="btn alt" id="earlier">All earlier drops ▸</button>` : ""}</div>
+  </section>`;
+}
+function wireResult() {
+  $("copy").onclick = () => { const t = $("sb"); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => $("copy").textContent = "Copied!", () => { try { document.execCommand("copy"); $("copy").textContent = "Copied!"; } catch (e) {} }); };
+  if ($("nxt")) $("nxt").onclick = () => playDrop(+$("nxt").dataset.n);      // swaps in place, nothing scrolls
+  if ($("latest")) $("latest").onclick = () => playDrop(DROP);
+  if ($("earlier")) $("earlier").onclick = () => { showArchive(); toModes(); };
+}
+// only when the drop list sits off screen: bring it into view, no animation
+function toModes() {
+  const t = $("modes").getBoundingClientRect().top;
+  if (t < 0 || t > window.innerHeight - 160) window.scrollTo({ top: Math.max(0, t + window.pageYOffset - 76), behavior: "instant" });
+}
+let cdTimer = null;
+function clock(ms) { const t = Math.max(0, Math.floor(ms / 1000)), p = x => String(x).padStart(2, "0"); return `${p(Math.floor(t / 3600))}:${p(Math.floor(t % 3600 / 60))}:${p(t % 60)}`; }
+function ndHTML() {
+  return `<p class="nextdrop" role="timer" aria-label="Time until the next drop"><span class="l">⏱ Next drop in</span><b class="t nd-t">${clock(msToNext())}</b>
+    <span class="s">${esc(cat.name)} #${DROP + 1} lands at ${isNoon(DROP + 1) ? "noon" : "midnight"} Central.</span></p>`;
+}
+function tick() {
+  clearTimeout(cdTimer);
+  const t = clock(msToNext());
+  document.querySelectorAll(".nd-t").forEach(el => el.textContent = t);
+  cdTimer = setTimeout(tick, 1000);
+}
+
+/* ---------- today's two drops + earlier drops ---------- */
+function hm(ms) { const s = Math.ceil(ms / 6e4); return Math.floor(s / 60) + "h " + String(s % 60).padStart(2, "0") + "m"; }
+function badge(n) { const p = savedPoints(n); return p == null ? "" : p ? ` · ${p}/8` : " · ✗"; }
+function modesBar() {
+  const a = firstOfDay(DROP), b = a + 1, cur = view === "drop" ? g && g.n : null;
+  $("modes").innerHTML =
+    `<button class="filter" data-n="${a}" aria-pressed="${cur === a}">Midnight #${a}${badge(a)}</button>` +
+    (b <= DROP ? `<button class="filter" data-n="${b}" aria-pressed="${cur === b}">Noon #${b}${badge(b)}</button>`
+               : `<button class="filter" disabled title="Drops at noon US Central">Noon · in ${hm(msToNext())}</button>`) +
+    `<button class="filter" id="m-arch" aria-pressed="${view === "archive" || (cur != null && !isToday(cur))}">Earlier drops</button>`;
+  $("modes").querySelectorAll("button[data-n]").forEach(x => x.onclick = () => playDrop(+x.dataset.n));
+  $("m-arch").onclick = showArchive;
+}
+let archAll = false;
+function showArchive() {
+  view = "archive"; modesBar();
+  if (firstOfDay(DROP) - 1 < 1) { $("stage").innerHTML = `${ndHTML()}<p class="note">Earlier drops show up here from tomorrow, for practice.</p>`; tick(); return; }
+  const ar = archDays(archAll ? 0 : 30);
+  $("stage").innerHTML = `<section class="archive" aria-label="Earlier drops">
+    ${ndHTML()}
+    <h3>Earlier drops</h3>
+    <p class="note">Newest first. Earlier drops are practice and don't go on the leaderboard.</p>
+    ${ar.html}
+    ${!archAll && ar.days.length > 30 ? `<button class="btn alt" id="more">Show older drops</button>` : ""}
+  </section>`;
+  $("stage").querySelectorAll(".arch").forEach(x => x.onclick = () => { playDrop(+x.dataset.n); toModes(); });
+  if ($("more")) $("more").onclick = () => { archAll = true; showArchive(); };
+  chips(); tick();
+}
+setInterval(() => { const d = dropNow(); if (d !== DROP) { DROP = d; if (cat) { modesBar(); if (g && view === "drop") render(false); } } else if (cat && DROP === firstOfDay(DROP)) modesBar(); }, 30000);
+function pickCat(c, fromHash) {
+  cat = c;
+  document.documentElement.setAttribute("data-board", CFG.slug + "-" + c.key);
+  document.dispatchEvent(new Event("pk-board"));
+  try { localStorage.setItem(CFG.pre + ":cat", c.key); } catch (e) {}
+  if (!fromHash && location.hash !== "#" + c.key) history.replaceState(null, "", "#" + c.key);
+  document.querySelectorAll(".cin").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === c.key));
+  $("modes").hidden = false;
+  playDrop(todayDrop());                      // open the newest of today's drops you haven't finished
+}
+$("cinemas").innerHTML = CATS.map(c => `<button class="cin" data-k="${c.key}" aria-pressed="false"><span class="nm">${c.icon} ${c.name}</span><span class="nat">${c.nat} · ${load(c.code).players.length}</span></button>`).join("");
+document.querySelectorAll(".cin").forEach(b => b.onclick = () => pickCat(CATS.find(c => c.key === b.dataset.k)));
+if (CATS.length < 2) $("pick").hidden = true;
+
+function fromHash() {
+  const k = location.hash.slice(1).toLowerCase();
+  let sv = null; try { sv = localStorage.getItem(CFG.pre + ":cat"); } catch (e) {}
+  const c = CATS.find(x => x.key === k) || CATS.find(x => x.key === sv) || CATS[0];   // first visit: open a category right away
+  if (c) pickCat(c, true);
+}
+window.addEventListener("hashchange", fromHash);
+fromHash();
+</script>
+<script src="../nav.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../leaderboard.js" data-game="football-cards" defer></script>
+<script src="../brag.js" data-game="football-cards" defer></script>
+</body>
+</html>
