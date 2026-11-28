@@ -144,8 +144,13 @@
         shown.map(function (a) { return '<div class="pkd-aday"><span class="d">' + dropDate(a) + "</span>" + cell(a) + cell(a + 1) + "</div>"; }).join("") +
         (!archAll && rows.length > shown.length ? '<button type="button" class="pkd-btn alt" id="pkd-more">Show older drops</button>' : "") + "</section>";
     }
+    // land on the new question itself, not the top of the page
+    function toPlay() {
+      var p = document.getElementById("pkd-play"); if (!p) return;
+      window.scrollTo({ top: Math.max(0, p.getBoundingClientRect().top + window.pageYOffset - 12), behavior: "smooth" });
+    }
     function wireArch() {
-      o.stage.querySelectorAll(".pkd-a[data-n]").forEach(function (b) { b.onclick = function () { show(+b.dataset.n); window.scrollTo({ top: 0, behavior: "smooth" }); }; });
+      o.stage.querySelectorAll(".pkd-a[data-n]").forEach(function (b) { b.onclick = function () { show(+b.dataset.n); toPlay(); }; });
       var m = document.getElementById("pkd-more"); if (m) m.onclick = function () { archAll = true; show(view); };
     }
     function dayLine(n) {
@@ -201,7 +206,7 @@
         var fall = function () { box.focus(); box.select(); try { document.execCommand("copy"); done(); } catch (e) {} };
         try { navigator.clipboard.writeText(box.value).then(done, fall); } catch (e) { fall(); }
       };
-      var x = document.getElementById("pkd-next"); if (x) x.onclick = function () { show(+x.dataset.n); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      var x = document.getElementById("pkd-next"); if (x) x.onclick = function () { show(+x.dataset.n); toPlay(); };
       var l = document.getElementById("pkd-latest"); if (l) l.onclick = function () { show(dropNow()); };
       var e = document.getElementById("pkd-earlier"); if (e) e.onclick = function () {
         var sec = document.getElementById("pkd-arch"); if (!sec) return;

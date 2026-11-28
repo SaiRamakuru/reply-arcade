@@ -567,7 +567,7 @@ function resultHTML() {
 }
 function wireResult() {
   $("copy").onclick = () => { const t = $("sb"); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => $("copy").textContent = "Copied!", () => { try { document.execCommand("copy"); $("copy").textContent = "Copied!"; } catch (e) {} }); };
-  if ($("nxt")) $("nxt").onclick = () => { playDrop(+$("nxt").dataset.n); $("modes").scrollIntoView({ behavior: "smooth", block: "start" }); };
+  if ($("nxt")) $("nxt").onclick = () => { playDrop(+$("nxt").dataset.n); window.scrollTo({ top: Math.max(0, $("stage").getBoundingClientRect().top + window.pageYOffset - 12), behavior: "smooth" }); };
   if ($("earlier")) $("earlier").onclick = () => { showArchive(); $("modes").scrollIntoView({ behavior: "smooth", block: "start" }); };
 }
 let cdTimer = null;
