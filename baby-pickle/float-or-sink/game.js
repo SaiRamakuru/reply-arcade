@@ -253,7 +253,7 @@
     app.innerHTML =
       '<div class="card end">' + MASCOT +
       '<h2>Great splashing!</h2>' +
-      '<div class="stars" aria-label="' + stars + ' stars out of ' + PER_DROP + '">' + row + '</div>' +
+      '<div class="stars" aria-label="' + stars + (stars === 1 ? ' star' : ' stars') + ' out of ' + PER_DROP + '">' + row + '</div>' +
       '<p>' + (n === todayDrop() ? "See you tomorrow for a new splash, Pickle!" : "That was splash #" + n + ".") + '</p>' +
       (total ? '<p>All your stars: ' + total + ' ⭐</p>' : '') +
       '<div class="row">' +

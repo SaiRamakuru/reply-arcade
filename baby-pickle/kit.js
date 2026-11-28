@@ -108,7 +108,7 @@
       app.innerHTML =
         '<div class="card end">' + MASCOT +
         '<h2>' + esc(cfg.endTitle || "Great job!") + '</h2>' +
-        '<div class="stars" aria-label="' + stars + ' stars out of ' + cfg.per + '">' + row + '</div>' +
+        '<div class="stars" aria-label="' + stars + (stars === 1 ? ' star' : ' stars') + ' out of ' + cfg.per + '">' + row + '</div>' +
         '<p>' + (n === today ? "See you tomorrow for a new " + esc(cfg.noun) + ", Pickle!" : "That was " + esc(cfg.noun) + " #" + n + ".") + '</p>' +
         (total ? '<p>All your stars: ' + total + ' ⭐</p>' : '') +
         '<div class="row">' +
