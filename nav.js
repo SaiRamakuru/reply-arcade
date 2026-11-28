@@ -61,7 +61,7 @@
     ".pa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}",
     ".pa-x{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border:2px solid #7E62AE;border-radius:8px;background:#2C1650;font:700 18px/1 system-ui;color:#F6F1FF}",
     ".pa-x:focus-visible,.pa-row a:focus-visible,.pa-chip:focus-visible{outline:3px solid #FFC83D;outline-offset:2px}",
-    ".pa-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}",
+    ".pa-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}",
     ".pa-row{background:#22103F;border:2px solid #7E62AE;border-radius:10px;padding:10px}",
     ".pa-row.pa-here{border-color:#A3E635}",
     ".pa-row .pa-name,.pa-row .pa-blurb{display:block}.pa-row>a>span:nth-child(2){min-width:0}",
