@@ -114,15 +114,7 @@
     ".ptv-row small{font-family:var(--f-pixel,monospace);font-size:9px;line-height:1.5;text-transform:uppercase;color:var(--gold,#FFC83D)}" +
     ".ptv-row b{font-family:var(--f-display,system-ui);font-size:15px;color:var(--ink,#F6F1FF)}" +
     ".ptv-row .gv{font-family:var(--f-pixel,monospace);font-weight:400;font-size:18px;color:var(--lime,#A3E635);font-variant-numeric:tabular-nums}" +
-    ".ptv-row span{font-size:13.5px;color:var(--muted,#C9BCE6)}" +
-    ".ptv-nav{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;padding:0;border-radius:8px;border:2px solid var(--gold,#FFC83D);background:var(--panel,#2C1650);text-decoration:none}" +
-    ".ptv-nav:hover,.ptv-nav[aria-current=page]{background:var(--panel-2,#22103F);border-color:var(--lime,#A3E635)}";
-
-  var TV_ICON = '<svg viewBox="0 0 16 16" width="26" height="26" shape-rendering="crispEdges" aria-hidden="true">' +
-    '<path fill="#C9BCE6" d="M4 0h1v1h-1zM5 1h1v1h-1zM6 2h1v1h-1zM11 0h1v1h-1zM10 1h1v1h-1zM9 2h1v1h-1z"/><path fill="#FFC83D" d="M7 3h2v1h-2z"/>' +
-    '<path fill="#2A1209" d="M1 4h14v1h-14zM0 5h1v8h-1zM15 5h1v8h-1zM1 13h14v1h-14zM2 14h2v1h-2zM12 14h2v1h-2z"/>' +
-    '<path fill="#7A4528" d="M1 5h14v8h-14z"/><path fill="#0C2010" d="M2 6h9v6h-9z"/><path fill="#A3E635" d="M3 7h3v1h-3zM3 9h5v1h-5zM3 10h2v1h-2z"/>' +
-    '<path fill="#FFC83D" d="M12 6h2v2h-2zM12 9h2v2h-2z"/></svg>';
+    ".ptv-row span{font-size:13.5px;color:var(--muted,#C9BCE6)}";
 
   // Pixel pickle on Pickle TV. A different scene on every channel:
   // CH1 Bollywood star singing and dancing, CH2 news reader at the desk, CH3 cowboy in the desert, CH4 F1 racer.
@@ -217,17 +209,6 @@
   document.addEventListener("visibilitychange", arm);
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; arm(); }).observe(host);
   setInterval(function () { if (cur === 0 && !document.hidden) { vEl.textContent = CH[0].v(); sEl.textContent = CH[0].s(); } if (rows.length) guide(); }, 1000);
-
-  // Small TV button in the top bar, beside the Hot Pickle crown. Opens the big Pickle TV page.
-  var links = document.querySelector(".ra-nav .ra-links");
-  if (links && !links.querySelector(".ptv-nav")) {
-    var nb = document.createElement("a");
-    nb.className = "ptv-nav"; nb.href = new URL("pickle-tv/", me && me.src ? me.src : location.href).href;
-    nb.title = "Pickle TV"; nb.setAttribute("aria-label", "Pickle TV");
-    if (PAGE) nb.setAttribute("aria-current", "page");
-    nb.innerHTML = TV_ICON;
-    links.insertBefore(nb, links.firstChild);
-  }
 
   // One size for the big number on every channel: fit the widest value ("88:88:88") to the screen once,
   // and again on resize, so switching channels never moves anything.
