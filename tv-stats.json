@@ -1,0 +1,26 @@
+{
+ "updated": "2026-11-28",
+ "games": 13,
+ "questions": 21787,
+ "trivia": {
+  "fandom-trivia": 19467,
+  "who-said-it": 94,
+  "real-or-fake": 70,
+  "higher-or-lower": 1081,
+  "emoji-movie-night": 1075
+ },
+ "cards": 6712,
+ "deck": {
+  "reel-pickle": 4039,
+  "cricket-cards": 765,
+  "football-cards": 420,
+  "basketball-cards": 237,
+  "gridiron-cards": 383,
+  "baseball-cards": 346,
+  "tennis-cards": 299,
+  "grand-prix-cards": 223
+ },
+ "shows": 79,
+ "cinemas": 6,
+ "players": 2673
+}
