@@ -24,7 +24,7 @@
 
   /* Drop games post a day score: today's two drops added up, from the "Today: x/y pts" line. Archive plays never post. */
   function dropDay(t, max) {
-    if (/ · archive/.test(t)) return { why: "Earlier drops are practice. Only today's two drops go on the leaderboard." };
+    if (/ · (archive|earlier drop)/.test(t)) return { why: "Earlier drops are practice. Only today's two drops go on the leaderboard." };
     var s = num(t, new RegExp("Today: (\\d+)\\/" + 2 * max + " pts"));
     return s == null ? { why: "Play both of today's drops to post your day score." } : { score: s };
   }
@@ -57,37 +57,37 @@
       read: function () { return { why: "Pick a cinema and play both of today's drops to post your day score." }; } },
     "reel-pickle-telugu": { name: "Reel Pickle · Telugu", unit: "/16", max: 16, box: "#sb", page: "reel-pickle/#telugu",
       read: function (t) {
-        if (/ · archive/.test(t)) return { why: "Archive plays are practice. Only today's two drops go on the leaderboard." };
+        if (/ · (archive|earlier drop)/.test(t)) return { why: "Earlier drops are practice. Only today's two drops go on the leaderboard." };
         var s = num(t, /Today: (\d+)\/16 pts/);
         return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
       } },
     "reel-pickle-hindi": { name: "Reel Pickle · Hindi", unit: "/16", max: 16, box: "#sb", page: "reel-pickle/#hindi",
       read: function (t) {
-        if (/ · archive/.test(t)) return { why: "Archive plays are practice. Only today's two drops go on the leaderboard." };
+        if (/ · (archive|earlier drop)/.test(t)) return { why: "Earlier drops are practice. Only today's two drops go on the leaderboard." };
         var s = num(t, /Today: (\d+)\/16 pts/);
         return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
       } },
     "reel-pickle-tamil": { name: "Reel Pickle · Tamil", unit: "/16", max: 16, box: "#sb", page: "reel-pickle/#tamil",
       read: function (t) {
-        if (/ · archive/.test(t)) return { why: "Archive plays are practice. Only today's two drops go on the leaderboard." };
+        if (/ · (archive|earlier drop)/.test(t)) return { why: "Earlier drops are practice. Only today's two drops go on the leaderboard." };
         var s = num(t, /Today: (\d+)\/16 pts/);
         return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
       } },
     "reel-pickle-kannada": { name: "Reel Pickle · Kannada", unit: "/16", max: 16, box: "#sb", page: "reel-pickle/#kannada",
       read: function (t) {
-        if (/ · archive/.test(t)) return { why: "Archive plays are practice. Only today's two drops go on the leaderboard." };
+        if (/ · (archive|earlier drop)/.test(t)) return { why: "Earlier drops are practice. Only today's two drops go on the leaderboard." };
         var s = num(t, /Today: (\d+)\/16 pts/);
         return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
       } },
     "reel-pickle-malayalam": { name: "Reel Pickle · Malayalam", unit: "/16", max: 16, box: "#sb", page: "reel-pickle/#malayalam",
       read: function (t) {
-        if (/ · archive/.test(t)) return { why: "Archive plays are practice. Only today's two drops go on the leaderboard." };
+        if (/ · (archive|earlier drop)/.test(t)) return { why: "Earlier drops are practice. Only today's two drops go on the leaderboard." };
         var s = num(t, /Today: (\d+)\/16 pts/);
         return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
       } },
     "reel-pickle-hollywood": { name: "Reel Pickle · Hollywood", unit: "/16", max: 16, box: "#sb", page: "reel-pickle/#hollywood",
       read: function (t) {
-        if (/ · archive/.test(t)) return { why: "Archive plays are practice. Only today's two drops go on the leaderboard." };
+        if (/ · (archive|earlier drop)/.test(t)) return { why: "Earlier drops are practice. Only today's two drops go on the leaderboard." };
         var s = num(t, /Today: (\d+)\/16 pts/);
         return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
       } },
@@ -96,13 +96,13 @@
       read: function () { return { why: "Pick men or women and play both of today's drops to post your day score." }; } },
     "cricket-cards-men": { name: "Cricket Cards · Men", unit: "/16", max: 16, box: "#sb", page: "cricket-cards/#men",
       read: function (t) {
-        if (/ · archive/.test(t)) return { why: "Archive plays are practice. Only today's two drops go on the leaderboard." };
+        if (/ · (archive|earlier drop)/.test(t)) return { why: "Earlier drops are practice. Only today's two drops go on the leaderboard." };
         var s = num(t, /Today: (\d+)\/16 pts/);
         return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
       } },
     "cricket-cards-women": { name: "Cricket Cards · Women", unit: "/16", max: 16, box: "#sb", page: "cricket-cards/#women",
       read: function (t) {
-        if (/ · archive/.test(t)) return { why: "Archive plays are practice. Only today's two drops go on the leaderboard." };
+        if (/ · (archive|earlier drop)/.test(t)) return { why: "Earlier drops are practice. Only today's two drops go on the leaderboard." };
         var s = num(t, /Today: (\d+)\/16 pts/);
         return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
       } }

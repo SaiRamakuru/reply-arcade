@@ -23,6 +23,7 @@
   function firstOfDay(n) { return isNoon(n) ? n - 1 : n; }
   function dropDate(n) { return new Date(LAUNCH + Math.floor((n - 1) / 2) * 864e5).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" }); }
   function dropName(n) { return (isNoon(n) ? "Noon" : "Midnight") + " · " + dropDate(n); }
+  function clock(ms) { var s = Math.max(0, Math.floor(ms / 1000)), p = function (x) { return String(x).padStart(2, "0"); }; return p(Math.floor(s / 3600)) + ":" + p(Math.floor(s % 3600 / 60)) + ":" + p(s % 60); }
   function hm(ms) { var s = Math.ceil(ms / 6e4); return Math.floor(s / 60) + "h " + String(s % 60).padStart(2, "0") + "m"; }
   function hash(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -43,6 +44,10 @@
     ".pkd-tag{font-family:var(--f-mono,monospace);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--gold,#FFC83D);color:var(--gold,#FFC83D);border-radius:6px;padding:2px 7px}" +
     ".pkd-tag.prac{border-color:var(--line,#7E62AE);color:var(--muted,#C9BCE6)}" +
     ".pkd-cd{margin:0;font-size:14px;color:var(--muted,#C9BCE6)}.pkd-cd b{color:var(--gold,#FFC83D);font-variant-numeric:tabular-nums}" +
+    ".pkd-next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:0;background:var(--hard,#0B0414);border:3px solid var(--gold,#FFC83D);border-radius:10px;padding:9px 12px;box-shadow:4px 4px 0 var(--hard,#0B0414)}" +
+    ".pkd-next .l{font-family:var(--f-pixel,monospace);font-size:10px;line-height:1.5;text-transform:uppercase;color:var(--gold,#FFC83D)}" +
+    ".pkd-next .t{font-family:var(--f-pixel,monospace);font-size:clamp(16px,5vw,20px);line-height:1.2;color:var(--lime,#A3E635);font-variant-numeric:tabular-nums;letter-spacing:.04em}" +
+    ".pkd-next .s{flex-basis:100%;font-size:13px;color:var(--muted,#C9BCE6)}" +
     ".pkd-day{margin:0;font-size:15px}.pkd-day b{color:var(--gold,#FFC83D)}" +
     ".pkd-res{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:left}" +
     ".pkd-res .pkd-pts{font-family:var(--f-pixel,monospace);font-size:26px;color:var(--gold,#FFC83D);margin:0}" +
@@ -50,7 +55,7 @@
     ".pkd-row{display:flex;flex-wrap:wrap;gap:8px}" +
     ".pkd-btn{font-family:var(--f-display,system-ui);font-weight:700;font-size:15px;padding:9px 15px;border-radius:8px;border:2px solid var(--hard,#0B0414);background:var(--lime,#A3E635);color:var(--hi-ink,#1B0B2E);cursor:pointer}" +
     ".pkd-btn.alt{background:var(--paper,#2C1650);color:var(--ink,#F6F1FF);border-color:var(--line,#7E62AE)}" +
-    ".pkd-arch{display:flex;flex-direction:column;gap:8px;margin-top:6px}" +
+    ".pkd-arch{display:flex;flex-direction:column;gap:8px;margin-top:6px;scroll-margin-top:76px}" +
     ".pkd-arch h3{margin:0;font-family:var(--f-display,system-ui);font-size:17px;color:var(--ink,#F6F1FF)}" +
     ".pkd-arch .n{margin:0;font-size:13px;color:var(--muted,#C9BCE6)}" +
     ".pkd-aday{display:grid;grid-template-columns:4.2em 1fr 1fr;gap:6px;align-items:center}" +
@@ -99,7 +104,7 @@
     }
     function shareText(n, res) {
       var today = isToday(n), tot = today ? dayTotal() : null;
-      var out = [o.title + " · Drop #" + n + (today ? "" : " · archive"), res.g + " " + res.p + "/" + o.max + " · " + dropName(n)];
+      var out = [o.title + " · Drop #" + n + (today ? "" : " · earlier drop"), res.g + " " + res.p + "/" + o.max + " · " + dropName(n)];
       if (tot != null) out.push("Today: " + tot + "/" + (2 * o.max) + " pts");
       out.push(o.link);
       return out.join("\n");
@@ -109,13 +114,16 @@
       return '<div class="pkd-head"><h2>Drop #' + n + "<small>" + esc(dropName(n)) + "</small></h2>" +
         (n === DROP ? '<span class="pkd-tag">Latest</span>' : today ? '<span class="pkd-tag">Today</span>' : '<span class="pkd-tag prac">Archive · practice</span>') + "</div>";
     }
-    function cdHTML() { return '<p class="pkd-cd" id="pkd-cd"></p>'; }
+    function cdHTML() {
+      return '<p class="pkd-next" role="timer" aria-label="Time until the next drop"><span class="l">⏱ Next drop in</span><b class="t" id="pkd-cd"></b>' +
+        '<span class="s">' + esc(o.label) + " #" + (DROP + 1) + " lands at " + (isNoon(DROP + 1) ? "noon" : "midnight") + " Central.</span></p>";
+    }
     function tick() {
       clearTimeout(timer);
       var el = document.getElementById("pkd-cd");
       if (stop || !el || !o.stage.contains(el)) return;
-      el.innerHTML = "Next " + esc(o.label) + " drop (#" + (DROP + 1) + ", " + (isNoon(DROP + 1) ? "noon" : "midnight") + " Central) in <b>" + hm(msToNext()) + "</b>";
-      timer = setTimeout(tick, 30000);
+      el.textContent = clock(msToNext());
+      timer = setTimeout(tick, 1000);
     }
     function badge(n) { var x = saved(n); return x ? x.g + " " + x.p + "/" + o.max : n === DROP ? "new" : "play"; }
     function archHTML() {
@@ -129,7 +137,7 @@
         var x = saved(n);
         return '<button type="button" class="pkd-a' + (x && x.p > 0 ? " won" : "") + '" data-n="' + n + '" aria-current="' + (n === view) + '"><span>' + (isNoon(n) ? "Noon" : "Midnight") + " #" + n + '</span><span class="r">' + badge(n) + "</span></button>";
       };
-      return '<section class="pkd-arch" aria-label="Earlier drops"><h3>Earlier drops</h3><p class="n">Newest first. Earlier drops are practice and don\'t go on the leaderboard, except today\'s other drop, which counts toward your day score.</p>' +
+      return '<section class="pkd-arch" id="pkd-arch" aria-label="Earlier drops"><h3>Earlier drops</h3><p class="n">Newest first. Earlier drops are practice and don\'t go on the leaderboard, except today\'s other drop, which counts toward your day score.</p>' +
         shown.map(function (a) { return '<div class="pkd-aday"><span class="d">' + dropDate(a) + "</span>" + cell(a) + cell(a + 1) + "</div>"; }).join("") +
         (!archAll && rows.length > shown.length ? '<button type="button" class="pkd-btn alt" id="pkd-more">Show older drops</button>' : "") + "</section>";
     }
@@ -153,12 +161,13 @@
         '<label class="pkd-cd" for="' + o.boxId + '">Share your drop</label><textarea id="' + o.boxId + '" readonly rows="4">' + esc(shareText(n, res)) + "</textarea>" +
         '<div class="pkd-row"><button type="button" class="pkd-btn" id="pkd-copy">Copy result</button>' +
         (otherOpen ? '<button type="button" class="pkd-btn alt" id="pkd-other" data-n="' + other + '">Play ' + (isNoon(other) ? "noon" : "midnight") + " #" + other + "</button>" : "") +
+        (DROP > 1 ? '<button type="button" class="pkd-btn alt" id="pkd-earlier">Play earlier drops ▾</button>' : "") +
         (n !== DROP ? '<button type="button" class="pkd-btn alt" id="pkd-latest">Back to the latest drop</button>' : "") + "</div></section>";
     }
     function show(n) {
       DROP = dropNow(); view = n = Math.min(n, DROP);
       var q = o.item(n), res = saved(n), today = isToday(n);
-      o.stage.innerHTML = '<div class="pkd">' + head(n) + '<div id="pkd-play"></div>' + cdHTML() + archHTML() + "</div>";
+      o.stage.innerHTML = '<div class="pkd">' + head(n) + cdHTML() + '<div id="pkd-play"></div>' + archHTML() + "</div>";
       var el = document.getElementById("pkd-play");
       if (res) { el.innerHTML = resultHTML(n, q, res); wireResult(n); }
       else o.play(el, q, n, function (r) {
@@ -187,6 +196,11 @@
       };
       var x = document.getElementById("pkd-other"); if (x) x.onclick = function () { show(+x.dataset.n); };
       var l = document.getElementById("pkd-latest"); if (l) l.onclick = function () { show(dropNow()); };
+      var e = document.getElementById("pkd-earlier"); if (e) e.onclick = function () {
+        var sec = document.getElementById("pkd-arch"); if (!sec) return;
+        sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        var f = sec.querySelector(".pkd-a[data-n]"); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 400);
+      };
     }
     var iv = setInterval(function () { if (stop) return clearInterval(iv); var d = dropNow(); if (d !== DROP) { var wasLatest = view === DROP; DROP = d; if (wasLatest && !o.stage.querySelector("input:focus")) show(d); else refreshArch(); } }, 30000);
     // open the latest drop; if it's done and today's other one isn't, that one comes next only when the player taps it

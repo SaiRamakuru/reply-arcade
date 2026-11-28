@@ -69,6 +69,12 @@ button{font:inherit;color:inherit}
 .casehead h2 small{display:block;font-family:var(--f-body);font-size:12.5px;font-weight:400;letter-spacing:0;color:var(--muted);margin-top:2px}
 .daytot{font-size:15px;margin:2px 0 0}
 .daytot b{color:var(--gold)}
+.nextdrop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:0;background:var(--hard);border:3px solid var(--gold);border-radius:10px;padding:9px 12px;box-shadow:4px 4px 0 var(--hard)}
+.nextdrop .l{font-family:var(--f-pixel);font-size:10px;line-height:1.5;text-transform:uppercase;color:var(--gold)}
+.nextdrop .t{font-family:var(--f-pixel);font-size:clamp(16px,5vw,20px);line-height:1.2;color:var(--lime);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.nextdrop .s{flex-basis:100%;font-size:13px;color:var(--muted)}
+.archive h3{margin:0;font-family:var(--f-display);font-size:19px;color:var(--lime)}
+#modes{scroll-margin-top:76px}
 .archive{display:flex;flex-direction:column;gap:8px}
 .aday{display:grid;grid-template-columns:3.6em 1fr 1fr;gap:6px;align-items:center}
 .ad{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -202,7 +208,7 @@ details.rules li{margin:3px 0}
       <li><span class="sw" style="border-style:dashed;background:transparent"></span> No data for that clue in our list.</li>
       <li>One pickle hint per game opens a clue for you. It costs 1 point.</li>
       <li>Points: 9 minus guesses used, minus 1 for the hint. Solve it in one for 8.</li>
-      <li>A new movie drops at midnight and at noon, US Central. Play both and your day score is out of 16. Older drops wait in the archive for practice.</li>
+      <li>A new movie drops at midnight and at noon, US Central. Play both and your day score is out of 16. Older drops wait under Earlier drops for practice.</li>
     </ul>
   </details>
 
@@ -441,8 +447,9 @@ function render(focus) {
   const also = [...k.also].filter(n => !(k.got.hero && n === a.hero) && !(k.got.heroine && n === a.heroine));
   const hintable = HINT_ORDER.filter(s => !k.got[s]);
   let h = `<section class="case" aria-label="Case file">
-    <div class="casehead"><div class="ttl">${faceFor(cin, g.n - 1 - BACK, "face")}<h2>${cin.name} #${g.n}<small>${dropName(g.n)}${isToday(g.n) ? "" : " · archive"}</small></h2></div>
+    <div class="casehead"><div class="ttl">${faceFor(cin, g.n - 1 - BACK, "face")}<h2>${cin.name} #${g.n}<small>${dropName(g.n)}${isToday(g.n) ? "" : " · earlier drop, practice"}</small></h2></div>
       <div class="pips" title="${left} of ${MAXG} guesses left" aria-label="${left} of ${MAXG} guesses left">${pips}</div></div>
+    ${ndHTML()}
     ${a.gen.length ? `<p class="starter"><span class="sl">Starter clue</span> It's ${/^[aeiou]/i.test(a.gen[0]) ? "an" : "a"} <b>${esc(a.gen.join(" / "))}</b> movie.</p>` : ""}
     <div class="grid">${SLOTS.map(s => slotHTML(s, k, a)).join("")}</div>
     ${also.length ? `<p class="alsoin">Also in it: <b>${also.map(esc).join(", ")}</b></p>` : ""}
@@ -461,7 +468,7 @@ function render(focus) {
   if (!g.done) wireInput(focus);
   if ($("hint")) $("hint").onclick = useHint;
   if (g.done) wireResult();
-  modesBar(); chips();
+  modesBar(); chips(); tick();
 }
 function stubHTML(id, n, isNew) {
   const f = DB[cin.code].films[id], c = compare(f, g.ans), win = f.i === g.ans.i;
@@ -547,7 +554,7 @@ function shareText() {
   const sq = { ok: "🟩", near: "🟨", miss: "⬛", nodata: "⬜" };
   const rows = g.guesses.map(id => { const c = compare(DB[cin.code].films[id], g.ans); return SLOTS.map(s => sq[c[s.k].c]).join(""); });
   const today = isToday(g.n), tot = today ? dayTotal() : null;
-  const head = `Reel Pickle ${cin.name} #${g.n}` + (today ? "" : " · archive");
+  const head = `Reel Pickle ${cin.name} #${g.n}` + (today ? "" : " · earlier drop");
   const line = g.win ? `${points(g)}/8 pts · solved in ${g.guesses.length}/${MAXG}${g.hint ? " with a hint" : ""} 🥒` : `0/8 pts · not solved in ${MAXG} 🥒`;
   const out = [head, line, ...rows];
   if (tot != null) out.push(`Today: ${tot}/16 pts`);
@@ -567,22 +574,26 @@ function resultHTML() {
     <label class="lbl" for="sb">Share your stubs</label>
     <textarea id="sb" readonly>${esc(shareText())}</textarea>
     <div class="row"><button class="btn" id="copy">Copy result</button>
-      ${otherOpen ? `<button class="btn alt" id="again" data-n="${other}">Play ${isNoon(other) ? "noon" : "midnight"} #${other}</button>` : `<button class="btn alt" id="again">Open the archive</button>`}</div>
-    ${today ? `<p class="note" id="cd"></p>` : ""}
+      ${otherOpen ? `<button class="btn alt" id="again" data-n="${other}">Play ${isNoon(other) ? "noon" : "midnight"} #${other}</button>` : ""}
+      ${firstOfDay(DROP) > 1 ? `<button class="btn alt" id="earlier">Play earlier drops ▸</button>` : ""}</div>
   </section>`;
 }
 function wireResult() {
   $("copy").onclick = () => { const t = $("sb"); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => $("copy").textContent = "Copied!", () => { try { document.execCommand("copy"); $("copy").textContent = "Copied!"; } catch (e) {} }); };
-  $("again").onclick = () => $("again").dataset.n ? playDrop(+$("again").dataset.n) : showArchive();
-  if ($("cd")) tick();
+  if ($("again")) $("again").onclick = () => playDrop(+$("again").dataset.n);
+  if ($("earlier")) $("earlier").onclick = () => { showArchive(); $("modes").scrollIntoView({ behavior: "smooth", block: "start" }); };
 }
 let cdTimer = null;
+function clock(ms) { const t = Math.max(0, Math.floor(ms / 1000)), p = x => String(x).padStart(2, "0"); return `${p(Math.floor(t / 3600))}:${p(Math.floor(t % 3600 / 60))}:${p(t % 60)}`; }
+function ndHTML() {
+  return `<p class="nextdrop" role="timer" aria-label="Time until the next drop"><span class="l">⏱ Next drop in</span><b class="t nd-t">${clock(msToNext())}</b>
+    <span class="s">${esc(cin.name)} #${DROP + 1} lands at ${isNoon(DROP + 1) ? "noon" : "midnight"} Central.</span></p>`;
+}
 function tick() {
   clearTimeout(cdTimer);
-  const el = $("cd"); if (!el) return;
-  const s = Math.floor(msToNext() / 1000);
-  el.textContent = `Next ${cin.name} drop (#${DROP + 1}, ${isNoon(DROP + 1) ? "noon" : "midnight"}) in ${Math.floor(s / 3600)}h ${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}m.`;
-  cdTimer = setTimeout(tick, 30000);
+  const t = clock(msToNext());
+  document.querySelectorAll(".nd-t").forEach(el => el.textContent = t);
+  cdTimer = setTimeout(tick, 1000);
 }
 
 /* ---------- today's two drops + archive ---------- */
@@ -594,7 +605,7 @@ function modesBar() {
     `<button class="filter" data-n="${a}" aria-pressed="${cur === a}">Midnight #${a}${badge(a)}</button>` +
     (b <= DROP ? `<button class="filter" data-n="${b}" aria-pressed="${cur === b}">Noon #${b}${badge(b)}</button>`
                : `<button class="filter" disabled title="Drops at noon US Central">Noon · in ${hm(msToNext())}</button>`) +
-    `<button class="filter" id="m-arch" aria-pressed="${view === "archive" || (cur != null && !isToday(cur))}">Archive</button>`;
+    `<button class="filter" id="m-arch" aria-pressed="${view === "archive" || (cur != null && !isToday(cur))}">Earlier drops</button>`;
   $("modes").querySelectorAll("button[data-n]").forEach(x => x.onclick = () => playDrop(+x.dataset.n));
   $("m-arch").onclick = showArchive;
 }
@@ -602,20 +613,22 @@ let archAll = false;
 function showArchive() {
   view = "archive"; modesBar();
   const last = firstOfDay(DROP) - 1;
-  if (last < 1) { $("stage").innerHTML = `<p class="note">The archive fills up from tomorrow. Every past drop lands here for practice.</p>`; return; }
+  if (last < 1) { $("stage").innerHTML = `${ndHTML()}<p class="note">Earlier drops show up here from tomorrow, for practice.</p>`; tick(); return; }
   const days = [];
   for (let n = last; n >= 1; n -= 2) days.push([n - 1, n]);
   const shown = archAll ? days : days.slice(0, 30);
   const cell = n => { const p = savedPoints(n), x = saved(n), st = p == null ? (x && x.g && x.g.length ? "on" : "") : p ? "won" : "lost";
     return `<button class="arch ${st}" data-n="${n}"><span>${isNoon(n) ? "Noon" : "Midnight"} #${n}</span><span class="r">${p == null ? (st ? "in progress" : "play") : p ? p + "/8" : "missed"}</span></button>`; };
-  $("stage").innerHTML = `<section class="archive" aria-label="Archive">
-    <p class="note">Past drops, newest first. Archive plays are practice and don't go on the leaderboard.</p>
+  $("stage").innerHTML = `<section class="archive" aria-label="Earlier drops">
+    ${ndHTML()}
+    <h3>Earlier drops</h3>
+    <p class="note">Newest first. Earlier drops are practice and don't go on the leaderboard.</p>
     ${shown.map(([m, n]) => `<div class="aday"><span class="ad">${dropDate(n)}</span>${cell(m)}${cell(n)}</div>`).join("")}
     ${!archAll && days.length > 30 ? `<button class="btn alt" id="more">Show older drops</button>` : ""}
   </section>`;
   $("stage").querySelectorAll(".arch").forEach(x => x.onclick = () => playDrop(+x.dataset.n));
   if ($("more")) $("more").onclick = () => { archAll = true; showArchive(); };
-  chips();
+  chips(); tick();
 }
 setInterval(() => { const d = dropNow(); if (d !== DROP) { DROP = d; if (cin) { modesBar(); if (g && view === "drop") render(false); } } else if (cin && DROP === firstOfDay(DROP)) modesBar(); }, 30000);
 function pickCinema(c, fromHash) {
