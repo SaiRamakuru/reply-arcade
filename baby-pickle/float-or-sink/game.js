@@ -151,6 +151,7 @@
   function play(n) {
     drop = n; list = dropThings(n); idx = 0; marks = []; busy = false;
     ask();
+    try { window.scrollTo(0, 0); } catch (e) {}
   }
 
   function dotsHtml() {
@@ -219,6 +220,8 @@
     var last = idx === PER_DROP - 1;
     var head = right ? "You got it!" : "Good guess!";
     var line = "It " + (t.f ? "floats" : "sinks") + ". " + t.w;
+    var ch = document.getElementById("choices");
+    if (ch) ch.hidden = true;
     var r = document.getElementById("result");
     r.innerHTML =
       (right ? '<span class="star-pop" aria-hidden="true">⭐</span>' : '') +
@@ -239,6 +242,7 @@
       set("fos.total", String((+get("fos.total") || 0) + stars));
     }
     showEnd(drop, stars);
+    try { window.scrollTo(0, 0); } catch (e) {}
   }
 
   function showEnd(n, stars) {

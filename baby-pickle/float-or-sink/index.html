@@ -24,7 +24,7 @@
   .tub.front { background: transparent; border-color: transparent; z-index: 3; pointer-events: none; }
   .water { position: absolute; left: 0; right: 0; bottom: 0; height: var(--water); background: linear-gradient(#BFDDF0, #A8CFE8); }
   .tub.front .water { opacity: 0.55; }
-  .water::before { content: ""; position: absolute; left: -30px; right: -30px; top: -10px; height: 20px; background: radial-gradient(circle at 15px 0, transparent 9px, #BFDDF0 10px) repeat-x; background-size: 30px 20px; animation: wave 3s linear infinite; }
+  .water::before { content: ""; position: absolute; left: -30px; right: -30px; top: -9px; height: 10px; background: radial-gradient(circle at 15px 20px, #BFDDF0 11px, transparent 12px) repeat-x; background-size: 30px 20px; animation: wave 3s linear infinite; }
   @keyframes wave { from { transform: translateX(0); } to { transform: translateX(30px); } }
   .rim { position: absolute; left: 4%; right: 4%; top: calc(var(--h) - 14px - var(--tub) - 6px); height: 14px; border-radius: 8px; background: var(--navy); z-index: 4; }
 
@@ -45,6 +45,7 @@
   .ask .name { font-size: 28px; font-weight: 800; margin: 0; }
   .ask .q { font-size: 20px; margin: 4px 0 0; color: var(--navy-soft); }
   .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .choices[hidden] { display: none; }
   .choice { border: 0; border-radius: var(--radius); min-height: 132px; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 26px; font-weight: 800; }
   .choice svg { width: 64px; height: 64px; }
   .choice.float-btn { background: var(--sky); }
@@ -53,7 +54,7 @@
   .choice[disabled] { opacity: 0.45; }
   .choice.picked { outline: 5px solid var(--navy); opacity: 1; }
 
-  .result { text-align: center; margin-top: 14px; min-height: 120px; }
+  .result { text-align: center; margin-top: 14px; min-height: 132px; }
   .result h2 { margin: 0; font-size: 28px; }
   .result p { margin: 6px 0 12px; font-size: 20px; }
   .star-pop { display: inline-block; font-size: 44px; animation: pop 0.5s ease-out; }

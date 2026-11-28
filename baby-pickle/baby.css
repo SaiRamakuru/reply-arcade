@@ -48,7 +48,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .big-btn {
   border: 0; border-radius: var(--radius); padding: 18px 26px; min-height: 72px;
   font-size: 24px; font-weight: 800; background: var(--sky); color: var(--navy);
-  box-shadow: var(--shadow); display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  box-shadow: var(--shadow); display: inline-flex; align-items: center; justify-content: center; gap: 12px; text-decoration: none;
 }
 .big-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(62, 92, 118, 0.16); }
 .big-btn.sage { background: var(--sage); }
