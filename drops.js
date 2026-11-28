@@ -50,10 +50,13 @@
     ".pkd-next .s{flex-basis:100%;font-size:13px;color:var(--muted,#C9BCE6)}" +
     ".pkd-day{margin:0;font-size:15px}.pkd-day b{color:var(--gold,#FFC83D)}" +
     ".pkd-res{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:left}" +
-    ".pkd-res .pkd-pts{font-family:var(--f-pixel,monospace);font-size:26px;color:var(--gold,#FFC83D);margin:0}" +
+    ".pkd-go{display:flex;flex-direction:column;gap:8px}" +
+    ".pkd-goline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}" +
+    ".pkd-res .pkd-pts{font-family:var(--f-pixel,monospace);font-size:18px;color:var(--gold,#FFC83D);margin:0}" +
+    ".pkd-back{font:inherit;font-size:14px;font-weight:700;color:var(--muted,#C9BCE6);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:none}.pkd-back:hover{color:var(--lime,#A3E635)}" +
     ".pkd-res textarea{width:100%;box-sizing:border-box;min-height:92px;font:inherit;font-size:14px;border:2px solid var(--line,#7E62AE);border-radius:8px;background:var(--paper,#2C1650);color:var(--ink,#F6F1FF);padding:8px;resize:vertical}" +
     ".pkd-row{display:flex;flex-wrap:wrap;gap:8px}" +
-    ".pkd-nx{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;width:100%;margin:12px 0 14px;padding:9px 12px;text-align:left;cursor:pointer;background:var(--paper,#2C1650);border:2px solid var(--line,#7E62AE);border-radius:8px;color:var(--ink,#F6F1FF);font:inherit;font-size:15px}" +
+    ".pkd-nx{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;width:100%;margin:0;padding:9px 12px;text-align:left;cursor:pointer;background:var(--paper,#2C1650);border:2px solid var(--line,#7E62AE);border-radius:8px;color:var(--ink,#F6F1FF);font:inherit;font-size:15px}" +
     ".pkd-nx:hover{border-color:var(--lime,#A3E635)}.pkd-nx .l{font-weight:700;color:var(--lime,#A3E635)}.pkd-nx .s{font-size:13px;color:var(--muted,#C9BCE6)}" +
     ".pkd-nx.done{cursor:default;background:none;border:0;padding:0}.pkd-nx.done .l{font-weight:400;color:var(--muted,#C9BCE6)}" +
     ".pkd-btn{font-family:var(--f-display,system-ui);font-weight:700;font-size:15px;padding:9px 15px;border-radius:8px;border:2px solid var(--hard,#0B0414);background:var(--lime,#A3E635);color:var(--hi-ink,#1B0B2E);cursor:pointer}" +
@@ -144,10 +147,11 @@
         shown.map(function (a) { return '<div class="pkd-aday"><span class="d">' + dropDate(a) + "</span>" + cell(a) + cell(a + 1) + "</div>"; }).join("") +
         (!archAll && rows.length > shown.length ? '<button type="button" class="pkd-btn alt" id="pkd-more">Show older drops</button>' : "") + "</section>";
     }
-    // land on the new question itself, not the top of the page
+    // only for taps far down in Earlier drops: bring the new question into view, no animation
     function toPlay() {
       var p = document.getElementById("pkd-play"); if (!p) return;
-      window.scrollTo({ top: Math.max(0, p.getBoundingClientRect().top + window.pageYOffset - 12), behavior: "smooth" });
+      var t = p.getBoundingClientRect().top;
+      if (t < 0 || t > window.innerHeight - 160) window.scrollTo({ top: Math.max(0, t + window.pageYOffset - 76), behavior: "instant" });
     }
     function wireArch() {
       o.stage.querySelectorAll(".pkd-a[data-n]").forEach(function (b) { b.onclick = function () { show(+b.dataset.n); toPlay(); }; });
@@ -169,18 +173,26 @@
       return '<button type="button" class="pkd-nx" id="pkd-next" data-n="' + k + '"><span class="l">Next: ' + (isToday(k) ? "today's other drop" : "an earlier drop") + ' ▸</span><span class="s">' + when + "</span></button>";
     }
     function resultHTML(n, q, res) {
-      return '<section class="pkd-res result" aria-label="Result"><p class="pkd-pts">' + res.p + "/" + o.max + " PTS</p>" +
-        o.reveal(q, res, n) + dayLine(n) + nextHTML(n) +
+      var back = n !== DROP ? '<button type="button" class="pkd-back" id="pkd-latest">◂ Back to the latest drop</button>'
+        : '<a class="pkd-back" href="../">◂ All games</a>';
+      return '<section class="pkd-res result" aria-label="Result">' + o.reveal(q, res, n) +
+        '<div class="pkd-go"><div class="pkd-goline"><p class="pkd-pts">' + res.p + "/" + o.max + " PTS</p>" + back + "</div>" + nextHTML(n) + "</div>" + dayLine(n) +
         '<label class="pkd-cd" for="' + o.boxId + '">Share your drop</label><textarea id="' + o.boxId + '" readonly rows="4">' + esc(shareText(n, res)) + "</textarea>" +
         '<div class="pkd-row"><button type="button" class="pkd-btn" id="pkd-copy">Copy result</button>' +
-        (DROP > 1 ? '<button type="button" class="pkd-btn alt" id="pkd-earlier">All earlier drops ▾</button>' : "") +
-        (n !== DROP ? '<button type="button" class="pkd-btn alt" id="pkd-latest">Back to the latest drop</button>' : "") + "</div></section>";
+        (DROP > 1 ? '<button type="button" class="pkd-btn alt" id="pkd-earlier">All earlier drops ▾</button>' : "") + "</div></section>";
     }
     function show(n) {
       DROP = dropNow(); view = n = Math.min(n, DROP);
       var q = o.item(n), res = saved(n), today = isToday(n);
-      o.stage.innerHTML = '<div class="pkd">' + head(n) + cdHTML() + '<div id="pkd-play"></div>' + archHTML() + "</div>";
-      var el = document.getElementById("pkd-play");
+      var el = document.getElementById("pkd-play"), root = el && o.stage.contains(el) && el.parentNode;
+      if (root) {                    // swap in place: same spot on screen, nothing scrolls
+        var t = document.createElement("div"); t.innerHTML = head(n) + cdHTML();
+        root.querySelector(".pkd-head").replaceWith(t.firstChild); root.querySelector(".pkd-next").replaceWith(t.firstChild);
+        el.innerHTML = ""; refreshArch();
+      } else {
+        o.stage.innerHTML = '<div class="pkd">' + head(n) + cdHTML() + '<div id="pkd-play"></div>' + archHTML() + "</div>";
+        el = document.getElementById("pkd-play"); wireArch();
+      }
       if (res) { el.innerHTML = resultHTML(n, q, res); wireResult(n); }
       else o.play(el, q, n, function (r) {
         if (saved(n)) return;
@@ -191,7 +203,7 @@
         refreshArch();
         var b = document.getElementById("pkd-next") || document.getElementById("pkd-copy"); if (b) b.focus({ preventScroll: true });
       });
-      wireArch(); tick();
+      tick();
       if (o.onView) o.onView(n, today, streak());
     }
     function refreshArch() {
@@ -206,12 +218,12 @@
         var fall = function () { box.focus(); box.select(); try { document.execCommand("copy"); done(); } catch (e) {} };
         try { navigator.clipboard.writeText(box.value).then(done, fall); } catch (e) { fall(); }
       };
-      var x = document.getElementById("pkd-next"); if (x) x.onclick = function () { show(+x.dataset.n); toPlay(); };
+      var x = document.getElementById("pkd-next"); if (x) x.onclick = function () { show(+x.dataset.n); };
       var l = document.getElementById("pkd-latest"); if (l) l.onclick = function () { show(dropNow()); };
       var e = document.getElementById("pkd-earlier"); if (e) e.onclick = function () {
         var sec = document.getElementById("pkd-arch"); if (!sec) return;
-        sec.scrollIntoView({ behavior: "smooth", block: "start" });
-        var f = sec.querySelector(".pkd-a[data-n]"); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 400);
+        sec.scrollIntoView({ behavior: "instant", block: "start" });
+        var f = sec.querySelector(".pkd-a[data-n]"); if (f) f.focus({ preventScroll: true });
       };
     }
     var iv = setInterval(function () { if (stop) return clearInterval(iv); var d = dropNow(); if (d !== DROP) { var wasLatest = view === DROP; DROP = d; if (wasLatest && !o.stage.querySelector("input:focus")) show(d); else refreshArch(); } }, 30000);
