@@ -26,7 +26,7 @@
   var html = document.documentElement, state = "off", busy = false;
   function setState(s) {
     state = s;
-    html.classList.remove("pa-push-on", "pa-push-off", "pa-push-blocked", "pa-push-ios");
+    html.classList.remove("pa-push-on", "pa-push-off", "pa-push-blocked", "pa-push-ios", "pa-push-ask", "pa-push-nope", "pa-push-err");
     html.classList.add("pa-push-" + s);
   }
 
@@ -34,9 +34,10 @@
   css.textContent =
     ".pa-bell{appearance:none;background:none;border:0;padding:0 0 0 2px;margin:0;font:inherit;font-size:13px;color:var(--muted,#C9BCE6);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;white-space:nowrap}" +
     ".pa-bell:hover,.pa-bell:focus-visible{color:var(--lime,#A3E635)}" +
-    ".pa-bell .on,.pa-bell .blk,.pa-bell .ios{display:none}" +
-    ".pa-push-on .pa-bell .off,.pa-push-blocked .pa-bell .off,.pa-push-ios .pa-bell .off{display:none}" +
-    ".pa-push-on .pa-bell .on,.pa-push-blocked .pa-bell .blk,.pa-push-ios .pa-bell .ios{display:inline}" +
+    ".pa-bell .on,.pa-bell .blk,.pa-bell .ios,.pa-bell .ask,.pa-bell .nope,.pa-bell .err{display:none}" +
+    ".pa-push-on .pa-bell .off,.pa-push-blocked .pa-bell .off,.pa-push-ios .pa-bell .off,.pa-push-ask .pa-bell .off,.pa-push-nope .pa-bell .off,.pa-push-err .pa-bell .off{display:none}" +
+    ".pa-push-on .pa-bell .on,.pa-push-blocked .pa-bell .blk,.pa-push-ios .pa-bell .ios,.pa-push-ask .pa-bell .ask,.pa-push-nope .pa-bell .nope,.pa-push-err .pa-bell .err{display:inline}" +
+    ".pa-push-ask .pa-bell,.pa-push-nope .pa-bell,.pa-push-err .pa-bell{white-space:normal;color:var(--gold,#FFC83D)}" +
     ".pa-push-on .pa-bell{color:var(--lime,#A3E635);text-decoration:none}" +
     ".pa-push-blocked .pa-bell{cursor:default;text-decoration:none;opacity:.8}" +
     ".pa-tip-bg{position:fixed;inset:0;z-index:80;background:rgba(11,4,20,.6)}" +
@@ -51,7 +52,9 @@
     var b = document.createElement("button");
     b.type = "button"; b.className = "pa-bell";
     b.innerHTML = '<span class="off">🔔 Ping me when it lands</span><span class="ios">🔔 Ping me when it lands</span>' +
-      '<span class="on">🔔 Pings on</span><span class="blk">🔕 Pings blocked in settings</span>';
+      '<span class="on">🔔 Pings on</span><span class="blk">🔕 Pings blocked in settings</span>' +
+      '<span class="ask">🔔 Tap Allow when your browser asks…</span><span class="nope">🔔 Not allowed yet. Tap and choose Allow</span>' +
+      '<span class="err">🔔 Couldn\u2019t turn on. Tap to retry</span>';
     b.addEventListener("click", onTap);
     return b;
   }
@@ -83,12 +86,18 @@
   var reg = null;
   function getReg() { return reg ? Promise.resolve(reg) : navigator.serviceWorker.register(SW, { scope: root }).then(function (r) { reg = r; return r; }); }
 
+  var step = "";
   function on() {
-    return Notification.requestPermission().then(function (p) {
-      if (p !== "granted") { setState(p === "denied" ? "blocked" : "off"); return; }
+    setState("ask"); step = "ask";
+    return Promise.resolve(Notification.requestPermission()).then(function (p) {
+      count("push-ask-" + p);
+      if (p !== "granted") { setState(p === "denied" ? "blocked" : "nope"); return; }
+      step = "sw";
       return getReg().then(function (r) { return navigator.serviceWorker.ready.then(function () { return r; }); })
-        .then(function (r) { return r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID) }); })
-        .then(save).then(function () { setState("on"); count("push-on"); });
+        .then(function (r) { step = "sub"; return r.pushManager.getSubscription().then(function (old) {
+          return old || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID) }); }); })
+        .then(function (sub) { step = "save"; return save(sub); })
+        .then(function () { setState("on"); count("push-on"); });
     });
   }
   function off() {
@@ -102,7 +111,9 @@
     if (busy || state === "blocked") return;
     if (state === "ios") return tip();
     busy = true;
-    (state === "on" ? off() : on()).catch(function () { setState("off"); }).then(function () { busy = false; });
+    (state === "on" ? off() : on()).catch(function (e) {
+      setState("err"); count("push-err-" + (step || "x") + "-" + String((e && (e.name || e.message)) || "x").replace(/[^A-Za-z0-9]+/g, "").slice(0, 30));
+    }).then(function () { busy = false; });
   }
 
   function tip() {
