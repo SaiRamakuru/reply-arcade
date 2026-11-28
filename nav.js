@@ -26,7 +26,9 @@
       modes: [{ label: "Men", hash: "men" }, { label: "Women", hash: "women" }] },
     { slug: "football-cards", name: "Football Cards", icon: "⚽", blurb: "Guess the footballer from stat cards." },
     { slug: "basketball-cards", name: "Basketball Cards", icon: "🏀", blurb: "Guess the hooper from stat cards." },
-    { slug: "gridiron-cards", name: "Gridiron Cards", icon: "🏈", blurb: "Guess the gridiron star from stat cards." }
+    { slug: "gridiron-cards", name: "Gridiron Cards", icon: "🏈", blurb: "Guess the gridiron star from stat cards." },
+    { slug: "baseball-cards", name: "Baseball Cards", icon: "⚾", blurb: "Guess the big leaguer from stat cards.",
+      modes: [{ label: "Hitters", hash: "hitters" }, { label: "Pitchers", hash: "pitchers" }] }
   ];
 
   var base = new URL(".", me.src);
