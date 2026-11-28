@@ -75,11 +75,24 @@
     ".ptv-dots{margin-top:auto;padding-top:10px;display:flex;gap:4px}" +
     ".ptv-anchor{flex:none;position:relative;z-index:1;width:" + (PAGE ? "clamp(84px,20vw,150px)" : "58px") + ";margin:0 -4px -8px 0;image-rendering:pixelated;filter:drop-shadow(0 0 6px rgba(163,230,53,.22))}" +
     ".ptv-anchor .hd{animation:ptvBob 1.6s steps(1) infinite}" +
-    ".ptv-anchor .mo{opacity:0}.ptv-anchor.talk .mo{animation:ptvTalk .34s steps(1) infinite}.ptv-anchor.talk .mc{animation:ptvTalk .34s steps(1) infinite reverse}" +
+    ".ptv-anchor .sc{display:none}.ptv-anchor[data-ch='0'] .sc0,.ptv-anchor[data-ch='1'] .sc1,.ptv-anchor[data-ch='2'] .sc2,.ptv-anchor[data-ch='3'] .sc3{display:inline}" +
+    ".ptv-anchor .mo,.ptv-anchor .a2,.ptv-anchor .l2,.ptv-anchor .w2,.ptv-anchor .sp2{opacity:0}" +
+    ".ptv-anchor .sc0 .mo,.ptv-anchor.talk .sc1 .mo{animation:ptvOn .4s linear infinite}.ptv-anchor .sc0 .mc,.ptv-anchor.talk .sc1 .mc{animation:ptvOff .4s linear infinite}" +
+    ".ptv-anchor .dz{animation:ptvSway .7s steps(1) infinite}.ptv-anchor .a1{animation:ptvOn .7s linear infinite}.ptv-anchor .a2{animation:ptvOff .7s linear infinite}" +
+    ".ptv-anchor .sp1{animation:ptvOn 1.1s linear infinite}.ptv-anchor .sp2{animation:ptvOff 1.1s linear infinite}.ptv-anchor .lt{animation:ptvOn .5s linear infinite}" +
+    ".ptv-anchor .nt{animation:ptvRise 1.8s steps(7) infinite}.ptv-anchor .nt.n2{animation-delay:.9s}" +
     ".ptv-anchor .pg{transform-origin:10px 19px}.ptv-anchor.talk .pg{animation:ptvPaper 1.1s steps(1) infinite}" +
-    "@keyframes ptvTalk{0%{opacity:1}50%{opacity:0}}" +
+    ".ptv-anchor .tw{animation:ptvRoll 3.6s steps(28) infinite}.ptv-anchor .l1{animation:ptvOn .5s linear infinite}.ptv-anchor .l2{animation:ptvOff .5s linear infinite}" +
+    ".ptv-anchor .car{animation:ptvShake .2s steps(1) infinite}.ptv-anchor .ds{animation:ptvDash .3s steps(3) infinite}.ptv-anchor .sl{animation:ptvOn .3s linear infinite}" +
+    ".ptv-anchor .w1{animation:ptvOn .16s linear infinite}.ptv-anchor .w2{animation:ptvOff .16s linear infinite}" +
+    "@keyframes ptvOn{0%,49.9%{opacity:1}50%,100%{opacity:0}}@keyframes ptvOff{0%,49.9%{opacity:0}50%,100%{opacity:1}}" +
     "@keyframes ptvBob{0%{transform:translateY(0)}50%{transform:translateY(1px)}}" +
+    "@keyframes ptvSway{0%{transform:translateX(-1px)}50%{transform:translateX(1px)}}" +
+    "@keyframes ptvRise{0%{transform:translateY(2px);opacity:0}30%{opacity:1}100%{transform:translateY(-5px);opacity:0}}" +
     "@keyframes ptvPaper{0%{transform:translateY(0)}50%{transform:translateY(-1px)}}" +
+    "@keyframes ptvRoll{0%{transform:translateX(22px)}100%{transform:translateX(-6px)}}" +
+    "@keyframes ptvShake{0%{transform:translateY(0)}50%{transform:translateY(-1px)}}" +
+    "@keyframes ptvDash{0%{transform:translateX(0)}100%{transform:translateX(-6px)}}" +
     "@media (max-width:340px){.ptv-anchor{display:none}}" +
     ".ptv-dots i{width:6px;height:6px;background:rgba(217,255,168,.25)}.ptv-dots i.on{background:var(--gold,#FFC83D)}" +
     ".ptv-scr.zap::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;opacity:.55;" +
@@ -111,19 +124,40 @@
     '<path fill="#7A4528" d="M1 5h14v8h-14z"/><path fill="#0C2010" d="M2 6h9v6h-9z"/><path fill="#A3E635" d="M3 7h3v1h-3zM3 9h5v1h-5zM3 10h2v1h-2z"/>' +
     '<path fill="#FFC83D" d="M12 6h2v2h-2zM12 9h2v2h-2z"/></svg>';
 
-  // Pixel pickle news anchor in sunglasses, behind the Pickle TV desk with a mic and a script. Mouth flaps while reading.
-  var ANCHOR = '<svg class="ptv-anchor" id="ptv-anchor" viewBox="0 0 22 24" shape-rendering="crispEdges" aria-hidden="true">' +
-    '<g class="hd" transform="translate(1,1)"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/>' +
-    '<path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/>' +
-    '<path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 8h6v3h-6zM8 11h4v1h-4zM6 11h1v1h-1zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/>' +
-    '<path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/>' +
-    '<path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/>' +
-    '<path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/>' +
-    '<g class="mo"><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></g>' +
-    '<g class="mc"><path fill="#3A0D1A" d="M6 8h1v1h-1zM11 8h1v1h-1zM7 9h4v1h-4z"/></g></g>' +
-    '<path fill="#2A2A33" d="M17 13h1v6h-1z"/><path fill="#C9BCE6" d="M16 10h3v3h-3z"/><path fill="#7E62AE" d="M16 12h3v1h-3z"/><path fill="#1C3A0B" d="M15 15h2v1h-2z"/>' +
-    '<g class="pg"><path fill="#F6F1FF" d="M4 17h6v2h-6z"/><path fill="#C9BCE6" d="M5 17h4v1h-4z"/></g>' +
-    '<path fill="#FFC83D" d="M1 19h20v1h-20z"/><path fill="#A8740C" d="M1 20h20v4h-20z"/><path fill="#1B0B2E" d="M7 21h8v2h-8z"/><path fill="#A3E635" d="M8 21h1v1h-1zM10 21h1v1h-1zM12 21h2v1h-2z"/></svg>';
+  // Pixel pickle on Pickle TV. A different scene on every channel:
+  // CH1 Bollywood star singing and dancing, CH2 news reader at the desk, CH3 cowboy in the desert, CH4 F1 racer.
+  function px(f, r) { return '<path fill="' + f + '" d="' + r.map(function (a) { return "M" + a[0] + " " + a[1] + "h" + a[2] + "v" + a[3] + "h-" + a[2] + "z"; }).join("") + '"/>'; }
+  var HEAD_IN = '<path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 8h6v3h-6zM8 11h4v1h-4zM6 11h1v1h-1zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><g class="mo"><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></g><g class="mc"><path fill="#3A0D1A" d="M6 8h1v1h-1zM11 8h1v1h-1zM7 9h4v1h-4z"/></g>';
+  function head(extra) { return '<g class="hd" transform="translate(1,1)">' + HEAD_IN + (extra || "") + "</g>"; }
+  var DK = "#1C3A0B", GOLD = "#FFC83D";
+  var LEGS = px(DK, [[7, 17, 1, 3], [11, 17, 1, 3]]);
+  var S0 = '<g class="sc sc0">' +
+    px("#B8336A", [[0, 20, 22, 1]]) + px("#FF7096", [[0, 21, 22, 3]]) + '<g class="lt">' + px(GOLD, [[2, 22, 1, 1], [8, 22, 1, 1], [14, 22, 1, 1], [20, 22, 1, 1]]) + "</g>" +
+    '<g class="sp1">' + px(GOLD, [[1, 2, 1, 1], [20, 9, 1, 1], [0, 1, 1, 1], [2, 1, 1, 1], [1, 0, 1, 1]]) + "</g>" +
+    '<g class="sp2">' + px(GOLD, [[20, 2, 1, 1], [1, 15, 1, 1], [19, 2, 1, 1], [21, 2, 1, 1], [20, 1, 1, 1]]) + "</g>" +
+    '<g class="nt">' + px("#F6F1FF", [[19, 4, 1, 4], [17, 7, 2, 2], [20, 4, 1, 1]]) + "</g>" +
+    '<g class="nt n2">' + px("#D9FFA8", [[3, 3, 1, 4], [1, 6, 2, 2], [4, 3, 1, 1]]) + "</g>" +
+    '<g class="dz">' + head() + LEGS + px(DK, [[6, 20, 2, 1], [11, 20, 2, 1]]) +
+    '<g class="a1">' + px(DK, [[4, 10, 1, 1], [3, 9, 1, 1], [2, 8, 1, 1], [2, 7, 1, 1], [15, 11, 1, 1], [16, 12, 1, 1], [17, 13, 1, 1]]) + px(GOLD, [[1, 6, 2, 1], [18, 13, 1, 1]]) + "</g>" +
+    '<g class="a2">' + px(DK, [[15, 10, 1, 1], [16, 9, 1, 1], [17, 8, 1, 1], [17, 7, 1, 1], [4, 11, 1, 1], [3, 12, 1, 1], [2, 13, 1, 1]]) + px(GOLD, [[17, 6, 2, 1], [1, 13, 1, 1]]) + "</g>" +
+    "</g></g>";
+  var S1 = '<g class="sc sc1">' + head() + '<path fill="#2A2A33" d="M17 13h1v6h-1z"/><path fill="#C9BCE6" d="M16 10h3v3h-3z"/><path fill="#7E62AE" d="M16 12h3v1h-3z"/><path fill="#1C3A0B" d="M15 15h2v1h-2z"/><g class="pg"><path fill="#F6F1FF" d="M4 17h6v2h-6z"/><path fill="#C9BCE6" d="M5 17h4v1h-4z"/></g><path fill="#FFC83D" d="M1 19h20v1h-20z"/><path fill="#A8740C" d="M1 20h20v4h-20z"/><path fill="#1B0B2E" d="M7 21h8v2h-8z"/><path fill="#A3E635" d="M8 21h1v1h-1zM10 21h1v1h-1zM12 21h2v1h-2z"/>' + "</g>";
+  var HAT = px("#7A4528", [[5, -1, 8, 3]]) + px(GOLD, [[5, 1, 8, 1]]) + px("#5A2F1A", [[2, 2, 14, 1]]);
+  var S2 = '<g class="sc sc2">' +
+    px(GOLD, [[17, 1, 3, 3]]) + px("#C98F43", [[0, 19, 6, 1], [14, 19, 8, 1]]) + px("#D9A65A", [[0, 20, 22, 4]]) + px("#A8740C", [[3, 22, 1, 1], [10, 23, 1, 1], [17, 21, 1, 1]]) +
+    px("#3E7A16", [[19, 9, 2, 11], [17, 12, 1, 3], [18, 14, 1, 1], [21, 11, 1, 3]]) + px("#559A22", [[19, 9, 1, 11]]) +
+    head(HAT) + '<g class="l1">' + px(DK, [[7, 17, 1, 3], [11, 17, 1, 2], [12, 19, 1, 1]]) + "</g>" +
+    '<g class="l2">' + px(DK, [[7, 17, 1, 2], [6, 19, 1, 1], [11, 17, 1, 3]]) + "</g>" + px("#5A2F1A", [[6, 20, 2, 1], [11, 20, 2, 1]]) +
+    '<g class="tw">' + px("#A8740C", [[1, 17, 3, 1], [0, 18, 1, 2], [4, 18, 1, 2], [1, 20, 3, 1], [2, 18, 1, 2]]) + "</g></g>";
+  var S3 = '<g class="sc sc3">' +
+    px("#3A3A44", [[0, 21, 22, 3]]) + '<g class="ds">' + px("#F6F1FF", [[0, 22, 3, 1], [6, 22, 3, 1], [12, 22, 3, 1], [18, 22, 3, 1], [24, 22, 3, 1]]) + "</g>" +
+    '<g class="sl">' + px("#C9BCE6", [[0, 9, 3, 1], [1, 12, 2, 1], [0, 18, 2, 1]]) + "</g>" +
+    '<g class="car"><g transform="translate(5,5) scale(.625)">' + head() + "</g>" +
+    px("#E8423F", [[0, 11, 3, 1], [1, 12, 1, 4], [2, 15, 16, 3], [4, 14, 3, 1], [14, 14, 4, 1], [18, 16, 3, 2]]) + px(GOLD, [[3, 16, 14, 1]]) + px("#1B0B2E", [[19, 18, 3, 1]]) +
+    px("#121016", [[3, 17, 4, 4], [14, 17, 4, 4]]) +
+    '<g class="w1">' + px("#C9BCE6", [[4, 18, 1, 1], [5, 19, 1, 1], [15, 18, 1, 1], [16, 19, 1, 1]]) + "</g>" +
+    '<g class="w2">' + px("#C9BCE6", [[5, 18, 1, 1], [4, 19, 1, 1], [16, 18, 1, 1], [15, 19, 1, 1]]) + "</g></g></g>";
+  var ANCHOR = '<svg class="ptv-anchor" id="ptv-anchor" data-ch="0" viewBox="0 0 22 24" shape-rendering="crispEdges" aria-hidden="true">' + S0 + S1 + S2 + S3 + "</svg>";
 
   var st = document.createElement("style"); st.id = "ptv-css"; st.textContent = CSS; document.head.appendChild(st);
   host.className = "ptv";
@@ -162,6 +196,7 @@
     chEl.textContent = "CH " + (cur + 1);
     kEl.textContent = c.k; vEl.textContent = c.v(); sEl.textContent = c.s();
     dots.forEach(function (d, i) { d.className = i === cur ? "on" : ""; });
+    anchor.setAttribute("data-ch", String(cur));
     knob.style.setProperty("--r", (cur * 90 - 45) + "deg");
     guide();
   }
