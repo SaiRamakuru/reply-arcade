@@ -192,7 +192,7 @@ details.rules li{margin:3px 0}
       <span class="chip" title="Movies solved in this cinema">🏆 <b id="wins">0</b> solved</span>
     </div>
   </header>
-  <p class="howto">Two mystery movies a day, at midnight and noon US Central. Every guess fills in the case file: year, director, hero, heroine, music and more. Crack it in 8.</p>
+  <p class="howto">Two mystery movies a day, at 11:30 AM and 8:30 PM US Eastern. Every guess fills in the case file: year, director, hero, heroine, music and more. Crack it in 8.</p>
 
   <section aria-labelledby="pick-h">
     <p class="lbl" id="pick-h" style="margin-bottom:8px">Pick your cinema</p>
@@ -214,7 +214,7 @@ details.rules li{margin:3px 0}
       <li><span class="sw" style="border-style:dashed;background:transparent"></span> No data for that clue in our list.</li>
       <li>One pickle hint per game opens a clue for you. It costs 1 point.</li>
       <li>Points: 9 minus guesses used, minus 1 for the hint. Solve it in one for 8.</li>
-      <li>A new movie drops at midnight and at noon, US Central. Play both and your day score is out of 16. Older drops wait under Earlier drops for practice.</li>
+      <li>A new movie drops at 11:30 AM and at 8:30 PM, US Eastern. Play both and your day score is out of 16. Older drops wait under Earlier drops for practice.</li>
     </ul>
   </details>
 
@@ -248,9 +248,8 @@ function faceFor(c, i, cls) {
   const L = ICONS[c.code]; if (!L || !L.length) return "";
   return `<img class="${cls}" src="${L[((i % L.length) + L.length) % L.length]}" alt="" width="40" height="40" decoding="async" onerror="this.remove()">`;
 }
-const LAUNCH = [2026, 10, 21]; // drop #1 is midnight US Central on this date (month is 0-based), the same start as Real or Fake
+const LAUNCH = [2026, 10, 21]; // drop #1 landed at midnight US Central on this date (month is 0-based), the same start as Real or Fake
 const BACK = 12;                // Nov 21 to 26 (#1 to #12) were filled in after launch; Nov 27 midnight, the first live drop, is #13
-const HALF = 432e5;               // a new drop every 12 hours
 const MAXG = 8;
 const LINK = "https://pickle-arcade.com/reel-pickle/";
 const SLOTS = [
@@ -284,21 +283,31 @@ function norm(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase
 function firstLetter(t) { const m = norm(t).match(/[a-z0-9]/); return m ? m[0].toUpperCase() : "?"; }
 function wordCount(t) { return norm(t.replace(/(\w)['’-](\w)/g, "$1$2")).split(" ").filter(Boolean).length; }
 
-/* ---------- drops: midnight and noon, US Central ---------- */
+/* ---------- drops: 11:30 AM and 8:30 PM, US Eastern ---------- */
 const L0 = Date.UTC(LAUNCH[0], LAUNCH[1], LAUNCH[2]);
-function centralNow() {        // wall-clock time in Chicago, written as a UTC timestamp
-  const d = new Date();
-  try {
-    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(d).map(x => [x.type, x.value]));
-    return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
-  } catch (e) { return d.getTime() - 6 * 36e5; }
+/* Two drops a day. Up to drop #15 (Nov 28) they landed at 11:30 AM and 8:30 PM US Eastern.
+   From #16 on they land at 11:30 AM and 8:30 PM US Eastern, daylight saving included.
+   A day's first drop is the odd one, so the day pairs and the archive numbers never move. */
+const CUT = 16, DAY0 = L0, FMT = {};
+function zoneWall(tz, t) {           // that zone's wall clock at instant t, written as a UTC timestamp
+  var f = FMT[tz] || (FMT[tz] = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+  var p = {}; f.formatToParts(new Date(t)).forEach(function (x) { p[x.type] = x.value; });
+  return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
 }
-function dropNow() { return Math.max(1, Math.floor((centralNow() - L0) / HALF) + 1); }
-function msToNext() { const t = centralNow() - L0; return t < 0 ? -t : HALF - (t % HALF); }
+function wallToUtc(tz, w, fb) { try { var t = w - (zoneWall(tz, w) - w); return w - (zoneWall(tz, t) - t); } catch (e) { return w - fb * 36e5; } }
+function dropAt(n) {                 // when drop n lands
+  var day = DAY0 + Math.floor((n - 1) / 2) * 864e5, first = n % 2 === 1;
+  return n < CUT ? wallToUtc("America/Chicago", day + (first ? 0 : 12) * 36e5, -6)
+    : wallToUtc("America/New_York", day + (first ? 11.5 : 20.5) * 36e5, -5);
+}
+function dropNow() { var now = Date.now(), n = 2 * Math.floor((now - DAY0) / 864e5) + 4; while (n > 1 && dropAt(n) > now) n--; return Math.max(1, n); }
+function msToNext() { return dropAt(dropNow() + 1) - Date.now(); }
+function slot(n) { return n < CUT ? (n % 2 ? "Midnight" : "Noon") : (n % 2 ? "11:30 AM" : "8:30 PM"); }
+function slotAt(n) { return n < CUT ? (n % 2 ? "midnight Central" : "noon Central") : (n % 2 ? "11:30 AM Eastern" : "8:30 PM Eastern"); }
 const isNoon = n => n % 2 === 0;
 const firstOfDay = n => isNoon(n) ? n - 1 : n;
 function dropDate(n) { return new Date(L0 + Math.floor((n - 1) / 2) * 864e5).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" }); }
-function dropName(n) { return (isNoon(n) ? "Noon" : "Midnight") + " · " + dropDate(n); }
+function dropName(n) { return slot(n) + (n < CUT ? "" : " ET") + " · " + dropDate(n); }
 function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 let DROP = dropNow();
@@ -570,7 +579,7 @@ function nextUnplayed() { for (let k = DROP; k >= 1; k--) if (k !== g.n && !(sav
 function nextHTML() {
   const k = nextUnplayed();
   if (!k) { const m = Math.ceil(msToNext() / 6e4); return `<div class="nx done"><span class="l">All caught up. The next drop lands in ${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m.</span></div>`; }
-  return `<button class="nx" id="nxt" data-n="${k}"><span class="l">Next: ${isToday(k) ? "today's other drop" : "an earlier drop"} ▸</span><span class="s">${isNoon(k) ? "Noon" : "Midnight"} #${k} · ${isToday(k) ? "today" : dropDate(k)}</span></button>`;
+  return `<button class="nx" id="nxt" data-n="${k}"><span class="l">Next: ${isToday(k) ? "today's other drop" : "an earlier drop"} ▸</span><span class="s">${slot(k)} #${k} · ${isToday(k) ? "today" : dropDate(k)}</span></button>`;
 }
 function resultHTML() {
   const a = g.ans, today = isToday(g.n), tot = today ? dayTotal() : null;
@@ -583,7 +592,7 @@ function resultHTML() {
     <div class="go"><div class="goline"><p class="score">${points(g)}/8 PTS</p>${g.n !== DROP ? `<button class="goback" id="latest">◂ Back to the latest drop</button>` : `<a class="goback" href="../">◂ All games</a>`}</div>
     ${nextHTML()}</div>
     <p class="facts">Director <b>${esc(a.dir.join(", "))}</b> · Hero <b>${esc(a.hero || "?")}</b> · Heroine <b>${esc(a.heroine || "?")}</b> · Music <b>${esc(a.mus.join(", ") || "?")}</b>${a.co ? ` · Also starring <b>${esc(a.co)}</b>` : ""}</p>
-    ${tot != null ? `<p class="daytot">Today: <b>${tot}/16</b> across both drops</p>` : today && !otherOpen && other > DROP ? `<p class="note">Play the noon drop too. Your day score is both drops, out of 16.</p>` : ""}
+    ${tot != null ? `<p class="daytot">Today: <b>${tot}/16</b> across both drops</p>` : today && !otherOpen && other > DROP ? `<p class="note">Play today's ${slot(other)} drop too. Your day score is both drops, out of 16.</p>` : ""}
     <label class="lbl" for="sb">Share your stubs</label>
     <textarea id="sb" readonly>${esc(shareText())}</textarea>
     <div class="row"><button class="btn" id="copy">Copy result</button>
@@ -605,7 +614,7 @@ let cdTimer = null;
 function clock(ms) { const t = Math.max(0, Math.floor(ms / 1000)), p = x => String(x).padStart(2, "0"); return `${p(Math.floor(t / 3600))}:${p(Math.floor(t % 3600 / 60))}:${p(t % 60)}`; }
 function ndHTML() {
   return `<p class="nextdrop" role="timer" aria-label="Time until the next drop"><span class="l">⏱ Next drop in</span><b class="t nd-t">${clock(msToNext())}</b>
-    <span class="s">${esc(cin.name)} #${DROP + 1} lands at ${isNoon(DROP + 1) ? "noon" : "midnight"} Central.</span></p>`;
+    <span class="s">${esc(cin.name)} #${DROP + 1} lands at ${slotAt(DROP + 1)}.</span></p>`;
 }
 function tick() {
   clearTimeout(cdTimer);
@@ -620,9 +629,9 @@ function badge(n) { const p = savedPoints(n); return p == null ? "" : p ? ` · $
 function modesBar() {
   const a = firstOfDay(DROP), b = a + 1, cur = view === "drop" ? g && g.n : null;
   $("modes").innerHTML =
-    `<button class="filter" data-n="${a}" aria-pressed="${cur === a}">Midnight #${a}${badge(a)}</button>` +
-    (b <= DROP ? `<button class="filter" data-n="${b}" aria-pressed="${cur === b}">Noon #${b}${badge(b)}</button>`
-               : `<button class="filter" disabled title="Drops at noon US Central">Noon · in ${hm(msToNext())}</button>`) +
+    `<button class="filter" data-n="${a}" aria-pressed="${cur === a}">${slot(a)} #${a}${badge(a)}</button>` +
+    (b <= DROP ? `<button class="filter" data-n="${b}" aria-pressed="${cur === b}">${slot(b)} #${b}${badge(b)}</button>`
+               : `<button class="filter" disabled title="Drops at ${slotAt(b)}">${slot(b)} · in ${hm(msToNext())}</button>`) +
     `<button class="filter" id="m-arch" aria-pressed="${view === "archive" || (cur != null && !isToday(cur))}">Earlier drops</button>`;
   $("modes").querySelectorAll("button[data-n]").forEach(x => x.onclick = () => playDrop(+x.dataset.n));
   $("m-arch").onclick = showArchive;
@@ -636,7 +645,7 @@ function showArchive() {
   for (let n = last; n >= 1; n -= 2) days.push([n - 1, n]);
   const shown = archAll ? days : days.slice(0, 30);
   const cell = n => { const p = savedPoints(n), x = saved(n), st = p == null ? (x && x.g && x.g.length ? "on" : "") : p ? "won" : "lost";
-    return `<button class="arch ${st}" data-n="${n}"><span>${isNoon(n) ? "Noon" : "Midnight"} #${n}</span><span class="r">${p == null ? (st ? "in progress" : "play") : p ? p + "/8" : "missed"}</span></button>`; };
+    return `<button class="arch ${st}" data-n="${n}"><span>${slot(n)} #${n}</span><span class="r">${p == null ? (st ? "in progress" : "play") : p ? p + "/8" : "missed"}</span></button>`; };
   $("stage").innerHTML = `<section class="archive" aria-label="Earlier drops">
     ${ndHTML()}
     <h3>Earlier drops</h3>

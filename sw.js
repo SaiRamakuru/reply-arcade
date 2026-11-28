@@ -1,26 +1,35 @@
 /* Pickle Arcade service worker. Only job: show a "new drop" alert and open the arcade when it's tapped.
    No offline cache, so pages always load fresh. Pushes arrive with no payload; the worker works out
-   which drop just landed from the clock (same timing as drops.js: midnight and noon US Central). */
-var LAUNCH = Date.UTC(2026, 10, 21), HALF = 432e5;
-function centralNow() {
-  var d = new Date();
-  try {
-    var p = {};
-    new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
-      .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
-    return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
-  } catch (e) { return d.getTime() - 6 * 36e5; }
+   which drop just landed from the clock (same timing as drops.js: 11:30 AM and 8:30 PM US Eastern). */
+/* Two drops a day. Up to drop #15 (Nov 28) they landed at midnight and noon US Central.
+   From #16 on they land at 11:30 AM and 8:30 PM US Eastern, daylight saving included.
+   A day's first drop is the odd one, so the day pairs and the archive numbers never move. */
+var CUT = 16, DAY0 = Date.UTC(2026, 10, 21), FMT = {};
+function zoneWall(tz, t) {           // that zone's wall clock at instant t, written as a UTC timestamp
+  var f = FMT[tz] || (FMT[tz] = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+  var p = {}; f.formatToParts(new Date(t)).forEach(function (x) { p[x.type] = x.value; });
+  return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
 }
-function dropNow() { return Math.max(1, Math.floor((centralNow() - LAUNCH) / HALF) + 1); }
+function wallToUtc(tz, w, fb) { try { var t = w - (zoneWall(tz, w) - w); return w - (zoneWall(tz, t) - t); } catch (e) { return w - fb * 36e5; } }
+function dropAt(n) {                 // when drop n lands
+  var day = DAY0 + Math.floor((n - 1) / 2) * 864e5, first = n % 2 === 1;
+  return n < CUT ? wallToUtc("America/Chicago", day + (first ? 0 : 12) * 36e5, -6)
+    : wallToUtc("America/New_York", day + (first ? 11.5 : 20.5) * 36e5, -5);
+}
+function dropNow() { var now = Date.now(), n = 2 * Math.floor((now - DAY0) / 864e5) + 4; while (n > 1 && dropAt(n) > now) n--; return Math.max(1, n); }
+function msToNext() { return dropAt(dropNow() + 1) - Date.now(); }
+function slot(n) { return n < CUT ? (n % 2 ? "Midnight" : "Noon") : (n % 2 ? "11:30 AM" : "8:30 PM"); }
+function slotAt(n) { return n < CUT ? (n % 2 ? "midnight Central" : "noon Central") : (n % 2 ? "11:30 AM Eastern" : "8:30 PM Eastern"); }
 
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });
 
 self.addEventListener("push", function (e) {
   var n = dropNow(), d = {};
+  if (dropAt(n + 1) - Date.now() < 3e5) n++; // a ping can beat the clock by a little
   try { d = e.data ? e.data.json() : {}; } catch (x) {}
   var title = d.title || "🥒 New drop is live";
-  var body = d.body || ((n % 2 === 0 ? "Noon" : "Midnight") + " drop #" + n + " just landed in every game. Get into a pickle in two minutes.");
+  var body = d.body || (slot(n) + " drop #" + n + " just landed in every game. Get into a pickle in two minutes.");
   e.waitUntil(self.registration.showNotification(title, {
     body: body,
     icon: "/icons/icon-192.png",

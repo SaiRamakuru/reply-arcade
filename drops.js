@@ -1,4 +1,4 @@
-/* Pickle Arcade drops: one new question every 12 hours, at midnight and noon US Central.
+/* Pickle Arcade drops: two new questions a day, at 11:30 AM and 8:30 PM US Eastern (midnight and noon US Central up to Nov 28).
    The latest drop sits on top with a countdown to the next one. Every earlier drop waits below in the archive for practice.
    Your day score is today's two drops added up. Only that goes on the leaderboard, never an archive play.
    Same timing as Reel Pickle. Load it with a script tag (src="../drops.js") before the game's own script.
@@ -6,23 +6,29 @@
 (function () {
   "use strict";
   var LAUNCH = Date.UTC(2026, 10, 21); // drop #1 landed at midnight US Central on Nov 21, 2026, so the archive starts full
-  var HALF = 432e5;                    // 12 hours
-
-  function centralNow() {              // wall-clock time in Chicago, written as a UTC timestamp
-    var d = new Date();
-    try {
-      var p = {};
-      new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
-        .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
-      return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
-    } catch (e) { return d.getTime() - 6 * 36e5; }
+  /* Two drops a day. Up to drop #15 (Nov 28) they landed at midnight and noon US Central.
+     From #16 on they land at 11:30 AM and 8:30 PM US Eastern, daylight saving included.
+     A day's first drop is the odd one, so the day pairs and the archive numbers never move. */
+  var CUT = 16, DAY0 = LAUNCH, FMT = {};
+  function zoneWall(tz, t) {           // that zone's wall clock at instant t, written as a UTC timestamp
+    var f = FMT[tz] || (FMT[tz] = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+    var p = {}; f.formatToParts(new Date(t)).forEach(function (x) { p[x.type] = x.value; });
+    return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
   }
-  function dropNow() { return Math.max(1, Math.floor((centralNow() - LAUNCH) / HALF) + 1); }
-  function msToNext() { var t = centralNow() - LAUNCH; return t < 0 ? -t : HALF - (t % HALF); }
+  function wallToUtc(tz, w, fb) { try { var t = w - (zoneWall(tz, w) - w); return w - (zoneWall(tz, t) - t); } catch (e) { return w - fb * 36e5; } }
+  function dropAt(n) {                 // when drop n lands
+    var day = DAY0 + Math.floor((n - 1) / 2) * 864e5, first = n % 2 === 1;
+    return n < CUT ? wallToUtc("America/Chicago", day + (first ? 0 : 12) * 36e5, -6)
+      : wallToUtc("America/New_York", day + (first ? 11.5 : 20.5) * 36e5, -5);
+  }
+  function dropNow() { var now = Date.now(), n = 2 * Math.floor((now - DAY0) / 864e5) + 4; while (n > 1 && dropAt(n) > now) n--; return Math.max(1, n); }
+  function msToNext() { return dropAt(dropNow() + 1) - Date.now(); }
+  function slot(n) { return n < CUT ? (n % 2 ? "Midnight" : "Noon") : (n % 2 ? "11:30 AM" : "8:30 PM"); }
+  function slotAt(n) { return n < CUT ? (n % 2 ? "midnight Central" : "noon Central") : (n % 2 ? "11:30 AM Eastern" : "8:30 PM Eastern"); }
   function isNoon(n) { return n % 2 === 0; }
   function firstOfDay(n) { return isNoon(n) ? n - 1 : n; }
   function dropDate(n) { return new Date(LAUNCH + Math.floor((n - 1) / 2) * 864e5).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" }); }
-  function dropName(n) { return (isNoon(n) ? "Noon" : "Midnight") + " · " + dropDate(n); }
+  function dropName(n) { return slot(n) + (n < CUT ? "" : " ET") + " · " + dropDate(n); }
   function clock(ms) { var s = Math.max(0, Math.floor(ms / 1000)), p = function (x) { return String(x).padStart(2, "0"); }; return p(Math.floor(s / 3600)) + ":" + p(Math.floor(s % 3600 / 60)) + ":" + p(s % 60); }
   function hm(ms) { var s = Math.ceil(ms / 6e4); return Math.floor(s / 60) + "h " + String(s % 60).padStart(2, "0") + "m"; }
   function hash(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -122,7 +128,7 @@
     }
     function cdHTML() {
       return '<p class="pkd-next" role="timer" aria-label="Time until the next drop"><span class="l">⏱ Next drop in</span><b class="t" id="pkd-cd"></b>' +
-        '<span class="s">' + esc(o.label) + " #" + (DROP + 1) + " lands at " + (isNoon(DROP + 1) ? "noon" : "midnight") + " Central.</span></p>";
+        '<span class="s">' + esc(o.label) + " #" + (DROP + 1) + " lands at " + slotAt(DROP + 1) + ".</span></p>";
     }
     function tick() {
       clearTimeout(timer);
@@ -141,7 +147,7 @@
       var cell = function (n) {
         if (n > top) return '<span class="pkd-a blank" aria-hidden="true"></span>';
         var x = saved(n);
-        return '<button type="button" class="pkd-a' + (x && x.p > 0 ? " won" : "") + '" data-n="' + n + '" aria-current="' + (n === view) + '"><span>' + (isNoon(n) ? "Noon" : "Midnight") + " #" + n + '</span><span class="r">' + badge(n) + "</span></button>";
+        return '<button type="button" class="pkd-a' + (x && x.p > 0 ? " won" : "") + '" data-n="' + n + '" aria-current="' + (n === view) + '"><span>' + slot(n) + " #" + n + '</span><span class="r">' + badge(n) + "</span></button>";
       };
       return '<section class="pkd-arch" id="pkd-arch" aria-label="Earlier drops"><h3>Earlier drops</h3><p class="n">Newest first. Earlier drops are practice and don\'t go on the leaderboard, except today\'s other drop, which counts toward your day score.</p>' +
         shown.map(function (a) { return '<div class="pkd-aday"><span class="d">' + dropDate(a) + "</span>" + cell(a) + cell(a + 1) + "</div>"; }).join("") +
@@ -161,15 +167,15 @@
       if (!isToday(n)) return "";
       var tot = dayTotal(), a = firstOfDay(DROP), b = a + 1;
       if (tot != null) return '<p class="pkd-day">Today: <b>' + tot + "/" + (2 * o.max) + "</b> across both drops. That's your leaderboard score.</p>";
-      if (b > DROP) return '<p class="pkd-day">Your day score is both of today\'s drops, out of ' + (2 * o.max) + ". The noon drop lands in " + hm(msToNext()) + ".</p>";
+      if (b > DROP) return '<p class="pkd-day">Your day score is both of today\'s drops, out of ' + (2 * o.max) + ". The " + slot(b) + " drop lands in " + hm(msToNext()) + ".</p>";
       var other = n === a ? b : a;
-      return saved(other) ? "" : '<p class="pkd-day">Play today\'s ' + (isNoon(other) ? "noon" : "midnight") + " drop #" + other + " too. Your day score is both, out of " + (2 * o.max) + ".</p>";
+      return saved(other) ? "" : '<p class="pkd-day">Play today\'s ' + slot(other) + " drop #" + other + " too. Your day score is both, out of " + (2 * o.max) + ".</p>";
     }
     function nextUnplayed(n) { for (var k = DROP; k >= 1; k--) if (k !== n && !saved(k)) return k; return 0; }
     function nextHTML(n) {
       var k = nextUnplayed(n);
       if (!k) return '<div class="pkd-nx done"><span class="l">All caught up. The next drop lands in ' + hm(msToNext()) + ".</span></div>";
-      var when = (isNoon(k) ? "Noon" : "Midnight") + " #" + k + " · " + (isToday(k) ? "today" : dropDate(k));
+      var when = slot(k) + " #" + k + " · " + (isToday(k) ? "today" : dropDate(k));
       return '<button type="button" class="pkd-nx" id="pkd-next" data-n="' + k + '"><span class="l">Next: ' + (isToday(k) ? "today's other drop" : "an earlier drop") + ' ▸</span><span class="s">' + when + "</span></button>";
     }
     function resultHTML(n, q, res) {
@@ -232,6 +238,6 @@
     return { show: show, stop: function () { stop = true; clearTimeout(timer); clearInterval(iv); }, streak: streak, store: store };
   }
 
-  window.PKDrops = { mount: mount, dropNow: dropNow, msToNext: msToNext, isNoon: isNoon, firstOfDay: firstOfDay, dropName: dropName, dropDate: dropDate,
+  window.PKDrops = { mount: mount, dropNow: dropNow, msToNext: msToNext, isNoon: isNoon, firstOfDay: firstOfDay, dropName: dropName, dropDate: dropDate, dropAt: dropAt, slot: slot, slotAt: slotAt,
     pick: pick, rngFor: rngFor, rng: rng, shuffle: shuffle, hash: hash, esc: esc };
 })();

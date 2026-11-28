@@ -1,5 +1,5 @@
 /* Pickle Arcade daily leaderboard.
-   One board per game per day (US Central). After both of today's drops, players can post a nickname and see today's top 10.
+   One board per game per game day. A day starts with its 11:30 AM US Eastern drop and runs until the next one. After both of today's drops, players can post a nickname and see today's top 10.
    Reads each game's own result share box. Never touches game state, scoring or the game's localStorage keys.
    Load on a game page with a script tag: src="../leaderboard.js" data-game="slug" defer
    Load on the boards page with: src="../leaderboard.js" data-page="all" defer
@@ -177,9 +177,27 @@
 
   /* ---------- small helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function today() {
-    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
-    catch (e) { return new Date().toISOString().slice(0, 10); }
+  /* Two drops a day. Up to drop #15 (Nov 28) they landed at midnight and noon US Central.
+     From #16 on they land at 11:30 AM and 8:30 PM US Eastern, daylight saving included.
+     A day's first drop is the odd one, so the day pairs and the archive numbers never move. */
+  var CUT = 16, DAY0 = Date.UTC(2026, 10, 21), FMT = {};
+  function zoneWall(tz, t) {           // that zone's wall clock at instant t, written as a UTC timestamp
+    var f = FMT[tz] || (FMT[tz] = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+    var p = {}; f.formatToParts(new Date(t)).forEach(function (x) { p[x.type] = x.value; });
+    return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
+  }
+  function wallToUtc(tz, w, fb) { try { var t = w - (zoneWall(tz, w) - w); return w - (zoneWall(tz, t) - t); } catch (e) { return w - fb * 36e5; } }
+  function dropAt(n) {                 // when drop n lands
+    var day = DAY0 + Math.floor((n - 1) / 2) * 864e5, first = n % 2 === 1;
+    return n < CUT ? wallToUtc("America/Chicago", day + (first ? 0 : 12) * 36e5, -6)
+      : wallToUtc("America/New_York", day + (first ? 11.5 : 20.5) * 36e5, -5);
+  }
+  function dropNow() { var now = Date.now(), n = 2 * Math.floor((now - DAY0) / 864e5) + 4; while (n > 1 && dropAt(n) > now) n--; return Math.max(1, n); }
+  function msToNext() { return dropAt(dropNow() + 1) - Date.now(); }
+  function slot(n) { return n < CUT ? (n % 2 ? "Midnight" : "Noon") : (n % 2 ? "11:30 AM" : "8:30 PM"); }
+  function slotAt(n) { return n < CUT ? (n % 2 ? "midnight Central" : "noon Central") : (n % 2 ? "11:30 AM Eastern" : "8:30 PM Eastern"); }
+  function today() {                   // the game day: the date of the day's first drop, as YYYY-MM-DD
+    return new Date(DAY0 + Math.floor((dropNow() - 1) / 2) * 864e5).toISOString().slice(0, 10);
   }
   function niceDay(d) { var p = d.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }); }
   var store = {
@@ -498,7 +516,7 @@
     hot(day, 50).then(function (rows) {
       if (!rows.length) lead.textContent = "Nobody's on the board today. Finish a daily game and post a nickname to take the lead.";
       else {
-        lead.innerHTML = "Leading today: <b>" + esc(rows[0].nickname) + "</b> with " + rows[0].points + " pts. Whoever's on top at midnight US Central takes the crown.";
+        lead.innerHTML = "Leading today: <b>" + esc(rows[0].nickname) + "</b> with " + rows[0].points + " pts. Whoever's on top when the 11:30 AM Eastern drop lands takes the crown.";
         list.innerHTML = hotRows(rows.slice(0, n), mine.name);
       }
       if (mine.games) {

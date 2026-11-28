@@ -11,7 +11,7 @@
   function greens(t) { return (t.match(/🟩/g) || []).length; }
   function squares(t) { return (t.match(/🟩|🟥|🟨/g) || []).length; }
 
-  // Drop games share "🟩 1/1 · Noon · Nov 27" and, once both of today's drops are done, "Today: 2/2 pts".
+  // Drop games share "🟩 1/1 · 8:30 PM ET · Nov 28" and, once both of today's drops are done, "Today: 2/2 pts".
   function drop(t) { var f = frac(t, /Today: (\d+)\/(\d+) pts/) || frac(t, /[🟩🟥🟨] (\d+)\/(\d+) · /); return f && { r: f.n / f.d, s: f.n + "/" + f.d }; }
   var GAMES = {
     "real-or-fake": { box: "#sharebox", hide: ["#pkd-copy"], name: function () { return "Real or Fake"; }, score: drop },
