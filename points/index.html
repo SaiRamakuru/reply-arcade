@@ -133,7 +133,7 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
     <li><b>Each phone or computer counts once.</b> Up to 10 friends a day.</li>
     <li><b>No sign-up.</b> Points live with this browser and your leaderboard name.</li>
   </ul>
-  <p class="shopnote">🛒 Points turn into Shop credit when the <a href="../shop/">Pickle Shop</a> opens.</p>
+  <p class="shopnote">🛒 At 2 friends, pick a free sticker pack in the <a href="../shop/">Pickle Shop</a>. We mail it to you.</p>
 
   <section class="pv" id="pp-pv" hidden>
     <b>Preview only.</b> Nothing here talks to the real site. Try it:
@@ -169,7 +169,7 @@ document.addEventListener("DOMContentLoaded", function () {
     $("pp-unit").textContent = n === 1 ? "friend brought in" : "friends brought in";
     $("pp-as").textContent = name ? "Playing as " + name + "." : "Post a score once and your leaderboard name shows here.";
     var bar = "";
-    for (var i = 1; i <= 10; i++) bar += '<i class="' + (i <= n ? "on" : "") + (i === 3 || i === 5 || i === 10 ? " mark" : "") + '"></i>';
+    for (var i = 1; i <= 10; i++) bar += '<i class="' + (i <= n ? "on" : "") + (i === 2 || i === 3 || i === 5 || i === 10 ? " mark" : "") + '"></i>';
     $("pp-bar").innerHTML = bar;
     $("pp-next").innerHTML = nx ? "<b>" + (nx.n - n) + " more</b> for " + nx.name.toLowerCase() + "." : "<b>Everything unlocked.</b> Keep sharing for Shop credit.";
     $("pp-tiers").innerHTML = PP.tiers.map(function (t) {

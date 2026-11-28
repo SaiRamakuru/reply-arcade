@@ -15,6 +15,7 @@
   var ABC = "abcdefghjkmnpqrstuvwxyz23456789";          // no i, l, o, 0, 1
   var CODE_RE = /^[a-hjkmnp-z2-9]{7}$/;
   var TIERS = [
+    { n: 2, key: "stickers", name: "Pickle Sticker Pack", what: "Pick a free sticker pack in the Shop. We mail it to you." },
     { n: 3, key: "frame", name: "Gold name frame", what: "Your name gets a gold frame on every leaderboard." },
     { n: 5, key: "skin", name: "Pickle skin", what: "A pickle badge next to your name, everywhere it shows." },
     { n: 10, key: "early", name: "Early access", what: "Play new games before anyone else." }
@@ -90,6 +91,20 @@
       }, function () { return null; });
   }
 
+  /* ---- Pickle Sticker Pack: one free physical pack at 2 friends ---- */
+  function claimStatus() {
+    if (!LIVE) return Promise.resolve(S.get("mock-claim", null));
+    return register().then(function () { return rpc("pp_claim_status", { p_code: mine(), p_secret: S.get("secret", "") }); })
+      .then(function (c) { if (c && c.pack) S.set("claim", c.pack); return c || null; });
+  }
+  function claim(pack, f) {
+    if (!LIVE) { var c = { pack: pack, status: "new", mock: true }; S.set("mock-claim", c); return Promise.resolve(c); }
+    return register().then(function () {
+      return rpc("pp_claim", { p_code: mine(), p_secret: S.get("secret", ""), p_pack: pack,
+        p_name: f.name, p_address: f.address, p_country: f.country, p_email: f.email });
+    }).then(function () { S.set("claim", pack); return { pack: pack, status: "new" }; });
+  }
+
   /* ---- helpers for pages ---- */
   function tag(url) {
     var code = mine();
@@ -101,11 +116,11 @@
 
   window.PicklePoints = {
     live: LIVE, tiers: TIERS, demo: DEMO,
-    code: mine, nickname: nickname, stats: stats, register: register, finished: finished, tag: tag,
+    code: mine, nickname: nickname, stats: stats, claimStatus: claimStatus, claim: claim, register: register, finished: finished, tag: tag,
     tierOf: tierOf, nextTier: nextTier, site: SITE, base: BASE,
     mock: {   // preview controls only
       add: function () { S.set("mock", S.get("mock", 0) + 1); S.set("mock-today", Math.min(10, S.get("mock-today", 0) + 1)); },
-      reset: function () { ["mock", "mock-today", "via", "credited"].forEach(S.del); }
+      reset: function () { ["mock", "mock-today", "via", "credited", "mock-claim"].forEach(S.del); }
     }
   };
 })();
