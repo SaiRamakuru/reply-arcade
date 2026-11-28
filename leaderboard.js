@@ -352,7 +352,8 @@
     ".pk-hot .pk-lead{font-size:15px;margin:0}.pk-hot .pk-lead b{color:var(--lime,#A3E635)}" +
     "#pk-hot{margin:0 0 16px}" +
     ".pk-lb li .n.pk-pp-gold{box-shadow:inset 0 0 0 2px var(--gold,#FFC83D);border-radius:4px;padding:1px 6px}" +
-    ".pk-lb li .n .pk-pp-badge{margin-left:4px;font-size:13px}";
+    ".pk-lb li .n .pk-pp-badge{margin-left:4px;font-size:13px}" +
+    ".pk-lb li .n .pk-pp-eps{margin-left:5px;font-family:var(--f-mono,monospace);font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--gold,#FFC83D);vertical-align:1px}";
   function addCss() {
     if (document.getElementById("pk-lb-css")) return;
     var s = document.createElement("style"); s.id = "pk-lb-css"; s.textContent = CSS; document.head.appendChild(s);
@@ -625,7 +626,7 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(true); });
     window.addEventListener("resize", function () { if (pop && !pop.hidden) place(); });
   }
-  /* ---------- Pickle Points: gold name frame and pickle badge (3+ friends brought in) ---------- */
+  /* ---------- Pickle Points: gold name frame and pickle badge (3+ friends), EPS tag for the Elite Pickle Society (10+) ---------- */
   var PPT = "https://qkvxzcrpgxivuvzptwzq.supabase.co/rest/v1/rpc/pp_tiers", ppKnown = {}, ppBusy = false, ppTimer = 0;
   function ppName(el) { var t = el.firstChild; return t && t.nodeType === 3 ? t.nodeValue.trim().toLowerCase() : ""; }
   function ppApply() {
@@ -650,6 +651,7 @@
       var f = ppKnown[ppName(el)] || 0;
       if (f >= 3) { el.classList.add("pk-pp-gold"); el.title = "Brought " + f + " friends to Pickle Arcade"; }
       if (f >= 3) { var b = document.createElement("span"); b.className = "pk-pp-badge"; b.textContent = "🥒"; b.setAttribute("aria-label", "Pickle badge"); el.insertBefore(b, el.firstChild.nextSibling); }
+      if (f >= 10) { var e = document.createElement("span"); e.className = "pk-pp-eps"; e.textContent = "EPS"; e.title = "Member of the Elite Pickle Society"; e.setAttribute("aria-label", "Member of the Elite Pickle Society"); el.appendChild(e); el.title = "Member of the Elite Pickle Society. Brought " + f + " friends to Pickle Arcade"; }
     });
   }
   function ppWatch() {

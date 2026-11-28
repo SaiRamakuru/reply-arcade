@@ -18,7 +18,7 @@
     { n: 2, key: "stickers", name: "Pickle Sticker Pack", what: "Pick a free sticker pack in the Shop. We mail it to you.", mail: true },
     { n: 3, key: "soft", name: "Gold frame + pickle badge", what: "Your name gets a gold frame and a 🥒 badge on every leaderboard." },
     { n: 5, key: "notebook", name: "Pickle Notebook", what: "A pixel pickle notebook, mailed to you. Claim it now, it ships once it's ready.", mail: true, soon: true },
-    { n: 10, key: "surprise", name: "Surprise gift", what: "A mystery gift we pick and mail by hand. Plus early access to new games.", mail: true }
+    { n: 10, key: "surprise", name: "Elite Pickle Society", what: "Become a Member of the Elite Pickle Society: a surprise gift we mail by hand, early access to new games and an EPS tag on leaderboards.", mail: true }
   ];
   // Preview only: a pretend friend whose link you can arrive on.
   var DEMO = { code: "dpk42xa", nickname: "Dillinator" };
