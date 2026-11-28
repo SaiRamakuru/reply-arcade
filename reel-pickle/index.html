@@ -236,7 +236,8 @@ function faceFor(c, i, cls) {
   const L = ICONS[c.code]; if (!L || !L.length) return "";
   return `<img class="${cls}" src="${L[((i % L.length) + L.length) % L.length]}" alt="" width="40" height="40" decoding="async" onerror="this.remove()">`;
 }
-const LAUNCH = [2026, 10, 27]; // drop #1 lands at midnight US Central on this date (month is 0-based)
+const LAUNCH = [2026, 10, 21]; // drop #1 is midnight US Central on this date (month is 0-based), the same start as Real or Fake
+const BACK = 12;                // Nov 21 to 26 (#1 to #12) were filled in after launch; Nov 27 midnight, the first live drop, is #13
 const HALF = 432e5;               // a new drop every 12 hours
 const MAXG = 8;
 const LINK = "https://pickle-arcade.com/reel-pickle/";
@@ -292,11 +293,29 @@ let DROP = dropNow();
 function dailyAnswer(code, n) {
   const { pool } = load(code);
   const seed = 20261128 + code.charCodeAt(0) * 131 + code.charCodeAt(1) * 7;
-  const order = shuffle(pool, rng(seed));           // one pass through the pool before any repeat
-  const cycle = Math.floor((n - 1) / order.length);
-  const o2 = cycle ? shuffle(pool, rng(seed + cycle)) : order;
-  return o2[(n - 1) % order.length];
+  const order = shuffle(pool, rng(seed)), L = order.length;   // one pass through the pool before any repeat
+  const live = L - BACK;           // the back-dated drops take the last BACK of the first pass, so none of them comes round again in it
+  if (n <= BACK) return order[live + n - 1];
+  const m = n - BACK - 1;          // live drops keep the order they had before the back-dated ones were added
+  if (m < live) return order[m];
+  const k = m - live;
+  return shuffle(pool, rng(seed + 1 + Math.floor(k / L)))[k % L];
 }
+(function renumber() {             // once per browser: plays saved when Nov 27 was #1 move up by BACK, so they stay on the right day
+  try {
+    if (localStorage.getItem("rp:renum21")) return;
+    const moves = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i), d = /^(rp-[a-z]+):drop:(\d+)$/.exec(k);
+      if (d) moves.push([k, d[1] + ":drop:" + (+d[2] + BACK), localStorage.getItem(k)]);
+      const st = /^rp-[a-z]+:streak$/.test(k) ? JSON.parse(localStorage.getItem(k) || "null") : null;
+      if (st && st.last > 0) moves.push([k, k, JSON.stringify({ n: st.n, last: st.last + BACK })]);
+    }
+    moves.forEach(([k]) => localStorage.removeItem(k));
+    moves.forEach(([, k, v]) => localStorage.setItem(k, v));
+    localStorage.setItem("rp:renum21", "1");
+  } catch (e) {}
+})();
 
 /* ---------- storage, per cinema ---------- */
 let cin = null, view = "drop", g = null;
@@ -422,7 +441,7 @@ function render(focus) {
   const also = [...k.also].filter(n => !(k.got.hero && n === a.hero) && !(k.got.heroine && n === a.heroine));
   const hintable = HINT_ORDER.filter(s => !k.got[s]);
   let h = `<section class="case" aria-label="Case file">
-    <div class="casehead"><div class="ttl">${faceFor(cin, g.n - 1, "face")}<h2>${cin.name} #${g.n}<small>${dropName(g.n)}${isToday(g.n) ? "" : " · archive"}</small></h2></div>
+    <div class="casehead"><div class="ttl">${faceFor(cin, g.n - 1 - BACK, "face")}<h2>${cin.name} #${g.n}<small>${dropName(g.n)}${isToday(g.n) ? "" : " · archive"}</small></h2></div>
       <div class="pips" title="${left} of ${MAXG} guesses left" aria-label="${left} of ${MAXG} guesses left">${pips}</div></div>
     ${a.gen.length ? `<p class="starter"><span class="sl">Starter clue</span> It's ${/^[aeiou]/i.test(a.gen[0]) ? "an" : "a"} <b>${esc(a.gen.join(" / "))}</b> movie.</p>` : ""}
     <div class="grid">${SLOTS.map(s => slotHTML(s, k, a)).join("")}</div>

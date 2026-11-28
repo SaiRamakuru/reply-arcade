@@ -222,7 +222,8 @@ const CATS = [
   { code: "m", key: "men", name: "Men", nat: "Men's internationals" },
   { code: "w", key: "women", name: "Women", nat: "Women's internationals" }
 ].filter(c => document.getElementById("d-" + c.code));
-const LAUNCH = [2026, 10, 27]; // drop #1 lands at midnight US Central on this date (month is 0-based)
+const LAUNCH = [2026, 10, 21]; // drop #1 is midnight US Central on this date (month is 0-based), the same start as Real or Fake
+const BACK = 12;                // Nov 21 to 26 (#1 to #12) were filled in after launch; Nov 27 midnight, the first live drop, is #13
 const HALF = 432e5;               // a new drop every 12 hours
 const MAXG = 8;
 const LINK = "https://pickle-arcade.com/cricket-cards/";
@@ -286,11 +287,29 @@ let DROP = dropNow();
 function dailyAnswer(code, n) {
   const { pool } = load(code);
   const seed = 20261127 + code.charCodeAt(0) * 977;
-  const order = shuffle(pool, rng(seed));           // one pass through the pool before any repeat
-  const cycle = Math.floor((n - 1) / order.length);
-  const o2 = cycle ? shuffle(pool, rng(seed + cycle)) : order;
-  return o2[(n - 1) % order.length];
+  const order = shuffle(pool, rng(seed)), L = order.length;   // one pass through the pool before any repeat
+  const live = L - BACK;           // the back-dated drops take the last BACK of the first pass, so none of them comes round again in it
+  if (n <= BACK) return order[live + n - 1];
+  const m = n - BACK - 1;          // live drops keep the order they had before the back-dated ones were added
+  if (m < live) return order[m];
+  const k = m - live;
+  return shuffle(pool, rng(seed + 1 + Math.floor(k / L)))[k % L];
 }
+(function renumber() {             // once per browser: plays saved when Nov 27 was #1 move up by BACK, so they stay on the right day
+  try {
+    if (localStorage.getItem("cc:renum21")) return;
+    const moves = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i), d = /^(cc-[a-z]+):drop:(\d+)$/.exec(k);
+      if (d) moves.push([k, d[1] + ":drop:" + (+d[2] + BACK), localStorage.getItem(k)]);
+      const st = /^cc-[a-z]+:streak$/.test(k) ? JSON.parse(localStorage.getItem(k) || "null") : null;
+      if (st && st.last > 0) moves.push([k, k, JSON.stringify({ n: st.n, last: st.last + BACK })]);
+    }
+    moves.forEach(([k]) => localStorage.removeItem(k));
+    moves.forEach(([, k, v]) => localStorage.setItem(k, v));
+    localStorage.setItem("cc:renum21", "1");
+  } catch (e) {}
+})();
 
 /* ---------- storage, per category ---------- */
 let cat = null, view = "drop", g = null;
