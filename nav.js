@@ -30,7 +30,8 @@
     { slug: "baseball-cards", name: "Baseball Cards", icon: "⚾", blurb: "Guess the big leaguer from stat cards.",
       modes: [{ label: "Hitters", hash: "hitters" }, { label: "Pitchers", hash: "pitchers" }] },
     { slug: "tennis-cards", name: "Tennis Cards", icon: "🎾", blurb: "Guess the tennis star from stat cards.",
-      modes: [{ label: "Men", hash: "men" }, { label: "Women", hash: "women" }] }
+      modes: [{ label: "Men", hash: "men" }, { label: "Women", hash: "women" }] },
+    { slug: "grand-prix-cards", name: "Grand Prix Cards", icon: "🏎️", blurb: "Guess the racing driver from stat cards." }
   ];
 
   var base = new URL(".", me.src);
