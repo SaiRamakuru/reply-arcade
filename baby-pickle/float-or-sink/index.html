@@ -21,14 +21,14 @@
   .scene { --h: 330px; --tub: 200px; --water: 150px; --size: 84px; --start: 20px; --float: 111px; --sink: 221px; --surface: 161px;
     position: relative; height: var(--h); border-radius: var(--radius); background: var(--sky-soft); overflow: hidden; box-shadow: var(--shadow); }
   .tub { position: absolute; left: 6%; right: 6%; bottom: 14px; height: var(--tub); border-radius: 0 0 60px 60px; background: var(--white); border: 5px solid var(--navy); border-top: 0; overflow: hidden; z-index: 1; }
-  .tub.front { background: transparent; border-color: transparent; z-index: 3; pointer-events: none; }
+  .tub.front { background: transparent; border-color: transparent; z-index: 4; pointer-events: none; }
   .water { position: absolute; left: 0; right: 0; bottom: 0; height: var(--water); background: linear-gradient(#BFDDF0, #A8CFE8); }
   .tub.front .water { opacity: 0.55; }
   .water::before { content: ""; position: absolute; left: -30px; right: -30px; top: -9px; height: 10px; background: radial-gradient(circle at 15px 20px, #BFDDF0 11px, transparent 12px) repeat-x; background-size: 30px 20px; animation: wave 3s linear infinite; }
   @keyframes wave { from { transform: translateX(0); } to { transform: translateX(30px); } }
-  .rim { position: absolute; left: 4%; right: 4%; top: calc(var(--h) - 14px - var(--tub) - 6px); height: 14px; border-radius: 8px; background: var(--navy); z-index: 4; }
+  .rim { position: absolute; left: 4%; right: 4%; top: calc(var(--h) - 14px - var(--tub) - 6px); height: 14px; border-radius: 8px; background: var(--navy); z-index: 2; }
 
-  .thing { position: absolute; left: 50%; top: var(--start); width: 120px; margin-left: -60px; text-align: center; font-size: var(--size); line-height: 1; z-index: 2; user-select: none; }
+  .thing { position: absolute; left: 50%; top: var(--start); width: 120px; margin-left: -60px; text-align: center; font-size: var(--size); line-height: 1; z-index: 3; user-select: none; }
   .thing.splash { top: var(--float); transition: top 0.6s cubic-bezier(0.5, 0, 0.75, 0); }
   .thing.float { top: var(--float); animation: bob 1.8s ease-in-out infinite; }
   .thing.sink { top: var(--sink); transition: top 1.5s ease-in; }

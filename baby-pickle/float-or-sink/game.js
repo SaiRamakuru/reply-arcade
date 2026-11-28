@@ -8,7 +8,7 @@
   // e: emoji, n: name, a: article, f: floats?, t: tier (1 easy, 2 medium, 3 surprise), w: why (said after the splash)
   var THINGS = [
     // tier 1: easy
-    { e: "🦆", n: "rubber duck", a: "a", f: true, t: 1, w: "Rubber ducks are full of air, so they float." },
+    { e: "🦆", n: "duck", a: "a", f: true, t: 1, w: "Ducks have air trapped in their feathers, so they float." },
     { e: "🍃", n: "leaf", a: "a", f: true, t: 1, w: "Leaves are light and flat, so they float." },
     { e: "🪶", n: "feather", a: "a", f: true, t: 1, w: "Feathers are super light, so they float." },
     { e: "⚽", n: "ball", a: "a", f: true, t: 1, w: "Balls are full of air, so they float." },
