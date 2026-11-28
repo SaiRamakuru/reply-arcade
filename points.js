@@ -17,7 +17,7 @@
   var TIERS = [
     { n: 2, key: "stickers", name: "Pickle Sticker Pack", what: "Pick a free sticker pack in the Shop. We mail it to you.", mail: true },
     { n: 3, key: "soft", name: "Gold frame + pickle badge", what: "Your name gets a gold frame and a 🥒 badge on every leaderboard." },
-    { n: 5, key: "notebook", name: "Pickle Notebook", what: "A pixel pickle notebook, mailed to you. Claim it now, it ships once it's ready.", mail: true, soon: true },
+    { n: 5, key: "notebook", name: "Pickle-Book", what: "The Save Point notebook: quest lists, a high score line and dotted pages, mailed to you. Claim it now, it ships once it's ready.", mail: true, soon: true, img: "shop/rewards/pickle-book.jpg" },
     { n: 10, key: "surprise", name: "Elite Pickle Society", what: "Become a Member of the Elite Pickle Society: a surprise gift we mail by hand, early access to new games and an EPS tag on leaderboards.", mail: true }
   ];
   // Preview only: a pretend friend whose link you can arrive on.
@@ -95,7 +95,7 @@
       }, function () { return null; });
   }
 
-  /* ---- Mailed rewards: sticker pack (2 friends), Pickle Notebook (5), Surprise gift (10). One of each per player. ---- */
+  /* ---- Mailed rewards: sticker pack (2 friends), Pickle-Book (5), Surprise gift (10). One of each per player. ---- */
   function claimStatus() {
     if (!LIVE) return Promise.resolve(S.get("mock-claim", null));
     return register().then(function () { return rpc("pp_claim_status", { p_code: mine(), p_secret: S.get("secret", "") }); })
