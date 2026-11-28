@@ -444,6 +444,7 @@
         store.set("name", n);
         store.set(game + ":" + saved.day, entry);
         showPosted(wrap, game, entry);
+        try { if (window.PicklePoints && window.PicklePoints.boardLink) window.PicklePoints.boardLink(game, saved.nickname); } catch (e3) {}
       }).catch(function (e2) {
         btn.disabled = false; btn.textContent = "Post my score";
         /* A rolled name got snapped up today: roll a fresh one instead of making them think of one */
@@ -455,7 +456,7 @@
   }
   function showPosted(wrap, game, entry) {
     wrap.innerHTML = "<h3>🏆 Today's top</h3><p class=\"pk-you\" aria-live=\"polite\"></p><div class=\"pk-list\"></div>" +
-      '<p class="pk-sub">Posted as <b>' + esc(entry.nickname) + "</b>. It counts toward today's Hot Pickle. <a href=\"" + BOARDS + '">All leaderboards</a></p>';
+      '<p class="pk-sub">Posted as <b>' + esc(entry.nickname) + "</b>. Finish today in the top 3 and you earn 10 Pickle Points. <a href=\"" + BOARDS + '">All leaderboards</a></p>';
     fill(wrap.querySelector(".pk-list"), game, entry).then(function (r) {
       if (r && r.rank) wrap.querySelector(".pk-you").textContent = "You're #" + r.rank + " of " + r.total + " today 🥒";
     });
@@ -500,7 +501,7 @@
     return "<ol>" + rows.map(function (r) {
       var isMe = mine && r.nickname.toLowerCase() === mine.toLowerCase();
       return '<li class="' + (isMe ? "me" : "") + '"><span class="r">#' + r.rank + '</span><span class="n">' + esc(r.nickname) +
-        "<small>" + r.games + (r.games === 1 ? " game" : " games") + '</small></span><span class="s">' + r.points + " pts</span></li>";
+        "<small>" + r.games + (r.games === 1 ? " game" : " games") + '</small></span><span class="s">' + r.points + "</span></li>";
     }).join("") + "</ol>";
   }
   function hotPanel(n) {
@@ -508,21 +509,21 @@
     s.className = "pk-lb pk-hot"; s.setAttribute("aria-label", "Hot Pickle of the day");
     s.innerHTML = (pageAll ? "<h3>Hot Pickle: best combined score today</h3>" : "") + '<div class="pk-crown"><span class="b" aria-hidden="true">🥒🔥</span><span class="t"><span class="k">Yesterday\'s Hot Pickle</span><span class="w">…</span></span></div>' +
       '<p class="pk-lead" aria-live="polite">Loading today\'s race…</p><div class="pk-list"></div><p class="pk-you" hidden></p>' +
-      '<p class="pk-sub">Every daily game is worth up to 100 points: your score as a share of that game\'s max. Use the same nickname in each game. A perfect day is 500.' +
+      '<p class="pk-sub">Your Hot Pickle score: each daily game adds up to 100 (your score as a share of that game\'s max). Use the same nickname in each game. A perfect day is 500. The crown is for bragging only and pays no Pickle Points.' +
       (pageAll ? "" : ' <a href="' + BOARDS + '">All leaderboards</a>') + "</p>";
     var day = today(), mine = myTotal(day), win = s.querySelector(".w"), lead = s.querySelector(".pk-lead"), you = s.querySelector(".pk-you"), list = s.querySelector(".pk-list");
     hot(dayBefore(day), 1).then(function (rows) {
-      win.textContent = rows.length ? rows[0].nickname + " · " + rows[0].points + " pts" : "No winner yet. Today it could be you.";
+      win.textContent = rows.length ? rows[0].nickname + " · score " + rows[0].points : "No winner yet. Today it could be you.";
     }).catch(function () { win.textContent = "Couldn't load right now."; });
     hot(day, 50).then(function (rows) {
       if (!rows.length) lead.textContent = "Nobody's on the board today. Finish a daily game and post a nickname to take the lead.";
       else {
-        lead.innerHTML = "Leading today: <b>" + esc(rows[0].nickname) + "</b> with " + rows[0].points + " pts. Whoever's on top when the 11:30 AM Eastern drop lands takes the crown.";
+        lead.innerHTML = "Leading today: <b>" + esc(rows[0].nickname) + "</b> with a score of " + rows[0].points + ". Whoever's on top when the 11:30 AM Eastern drop lands takes the crown.";
         list.innerHTML = hotRows(rows.slice(0, n), mine.name);
       }
       if (mine.games) {
         var at = rows.filter(function (r) { return r.nickname.toLowerCase() === mine.name.toLowerCase(); })[0];
-        you.textContent = "Your total today: " + (at ? at.points : mine.pts) + " pts from " + (at ? at.games : mine.games) + " of 5 games" + (at ? ", #" + at.rank : "") + " 🥒";
+        you.textContent = "Your Hot Pickle score today: " + (at ? at.points : mine.pts) + " from " + (at ? at.games : mine.games) + " of 5 games" + (at ? ", #" + at.rank : "") + " 🥒";
         you.hidden = false;
       }
     }).catch(function () { lead.textContent = "Couldn't load the Hot Pickle right now."; });
@@ -626,7 +627,7 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(true); });
     window.addEventListener("resize", function () { if (pop && !pop.hidden) place(); });
   }
-  /* ---------- Pickle Points: gold name frame and pickle badge (3+ friends), EPS tag for the Elite Pickle Society (10+) ---------- */
+  /* ---------- Pickle Points: gold name frame and pickle badge (150+ lifetime points), EPS tag for the Elite Pickle Society (500+) ---------- */
   var PPT = "https://qkvxzcrpgxivuvzptwzq.supabase.co/rest/v1/rpc/pp_tiers", ppKnown = {}, ppBusy = false, ppTimer = 0;
   function ppName(el) { var t = el.firstChild; return t && t.nodeType === 3 ? t.nodeValue.trim().toLowerCase() : ""; }
   function ppApply() {
@@ -641,7 +642,7 @@
         .then(function (r) { return r.ok ? r.json() : []; }, function () { return []; })
         .then(function (rows) {
           ask.slice(0, 50).forEach(function (n) { ppKnown[n] = 0; });
-          (rows || []).forEach(function (r) { ppKnown[String(r.nickname).toLowerCase()] = r.friends; });
+          (rows || []).forEach(function (r) { ppKnown[String(r.nickname).toLowerCase()] = +r.points || 0; });
           ppBusy = false; ppApply();
         });
       return;
@@ -649,9 +650,9 @@
     els.forEach(function (el) {
       el.setAttribute("data-pp", "1");
       var f = ppKnown[ppName(el)] || 0;
-      if (f >= 3) { el.classList.add("pk-pp-gold"); el.title = "Brought " + f + " friends to Pickle Arcade"; }
-      if (f >= 3) { var b = document.createElement("span"); b.className = "pk-pp-badge"; b.textContent = "🥒"; b.setAttribute("aria-label", "Pickle badge"); el.insertBefore(b, el.firstChild.nextSibling); }
-      if (f >= 10) { var e = document.createElement("span"); e.className = "pk-pp-eps"; e.textContent = "EPS"; e.title = "Member of the Elite Pickle Society"; e.setAttribute("aria-label", "Member of the Elite Pickle Society"); el.appendChild(e); el.title = "Member of the Elite Pickle Society. Brought " + f + " friends to Pickle Arcade"; }
+      if (f >= 150) { el.classList.add("pk-pp-gold"); el.title = f + " lifetime Pickle Points"; }
+      if (f >= 150) { var b = document.createElement("span"); b.className = "pk-pp-badge"; b.textContent = "🥒"; b.setAttribute("aria-label", "Pickle badge"); el.insertBefore(b, el.firstChild.nextSibling); }
+      if (f >= 500) { var e = document.createElement("span"); e.className = "pk-pp-eps"; e.textContent = "EPS"; e.title = "Member of the Elite Pickle Society"; e.setAttribute("aria-label", "Member of the Elite Pickle Society"); el.appendChild(e); el.title = "Member of the Elite Pickle Society. " + f + " lifetime Pickle Points"; }
     });
   }
   function ppWatch() {

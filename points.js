@@ -1,8 +1,9 @@
-/* Pickle Arcade: Pickle Points (referrals).
-   Each device gets a random referral code. Brag share links carry it as ?pp=CODE.
-   A friend who opens that link on a new device and finishes one drop earns the sharer one Pickle Point.
-   No sign-up, no email. The database counts each friend device once, ever, and caps credits per day.
-   Load on every page with <script src="(../)points.js" defer>, before brag.js.
+/* Pickle Arcade: Pickle Points, the one points balance on the site.
+   Earn: 2 points for each drop you finish (20 a day max), 10 for a top-3 finish on any game's daily board
+   (counted once that game day closes), 50 for each friend who plays a drop from your link.
+   Spend them in the Shop. Every Shop item also needs 1 friend, so play alone can't pull mailed items.
+   Each device gets a random code. Brag share links carry it as ?pp=CODE. No sign-up, no email.
+   The database does the counting and the checks. Load on every page with <script src="(../)points.js" defer>, before brag.js.
    Off the live site (previews, local files) it runs on mock data in this browser only. */
 (function () {
   "use strict";
@@ -14,12 +15,18 @@
   var LIVE = /(^|\.)pickle-arcade\.com$/.test(location.hostname);
   var ABC = "abcdefghjkmnpqrstuvwxyz23456789";          // no i, l, o, 0, 1
   var CODE_RE = /^[a-hjkmnp-z2-9]{7}$/;
-  var TIERS = [
-    { n: 2, key: "stickers", name: "Pickle Sticker Pack", what: "Pick a free sticker pack in the Shop. We mail it to you.", mail: true },
-    { n: 3, key: "soft", name: "Gold frame + pickle badge", what: "Your name gets a gold frame and a 🥒 badge on every leaderboard." },
-    { n: 5, key: "notebook", name: "Pickle-Book", what: "The Save Point notebook: quest lists, a high score line and dotted pages, mailed to you. Claim it now, it ships once it's ready.", mail: true, soon: true, img: "shop/rewards/pickle-book.jpg" },
-    { n: 10, key: "surprise", name: "Elite Pickle Society", what: "Become a Member of the Elite Pickle Society: a surprise gift we mail by hand, early access to new games and an EPS tag on leaderboards.", mail: true }
+  var EARN = { drop: 2, dayCap: 20, board: 10, friend: 50 };
+  // Shop prices (spend points) and the two badges you keep once your lifetime points reach them.
+  var ITEMS = [
+    { key: "stickers", price: 100, name: "Pickle Sticker Pack", what: "Pick one of three sticker packs. We mail it to you." },
+    { key: "notebook", price: 250, name: "Pickle-Book", what: "The Save Point notebook: quest lists, a high score line and dotted pages, mailed to you. Claim it now, it ships once it's ready.", soon: true, img: "shop/rewards/pickle-book.jpg" },
+    { key: "surprise", price: 500, name: "Surprise gift", what: "A surprise gift we pick and mail by hand." }
   ];
+  var LEVELS = [
+    { at: 150, key: "gold", name: "Gold frame + pickle badge", what: "Your name gets a gold frame and a 🥒 badge on every leaderboard." },
+    { at: 500, key: "eps", name: "Elite Pickle Society", what: "An EPS tag on leaderboards and early access to new games. Yours for good, even after you spend." }
+  ];
+  var TIERS = LEVELS;   // old name, kept for any page still reading it
   // Preview only: a pretend friend whose link you can arrive on.
   var DEMO = { code: "dpk42xa", nickname: "Dillinator" };
 
@@ -62,7 +69,7 @@
 
   /* ---- your own count ---- */
   function stats() {
-    if (!LIVE) return Promise.resolve({ code: mine(), friends: S.get("mock", 0), today: S.get("mock-today", 0), mock: true });
+    if (!LIVE) return Promise.resolve(mockStats());
     var code = mine();
     return register().then(function () { return rpc("pp_stats", { p_code: code }); })
       .then(function (s) {
@@ -71,6 +78,40 @@
         return register().then(function () { return { code: code, friends: 0, today: 0 }; });
       });
   }
+  function mockStats() {
+    var f = S.get("mock", 0), plays = S.get("mock-plays", {}), play = 0, today = S.get("mock-day", "") === dayKey() ? (plays[dayKey()] || []).length : 0;
+    Object.keys(plays).forEach(function (d) { play += Math.min(10, plays[d].length) * EARN.drop; });
+    var board = S.get("mock-board", 0) * EARN.board, earned = f * EARN.friend + play + board, spent = 0, c = S.get("mock-claim", null);
+    ((c && c.items) || []).forEach(function (x) { spent += price(x.item); });
+    return { code: mine(), friends: f, today: S.get("mock-today", 0), play: play, board: board, earned: earned, spent: spent, points: earned - spent, play_today: today, mock: true };
+  }
+  function dayKey() { return new Date().toISOString().slice(0, 10); }
+  function price(item) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].key === item) return ITEMS[i].price; return 0; }
+
+  /* ---- a finished drop: +2 points, once per drop, 20 a day ---- */
+  function play(game, drop) {
+    drop = String(drop || "").replace(/\s+/g, " ").trim().slice(0, 80);
+    game = String(game || "").toLowerCase();
+    if (!drop || !/^[a-z0-9-]{2,40}$/.test(game)) return Promise.resolve(null);
+    if (!LIVE) {
+      var plays = S.get("mock-plays", {}), d = dayKey(), list = plays[d] || [], k = game + "|" + drop, added = false;
+      if (list.length < 10 && list.indexOf(k) < 0) { list.push(k); plays[d] = list; S.set("mock-plays", plays); S.set("mock-day", d); added = true; }
+      return Promise.resolve({ added: added, today: list.length, points: mockStats().points });
+    }
+    function send() { return rpc("pp_play", { p_code: mine(), p_secret: S.get("secret", ""), p_game: game, p_drop: drop }); }
+    return register().then(send).catch(function (x) {
+      if (!x || x.message !== "Unknown player") throw x;
+      S.del("reg"); return register().then(send);
+    }).catch(function () { return null; });
+  }
+  /* ---- after posting a leaderboard score: tie it to this player, so a top-3 finish pays 10 ---- */
+  function boardLink(game, nickname) {
+    if (!LIVE || !game || !nickname) return Promise.resolve(false);
+    return register().then(function () {
+      return rpc("pp_board_link", { p_code: mine(), p_secret: S.get("secret", ""), p_game: game, p_nickname: nickname });
+    }).catch(function () { return false; });
+  }
+
   function register() {
     if (!LIVE) return Promise.resolve();
     var nick = nickname(), done = S.get("reg", null);
@@ -95,7 +136,7 @@
       }, function () { return null; });
   }
 
-  /* ---- Mailed rewards: sticker pack (2 friends), Pickle-Book (5), Surprise gift (10). One of each per player. ---- */
+  /* ---- Shop: sticker pack (100 points), Pickle-Book (250), Surprise gift (500). Each needs 1 friend. One of each per player. ---- */
   function claimStatus() {
     if (!LIVE) return Promise.resolve(S.get("mock-claim", null));
     return register().then(function () { return rpc("pp_claim_status", { p_code: mine(), p_secret: S.get("secret", "") }); })
@@ -133,16 +174,18 @@
     }
     catch (e) { return SITE + "?pp=" + code + (src ? "&utm_source=" + encodeURIComponent(src) + "&utm_campaign=player-share" : ""); }
   }
-  function tierOf(n) { var t = null; TIERS.forEach(function (x) { if (n >= x.n) t = x; }); return t; }
-  function nextTier(n) { for (var i = 0; i < TIERS.length; i++) if (n < TIERS[i].n) return TIERS[i]; return null; }
+  function levelOf(earned) { var t = null; LEVELS.forEach(function (x) { if (earned >= x.at) t = x; }); return t; }
+  function nextLevel(earned) { for (var i = 0; i < LEVELS.length; i++) if (earned < LEVELS[i].at) return LEVELS[i]; return null; }
 
   window.PicklePoints = {
-    live: LIVE, tiers: TIERS, demo: DEMO,
+    live: LIVE, earn: EARN, items: ITEMS, levels: LEVELS, tiers: TIERS, demo: DEMO, price: price,
     code: mine, nickname: nickname, stats: stats, claimStatus: claimStatus, claim: claim, claimItem: claimItem, has: has, register: register, finished: finished, tag: tag,
-    tierOf: tierOf, nextTier: nextTier, site: SITE, base: BASE,
+    play: play, boardLink: boardLink, levelOf: levelOf, nextLevel: nextLevel, site: SITE, base: BASE,
     mock: {   // preview controls only
       add: function () { S.set("mock", S.get("mock", 0) + 1); S.set("mock-today", Math.min(10, S.get("mock-today", 0) + 1)); },
-      reset: function () { ["mock", "mock-today", "via", "credited", "mock-claim"].forEach(S.del); }
+      play: function () { return play("real-or-fake", "Mock drop " + Date.now()); },
+      board: function () { S.set("mock-board", S.get("mock-board", 0) + 1); },
+      reset: function () { ["mock", "mock-today", "mock-plays", "mock-day", "mock-board", "via", "credited", "mock-claim"].forEach(S.del); }
     }
   };
 })();

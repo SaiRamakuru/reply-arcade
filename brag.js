@@ -172,14 +172,22 @@
     });
 
     if (PP) {
-      var pts = el("p", { "class": "pk-pts" });
-      pts.appendChild(document.createTextNode("🥒 Friends who play from your link earn you Pickle Points. "));
+      var pts = el("p", { "class": "pk-pts" }), ptsText = document.createTextNode("🥒 Friends who play from your link earn you 50 Pickle Points. ");
+      pts.appendChild(ptsText);
       pts.appendChild(el("a", { href: new URL("points/" + (PP.live ? "" : "index.html"), PP.base).href }, "My points ▸"));
       wrap.appendChild(pts);
+      // This drop: +2 Pickle Points, once per drop, up to 20 a day. The drop is the share text's first line (game, category, #N).
+      var dropKey = (base.split("\n")[0] || "").replace(/ · earlier drop$/, "").trim();
+      if (PP.play && /#\d+/.test(dropKey)) PP.play(slug, dropKey).then(function (r) {
+        if (!r) return;
+        var e = PP.earn || { drop: 2, dayCap: 20 };
+        ptsText.nodeValue = r.added ? "🥒 +" + e.drop + " Pickle Points for this drop. Friends who play from your link earn you 50. "
+          : r.today >= e.dayCap / e.drop ? "🥒 You've earned today's " + e.dayCap + " play points. Friends who play from your link still earn you 50. "
+          : "🥒 This drop's points are in. Friends who play from your link earn you 50. ";
+      });
       PP.finished(slug).then(function (c) {
         if (!c) return;
-        var note = el("p", { "class": "pk-pts pk-thx" }, "🥒 You came in on " + c.by + "'s link, so they just earned a Pickle Point" +
-          (c.total ? " (" + c.total + " so far)" : "") + ". Share yours to earn your own.");
+        var note = el("p", { "class": "pk-pts pk-thx" }, "🥒 You came in on " + c.by + "'s link, so they just earned 50 Pickle Points. Share yours to earn your own.");
         wrap.insertBefore(note, pts);
       });
       PP.register();
