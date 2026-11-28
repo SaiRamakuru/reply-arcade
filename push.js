@@ -39,7 +39,7 @@
     ".pa-push-on .pa-bell .on,.pa-push-blocked .pa-bell .blk,.pa-push-ios .pa-bell .ios,.pa-push-ask .pa-bell .ask,.pa-push-nope .pa-bell .nope,.pa-push-err .pa-bell .err{display:inline}" +
     ".pa-push-ask .pa-bell,.pa-push-nope .pa-bell,.pa-push-err .pa-bell{white-space:normal;color:var(--gold,#FFC83D)}" +
     ".pa-push-on .pa-bell{color:var(--lime,#A3E635);text-decoration:none}" +
-    ".pa-push-blocked .pa-bell{cursor:default;text-decoration:none;opacity:.8}" +
+    ".pa-push-blocked .pa-bell{color:var(--gold,#FFC83D)}" +
     ".pa-tip-bg{position:fixed;inset:0;z-index:80;background:rgba(11,4,20,.6)}" +
     ".pa-tip{position:fixed;left:50%;bottom:0;z-index:81;width:min(520px,100%);transform:translateX(-50%);background:var(--panel,#2C1650);color:var(--ink,#F6F1FF);" +
     "border:3px solid var(--gold,#FFC83D);border-bottom:0;border-radius:14px 14px 0 0;padding:18px 18px max(18px,env(safe-area-inset-bottom,0px));font-family:var(--f-body,system-ui);font-size:15px;line-height:1.5}" +
@@ -52,7 +52,7 @@
     var b = document.createElement("button");
     b.type = "button"; b.className = "pa-bell";
     b.innerHTML = '<span class="off">🔔 Ping me when it lands</span><span class="ios">🔔 Ping me when it lands</span>' +
-      '<span class="on">🔔 Pings on</span><span class="blk">🔕 Pings blocked in settings</span>' +
+      '<span class="on">🔔 Pings on</span><span class="blk">🔕 Pings blocked. Tap to fix</span>' +
       '<span class="ask">🔔 Tap Allow when your browser asks…</span><span class="nope">🔔 Not allowed yet. Tap and choose Allow</span>' +
       '<span class="err">🔔 Couldn\u2019t turn on. Tap to retry</span>';
     b.addEventListener("click", onTap);
@@ -108,14 +108,33 @@
     }).then(function () { setState("off"); count("push-off"); });
   }
   function onTap() {
-    if (busy || state === "blocked") return;
+    if (busy) return;
     if (state === "ios") return tip();
+    if (state === "blocked") return unblockTip();
     busy = true;
     (state === "on" ? off() : on()).catch(function (e) {
       setState("err"); count("push-err-" + (step || "x") + "-" + String((e && (e.name || e.message)) || "x").replace(/[^A-Za-z0-9]+/g, "").slice(0, 30));
     }).then(function () { busy = false; });
   }
 
+  function sheet(title, body, ev) {
+    var bg = document.createElement("div"), t = document.createElement("div");
+    bg.className = "pa-tip-bg";
+    t.className = "pa-tip"; t.setAttribute("role", "dialog"); t.setAttribute("aria-label", title);
+    t.innerHTML = "<h3>" + title + "</h3>" + body + "<button type=\"button\">Got it</button>";
+    function close() { bg.remove(); t.remove(); }
+    bg.onclick = close; t.querySelector("button").onclick = close;
+    document.body.appendChild(bg); document.body.appendChild(t);
+    t.querySelector("button").focus({ preventScroll: true });
+    count(ev);
+  }
+  function unblockTip() {
+    sheet("Turn drop alerts back on", "<p>Your browser is blocking alerts from Pickle Arcade. To let them through:</p>" +
+      "<ol><li>Tap the icon just left of <b>pickle-arcade.com</b> in the address bar.</li>" +
+      "<li>Tap <b>Permissions</b> or <b>Notifications</b> and choose <b>Allow</b>.</li>" +
+      "<li>Reload the page and tap <b>🔔</b> again.</li></ol>" +
+      "<p>Still blocked? Your phone may have Chrome's notifications off: Settings › Apps › Chrome › Notifications.</p>", "push-unblock-tip");
+  }
   function tip() {
     var bg = document.createElement("div"), t = document.createElement("div");
     bg.className = "pa-tip-bg";
