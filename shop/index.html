@@ -288,7 +288,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var $ = function (id) { return document.getElementById(id); };
   var NAMES = { fun: "Fun Pickle", data: "Data Pickle", telugu: "Telugu Movie Pickle" }, NEED = 2;
   var packs = [].slice.call(document.querySelectorAll(".pack")), chosen = null, form = $("sk-form");
-  var link = P.tag(P.site), text = "Come get into a pickle with me 🥒 Two-minute daily games on Pickle Arcade.\n" + link;
+  var link = P.tag(P.site, "shop-page"), text = "Come get into a pickle with me 🥒 Two-minute daily games on Pickle Arcade.\n" + link;
   function say(m) { $("sk-ok").textContent = m; }
   function copy() {
     try { navigator.clipboard.writeText(link).then(function () { say("Link copied. Paste it anywhere."); }, function () { say(link); }); } catch (e) { say(link); }

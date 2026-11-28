@@ -110,8 +110,16 @@
     }
     var full = brag + "\n" + base;
     var enc = encodeURIComponent;
+    // Source tags: each button sends links tagged with where they were shared (utm_source), so GoatCounter
+    // shows which channel brings friends in. Campaign "player-share" keeps these apart from our own posts.
+    function src(u, s) {
+      try { var x = new URL(u); x.searchParams.set("utm_source", s); x.searchParams.set("utm_campaign", "player-share"); return x.href; }
+      catch (e) { return u; }
+    }
+    function srcText(t, s) { return t.replace(/https?:\/\/(?:www\.)?pickle-arcade\.com\/[^\s]*/g, function (u) { return src(u, s); }); }
+    var fullCopy = srcText(full, "copy"), fullShare = srcText(full, "share");
 
-    box.value = full;
+    box.value = fullCopy;
     box.rows = Math.max(box.rows || 3, full.split("\n").length);
 
     // The bar's Copy replaces the game's own copy button, so hide that one (and let its row-mates fill the row).
@@ -138,10 +146,10 @@
 
     var soc = el("div", { "class": "pk-soc" });
     [
-      ["X", "#F6F1FF", "https://twitter.com/intent/tweet?text=" + enc(full)],
-      ["WhatsApp", "#25D366", "https://wa.me/?text=" + enc(full)],
-      ["Facebook", "#4C8DF6", "https://www.facebook.com/sharer/sharer.php?u=" + enc(link)],
-      ["Reddit", "#FF5700", "https://www.reddit.com/submit?url=" + enc(link) + "&title=" + enc(brag)]
+      ["X", "#F6F1FF", "https://twitter.com/intent/tweet?text=" + enc(srcText(full, "x"))],
+      ["WhatsApp", "#25D366", "https://wa.me/?text=" + enc(srcText(full, "whatsapp"))],
+      ["Facebook", "#4C8DF6", "https://www.facebook.com/sharer/sharer.php?u=" + enc(src(link, "facebook"))],
+      ["Reddit", "#FF5700", "https://www.reddit.com/submit?url=" + enc(src(link, "reddit")) + "&title=" + enc(brag)]
     ].forEach(function (s) {
       var a = el("a", { "class": "pk-s", href: s[2], target: "_blank", rel: "noopener noreferrer", "aria-label": "Share on " + s[0] });
       var dot = el("i", { "aria-hidden": "true" }); dot.style.background = s[1];
@@ -154,13 +162,13 @@
     wrap.appendChild(ok);
     function say(m) { ok.textContent = m; }
 
-    copyBtn.addEventListener("click", function () { copy(full, box, say); });
+    copyBtn.addEventListener("click", function () { copy(fullCopy, box, say); });
     shareBtn.addEventListener("click", function () {
       if (navigator.share) {
-        navigator.share({ text: full }).then(function () { say("Shared. Nice."); }, function (e) {
-          if (!e || e.name !== "AbortError") copy(full, box, say);
+        navigator.share({ text: fullShare }).then(function () { say("Shared. Nice."); }, function (e) {
+          if (!e || e.name !== "AbortError") copy(fullCopy, box, say);
         });
-      } else copy(full, box, say);
+      } else copy(fullCopy, box, say);
     });
 
     if (PP) {

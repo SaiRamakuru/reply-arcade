@@ -122,10 +122,16 @@
   function claim(pack, f) { return claimItem("stickers", pack, f); }
 
   /* ---- helpers for pages ---- */
-  function tag(url) {
+  // src (optional) names where the link is being shared, e.g. "whatsapp". GoatCounter reads utm_source as the
+  // referrer and utm_campaign as the campaign, so player shares show up by channel in the stats.
+  function tag(url, src) {
     var code = mine();
-    try { var u = new URL(url || SITE); u.searchParams.set("pp", code); return u.href; }
-    catch (e) { return SITE + "?pp=" + code; }
+    try {
+      var u = new URL(url || SITE); u.searchParams.set("pp", code);
+      if (src) { u.searchParams.set("utm_source", src); u.searchParams.set("utm_campaign", "player-share"); }
+      return u.href;
+    }
+    catch (e) { return SITE + "?pp=" + code + (src ? "&utm_source=" + encodeURIComponent(src) + "&utm_campaign=player-share" : ""); }
   }
   function tierOf(n) { var t = null; TIERS.forEach(function (x) { if (n >= x.n) t = x; }); return t; }
   function nextTier(n) { for (var i = 0; i < TIERS.length; i++) if (n < TIERS[i].n) return TIERS[i]; return null; }
