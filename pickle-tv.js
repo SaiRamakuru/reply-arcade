@@ -229,6 +229,21 @@
     links.insertBefore(nb, links.firstChild);
   }
 
+  // One size for the big number on every channel: fit the widest value ("88:88:88") to the screen once,
+  // and again on resize, so switching channels never moves anything.
+  var probe = document.createElement("span");
+  probe.className = "ptv-v"; probe.setAttribute("aria-hidden", "true"); probe.textContent = "88:88:88";
+  probe.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;overflow:visible;margin:0";
+  body.appendChild(probe);
+  function fit() {
+    vEl.style.fontSize = probe.style.fontSize = "";
+    var base = parseFloat(getComputedStyle(vEl).fontSize), w = probe.scrollWidth, room = body.clientWidth;
+    if (w > room && room > 0) vEl.style.fontSize = Math.max(14, Math.floor(base * room / w * 0.96)) + "px";
+  }
+  fit();
+  window.addEventListener("resize", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
   paint(); talk(); arm();
   fetch(STATS, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) { if (j) { S = j; paint(); } }).catch(function () {});
