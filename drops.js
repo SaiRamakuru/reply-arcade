@@ -53,6 +53,9 @@
     ".pkd-res .pkd-pts{font-family:var(--f-pixel,monospace);font-size:26px;color:var(--gold,#FFC83D);margin:0}" +
     ".pkd-res textarea{width:100%;box-sizing:border-box;min-height:92px;font:inherit;font-size:14px;border:2px solid var(--line,#7E62AE);border-radius:8px;background:var(--paper,#2C1650);color:var(--ink,#F6F1FF);padding:8px;resize:vertical}" +
     ".pkd-row{display:flex;flex-wrap:wrap;gap:8px}" +
+    ".pkd-nx{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;width:100%;margin:12px 0 14px;padding:9px 12px;text-align:left;cursor:pointer;background:var(--paper,#2C1650);border:2px solid var(--line,#7E62AE);border-radius:8px;color:var(--ink,#F6F1FF);font:inherit;font-size:15px}" +
+    ".pkd-nx:hover{border-color:var(--lime,#A3E635)}.pkd-nx .l{font-weight:700;color:var(--lime,#A3E635)}.pkd-nx .s{font-size:13px;color:var(--muted,#C9BCE6)}" +
+    ".pkd-nx.done{cursor:default;background:none;border:0;padding:0}.pkd-nx.done .l{font-weight:400;color:var(--muted,#C9BCE6)}" +
     ".pkd-btn{font-family:var(--f-display,system-ui);font-weight:700;font-size:15px;padding:9px 15px;border-radius:8px;border:2px solid var(--hard,#0B0414);background:var(--lime,#A3E635);color:var(--hi-ink,#1B0B2E);cursor:pointer}" +
     ".pkd-btn.alt{background:var(--paper,#2C1650);color:var(--ink,#F6F1FF);border-color:var(--line,#7E62AE)}" +
     ".pkd-arch{display:flex;flex-direction:column;gap:8px;margin-top:6px;scroll-margin-top:76px}" +
@@ -153,15 +156,19 @@
       var other = n === a ? b : a;
       return saved(other) ? "" : '<p class="pkd-day">Play today\'s ' + (isNoon(other) ? "noon" : "midnight") + " drop #" + other + " too. Your day score is both, out of " + (2 * o.max) + ".</p>";
     }
+    function nextUnplayed(n) { for (var k = DROP; k >= 1; k--) if (k !== n && !saved(k)) return k; return 0; }
+    function nextHTML(n) {
+      var k = nextUnplayed(n);
+      if (!k) return '<div class="pkd-nx done"><span class="l">All caught up. The next drop lands in ' + hm(msToNext()) + ".</span></div>";
+      var when = (isNoon(k) ? "Noon" : "Midnight") + " #" + k + " · " + (isToday(k) ? "today" : dropDate(k));
+      return '<button type="button" class="pkd-nx" id="pkd-next" data-n="' + k + '"><span class="l">Next: ' + (isToday(k) ? "today's other drop" : "an earlier drop") + ' ▸</span><span class="s">' + when + "</span></button>";
+    }
     function resultHTML(n, q, res) {
-      var a = firstOfDay(DROP), other = isToday(n) ? (n === a ? a + 1 : a) : null;
-      var otherOpen = other && other <= DROP && !saved(other);
       return '<section class="pkd-res result" aria-label="Result"><p class="pkd-pts">' + res.p + "/" + o.max + " PTS</p>" +
-        o.reveal(q, res, n) + dayLine(n) +
+        o.reveal(q, res, n) + dayLine(n) + nextHTML(n) +
         '<label class="pkd-cd" for="' + o.boxId + '">Share your drop</label><textarea id="' + o.boxId + '" readonly rows="4">' + esc(shareText(n, res)) + "</textarea>" +
         '<div class="pkd-row"><button type="button" class="pkd-btn" id="pkd-copy">Copy result</button>' +
-        (otherOpen ? '<button type="button" class="pkd-btn alt" id="pkd-other" data-n="' + other + '">Play ' + (isNoon(other) ? "noon" : "midnight") + " #" + other + "</button>" : "") +
-        (DROP > 1 ? '<button type="button" class="pkd-btn alt" id="pkd-earlier">Play earlier drops ▾</button>' : "") +
+        (DROP > 1 ? '<button type="button" class="pkd-btn alt" id="pkd-earlier">All earlier drops ▾</button>' : "") +
         (n !== DROP ? '<button type="button" class="pkd-btn alt" id="pkd-latest">Back to the latest drop</button>' : "") + "</div></section>";
     }
     function show(n) {
@@ -177,7 +184,7 @@
         if (o.onView) o.onView(n, today, streak());
         el.innerHTML = resultHTML(n, q, r); wireResult(n);
         refreshArch();
-        var b = document.getElementById("pkd-copy"); if (b) b.focus({ preventScroll: true });
+        var b = document.getElementById("pkd-next") || document.getElementById("pkd-copy"); if (b) b.focus({ preventScroll: true });
       });
       wireArch(); tick();
       if (o.onView) o.onView(n, today, streak());
@@ -194,7 +201,7 @@
         var fall = function () { box.focus(); box.select(); try { document.execCommand("copy"); done(); } catch (e) {} };
         try { navigator.clipboard.writeText(box.value).then(done, fall); } catch (e) { fall(); }
       };
-      var x = document.getElementById("pkd-other"); if (x) x.onclick = function () { show(+x.dataset.n); };
+      var x = document.getElementById("pkd-next"); if (x) x.onclick = function () { show(+x.dataset.n); window.scrollTo({ top: 0, behavior: "smooth" }); };
       var l = document.getElementById("pkd-latest"); if (l) l.onclick = function () { show(dropNow()); };
       var e = document.getElementById("pkd-earlier"); if (e) e.onclick = function () {
         var sec = document.getElementById("pkd-arch"); if (!sec) return;

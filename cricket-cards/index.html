@@ -76,6 +76,9 @@ button{font:inherit;color:inherit}
 .nextdrop .s{flex-basis:100%;font-size:13px;color:var(--muted)}
 .archive h3{margin:0;font-family:var(--f-display);font-size:19px;color:var(--lime)}
 #modes{scroll-margin-top:76px}
+.nx{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;width:100%;margin:12px 0 14px;padding:9px 12px;text-align:left;cursor:pointer;background:var(--paper,#2C1650);border:2px solid var(--line,#7E62AE);border-radius:8px;color:var(--ink);font:inherit;font-size:15px}
+.nx:hover{border-color:var(--lime)}.nx .l{font-weight:700;color:var(--lime)}.nx .s{font-size:13px;color:var(--muted,#C9BCE6)}
+.nx.done{cursor:default;background:none;border:0;padding:0}.nx.done .l{font-weight:400;color:var(--muted,#C9BCE6)}
 .archive{display:flex;flex-direction:column;gap:8px}
 .aday{display:grid;grid-template-columns:3.6em 1fr 1fr;gap:6px;align-items:center}
 .ad{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -535,6 +538,12 @@ function shareText() {
   if (tot != null) out.push(`Today: ${tot}/16 pts`);
   return [...out, LINK + "#" + cat.key].join("\n");
 }
+function nextUnplayed() { for (let k = DROP; k >= 1; k--) if (k !== g.n && !(saved(k) || {}).d) return k; return 0; }
+function nextHTML() {
+  const k = nextUnplayed();
+  if (!k) { const m = Math.ceil(msToNext() / 6e4); return `<div class="nx done"><span class="l">All caught up. The next drop lands in ${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m.</span></div>`; }
+  return `<button class="nx" id="nxt" data-n="${k}"><span class="l">Next: ${isToday(k) ? "today's other drop" : "an earlier drop"} ▸</span><span class="s">${isNoon(k) ? "Noon" : "Midnight"} #${k} · ${isToday(k) ? "today" : dropDate(k)}</span></button>`;
+}
 function resultHTML() {
   const a = g.ans, today = isToday(g.n), tot = today ? dayTotal() : null;
   const other = today ? (isNoon(g.n) ? g.n - 1 : g.n + 1) : null;
@@ -549,16 +558,16 @@ function resultHTML() {
     <p class="facts">${bits.join(" · ")}${a.tm.length ? `<br>Teams: <b>${esc(a.tm.join(", "))}</b>` : ""}</p>
     <p class="score">${points(g)}/8 PTS</p>
     ${tot != null ? `<p class="daytot">Today: <b>${tot}/16</b> across both drops</p>` : today && !otherOpen && other > DROP ? `<p class="note">Play the noon drop too. Your day score is both drops, out of 16.</p>` : ""}
+    ${nextHTML()}
     <label class="lbl" for="sb">Share your card</label>
     <textarea id="sb" readonly>${esc(shareText())}</textarea>
     <div class="row"><button class="btn" id="copy">Copy result</button>
-      ${otherOpen ? `<button class="btn alt" id="again" data-n="${other}">Play ${isNoon(other) ? "noon" : "midnight"} #${other}</button>` : ""}
-      ${firstOfDay(DROP) > 1 ? `<button class="btn alt" id="earlier">Play earlier drops ▸</button>` : ""}</div>
+      ${firstOfDay(DROP) > 1 ? `<button class="btn alt" id="earlier">All earlier drops ▸</button>` : ""}</div>
   </section>`;
 }
 function wireResult() {
   $("copy").onclick = () => { const t = $("sb"); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => $("copy").textContent = "Copied!", () => { try { document.execCommand("copy"); $("copy").textContent = "Copied!"; } catch (e) {} }); };
-  if ($("again")) $("again").onclick = () => playDrop(+$("again").dataset.n);
+  if ($("nxt")) $("nxt").onclick = () => { playDrop(+$("nxt").dataset.n); $("modes").scrollIntoView({ behavior: "smooth", block: "start" }); };
   if ($("earlier")) $("earlier").onclick = () => { showArchive(); $("modes").scrollIntoView({ behavior: "smooth", block: "start" }); };
 }
 let cdTimer = null;
