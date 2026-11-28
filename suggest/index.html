@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suggest a game · Pickle Arcade</title>
+<meta name="description" content="Pitch the next Pickle Arcade game, a TV show for Fandom Trivia, a movie or a player for the card games.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Suggest a game · Pickle Arcade"><meta property="og:description" content="Pitch the next Pickle Arcade game, a TV show for Fandom Trivia, a movie or a player for the card games."><meta property="og:url" content="https://pickle-arcade.com/suggest/"><meta property="og:image" content="https://pickle-arcade.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Arcade: a pixel pickle in sunglasses on an arcade joystick"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Suggest a game · Pickle Arcade"><meta name="twitter:description" content="Pitch the next Pickle Arcade game, a TV show for Fandom Trivia, a movie or a player for the card games."><meta name="twitter:image" content="https://pickle-arcade.com/og.png"><link rel="canonical" href="https://pickle-arcade.com/suggest/"><!-- /pickle-og -->
+<meta name="theme-color" content="#1B0B2E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%231C3A0B' d='M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z'/><path fill='%23B4EB5A' d='M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z'/><path fill='%237BC63A' d='M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z'/><path fill='%23559A22' d='M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z'/><path fill='%233E7A16' d='M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z'/><path fill='%23121016' d='M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z'/><path fill='%23FFFFFF' d='M5 5h1v1h-1zM10 5h1v1h-1z'/><path fill='%233A0D1A' d='M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z'/><path fill='%23FF7096' d='M8 9h2v1h-2z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+*{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
+/* Layout: retro arcade lobby. Pixel nav, a hero with the pickle mascot, two gold-framed "now playing" cabinets, then a filterable grid of game tiles (live and coming soon). */
+:root{
+  --bg:#1B0B2E;--panel:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--btn-ink:#1B0B2E;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{background:radial-gradient(1000px 560px at 80% -8%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--f-body);line-height:1.5;min-height:100vh;
+  padding:8px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+main{max-width:1000px;margin:0 auto}
+button{font:inherit;color:inherit}
+svg{display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+::selection{background:var(--lime);color:var(--btn-ink)}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;padding-top:max(10px,env(safe-area-inset-top,0px));background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--panel);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--btn-ink);border-color:var(--lime)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr;gap:8px 24px;align-items:center;padding:26px 0 8px}
+@media (min-width:760px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);padding:44px 0 18px}}
+h1{font-family:var(--f-pixel);font-weight:400;text-transform:uppercase;font-size:clamp(32px,8.6vw,74px);line-height:1.12;color:var(--lime);
+  text-shadow:0 .07em 0 var(--lime-deep),.07em .07em 0 var(--lime-deep),.12em .14em 0 var(--hard)}
+h1 span{display:block}
+.tag{font-family:var(--f-display);font-weight:700;font-size:clamp(20px,3.6vw,30px);line-height:1.2;color:var(--gold);margin-top:18px;text-shadow:2px 2px 0 var(--hard)}
+.lede{color:var(--muted);margin-top:8px;font-size:17px;max-width:44ch}
+.cta-btn{display:inline-block;margin-top:22px;font-family:var(--f-display);font-weight:700;font-size:22px;line-height:1;padding:15px 34px 18px;border-radius:12px;
+  background:var(--lime);color:var(--btn-ink);text-decoration:none;box-shadow:inset 0 -6px 0 var(--lime-deep),0 5px 0 var(--hard);transition:transform .08s}
+.cta-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.cta-btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 2px 0 var(--hard)}
+.art{position:relative;width:min(70vw,300px);justify-self:center;margin-top:10px}
+@media (min-width:760px){.art{width:100%;max-width:340px;margin-top:0}}
+.mascot{width:100%;height:auto;filter:drop-shadow(6px 8px 0 rgba(11,4,20,.55))}
+.spark{position:absolute;width:6%;height:auto;animation:twinkle 2.4s steps(3) infinite}
+.spark.a{left:6%;top:6%;width:9%}.spark.b{left:-2%;top:28%;animation-delay:.8s}.spark.c{right:-4%;top:30%;width:8%;animation-delay:1.5s}.spark.d{right:10%;top:-2%;animation-delay:.4s}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.6)}}
+
+/* Section heads */
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:40px 0 14px}
+.sec h2{font-family:var(--f-pixel);font-weight:400;font-size:clamp(13px,2.6vw,16px);line-height:1.4;color:var(--lime);text-transform:uppercase}
+.sec h2::before{content:"";display:inline-block;width:.6em;height:.6em;background:var(--gold);margin-right:.7em;box-shadow:2px 2px 0 var(--hard)}
+.count{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+
+/* Gold pixel frames */
+.frame{display:flex;flex-direction:column;gap:10px;height:100%;background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;padding:12px;
+  text-decoration:none;color:inherit;box-shadow:6px 6px 0 var(--hard);transition:transform .12s}
+a.frame:hover{transform:translate(-2px,-3px);box-shadow:8px 9px 0 var(--hard)}
+.frame h3{font-family:var(--f-display);font-weight:700;color:var(--lime);line-height:1.1;text-align:center;text-shadow:2px 2px 0 var(--hard)}
+.screen{display:block;position:relative;border:3px solid var(--gold-deep);border-radius:5px;overflow:hidden;background:#2B1250}
+.screen .scene{width:100%;height:auto;image-rendering:pixelated}
+.badge{position:absolute;left:6px;top:6px;font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:3px;background:var(--gold);color:var(--btn-ink);box-shadow:2px 2px 0 var(--hard)}
+
+/* Now playing */
+.featured{display:grid;grid-template-columns:1fr;gap:20px}
+@media (min-width:720px){.featured{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.featured{grid-template-columns:repeat(3,1fr)}}
+.featured h3{font-size:clamp(26px,5vw,32px)}
+.featured p{color:var(--muted);font-size:15.5px}
+.featured .row{display:flex;justify-content:flex-end;margin-top:auto}
+.play{display:inline-block;font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1;padding:10px 16px 12px;border-radius:9px;background:var(--lime);color:var(--btn-ink);box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+
+/* Filters */
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--btn-ink);border-color:var(--lime)}
+
+/* Tile grid */
+.grid{list-style:none;padding:0;display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.grid .frame{padding:9px;gap:8px;border-width:3px;box-shadow:4px 4px 0 var(--hard)}
+.grid h3{font-size:18px}
+.grid p{font-size:13.5px;color:var(--muted);line-height:1.35}
+.grid .cta{margin-top:auto;font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--lime)}
+.frame.soon{border-style:dashed;border-color:var(--line);box-shadow:none;background:transparent}
+.frame.soon h3{color:var(--ink);text-shadow:none}
+.frame.soon .screen{border-color:var(--line)}
+.frame.soon .scene{filter:saturate(.55) brightness(.75)}
+.frame.soon .badge{background:var(--panel);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.frame.soon .cta{color:var(--muted)}
+
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:2px solid var(--line);padding-top:14px}
+footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--lime);margin-right:6px}
+@media (max-width:420px){.grid{gap:12px}.grid h3{font-size:16px}.grid .frame{padding:7px}}
+@media (prefers-reduced-motion:reduce){.spark{animation:none}.frame,.cta-btn{transition:none}}
+
+/* Suggest a game: one quiet panel */
+.sg{max-width:560px;margin:30px auto 0}
+.sg h1{font-size:clamp(20px,5vw,30px);line-height:1.3}
+.sg .lede{margin-top:10px;font-size:16px}
+.sg-card{margin-top:22px;background:var(--panel-2);border:3px solid var(--line);border-radius:10px;padding:16px}
+.sg-card label,.sg-card legend{display:block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);margin-bottom:8px}
+.sg-card fieldset{border:0;padding:0;margin:0 0 16px}
+.sg-kinds{display:flex;gap:6px;flex-wrap:wrap}
+.sg-kinds input{position:absolute;opacity:0;pointer-events:none}
+.sg-kinds span{display:inline-block;border:2px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.sg-kinds label{margin:0}
+.sg-kinds span:hover{border-color:var(--lime)}
+.sg-kinds input:checked+span{background:var(--lime);color:var(--btn-ink);border-color:var(--lime)}
+.sg-kinds input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.sg-card textarea,.sg-card input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:10px 12px}
+.sg-card textarea{min-height:104px;resize:vertical}
+.sg-card textarea:focus,.sg-card input[type=text]:focus{outline:none;border-color:var(--lime)}
+.sg-row{margin-bottom:16px}
+.sg-hint{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-top:5px}
+.sg-hint .n{font-family:var(--f-mono);font-size:12px}
+.sg-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sg-send{all:unset;cursor:pointer;display:inline-block;font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1;padding:11px 18px 13px;border-radius:9px;background:var(--lime);color:var(--btn-ink);box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sg-send:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sg-send[disabled]{opacity:.6;cursor:default}
+.sg-err{color:#FF9DB5;font-size:14px;margin-top:10px}
+.sg-done h2{font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--lime)}
+.sg-done p{color:var(--muted);margin-top:6px}
+.sg-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-family:var(--f-display);font-weight:700;font-size:15px}
+.sg-links a,.sg-links button{all:unset;cursor:pointer;color:var(--gold);text-decoration:none}
+.sg-links a:focus-visible,.sg-links button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sg .fine{font-size:13px;color:var(--muted);margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+
+  <section class="sg">
+    <h1>Suggest a game</h1>
+    <p class="lede">Got an idea for the arcade? A new game, a show for Fandom Trivia, a film, a player for the cards. Pitch it and the pickle reads every one.</p>
+
+    <form class="sg-card" id="sg-form" novalidate>
+      <fieldset>
+        <legend>What are you suggesting?</legend>
+        <div class="sg-kinds">
+          <label><input type="radio" name="kind" value="game" checked><span>A new game</span></label>
+          <label><input type="radio" name="kind" value="show"><span>A TV show</span></label>
+          <label><input type="radio" name="kind" value="movie"><span>A movie or cinema</span></label>
+          <label><input type="radio" name="kind" value="player"><span>A player</span></label>
+          <label><input type="radio" name="kind" value="other"><span>Something else</span></label>
+        </div>
+      </fieldset>
+      <div class="sg-row">
+        <label for="sg-idea">Your idea</label>
+        <textarea id="sg-idea" name="idea" maxlength="280" required placeholder="Guess the Bollywood song from 3 emoji. Or: add Severance to Fandom Trivia."></textarea>
+        <div class="sg-hint"><span>No links, please.</span><span class="n" id="sg-n">0/280</span></div>
+      </div>
+      <div class="sg-row">
+        <label for="sg-nick">Nickname <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+        <input type="text" id="sg-nick" name="nickname" maxlength="16" autocomplete="nickname" placeholder="So we can thank you">
+      </div>
+      <div class="sg-hp" aria-hidden="true"><label for="sg-web">Leave this empty</label><input type="text" id="sg-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="sg-send" type="submit" id="sg-send">Send idea ▸</button>
+      <p class="sg-err" id="sg-err" role="alert" hidden></p>
+    </form>
+
+    <div class="sg-card sg-done" id="sg-done" hidden tabindex="-1">
+      <h2>Got it, thanks!</h2>
+      <p>Your idea is in the pickle jar. The good ones turn into games.</p>
+      <div class="sg-links"><button type="button" id="sg-again">Send another ▸</button><a href="../">Back to the games ▸</a></div>
+    </div>
+
+    <p class="fine">We only keep the idea and the nickname you type. Nothing is shown publicly.</p>
+  </section>
+
+  <footer><b>Pickle Arcade</b> Ideas go to the arcade team only. Unofficial fan games, not affiliated with any studio, network or publisher.</footer>
+</main>
+<script>
+(function () {
+  var API = "https://qkvxzcrpgxivuvzptwzq.supabase.co/rest/v1/suggestions";
+  var KEY = "sb_publishable_FcDEuF1AOC5HgzFGrEUmdA_giruVnns";
+  var form = document.getElementById("sg-form"), done = document.getElementById("sg-done");
+  var idea = document.getElementById("sg-idea"), nick = document.getElementById("sg-nick"), web = document.getElementById("sg-web");
+  var n = document.getElementById("sg-n"), err = document.getElementById("sg-err"), send = document.getElementById("sg-send");
+  var LINK = /(https?:\/\/|www\.|\.(com|net|org|io|xyz|ru|cn)(\/|\s|$))/i;
+  var NICK = /^[A-Za-z0-9][A-Za-z0-9 _.-]*[A-Za-z0-9]$/;
+  var pre = (location.hash || "").slice(1);
+  var r = form.querySelector('input[name=kind][value="' + pre + '"]'); if (r) r.checked = true;
+  try { var saved = JSON.parse(localStorage.getItem("pk-lb:name") || "null"); if (saved && NICK.test(saved)) nick.value = saved; } catch (e) {}
+  function count() { n.textContent = idea.value.length + "/280"; }
+  idea.addEventListener("input", count); count();
+  function fail(msg) { err.textContent = msg; err.hidden = false; send.disabled = false; send.textContent = "Send idea ▸"; }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); err.hidden = true;
+    var text = idea.value.replace(/\s+/g, " ").trim(), name = nick.value.trim();
+    var kind = (form.querySelector("input[name=kind]:checked") || {}).value || "other";
+    if (web.value) { form.hidden = true; done.hidden = false; return; }   // bots fill hidden fields
+    if (text.length < 4) return fail("Tell us a little more first.");
+    if (LINK.test(text)) return fail("No links, please. Just describe the idea.");
+    if (name && (name.length < 3 || !NICK.test(name))) return fail("Nicknames are 3 to 16 letters or numbers.");
+    send.disabled = true; send.textContent = "Sending…";
+    fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ kind: kind, idea: text, nickname: name || null }) })
+      .then(function (res) {
+        if (res.ok) {
+          form.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
+          send.disabled = false; send.textContent = "Send idea ▸";
+          if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "suggest-sent", title: "Suggestion sent", event: true });
+          return;
+        }
+        return res.json().catch(function () { return {}; }).then(function (j) {
+          var m = (j && j.message) || "";
+          if (/Too many/.test(m)) fail("That's a lot of ideas! Try again in a bit.");
+          else if (/nickname/.test(m)) fail("Try a different nickname, or leave it blank.");
+          else fail("That didn't go through. Check it and try again.");
+        });
+      })
+      .catch(function () { fail("Couldn't reach the arcade. Check your connection and try again."); });
+  });
+  document.getElementById("sg-again").addEventListener("click", function () {
+    idea.value = ""; count(); done.hidden = true; form.hidden = false; idea.focus({ preventScroll: true });
+  });
+})();
+</script>
+<script src="../nav.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

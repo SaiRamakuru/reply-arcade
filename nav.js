@@ -78,6 +78,7 @@
     ".pa-chip:hover{border-color:#A3E635}",
     ".pa-more{display:flex;gap:8px;margin-top:12px}",
     ".pa-more a{flex:1;text-align:center;font:700 15px/1 'Pixelify Sans',system-ui,sans-serif;color:#F6F1FF;text-decoration:none;padding:12px 10px;border:2px solid #7E62AE;border-radius:9px;background:#2C1650}",
+    ".pa-idea{display:block;text-align:center;margin-top:12px;font:700 14.5px/1 'Pixelify Sans',system-ui,sans-serif;color:#FFC83D;text-decoration:none}",
     ".pa-next{margin:36px 0 8px;border-top:2px dashed #7E62AE;padding-top:22px}",
     ".pa-next h2{font:400 13px/1.4 'Press Start 2P',ui-monospace,monospace;color:#A3E635;text-transform:uppercase;margin:0 0 12px}",
     ".pa-next h2::before{content:'';display:inline-block;width:.6em;height:.6em;background:#FFC83D;margin-right:.7em;box-shadow:2px 2px 0 #0B0414}",
@@ -139,7 +140,8 @@
   }).join("");
   sheet.innerHTML = '<div class="pa-head"><h2 id="pa-title">Pick a game</h2><button class="pa-x" type="button" aria-label="Close">✕</button></div>' +
     '<ul class="pa-list">' + rows + "</ul>" +
-    '<div class="pa-more"><a href="' + href("leaderboards") + '">🏆 Leaderboards</a><a href="' + href("") + '">🕹️ Arcade home</a></div>';
+    '<div class="pa-more"><a href="' + href("leaderboards") + '">🏆 Leaderboards</a><a href="' + href("") + '">🕹️ Arcade home</a></div>' +
+    '<a class="pa-idea" href="' + href("suggest") + '">💡 Got an idea? Suggest a game ▸</a>';
   document.body.appendChild(scrim);
   document.body.appendChild(sheet);
 
