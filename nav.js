@@ -1,5 +1,5 @@
 /* Pickle Arcade: shared navigation.
-   Adds a bottom dock (Arcade, Games, TV, Referrals), a game switcher sheet with
+   Adds a bottom dock (Arcade, Games, Referrals), a game switcher sheet with
    quick links into each game's cinemas or teams, and a "Play another"
    strip above the footer of every game. Load it on every page with
    <script src="nav.js" defer> (or "../nav.js" from a game folder).
@@ -42,14 +42,13 @@
   var homePath = pathOf(href(""));
   var pointsPath = pathOf(href("points"));
   var shopPath = pathOf(href("shop"));
-  var tvPath = pathOf(href("pickle-tv"));
   var current = null;
   GAMES.forEach(function (g) { if (here.indexOf(pathOf(href(g.slug))) === 0) current = g; });
-  var page = current ? "game" : here === pointsPath ? "referrals" : here === homePath ? "home" : here === shopPath ? "shop" : here === tvPath ? "tv" : "other";
+  var page = current ? "game" : here === pointsPath ? "referrals" : here === homePath ? "home" : here === shopPath ? "shop" : "other";
 
   var css = [
     ".pa-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:45;",
-    "width:min(440px,calc(100% - 20px));display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;",
+    "width:min(440px,calc(100% - 20px));display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;",
     "background:#22103F;border:3px solid #FFC83D;border-radius:12px;box-shadow:4px 4px 0 #0B0414;transition:transform .18s,opacity .18s}",
     ".pa-dock.pa-off{transform:translate(-50%,140%);opacity:0;pointer-events:none}",
     ".pa-dock a,.pa-dock button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;",
@@ -120,11 +119,9 @@
   var bGames = el("button", { type: "button", "aria-haspopup": "dialog", "aria-expanded": "false" },
     '<span class="pa-i" aria-hidden="true">🥒</span>Games');
   var aRefs = el("a", { href: href("points") }, '<span class="pa-i" aria-hidden="true">🎁</span>Referrals');
-  var aTv = el("a", { href: href("pickle-tv") }, '<span class="pa-i" aria-hidden="true">📺</span>TV');
   if (page === "home") aHome.setAttribute("aria-current", "page");
-  if (page === "tv") aTv.setAttribute("aria-current", "page");
   if (page === "referrals") aRefs.setAttribute("aria-current", "page");
-  dock.appendChild(aHome); dock.appendChild(bGames); dock.appendChild(aTv); dock.appendChild(aRefs);
+  dock.appendChild(aHome); dock.appendChild(bGames); dock.appendChild(aRefs);
   document.body.appendChild(el("div", { class: "pa-spacer", "aria-hidden": "true" }));
   document.body.appendChild(dock);
 
