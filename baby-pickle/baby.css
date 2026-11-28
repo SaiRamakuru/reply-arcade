@@ -1,0 +1,79 @@
+/* Baby Pickle: calm, soft palette for kids 4 to 12. Nothing here loads from outside this site. */
+:root {
+  --cream: #FBF7EE;
+  --sky: #A8CFE8;
+  --sky-soft: #DCEBF5;
+  --navy: #3E5C76;
+  --navy-soft: #6E879C;
+  --sage: #A9C79A;
+  --sage-deep: #7FA372;
+  --butter: #F6DE8D;
+  --coral: #F2B8A0;
+  --white: #FFFFFF;
+  --radius: 24px;
+  --shadow: 0 6px 0 rgba(62, 92, 118, 0.16);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--cream);
+  color: var(--navy);
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+a { color: var(--navy); }
+button { font: inherit; color: inherit; cursor: pointer; }
+.wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 16px; }
+
+/* top bar */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; max-width: 720px; margin: 0 auto; width: 100%; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 22px; color: var(--navy); }
+.brand svg { width: 44px; height: 44px; }
+.icon-btn {
+  width: 56px; height: 56px; border-radius: 50%; border: 0;
+  background: var(--white); box-shadow: var(--shadow);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.icon-btn svg { width: 28px; height: 28px; }
+.icon-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(62, 92, 118, 0.16); }
+.bar-right { display: flex; gap: 10px; }
+
+/* cards and buttons */
+.card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+.big-btn {
+  border: 0; border-radius: var(--radius); padding: 18px 26px; min-height: 72px;
+  font-size: 24px; font-weight: 800; background: var(--sky); color: var(--navy);
+  box-shadow: var(--shadow); display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+}
+.big-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(62, 92, 118, 0.16); }
+.big-btn.sage { background: var(--sage); }
+.big-btn.butter { background: var(--butter); }
+.big-btn.coral { background: var(--coral); }
+.big-btn.ghost { background: var(--white); }
+.big-btn[disabled] { opacity: 0.5; cursor: default; }
+
+/* footer */
+.foot { margin-top: auto; padding: 24px 16px 28px; text-align: center; color: var(--navy-soft); font-size: 15px; }
+.foot p { margin: 6px 0; }
+.grownup-btn { border: 2px solid var(--sky); background: transparent; border-radius: 999px; padding: 8px 18px; font-weight: 700; color: var(--navy); }
+
+/* grown-up gate */
+.gate { position: fixed; inset: 0; background: rgba(62, 92, 118, 0.45); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+.gate.open { display: flex; }
+.gate .card { max-width: 420px; width: 100%; }
+.gate h2 { margin: 0 0 8px; font-size: 22px; }
+.gate input { width: 100%; font: inherit; font-size: 24px; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--sky); background: var(--cream); color: var(--navy); margin: 8px 0 12px; }
+.gate .row { display: flex; gap: 10px; flex-wrap: wrap; }
+.gate .row .big-btn { font-size: 18px; min-height: 52px; padding: 12px 18px; }
+.gate .msg { color: #B4553A; min-height: 1.4em; font-size: 16px; margin: 0 0 6px; }
+.gate ul { padding-left: 20px; margin: 8px 0 14px; }
+.gate li { margin: 4px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

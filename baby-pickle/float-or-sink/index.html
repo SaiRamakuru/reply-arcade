@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Float or Sink · Baby Pickle</title>
+<meta name="description" content="Float or Sink: guess, drop it in the tub, and watch. A gentle science game for ages 4 to 6. No ads, no data.">
+<meta name="theme-color" content="#FBF7EE">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='14' y='6' width='36' height='54' rx='18' fill='%23A9C79A' stroke='%233E5C76' stroke-width='3'/%3E%3Ccircle cx='25' cy='22' r='7' fill='%23A8CFE8' stroke='%233E5C76' stroke-width='3'/%3E%3Ccircle cx='39' cy='22' r='7' fill='%23A8CFE8' stroke='%233E5C76' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../baby.css">
+<style>
+  .top-line { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; font-weight: 700; color: var(--navy-soft); }
+  .dots { display: flex; gap: 8px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--sky-soft); border: 2px solid var(--sky); }
+  .dot.now { background: var(--sky); }
+  .dot.star { background: var(--butter); border-color: #E7C766; }
+  .dot.try { background: var(--coral); border-color: #E39E83; }
+
+  .scene { --h: 330px; --tub: 200px; --water: 150px; --size: 84px; --start: 20px; --float: 111px; --sink: 221px; --surface: 161px;
+    position: relative; height: var(--h); border-radius: var(--radius); background: var(--sky-soft); overflow: hidden; box-shadow: var(--shadow); }
+  .tub { position: absolute; left: 6%; right: 6%; bottom: 14px; height: var(--tub); border-radius: 0 0 60px 60px; background: var(--white); border: 5px solid var(--navy); border-top: 0; overflow: hidden; z-index: 1; }
+  .tub.front { background: transparent; border-color: transparent; z-index: 3; pointer-events: none; }
+  .water { position: absolute; left: 0; right: 0; bottom: 0; height: var(--water); background: linear-gradient(#BFDDF0, #A8CFE8); }
+  .tub.front .water { opacity: 0.55; }
+  .water::before { content: ""; position: absolute; left: -30px; right: -30px; top: -10px; height: 20px; background: radial-gradient(circle at 15px 0, transparent 9px, #BFDDF0 10px) repeat-x; background-size: 30px 20px; animation: wave 3s linear infinite; }
+  @keyframes wave { from { transform: translateX(0); } to { transform: translateX(30px); } }
+  .rim { position: absolute; left: 4%; right: 4%; top: calc(var(--h) - 14px - var(--tub) - 6px); height: 14px; border-radius: 8px; background: var(--navy); z-index: 4; }
+
+  .thing { position: absolute; left: 50%; top: var(--start); width: 120px; margin-left: -60px; text-align: center; font-size: var(--size); line-height: 1; z-index: 2; user-select: none; }
+  .thing.splash { top: var(--float); transition: top 0.6s cubic-bezier(0.5, 0, 0.75, 0); }
+  .thing.float { top: var(--float); animation: bob 1.8s ease-in-out infinite; }
+  .thing.sink { top: var(--sink); transition: top 1.5s ease-in; }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(6px) rotate(3deg); } }
+  .fx { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+  .bubbles { position: absolute; left: 50%; bottom: 30px; width: 60px; margin-left: -30px; height: 120px; }
+  .bubbles i { position: absolute; bottom: 0; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--white); opacity: 0; animation: rise 1.4s ease-out forwards; }
+  @keyframes rise { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-110px); } }
+  .drip { position: absolute; left: 50%; top: calc(var(--surface) - 14px); width: 160px; margin-left: -80px; height: 40px; }
+  .drip i { position: absolute; top: 10px; width: 14px; height: 14px; border-radius: 50%; background: #BFDDF0; opacity: 0; animation: spray 0.7s ease-out forwards; }
+  @keyframes spray { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(var(--dx), -40px); } }
+
+  .ask { text-align: center; margin: 16px 0 8px; }
+  .ask .name { font-size: 28px; font-weight: 800; margin: 0; }
+  .ask .q { font-size: 20px; margin: 4px 0 0; color: var(--navy-soft); }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .choice { border: 0; border-radius: var(--radius); min-height: 132px; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 26px; font-weight: 800; }
+  .choice svg { width: 64px; height: 64px; }
+  .choice.float-btn { background: var(--sky); }
+  .choice.sink-btn { background: var(--sage); }
+  .choice:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(62, 92, 118, 0.16); }
+  .choice[disabled] { opacity: 0.45; }
+  .choice.picked { outline: 5px solid var(--navy); opacity: 1; }
+
+  .result { text-align: center; margin-top: 14px; min-height: 120px; }
+  .result h2 { margin: 0; font-size: 28px; }
+  .result p { margin: 6px 0 12px; font-size: 20px; }
+  .star-pop { display: inline-block; font-size: 44px; animation: pop 0.5s ease-out; }
+  @keyframes pop { 0% { transform: scale(0.2); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+  .end { text-align: center; }
+  .end svg { width: 130px; height: 130px; }
+  .end h2 { font-size: 32px; margin: 6px 0; }
+  .end .stars { font-size: 36px; letter-spacing: 4px; margin: 6px 0 4px; }
+  .end p { font-size: 20px; margin: 6px 0 16px; }
+  .end .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .start { text-align: center; }
+  .start h1 { font-size: 34px; margin: 6px 0; }
+  .start p { font-size: 20px; margin: 4px 0 16px; }
+  .start .emoji-row { font-size: 54px; margin: 8px 0; }
+
+  @media (max-width: 420px) {
+    .scene { --h: 300px; --tub: 180px; --water: 140px; --size: 72px; --start: 18px; --float: 99px; --sink: 203px; --surface: 141px; }
+    .choice { min-height: 116px; font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Baby Pickle home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="8" width="36" height="52" rx="18" fill="#A9C79A" stroke="#3E5C76" stroke-width="3"/><circle cx="25" cy="22" r="7" fill="#A8CFE8" stroke="#3E5C76" stroke-width="3"/><circle cx="39" cy="22" r="7" fill="#A8CFE8" stroke="#3E5C76" stroke-width="3"/><path d="M25 40q7 6 14 0" fill="none" stroke="#3E5C76" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="36" r="3" fill="#F2B8A0"/><circle cx="43" cy="36" r="3" fill="#F2B8A0"/></svg>
+    Baby Pickle
+  </a>
+  <div class="bar-right">
+    <button class="icon-btn" id="voice" type="button" aria-label="Read aloud on" aria-pressed="true"></button>
+    <a class="icon-btn" href="../" aria-label="All games"><svg viewBox="0 0 24 24" fill="none" stroke="#3E5C76" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  </div>
+</header>
+
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<footer class="foot">
+  <p>We collect nothing. Stars stay on this device.</p>
+  <p><button class="grownup-btn" type="button" data-grownups>Grown-ups</button></p>
+</footer>
+<script src="../gate.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

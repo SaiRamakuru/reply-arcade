@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Baby Pickle: tiny science games for kids</title>
+<meta name="description" content="Baby Pickle: gentle, ad-free STEM games for kids 4 to 12. One new splash a day. We collect nothing.">
+<meta name="theme-color" content="#FBF7EE">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='14' y='6' width='36' height='54' rx='18' fill='%23A9C79A' stroke='%233E5C76' stroke-width='3'/%3E%3Ccircle cx='25' cy='22' r='7' fill='%23A8CFE8' stroke='%233E5C76' stroke-width='3'/%3E%3Ccircle cx='39' cy='22' r='7' fill='%23A8CFE8' stroke='%233E5C76' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="baby.css">
+<style>
+  .hero { text-align: center; padding: 8px 0 18px; }
+  .hero svg { width: 140px; height: 140px; }
+  .hero h1 { margin: 6px 0 4px; font-size: 40px; letter-spacing: 0.5px; }
+  .hero p { margin: 0; font-size: 20px; color: var(--navy-soft); }
+  .lanes { display: grid; gap: 16px; margin-top: 8px; }
+  .lane { display: flex; align-items: center; gap: 16px; }
+  .lane .badge { flex: 0 0 auto; width: 76px; height: 76px; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 38px; }
+  .lane h2 { margin: 0; font-size: 24px; }
+  .lane .age { font-size: 16px; color: var(--navy-soft); font-weight: 700; }
+  .lane .grow { flex: 1 1 auto; min-width: 0; }
+  .lane .big-btn { font-size: 20px; min-height: 60px; padding: 12px 20px; }
+  .lane.soon { opacity: 0.6; }
+  .soon-tag { display: inline-block; background: var(--sky-soft); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 15px; }
+  .sprout .badge { background: var(--sage); }
+  .gherkin .badge { background: var(--sky); }
+  .dill .badge { background: var(--butter); }
+  @media (max-width: 480px) {
+    .lane { flex-wrap: wrap; }
+    .lane .big-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./" aria-label="Baby Pickle home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="8" width="36" height="52" rx="18" fill="#A9C79A" stroke="#3E5C76" stroke-width="3"/><circle cx="25" cy="22" r="7" fill="#A8CFE8" stroke="#3E5C76" stroke-width="3"/><circle cx="39" cy="22" r="7" fill="#A8CFE8" stroke="#3E5C76" stroke-width="3"/><path d="M32 22h0" stroke="#3E5C76" stroke-width="3"/><path d="M25 40q7 6 14 0" fill="none" stroke="#3E5C76" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="36" r="3" fill="#F2B8A0"/><circle cx="43" cy="36" r="3" fill="#F2B8A0"/></svg>
+    Baby Pickle
+  </a>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <svg viewBox="0 0 160 160" aria-hidden="true">
+      <ellipse cx="80" cy="146" rx="44" ry="8" fill="#DCEBF5"/>
+      <rect x="44" y="26" width="72" height="116" rx="36" fill="#A9C79A" stroke="#3E5C76" stroke-width="5"/>
+      <circle cx="64" cy="84" r="3.5" fill="#7FA372"/><circle cx="98" cy="102" r="3.5" fill="#7FA372"/><circle cx="72" cy="118" r="3" fill="#7FA372"/>
+      <path d="M48 56h64" stroke="#3E5C76" stroke-width="5"/>
+      <circle cx="66" cy="56" r="13" fill="#DCEBF5" stroke="#3E5C76" stroke-width="5"/>
+      <circle cx="94" cy="56" r="13" fill="#DCEBF5" stroke="#3E5C76" stroke-width="5"/>
+      <circle cx="69" cy="58" r="4" fill="#3E5C76"/><circle cx="97" cy="58" r="4" fill="#3E5C76"/>
+      <path d="M66 86q14 12 28 0" fill="none" stroke="#3E5C76" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="58" cy="80" r="6" fill="#F2B8A0"/><circle cx="102" cy="80" r="6" fill="#F2B8A0"/>
+    </svg>
+    <h1>Baby Pickle</h1>
+    <p>Tiny science games. One new splash a day.</p>
+  </section>
+
+  <section class="lanes" aria-label="Games by age">
+    <div class="card lane sprout">
+      <div class="badge" aria-hidden="true">🌱</div>
+      <div class="grow">
+        <h2>Float or Sink</h2>
+        <div class="age">Sprout · ages 4 to 6</div>
+      </div>
+      <a class="big-btn sage" href="float-or-sink/">Play ▶</a>
+    </div>
+    <div class="card lane gherkin soon">
+      <div class="badge" aria-hidden="true">🤖</div>
+      <div class="grow">
+        <h2>Gherkin games</h2>
+        <div class="age">ages 7 to 9</div>
+      </div>
+      <span class="soon-tag">Coming soon</span>
+    </div>
+    <div class="card lane dill soon">
+      <div class="badge" aria-hidden="true">💡</div>
+      <div class="grow">
+        <h2>Dill games</h2>
+        <div class="age">ages 10 to 12</div>
+      </div>
+      <span class="soon-tag">Coming soon</span>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>We collect nothing. Stars stay on this device.</p>
+  <p><button class="grownup-btn" type="button" data-grownups>Grown-ups</button></p>
+</footer>
+<script src="gate.js"></script>
+</body>
+</html>
