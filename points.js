@@ -65,7 +65,11 @@
     if (!LIVE) return Promise.resolve({ code: mine(), friends: S.get("mock", 0), today: S.get("mock-today", 0), mock: true });
     var code = mine();
     return register().then(function () { return rpc("pp_stats", { p_code: code }); })
-      .then(function (s) { return s || { code: code, friends: 0, today: 0 }; });
+      .then(function (s) {
+        if (s) return s;
+        S.del("reg");   // code missing on the server (cleared or never saved): save it again
+        return register().then(function () { return { code: code, friends: 0, today: 0 }; });
+      });
   }
   function register() {
     if (!LIVE) return Promise.resolve();
@@ -99,9 +103,11 @@
   }
   function claim(pack, f) {
     if (!LIVE) { var c = { pack: pack, status: "new", mock: true }; S.set("mock-claim", c); return Promise.resolve(c); }
-    return register().then(function () {
-      return rpc("pp_claim", { p_code: mine(), p_secret: S.get("secret", ""), p_pack: pack,
-        p_name: f.name, p_address: f.address, p_country: f.country, p_email: f.email });
+    function send() { return rpc("pp_claim", { p_code: mine(), p_secret: S.get("secret", ""), p_pack: pack,
+        p_name: f.name, p_address: f.address, p_country: f.country, p_email: f.email }); }
+    return register().then(send).catch(function (x) {
+      if (!x || x.message !== "Unknown player") throw x;
+      S.del("reg"); return register().then(send);
     }).then(function () { S.set("claim", pack); return { pack: pack, status: "new" }; });
   }
 
