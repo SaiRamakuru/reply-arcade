@@ -2,10 +2,15 @@
      CH 1 Next drop: countdown to the next drop, from drops.js (load ../drops.js first), in Eastern and the viewer's own time.
      CH 2 Trivia questions packed, CH 4 Cards to guess: real counts from tv-stats.json (made by node tools/tv-stats.js).
      CH 3 Games live: counted from the home page grid when the page loads.
-   Flips every 6 seconds and on tap. With reduced motion it only flips on tap, with no static.
-   Fills <div id="pickle-tv"></div>. */
+   A pixel pickle news anchor reads each channel out from the desk.
+   Flips every 6 seconds and on tap. With reduced motion it only flips on tap, with no static and a still anchor.
+   Fills <div id="pickle-tv"></div>. Home page: <script src="pickle-tv.js" defer>.
+   Big TV page (/pickle-tv/): <script src="../pickle-tv.js" data-mode="page" defer>, which also draws a channel guide. */
 (function () {
   "use strict";
+  var me = document.currentScript;
+  var PAGE = !!(me && me.getAttribute("data-mode") === "page");
+  var STATS = me && me.src ? new URL("tv-stats.json", me.src).href : "tv-stats.json";
   var host = document.getElementById("pickle-tv");
   if (!host || !window.PKDrops) return;
   var D = window.PKDrops, SPIN = 6000;
@@ -21,6 +26,7 @@
   function sameClock(t) { try { return timeIn(t) === timeIn(t, "America/New_York"); } catch (e) { return true; } }
   function liveGames() {
     var all = [].slice.call(document.querySelectorAll("#grid > li[data-tags]"));
+    if (!all.length) return { live: S ? S.games : 0, soon: 0 };
     var live = all.filter(function (li) { return !/\bsoon\b/.test(li.dataset.tags); }).length;
     return { live: live, soon: all.length - live };
   }
@@ -33,7 +39,7 @@
     { k: "Trivia questions packed", v: function () { return S ? fmt(S.questions) : "…"; }, s: function () {
         return S ? fmt(S.trivia["fandom-trivia"]) + " in Fandom Trivia alone" : "Counting the jar…";
       } },
-    { k: "Games live", v: function () { return String(liveGames().live); }, s: function () {
+    { k: "Games live", v: function () { return liveGames().live ? String(liveGames().live) : "…"; }, s: function () {
         var g = liveGames(); return g.soon ? g.soon + " more coming soon" : "All free to play";
       } },
     { k: "Cards to guess", v: function () { return S ? fmt(S.cards) : "…"; }, s: function () {
@@ -42,7 +48,7 @@
   ];
 
   var CSS =
-    ".ptv{margin:18px auto 0;max-width:560px}" +
+    ".ptv{margin:18px auto 0;max-width:" + (PAGE ? "760px" : "560px") + "}" +
     ".ptv-set{position:relative;padding-top:30px}" +
     ".ptv-ears{position:absolute;top:0;left:50%;width:96px;height:34px;transform:translateX(-50%);pointer-events:none}" +
     ".ptv-ears i{position:absolute;bottom:4px;left:calc(50% - 2px);width:4px;height:34px;background:#B9AED6;transform-origin:50% 100%;box-shadow:2px 0 0 var(--hard,#0B0414)}" +
@@ -53,19 +59,28 @@
       "background:repeating-linear-gradient(97deg,rgba(0,0,0,.10) 0 2px,transparent 2px 7px,rgba(255,220,170,.06) 7px 8px,transparent 8px 13px),linear-gradient(180deg,#7A4528,#5A2F1A 55%,#4A2414);" +
       "box-shadow:inset 0 2px 0 rgba(255,220,170,.25),inset 0 -3px 0 rgba(0,0,0,.35),5px 5px 0 var(--hard,#0B0414)}" +
     ".ptv-bez{flex:1;min-width:0;padding:6px;border-radius:16px;background:#2A1A12;box-shadow:inset 0 0 0 2px #120804}" +
-    ".ptv-scr{position:relative;display:block;width:100%;min-height:128px;overflow:hidden;text-align:left;cursor:pointer;font:inherit;color:inherit;" +
+    ".ptv-scr{position:relative;display:flex;align-items:flex-end;gap:10px;width:100%;min-height:" + (PAGE ? "clamp(200px,48vw,300px)" : "128px") + ";overflow:hidden;text-align:left;cursor:pointer;font:inherit;color:inherit;" +
       "border:0;border-radius:20px/16px;padding:10px 14px 12px;background:radial-gradient(120% 95% at 50% 42%,#173A16,#0C2010 62%,#040A05)}" +
     ".ptv-scr:focus-visible{outline:3px solid var(--gold,#FFC83D);outline-offset:3px}" +
     ".ptv-scr::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;" +
       "background:repeating-linear-gradient(to bottom,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),radial-gradient(130% 100% at 50% 50%,transparent 58%,rgba(0,0,0,.5))}" +
     ".ptv-top{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-pixel,monospace);font-size:9px;line-height:1.4;text-transform:uppercase;letter-spacing:.04em}" +
     ".ptv-ch{color:var(--gold,#FFC83D)}.ptv-brand{color:rgba(217,255,168,.55)}" +
+    ".ptv-txt{flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column}" +
     ".ptv-body{position:relative;z-index:1;margin-top:10px}" +
     ".ptv-k{display:block;font-family:var(--f-display,system-ui);font-weight:600;font-size:15px;color:#BFE89A}" +
-    ".ptv-v{display:block;margin-top:6px;font-family:var(--f-pixel,monospace);font-size:clamp(22px,7.4vw,34px);line-height:1.15;color:var(--lime,#A3E635);" +
+    ".ptv-v{display:block;margin-top:6px;font-family:var(--f-pixel,monospace);font-size:" + (PAGE ? "clamp(26px,7.4vw,52px)" : "clamp(22px,7.4vw,34px)") + ";line-height:1.15;color:var(--lime,#A3E635);" +
       "font-variant-numeric:tabular-nums;text-shadow:0 0 8px rgba(163,230,53,.45),2px 2px 0 #000}" +
     ".ptv-s{display:block;margin-top:8px;font-size:13.5px;line-height:1.35;color:rgba(230,255,210,.78)}" +
-    ".ptv-dots{position:absolute;right:12px;bottom:10px;z-index:1;display:flex;gap:4px}" +
+    ".ptv-dots{margin-top:auto;padding-top:10px;display:flex;gap:4px}" +
+    ".ptv-anchor{flex:none;position:relative;z-index:1;width:" + (PAGE ? "clamp(84px,20vw,150px)" : "58px") + ";margin:0 -4px -8px 0;image-rendering:pixelated;filter:drop-shadow(0 0 6px rgba(163,230,53,.22))}" +
+    ".ptv-anchor .hd{animation:ptvBob 1.6s steps(1) infinite}" +
+    ".ptv-anchor .mo{opacity:0}.ptv-anchor.talk .mo{animation:ptvTalk .34s steps(1) infinite}.ptv-anchor.talk .mc{animation:ptvTalk .34s steps(1) infinite reverse}" +
+    ".ptv-anchor .pg{transform-origin:10px 19px}.ptv-anchor.talk .pg{animation:ptvPaper 1.1s steps(1) infinite}" +
+    "@keyframes ptvTalk{0%{opacity:1}50%{opacity:0}}" +
+    "@keyframes ptvBob{0%{transform:translateY(0)}50%{transform:translateY(1px)}}" +
+    "@keyframes ptvPaper{0%{transform:translateY(0)}50%{transform:translateY(-1px)}}" +
+    "@media (max-width:340px){.ptv-anchor{display:none}}" +
     ".ptv-dots i{width:6px;height:6px;background:rgba(217,255,168,.25)}.ptv-dots i.on{background:var(--gold,#FFC83D)}" +
     ".ptv-scr.zap::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;opacity:.55;" +
       "background:repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0 1px,rgba(0,0,0,.25) 1px 3px);animation:ptvZap .22s steps(3) forwards}" +
@@ -79,23 +94,60 @@
     ".ptv-grill{width:34px;flex:1;min-height:24px;background:repeating-linear-gradient(0deg,#2A1209 0 2px,transparent 2px 5px)}" +
     ".ptv-feet{display:flex;justify-content:space-between;padding:0 28px}.ptv-feet i{width:22px;height:7px;background:#2A1209;border-radius:0 0 4px 4px}" +
     "@media (max-width:380px){.ptv-pnl{width:40px}.ptv-knob{width:30px;height:30px}.ptv-scr{padding:9px 11px 11px}}" +
-    "@media (prefers-reduced-motion:reduce){.ptv-scr.zap::before{display:none}.ptv-knob::after{transition:none}}";
+    "@media (prefers-reduced-motion:reduce){.ptv-scr.zap::before{display:none}.ptv-knob::after{transition:none}.ptv-anchor *{animation:none!important}.ptv-anchor .mo{opacity:0!important}.ptv-anchor .mc{opacity:1!important}}" +
+    ".ptv-guide{margin-top:26px;display:grid;gap:12px}@media (min-width:640px){.ptv-guide{grid-template-columns:repeat(2,minmax(0,1fr))}}" +
+    ".ptv-row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;background:var(--panel-2,#22103F);border:3px solid var(--line,#7E62AE)}" +
+    ".ptv-row:hover{border-color:var(--lime,#A3E635)}.ptv-row[aria-pressed=true]{border-color:var(--gold,#FFC83D)}.ptv-row:focus-visible{outline:3px solid var(--gold,#FFC83D);outline-offset:2px}" +
+    ".ptv-row small{font-family:var(--f-pixel,monospace);font-size:9px;line-height:1.5;text-transform:uppercase;color:var(--gold,#FFC83D)}" +
+    ".ptv-row b{font-family:var(--f-display,system-ui);font-size:15px;color:var(--ink,#F6F1FF)}" +
+    ".ptv-row .gv{font-family:var(--f-pixel,monospace);font-weight:400;font-size:18px;color:var(--lime,#A3E635);font-variant-numeric:tabular-nums}" +
+    ".ptv-row span{font-size:13.5px;color:var(--muted,#C9BCE6)}";
+
+  // Pixel pickle news anchor in sunglasses, behind the Pickle TV desk with a mic and a script. Mouth flaps while reading.
+  var ANCHOR = '<svg class="ptv-anchor" id="ptv-anchor" viewBox="0 0 22 24" shape-rendering="crispEdges" aria-hidden="true">' +
+    '<g class="hd" transform="translate(1,1)"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/>' +
+    '<path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/>' +
+    '<path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 8h6v3h-6zM8 11h4v1h-4zM6 11h1v1h-1zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/>' +
+    '<path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/>' +
+    '<path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/>' +
+    '<path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/>' +
+    '<g class="mo"><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></g>' +
+    '<g class="mc"><path fill="#3A0D1A" d="M6 8h1v1h-1zM11 8h1v1h-1zM7 9h4v1h-4z"/></g></g>' +
+    '<path fill="#2A2A33" d="M17 13h1v6h-1z"/><path fill="#C9BCE6" d="M16 10h3v3h-3z"/><path fill="#7E62AE" d="M16 12h3v1h-3z"/><path fill="#1C3A0B" d="M15 15h2v1h-2z"/>' +
+    '<g class="pg"><path fill="#F6F1FF" d="M4 17h6v2h-6z"/><path fill="#C9BCE6" d="M5 17h4v1h-4z"/></g>' +
+    '<path fill="#FFC83D" d="M1 19h20v1h-20z"/><path fill="#A8740C" d="M1 20h20v4h-20z"/><path fill="#1B0B2E" d="M7 21h8v2h-8z"/><path fill="#A3E635" d="M8 21h1v1h-1zM10 21h1v1h-1zM12 21h2v1h-2z"/></svg>';
 
   var st = document.createElement("style"); st.id = "ptv-css"; st.textContent = CSS; document.head.appendChild(st);
   host.className = "ptv";
   host.innerHTML =
     '<div class="ptv-set"><div class="ptv-ears" aria-hidden="true"><i></i><i></i><b></b></div>' +
     '<div class="ptv-cab"><div class="ptv-bez"><button type="button" class="ptv-scr" id="ptv-scr" aria-label="Pickle TV. Tap to change channel">' +
-    '<span class="ptv-top" aria-hidden="true"><span class="ptv-ch" id="ptv-ch">CH 1</span><span class="ptv-brand">Pickle TV</span></span>' +
+    '<span class="ptv-txt"><span class="ptv-top" aria-hidden="true"><span class="ptv-ch" id="ptv-ch">CH 1</span><span class="ptv-brand">Pickle TV</span></span>' +
     '<span class="ptv-body" id="ptv-body" aria-live="off"><span class="ptv-k" id="ptv-k"></span><span class="ptv-v" id="ptv-v"></span><span class="ptv-s" id="ptv-s"></span></span>' +
-    '<span class="ptv-dots" aria-hidden="true">' + CH.map(function () { return "<i></i>"; }).join("") + "</span></button></div>" +
+    '<span class="ptv-dots" aria-hidden="true">' + CH.map(function () { return "<i></i>"; }).join("") + "</span></span>" + ANCHOR + "</button></div>" +
     '<div class="ptv-pnl"><button type="button" class="ptv-knob" id="ptv-knob" aria-label="Next channel"></button><span class="ptv-knob sm" aria-hidden="true"></span><span class="ptv-grill" aria-hidden="true"></span></div></div>' +
-    '<div class="ptv-feet" aria-hidden="true"><i></i><i></i></div></div>';
+    '<div class="ptv-feet" aria-hidden="true"><i></i><i></i></div></div>' +
+    (PAGE ? '<div class="ptv-guide" id="ptv-guide" role="group" aria-label="Channel guide">' + CH.map(function (c, i) {
+      return '<button type="button" class="ptv-row" data-i="' + i + '" aria-pressed="false"><small>CH ' + (i + 1) + '</small><b>' + c.k + '</b><span class="gv"></span><span class="gs"></span></button>';
+    }).join("") + "</div>" : "");
 
   var scr = host.querySelector("#ptv-scr"), body = host.querySelector("#ptv-body"), chEl = host.querySelector("#ptv-ch"),
     kEl = host.querySelector("#ptv-k"), vEl = host.querySelector("#ptv-v"), sEl = host.querySelector("#ptv-s"),
-    knob = host.querySelector("#ptv-knob"), dots = [].slice.call(host.querySelectorAll(".ptv-dots i"));
-  var cur = 0, flipT = null, seen = true;
+    knob = host.querySelector("#ptv-knob"), dots = [].slice.call(host.querySelectorAll(".ptv-dots i")),
+    anchor = host.querySelector("#ptv-anchor"), rows = [].slice.call(host.querySelectorAll(".ptv-row"));
+  var cur = 0, flipT = null, talkT = null, seen = true;
+  function talk() {
+    if (calm) return;
+    anchor.classList.add("talk"); clearTimeout(talkT);
+    talkT = setTimeout(function () { anchor.classList.remove("talk"); }, 2400);
+  }
+  function guide() {
+    rows.forEach(function (r, i) {
+      r.setAttribute("aria-pressed", i === cur ? "true" : "false");
+      r.querySelector(".gv").textContent = CH[i].v(); r.querySelector(".gs").textContent = CH[i].s();
+    });
+  }
+  rows.forEach(function (r) { r.onclick = function () { go(+r.dataset.i, true); }; });
 
   function paint() {
     var c = CH[cur];
@@ -103,6 +155,7 @@
     kEl.textContent = c.k; vEl.textContent = c.v(); sEl.textContent = c.s();
     dots.forEach(function (d, i) { d.className = i === cur ? "on" : ""; });
     knob.style.setProperty("--r", (cur * 90 - 45) + "deg");
+    guide();
   }
   function zap() {
     if (calm) return;
@@ -111,7 +164,7 @@
   function go(i, byHand) {
     cur = (i + CH.length) % CH.length;
     body.setAttribute("aria-live", byHand ? "polite" : "off");
-    zap(); paint(); arm();
+    zap(); paint(); talk(); arm();
   }
   function arm() {
     clearTimeout(flipT);
@@ -120,9 +173,9 @@
   scr.onclick = knob.onclick = function () { go(cur + 1, true); };
   document.addEventListener("visibilitychange", arm);
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; arm(); }).observe(host);
-  setInterval(function () { if (cur === 0 && !document.hidden) { vEl.textContent = CH[0].v(); sEl.textContent = CH[0].s(); } }, 1000);
+  setInterval(function () { if (cur === 0 && !document.hidden) { vEl.textContent = CH[0].v(); sEl.textContent = CH[0].s(); } if (rows.length) guide(); }, 1000);
 
-  paint(); arm();
-  fetch("tv-stats.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
+  paint(); talk(); arm();
+  fetch(STATS, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) { if (j) { S = j; paint(); } }).catch(function () {});
 })();
