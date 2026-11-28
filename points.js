@@ -48,11 +48,11 @@
 
   /* ---- arriving on a friend's link ---- */
   (function capture() {
-    var m = /[?&]pp=([a-z0-9]{7})\b/.exec(location.search);
-    if (!m) return;
-    var code = m[1];
+    var m = /[?&]pp=([a-z0-9]{7})\b/.exec(location.search), h = /^#pp-([a-z0-9]{7})$/.exec(location.hash);
+    if (!m && !h) return;
+    var code = (m || h)[1];
     try {   // tidy the address bar so the tag isn't passed on by accident
-      var u = new URL(location.href); u.searchParams.delete("pp");
+      var u = new URL(location.href); u.searchParams.delete("pp"); if (h) u.hash = "";
       history.replaceState(history.state, "", u.pathname + u.search + u.hash);
     } catch (e) {}
     if (!CODE_RE.test(code) || code === S.get("code", "") || S.get("credited", "") || S.get("via", null)) return;
