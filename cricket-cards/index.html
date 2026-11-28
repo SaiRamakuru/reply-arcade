@@ -80,7 +80,7 @@ button{font:inherit;color:inherit}
 .nx:hover{border-color:var(--lime)}.nx .l{font-weight:700;color:var(--lime)}.nx .s{font-size:13px;color:var(--muted,#C9BCE6)}
 .nx.done{cursor:default;background:none;border:0;padding:0}.nx.done .l{font-weight:400;color:var(--muted,#C9BCE6)}
 .go{width:100%;display:flex;flex-direction:column;gap:8px}.goline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}.goline .score{margin:0}
-.back{font:inherit;font-size:14px;font-weight:700;color:var(--muted,#C9BCE6);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:none}.back:hover{color:var(--lime)}
+.goback{font:inherit;font-size:14px;font-weight:700;color:var(--muted,#C9BCE6);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:none}.goback:hover{color:var(--lime)}
 .archive{display:flex;flex-direction:column;gap:8px}
 .aday{display:grid;grid-template-columns:3.6em 1fr 1fr;gap:6px;align-items:center}
 .ad{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -557,7 +557,7 @@ function resultHTML() {
   return `<section class="result" aria-label="Result">
     <p class="verdict">${g.win ? verdicts[g.guesses.length] : "Got into a pickle. All out."}</p>
     <p class="answer">${esc(a.t)}</p>
-    <div class="go"><div class="goline"><p class="score">${points(g)}/8 PTS</p>${g.n !== DROP ? `<button class="back" id="latest">◂ Back to the latest drop</button>` : `<a class="back" href="../">◂ All games</a>`}</div>
+    <div class="go"><div class="goline"><p class="score">${points(g)}/8 PTS</p>${g.n !== DROP ? `<button class="goback" id="latest">◂ Back to the latest drop</button>` : `<a class="goback" href="../">◂ All games</a>`}</div>
     ${nextHTML()}</div>
     <p class="facts">${bits.join(" · ")}${a.tm.length ? `<br>Teams: <b>${esc(a.tm.join(", "))}</b>` : ""}</p>
     ${tot != null ? `<p class="daytot">Today: <b>${tot}/16</b> across both drops</p>` : today && !otherOpen && other > DROP ? `<p class="note">Play the noon drop too. Your day score is both drops, out of 16.</p>` : ""}
