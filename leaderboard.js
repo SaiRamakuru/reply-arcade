@@ -123,9 +123,18 @@
         if (/ · (archive|earlier drop)/.test(t)) return { why: "Earlier drops are practice. Only today's two drops go on the leaderboard." };
         var s = num(t, /Today: (\d+)\/16 pts/);
         return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
+      } },
+    "gridiron-cards": { name: "Gridiron Cards", unit: "/16", max: 16, box: "#sb",
+      route: function (t) { return /(^|\n)Gridiron Cards Pro #/.test(t) ? "gridiron-cards-pro" : null; },
+      read: function () { return { why: "Play both of today's drops to post your day score." }; } },
+    "gridiron-cards-pro": { name: "Gridiron Cards · Pro", unit: "/16", max: 16, box: "#sb", page: "gridiron-cards/#pro",
+      read: function (t) {
+        if (/ · (archive|earlier drop)/.test(t)) return { why: "Earlier drops are practice. Only today's two drops go on the leaderboard." };
+        var s = num(t, /Today: (\d+)\/16 pts/);
+        return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
       } }
   };
-  var ORDER = ["real-or-fake", "emoji-movie-night", "emoji-movie-night-hindi", "emoji-movie-night-telugu", "emoji-movie-night-tamil", "emoji-movie-night-kannada", "higher-or-lower", "who-said-it", "fandom-trivia", "reel-pickle-telugu", "reel-pickle-hindi", "reel-pickle-tamil", "reel-pickle-kannada", "reel-pickle-malayalam", "reel-pickle-hollywood", "cricket-cards-men", "cricket-cards-women", "football-cards-men", "basketball-cards-men"];
+  var ORDER = ["real-or-fake", "emoji-movie-night", "emoji-movie-night-hindi", "emoji-movie-night-telugu", "emoji-movie-night-tamil", "emoji-movie-night-kannada", "higher-or-lower", "who-said-it", "fandom-trivia", "reel-pickle-telugu", "reel-pickle-hindi", "reel-pickle-tamil", "reel-pickle-kannada", "reel-pickle-malayalam", "reel-pickle-hollywood", "cricket-cards-men", "cricket-cards-women", "football-cards-men", "basketball-cards-men", "gridiron-cards-pro"];
 
   /* ---------- small helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }

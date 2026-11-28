@@ -30,6 +30,9 @@
     "basketball-cards": { box: "#sb", hide: ["#copy"],
       name: function (t) { var m = /Basketball Cards (Men) #/.exec(t); return m ? "Basketball Cards (" + m[1] + ")" : "Basketball Cards"; },
       score: function (t) { var f = frac(t, /Today: (\d+)\/(16) pts/) || frac(t, /(\d+)\/(8) pts/); return f && { r: f.n / f.d, s: f.n + "/" + f.d }; } },
+    "gridiron-cards": { box: "#sb", hide: ["#copy"],
+      name: function (t) { var m = /Gridiron Cards (Pro) #/.exec(t); return m ? "Gridiron Cards (" + m[1] + ")" : "Gridiron Cards"; },
+      score: function (t) { var f = frac(t, /Today: (\d+)\/(16) pts/) || frac(t, /(\d+)\/(8) pts/); return f && { r: f.n / f.d, s: f.n + "/" + f.d }; } },
     "higher-or-lower": { box: "#sh", hide: ["#pkd-copy"], name: function () { return "Higher or Lower"; },
       score: function (t) { var f = drop(t); if (f) f.v = "called"; return f; } },
     "who-said-it": { box: "#sh", hide: ["#pkd-copy"], name: function () { return "Who Said It?"; }, score: drop }
