@@ -1,0 +1,140 @@
+/* Pickle Arcade: new-drop alerts (Web Push).
+   Adds a quiet "🔔 Ping me" link inside every next-drop timer (drops.js games, Reel Pickle, Cricket Cards
+   and the other card games). Android and desktop: one tap asks the browser for permission and saves the
+   alert address in Supabase. iPhone: alerts only work once Pickle Arcade is on the Home Screen
+   (iOS 16.4+), so the link shows a short how-to there instead.
+   We store only the browser's alert address and its two keys. No name, email or device details.
+   Load on every page: <script src="push.js" defer> (or "../push.js" from a game folder). */
+(function () {
+  "use strict";
+  var me = document.currentScript;
+  if (!me || window.__paPush) return;
+  window.__paPush = 1;
+
+  var VAPID = "__VAPID_PUBLIC_KEY__";   // public key only; the private key lives in Supabase secrets
+  var RPC = "https://qkvxzcrpgxivuvzptwzq.supabase.co/rest/v1/rpc/";
+  var KEY = "sb_publishable_FcDEuF1AOC5HgzFGrEUmdA_giruVnns";
+  var root = new URL("/", me.src).href;   // the site lives at the domain root
+  var SW = new URL("sw.js", root).href;
+
+  var ua = navigator.userAgent || "";
+  var iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var standalone = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  var canPush = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window && VAPID.indexOf("__") !== 0;
+  if (!canPush && (!iOS || standalone)) return;   // old browser, or an old iPhone already on the Home Screen: show nothing
+
+  var html = document.documentElement, state = "off", busy = false;
+  function setState(s) {
+    state = s;
+    html.classList.remove("pa-push-on", "pa-push-off", "pa-push-blocked", "pa-push-ios");
+    html.classList.add("pa-push-" + s);
+  }
+
+  var css = document.createElement("style");
+  css.textContent =
+    ".pa-bell{appearance:none;background:none;border:0;padding:0 0 0 2px;margin:0;font:inherit;font-size:13px;color:var(--muted,#C9BCE6);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;white-space:nowrap}" +
+    ".pa-bell:hover,.pa-bell:focus-visible{color:var(--lime,#A3E635)}" +
+    ".pa-bell .on,.pa-bell .blk,.pa-bell .ios{display:none}" +
+    ".pa-push-on .pa-bell .off,.pa-push-blocked .pa-bell .off,.pa-push-ios .pa-bell .off{display:none}" +
+    ".pa-push-on .pa-bell .on,.pa-push-blocked .pa-bell .blk,.pa-push-ios .pa-bell .ios{display:inline}" +
+    ".pa-push-on .pa-bell{color:var(--lime,#A3E635);text-decoration:none}" +
+    ".pa-push-blocked .pa-bell{cursor:default;text-decoration:none;opacity:.8}" +
+    ".pa-tip-bg{position:fixed;inset:0;z-index:80;background:rgba(11,4,20,.6)}" +
+    ".pa-tip{position:fixed;left:50%;bottom:0;z-index:81;width:min(520px,100%);transform:translateX(-50%);background:var(--panel,#2C1650);color:var(--ink,#F6F1FF);" +
+    "border:3px solid var(--gold,#FFC83D);border-bottom:0;border-radius:14px 14px 0 0;padding:18px 18px max(18px,env(safe-area-inset-bottom,0px));font-family:var(--f-body,system-ui);font-size:15px;line-height:1.5}" +
+    ".pa-tip h3{margin:0 0 8px;font-family:var(--f-display,system-ui);font-size:19px;color:var(--lime,#A3E635)}" +
+    ".pa-tip ol{margin:0 0 12px;padding-left:22px}.pa-tip li{margin:2px 0}.pa-tip b{color:var(--gold,#FFC83D)}" +
+    ".pa-tip button{appearance:none;font:inherit;font-weight:700;border:2px solid var(--line,#7E62AE);background:var(--panel-2,#22103F);color:inherit;border-radius:8px;padding:8px 16px;cursor:pointer}";
+  document.head.appendChild(css);
+
+  function bell() {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "pa-bell";
+    b.innerHTML = '<span class="off">🔔 Ping me when it lands</span><span class="ios">🔔 Ping me when it lands</span>' +
+      '<span class="on">🔔 Pings on</span><span class="blk">🔕 Pings blocked in settings</span>';
+    b.addEventListener("click", onTap);
+    return b;
+  }
+  function decorate() {
+    var spots = document.querySelectorAll(".pkd-next .s, .nextdrop .s");
+    for (var i = 0; i < spots.length; i++) {
+      if (spots[i].querySelector(".pa-bell")) continue;
+      spots[i].appendChild(document.createTextNode(" "));
+      spots[i].appendChild(bell());
+    }
+  }
+
+  function b64(s) {
+    var p = "=".repeat((4 - s.length % 4) % 4), raw = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")), a = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i);
+    return a;
+  }
+  function rpc(fn, body) {
+    return fetch(RPC + fn, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error(fn + " " + r.status); });
+  }
+  function save(sub) {
+    var j = sub.toJSON();
+    return rpc("push_subscribe", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth })
+      .then(function () { try { localStorage.setItem("pa-push:seen", String(Date.now())); } catch (e) {} });
+  }
+  function count(path) { try { window.goatcounter && window.goatcounter.count({ path: path, title: path, event: true }); } catch (e) {} }
+
+  var reg = null;
+  function getReg() { return reg ? Promise.resolve(reg) : navigator.serviceWorker.register(SW, { scope: root }).then(function (r) { reg = r; return r; }); }
+
+  function on() {
+    return Notification.requestPermission().then(function (p) {
+      if (p !== "granted") { setState(p === "denied" ? "blocked" : "off"); return; }
+      return getReg().then(function (r) { return navigator.serviceWorker.ready.then(function () { return r; }); })
+        .then(function (r) { return r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID) }); })
+        .then(save).then(function () { setState("on"); count("push-on"); });
+    });
+  }
+  function off() {
+    return getReg().then(function (r) { return r.pushManager.getSubscription(); }).then(function (sub) {
+      if (!sub) return;
+      var ep = sub.endpoint;
+      return sub.unsubscribe().then(function () { return rpc("push_unsubscribe", { p_endpoint: ep }).catch(function () {}); });
+    }).then(function () { setState("off"); count("push-off"); });
+  }
+  function onTap() {
+    if (busy || state === "blocked") return;
+    if (state === "ios") return tip();
+    busy = true;
+    (state === "on" ? off() : on()).catch(function () { setState("off"); }).then(function () { busy = false; });
+  }
+
+  function tip() {
+    var bg = document.createElement("div"), t = document.createElement("div");
+    bg.className = "pa-tip-bg";
+    t.className = "pa-tip"; t.setAttribute("role", "dialog"); t.setAttribute("aria-label", "Drop alerts on iPhone");
+    t.innerHTML = "<h3>Drop alerts on iPhone</h3><p>iPhone only sends alerts to games on your Home Screen. Takes 10 seconds:</p>" +
+      "<ol><li>Tap <b>Share</b> (the square with the arrow).</li><li>Tap <b>Add to Home Screen</b>.</li>" +
+      "<li>Open Pickle Arcade from your Home Screen and tap <b>🔔</b> again.</li></ol><button type=\"button\">Got it</button>";
+    function close() { bg.remove(); t.remove(); }
+    bg.onclick = close; t.querySelector("button").onclick = close;
+    document.body.appendChild(bg); document.body.appendChild(t);
+    t.querySelector("button").focus({ preventScroll: true });
+    count("push-ios-tip");
+  }
+
+  function init() {
+    if (!canPush) { setState("ios"); }        // iPhone in Safari, not on the Home Screen yet
+    else if (Notification.permission === "denied") setState("blocked");
+    else {
+      setState("off");
+      if (Notification.permission === "granted") {
+        getReg().then(function (r) { return r.pushManager.getSubscription(); }).then(function (sub) {
+          if (!sub) return;
+          setState("on");
+          var seen = 0; try { seen = +localStorage.getItem("pa-push:seen") || 0; } catch (e) {}
+          if (Date.now() - seen > 864e5) save(sub).catch(function () {});   // once a day: keeps the address fresh
+        }).catch(function () {});
+      }
+    }
+    decorate();
+    new MutationObserver(decorate).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
