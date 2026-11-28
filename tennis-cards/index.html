@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%231C3A0B' d='M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z'/><path fill='%23B4EB5A' d='M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z'/><path fill='%237BC63A' d='M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z'/><path fill='%23559A22' d='M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z'/><path fill='%233E7A16' d='M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z'/><path fill='%23121016' d='M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z'/><path fill='%23FFFFFF' d='M5 5h1v1h-1zM10 5h1v1h-1z'/><path fill='%233A0D1A' d='M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z'/><path fill='%23FF7096' d='M8 9h2v1h-2z'/></svg>"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Tennis Cards · Pickle Arcade</title>
+<meta name="description" content="Guess today&#x27;s mystery tennis player from stat tiles: country, hand, pro years, majors, titles, match wins and best ranking.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Tennis Cards · Pickle Arcade"><meta property="og:description" content="Guess today&#x27;s mystery tennis player from stat tiles: country, hand, pro years, majors, titles, match wins and best ranking."><meta property="og:url" content="https://pickle-arcade.com/tennis-cards/"><meta property="og:image" content="https://pickle-arcade.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Arcade: a pixel pickle in sunglasses on an arcade joystick"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tennis Cards · Pickle Arcade"><meta name="twitter:description" content="Guess today&#x27;s mystery tennis player from stat tiles: country, hand, pro years, majors, titles, match wins and best ranking."><meta name="twitter:image" content="https://pickle-arcade.com/og.png"><link rel="canonical" href="https://pickle-arcade.com/tennis-cards/"><!-- /pickle-og -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Tennis Cards. Built from the Cricket Cards page by sports-cards/src/build.py. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-ink:#06261A;--near:#FFC83D;--near-ink:#2A1A00;--miss:#3A2560;--no:#FF8A8A;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;font-variant-ligatures:none}
+html{background:var(--bg)}
+body{margin:0;background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+::selection{background:var(--lime);color:var(--hi-ink)}
+
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-home span{background:none;padding:0}.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(20px,6.4vw,32px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.lbl{font-family:var(--f-pixel);font-size:10px;line-height:1.5;letter-spacing:0;text-transform:uppercase;color:var(--lime);margin:0}
+
+/* cinema picker */
+.cinemas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cin{cursor:pointer;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:10px 8px 9px;text-align:center;box-shadow:4px 4px 0 var(--hard);display:flex;flex-direction:column;gap:2px;align-items:center}
+.cin:hover{border-color:var(--lime)}
+.cin .nm{font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.15}
+.cin .nat{font-size:13px;color:var(--muted);line-height:1.2}
+.cin[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--hi-ink)}
+.cin[aria-pressed="true"] .nat{color:var(--hi-ink)}
+.cin .face,.casehead .face{image-rendering:pixelated;border:2px solid var(--gold);border-radius:4px;background:var(--hard);object-fit:cover;object-position:50% 15%}
+.cin .face{width:44px;height:44px;margin-bottom:3px}
+.casehead .ttl{display:flex;align-items:center;gap:10px}
+.casehead .face{width:40px;height:40px;flex:none}
+@media (max-width:420px){.cinemas{grid-template-columns:repeat(2,1fr)}}
+.cinemas.cats{grid-template-columns:repeat(2,1fr)}
+.modes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filter[disabled]{opacity:.55;cursor:default}
+.casehead h2 small{display:block;font-family:var(--f-body);font-size:12.5px;font-weight:400;letter-spacing:0;color:var(--muted);margin-top:2px}
+.daytot{font-size:15px;margin:2px 0 0}
+.daytot b{color:var(--gold)}
+.nextdrop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:0;background:var(--hard);border:3px solid var(--gold);border-radius:10px;padding:9px 12px;box-shadow:4px 4px 0 var(--hard)}
+.nextdrop .l{font-family:var(--f-pixel);font-size:10px;line-height:1.5;text-transform:uppercase;color:var(--gold)}
+.nextdrop .t{font-family:var(--f-pixel);font-size:clamp(16px,5vw,20px);line-height:1.2;color:var(--lime);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.nextdrop .s{flex-basis:100%;font-size:13px;color:var(--muted)}
+.archive h3{margin:0;font-family:var(--f-display);font-size:19px;color:var(--lime)}
+#modes{scroll-margin-top:76px}
+.nx{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;width:100%;margin:0;padding:9px 12px;text-align:left;cursor:pointer;background:var(--paper,#2C1650);border:2px solid var(--line,#7E62AE);border-radius:8px;color:var(--ink);font:inherit;font-size:15px}
+.nx:hover{border-color:var(--lime)}.nx .l{font-weight:700;color:var(--lime)}.nx .s{font-size:13px;color:var(--muted,#C9BCE6)}
+.nx.done{cursor:default;background:none;border:0;padding:0}.nx.done .l{font-weight:400;color:var(--muted,#C9BCE6)}
+.go{width:100%;display:flex;flex-direction:column;gap:8px}.goline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}.goline .score{margin:0}
+.goback{font:inherit;font-size:14px;font-weight:700;color:var(--muted,#C9BCE6);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:none}.goback:hover{color:var(--lime)}
+.archive{display:flex;flex-direction:column;gap:8px}
+.aday{display:grid;grid-template-columns:3.6em 1fr 1fr;gap:6px;align-items:center}
+.ad{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.arch{display:flex;justify-content:space-between;align-items:center;gap:6px;cursor:pointer;border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;color:var(--ink);text-align:left;min-width:0}
+.arch:hover{border-color:var(--lime)}
+.arch span{white-space:nowrap}
+.arch .r{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.arch.won{border-color:var(--ok)} .arch.won .r{color:var(--ink)}
+.arch.lost .r{color:var(--muted)}
+.arch.on{border-style:dashed}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* case file */
+.case{background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;padding:14px;box-shadow:6px 6px 0 var(--hard);display:flex;flex-direction:column;gap:10px}
+.casehead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.casehead h2{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:0}
+.pips{display:flex;gap:4px}
+.pip{width:14px;height:14px;border-radius:2px;background:var(--line);border:2px solid var(--hard)}
+.pip.used{background:var(--no)}.pip.win{background:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{min-width:0;border:2px dashed var(--line);border-radius:8px;padding:8px 8px 9px;display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.02)}
+.slot .k{font-family:var(--f-mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.slot .v{font-weight:700;font-size:15px;line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.slot .v.q{color:var(--line);font-family:var(--f-display);font-size:20px}
+.slot.got{border-style:solid;border-color:var(--ok);background:rgba(110,231,160,.12)}
+.slot.part{border-style:solid;border-color:var(--gold);background:rgba(255,200,61,.10)}
+.slot.hinted{border-style:solid;border-color:var(--lime)}
+.slot.start{border-style:solid;border-color:var(--gold)}
+.starter{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--gold);color:var(--hi-ink);border-radius:8px;padding:9px 12px;font-size:16px;line-height:1.3;box-shadow:3px 3px 0 var(--hard)}
+.starter .sl{font-family:var(--f-pixel);font-size:9px;line-height:1.4;text-transform:uppercase;background:var(--hi-ink);color:var(--gold);border-radius:4px;padding:4px 6px}
+.starter b{font-weight:700}
+.slot .sub{font-size:12.5px;color:var(--muted);line-height:1.25;overflow-wrap:anywhere}
+.alsoin{font-size:14px;color:var(--muted);margin:0}
+.alsoin b{color:var(--ink)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.hintbtn{cursor:pointer;border:2px solid var(--gold);background:transparent;border-radius:8px;padding:6px 12px;font-family:var(--f-display);font-weight:600;font-size:15px}
+.hintbtn:hover:not([disabled]){background:rgba(255,200,61,.12)}
+.hintbtn[disabled]{opacity:.5;cursor:default}
+.note{font-size:13.5px;color:var(--muted)}
+
+/* guess box */
+.guessbox{position:relative}
+.guessbox input{width:100%;font:inherit;font-size:17px;padding:13px 14px 13px 44px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--hard)}
+.guessbox input:focus{border-color:var(--lime);outline:none}
+.guessbox .ic{position:absolute;left:14px;top:13px;font-size:18px;pointer-events:none}
+.sugs{list-style:none;margin:6px 0 0;padding:4px;border:2px solid var(--lime);border-radius:10px;background:var(--panel-2);box-shadow:4px 4px 0 var(--hard);max-height:330px;overflow:auto}
+.sugs li{margin:0}
+.sugs button{width:100%;text-align:left;cursor:pointer;border:0;background:transparent;padding:9px 10px;border-radius:6px;display:flex;justify-content:space-between;gap:10px;font-size:16px}
+.sugs button:hover,.sugs button.on{background:var(--bg);color:var(--lime)}
+.sugs .aka{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.sugs .y{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.sugs .none{padding:9px 10px;color:var(--muted);font-size:15px}
+.msg{min-height:1.2em;margin:0;font-size:14.5px;color:var(--no)}
+
+/* ticket stubs */
+.stubs{display:flex;flex-direction:column;gap:12px}
+.stub{border:2px solid var(--line);border-radius:10px;background:var(--paper);box-shadow:4px 4px 0 var(--hard);padding:10px;display:flex;flex-direction:column;gap:8px}
+.stub.win{border-color:var(--ok)}
+.stub .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stub .t{font-weight:700;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
+.stub .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.tile{min-width:0;border-radius:6px;padding:5px 6px 6px;background:var(--miss);border:2px solid var(--hard);display:flex;flex-direction:column;gap:1px}
+.tile .k{font-family:var(--f-mono);font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.8}
+.tile .v{font-size:13.5px;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.tile.ok{background:var(--ok);color:var(--ok-ink)}
+.tile.near{background:var(--near);color:var(--near-ink)}
+.tile.nodata{background:transparent;border:2px dashed var(--line);color:var(--muted)}
+.ar{font-family:var(--f-mono);font-weight:700}
+
+/* result */
+.result{background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);padding:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.verdict{margin:0;font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.2;color:var(--gold)}
+.answer{font-size:20px;font-weight:700;line-height:1.2;margin:0}
+.facts{margin:0;font-size:14.5px;color:var(--muted)}
+.facts b{color:var(--ink)}
+.score{font-family:var(--f-pixel);font-size:clamp(20px,6vw,28px);color:var(--lime);text-shadow:3px 3px 0 var(--hard);margin:4px 0}
+textarea#sb{width:100%;min-height:150px;font-family:var(--f-mono);font-size:13px;line-height:1.4;padding:10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.btn{cursor:pointer;border:0;background:var(--lime);color:var(--hi-ink);font-family:var(--f-display);font-weight:700;font-size:18px;line-height:1;padding:12px 16px 15px;border-radius:10px;box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--gold);box-shadow:0 4px 0 var(--hard);font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* how to */
+details.rules{border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 14px}
+details.rules summary{cursor:pointer;font-family:var(--f-display);font-weight:600;font-size:16px}
+details.rules ul{margin:8px 0 2px;padding-left:20px;font-size:15px;color:var(--muted)}
+details.rules li{margin:3px 0}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;border:2px solid var(--hard)}
+.foot{color:var(--muted);font-size:13.5px}
+.foot p{margin:6px 0}
+@media (prefers-reduced-motion:no-preference){.stub.new{animation:pop .35s ease-out}@keyframes pop{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}}
+
+/* no motion (SK: a flat experience) */
+.stub.new{animation:none}html{scroll-behavior:auto}.result a.goback{text-decoration:none}.arch.cur{border-color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+
+  <header class="mast">
+    <h1 class="logo">TENNIS <span class="mark">CARDS</span></h1>
+    <div class="chips">
+      <span class="chip" title="Drops in a row you solved in this category">🔥 <b id="streak">0</b> streak</span>
+      <span class="chip" title="Players solved in this category">🏆 <b id="wins">0</b> solved</span>
+    </div>
+  </header>
+  <p class="howto">Two mystery tennis players a day, at midnight and noon US Central. Every guess fills in the player card: country, hand, pro years, majors, titles, wins and best ranking. Crack it in 8.</p>
+
+  <section aria-labelledby="pick-h" id="pick">
+    <p class="lbl" id="pick-h" style="margin-bottom:8px">Pick your draw</p>
+    <div class="cinemas cats" id="cinemas" role="group" aria-label="Category"></div>
+  </section>
+
+  <div class="modes" role="group" aria-label="Which player" id="modes" hidden></div>
+
+  <main id="stage" aria-live="polite"></main>
+
+  <details class="rules">
+    <summary>How to play</summary>
+    <ul>
+      <li>You start with one clue: the decade the player turned pro.</li>
+      <li>Type any player from the list and tap a suggestion. You get 8 guesses.</li>
+      <li>Majors are Grand Slam singles titles. Titles, match wins and best rank are singles on the pro tour.</li>
+      <li><span class="sw" style="background:var(--ok)"></span> Spot on. It goes straight into the player card.</li>
+      <li><span class="sw" style="background:var(--near)"></span> Close: turned pro or last year within 2 years, majors within 1, titles within 10% (at least 5), match wins within 10% (at least 50), or best rank within 2.</li>
+      <li><span class="sw" style="background:var(--miss)"></span> No match. ▲ means the answer is higher or later. ▼ means lower or earlier.</li>
+      <li><span class="sw" style="border-style:dashed;background:transparent"></span> No data for that clue in our list.</li>
+      <li>▲ on Best rank means the answer's best rank is a bigger number, so lower down the rankings.</li>
+      <li>One pickle hint per game opens a clue for you. It costs 1 point.</li>
+      <li>Points: 9 minus guesses used, minus 1 for the hint. Solve it in one for 8.</li>
+      <li>A new player drops at midnight and at noon, US Central. Play both and your day score is out of 16. Older drops wait under Earlier drops for practice.</li>
+    </ul>
+  </details>
+
+  <footer class="foot">
+    <p>Players are everyone on Wikipedia's lists of top-ten ranked singles players. Majors come from the lists of Grand Slam singles champions (through the 2026 US Open). Titles, wins and rankings come from each player's own page, read Nov 28, 2026, and may trail the latest events. Fame comes from Wikidata (CC0). The list covers 161 men and 138 women.</p>
+    <p>An unofficial fan game. Not affiliated with, endorsed by or connected to any tour, tournament, federation or player. Player names belong to their owners.</p>
+    <p>Your scores stay in this browser unless you post your day score to the leaderboard with a nickname.</p>
+  </footer>
+</div>
+<script type="application/json" id="d-m">{"f":["t","aka","s","hand","cty","y0","y1","slams","titles","wins","rank","era"],"d":["Right-handed","United States","1980s","Italy","1960s","Spain","1990s","Argentina","Soviet Union","Australia","2010s","Germany","Sweden","Russia","Ukraine","Left-handed","Ecuador","1970s","Great Britain","2000s","2020s","Norway","France","Belgium","Austria","Chile","Canada","Croatia","Bulgaria","Denmark","Poland","Romania","Switzerland","Czechoslovakia","Serbia","Czech Republic","Slovakia","Japan","1950s","South Africa","Mexico","Netherlands","Greece","India","Paraguay"],"p":[["Aaron Krickstein",null,20,0,1,1983,1996,0,9,395,6,2],["Adriano Panatta",null,32,0,3,1969,1983,1,10,408,4,4],["Albert Costa","Albert Costa Casals",38,0,5,1993,2006,1,12,385,6,6],["Alberto Berasategui","Alberto Berasategui Salazar",26,0,5,1991,2001,0,14,278,7,6],["Alberto Mancini",null,14,0,7,1987,1994,0,3,148,8,2],["Àlex Corretja",null,33,0,5,1991,2005,0,17,438,2,6],["Alex Metreveli","Aleksandr Irakliyevich Metreveli|Alexander Irakliyevich Metreveli|Alexander Metreveli",22,0,8,1962,1979,0,62,474,9,4],["Alex de Minaur","Demon|Álex de Miñaur",35,0,9,2015,2026,0,11,351,5,10],["Alexander Zverev",null,52,0,11,2013,2026,2,26,590,1,10],["Anders Järryd",null,26,0,12,1980,1996,0,8,396,5,2],["Andre Agassi",null,100,0,1,1986,2006,8,60,870,1,2],["Andrey Rublev","Andrey Andreyevich Rublev|Andrey Andreyevich Rublyov",40,0,13,2014,2026,0,18,402,5,10],["Andrei Medvedev","Andriy Olehovych Medvedyev|Andrii Olehovych Medvediev|Andriy Medvedev",29,0,14,1991,2001,0,11,321,4,6],["Andrés Gómez","Andres Gomez Santos|Andrés Gómez Santos",28,15,16,1979,1995,1,21,531,4,17],["Andy Murray","Sir Andrew Murray|Sir Andy Murray",91,0,18,2005,2024,3,46,739,1,19],["Andy Roddick","Andrew Stephen Roddick|Andy Stephen Roddick",70,0,1,2000,2012,1,32,612,1,19],["Arthur Ashe","Arthur Ashe Jr.|Arthur R Ashe|Arthur R. Ashe|Arthur R. Ashe Jr.",65,0,1,1969,1980,3,87,1188,1,4],["Ben Shelton",null,33,15,1,2022,2026,0,7,158,4,20],["Bill Scanlon",null,12,0,1,1976,1989,0,7,305,9,17],["Björn Borg","Björn Rune Borg",82,0,12,1973,1983,11,66,654,1,17],["Boris Becker","Boris Franz Becker",79,0,11,1984,1999,6,49,713,1,2],["Brad Gilbert","BG",28,0,1,1982,1995,0,20,519,4,2],["Brian Gottfried",null,21,0,1,1972,1984,0,25,702,3,17],["Brian Teacher","Brian David Teacher",27,0,1,1973,1986,1,8,333,7,17],["Carlos Alcaraz","Carlos Alcaraz Garfia",68,0,5,2018,2026,7,30,327,1,10],["Carlos Moyá","Carlos Moyà Llompart|Carlos Moya",53,0,5,1995,2010,1,20,575,1,6],["Casper Ruud",null,38,0,21,2015,2026,0,14,333,2,10],["Corrado Barazzutti",null,17,0,3,1971,1984,0,5,317,7,17],["Cédric Pioline","Cedric Pioline",31,0,22,1989,2002,0,5,389,5,2],["Daniil Medvedev","Daniil Sergeyevich Medvedev",55,0,13,2014,2026,1,25,472,1,10],["David Ferrer","David Ferrer Ern",51,0,5,2000,2019,0,27,734,3,19],["David Goffin",null,37,0,23,2009,2026,0,6,358,7,19],["David Nalbandian","David Pablo Nalbandian",51,0,7,2000,2013,0,11,383,3,19],["Dick Stockton",null,14,0,1,1971,1986,0,24,481,8,17],["Diego Schwartzman","Diego Sebastián Schwartzman",30,0,7,2010,2025,0,4,251,8,10],["Dominic Thiem","Dominator",45,0,24,2011,2024,1,17,348,3,10],["Eddie Dibbs",null,16,0,1,1972,1984,0,22,604,5,17],["Eliot Teltscher",null,13,0,1,1977,1988,0,10,399,6,17],["Emilio Sánchez","Emilio Sanchez",29,0,5,1984,1998,0,15,431,7,2],["Fernando González","Fernando Gonzalez",43,0,25,1999,2012,0,11,370,5,6],["Fernando Verdasco","Fernando Verdasco Carmona",45,15,5,2001,2025,0,7,559,7,19],["Félix Auger-Aliassime","FAA|Auger Aliassime|Felix Auger Aliassime|Felix Auger-Aliassime",32,0,26,2017,2026,0,9,302,4,10],["Gastón Gaudio","Gaston Gaudio",39,0,7,1996,2011,1,8,270,5,6],["Gaël Monfils","Gael Monfils|Gaël Sébastien Monfils|La Monf",52,0,22,2004,2026,0,13,588,6,19],["Gene Mayer",null,15,0,1,1973,1986,0,14,317,4,17],["Gilles Simon",null,45,0,22,2002,2022,0,14,504,6,19],["Goran Ivanišević","Goran Ivanisevic",56,15,27,1988,2004,1,22,599,2,2],["Greg Rusedski","Gregory Rusedski",29,15,18,1991,2007,0,15,436,4,6],["Grigor Dimitrov","Grigor Dimitrov Dimitrov",44,0,28,2007,2026,0,9,485,3,19],["Guillermo Coria",null,36,0,7,2000,2009,0,9,218,3,19],["Guillermo Vilas",null,48,15,7,1968,1992,4,62,951,2,4],["Guy Forget",null,25,15,22,1982,1997,0,11,378,4,2],["Harold Solomon",null,18,0,1,1972,1986,0,22,585,5,17],["Henri Leconte",null,27,15,22,1980,1996,0,9,377,5,2],["Henrik Sundström",null,15,0,12,1981,1989,0,5,154,6,2],["Holger Rune","Holger Vitus Nødskov Rune",35,0,29,2020,2026,0,5,175,4,20],["Hubert Hurkacz","Hubi Hurkacz",29,0,30,2015,2026,0,8,249,6,10],["Ilie Năstase","Ilie Nastase",50,0,31,1969,1985,2,64,1144,1,4],["Ivan Lendl",null,59,0,1,1978,1994,8,94,1068,1,17],["Ivan Ljubičić","Ivan Ljubicic",39,0,27,1998,2012,0,10,429,3,6],["Jack Draper",null,25,15,18,2018,2026,0,3,110,4,10],["Jack Sock",null,39,0,1,2011,2023,0,4,181,8,10],["Jakob Hlasek",null,21,0,32,1983,1996,0,5,432,7,2],["James Blake","James Riley Blake",45,0,1,1999,2013,0,10,366,4,6],["Jan Kodeš","Jan Kodes",37,0,33,1968,1983,3,9,630,5,4],["Janko Tipsarević",null,42,0,34,2002,2019,0,4,288,8,19],["Jannik Sinner",null,70,0,3,2018,2026,5,30,365,1,10],["Jay Berger",null,10,0,1,1986,1991,0,3,141,7,2],["Jim Courier","James Spencer Courier",52,0,1,1988,2000,4,23,506,1,2],["Jimmy Arias","James Arias",20,0,1,1980,1994,0,5,283,5,2],["Jimmy Connors","James Scott Connors",62,15,1,1972,1996,8,109,1274,1,17],["Jiří Novák","Jiri Novak",25,0,35,1993,2007,0,7,337,5,6],["Jo-Wilfried Tsonga",null,51,0,22,2004,2022,0,18,467,5,19],["Joakim Nyström",null,21,0,12,1980,1989,0,13,265,7,2],["Johan Kriek","Johan Christiaan Kriek",31,0,1,1978,1994,2,14,376,7,17],["John Alexander","John Gilbert Alexander",17,0,9,1969,1985,0,7,579,8,4],["John Isner","John Robert Isner|Jonathan Robert Isner",47,0,1,2007,2023,0,16,489,8,19],["John McEnroe",null,76,15,1,1978,1994,7,77,883,1,17],["John Newcombe","Newk|John David Newcombe",45,0,9,1967,1981,7,68,1072,1,4],["Jonas Björkman",null,37,0,12,1991,2008,0,6,414,4,6],["José Higueras","Jose Higueras",16,0,5,1973,1986,0,21,453,6,17],["José Luis Clerc","Jose Luis Clerc",17,0,7,1977,1986,0,25,378,4,17],["Juan Aguilera","Juan Aguilera Herrera",19,0,5,1980,1991,0,5,146,7,2],["Juan Carlos Ferrero","Juan Carlos Ferrero Donat",54,0,5,1998,2012,1,16,479,1,6],["Juan Martín del Potro","Del Potro|Delpo|Juan Martin Del Potro",58,0,7,2005,2024,1,22,439,3,19],["Karel Nováček","Karel Novacek",23,0,35,1984,1996,0,13,299,8,2],["Karol Kučera","Karol Kucera",23,0,36,1992,2005,0,6,293,6,6],["Kei Nishikori",null,52,null,37,2007,2026,0,12,452,4,19],["Ken Rosewall","Kenneth Robert Rosewall",41,0,9,1956,1980,8,147,1811,1,38],["Kent Carlsson",null,17,0,12,1983,1990,0,9,160,6,2],["Kevin Anderson","Kevin Michael Anderson",40,0,39,2007,2024,0,7,356,5,19],["Kevin Curren","Kevin Melvyn Curren",28,0,1,1979,1993,0,5,339,5,17],["Lleyton Hewitt","Lleyton Glynn Hewitt",55,0,9,1998,2016,2,30,616,1,6],["Lorenzo Musetti","Lore Musetti",32,0,3,2019,2026,0,3,202,5,10],["Magnus Larsson",null,19,0,12,1989,2004,0,7,310,10,2],["Magnus Norman",null,27,0,12,1995,2004,0,12,244,2,6],["MaliVai Washington","Mal Washington",26,0,1,1989,1999,0,4,254,11,2],["Manuel Orantes","Manuel Orantes Corral",34,15,5,1968,1983,1,36,724,2,4],["Marat Safin","Marat Mubinovich Safin",68,0,13,1997,2009,2,15,422,1,6],["Marcelo Ríos","Marcelo Rios",42,15,25,1994,2004,0,18,391,1,6],["Mardy Fish","Mardy Simpson Fish",41,0,1,2000,2015,0,6,302,7,19],["Marin Čilić","Marin Cilic",52,0,27,2005,2026,1,21,610,3,19],["Mario Ančić","Mario Ancic",37,0,27,2001,2011,0,3,208,7,19],["Mark Philippoussis","Mark Anthony Philippoussis",35,0,9,1994,2008,0,11,313,8,6],["Mats Wilander","Mats Arne Olof Wilander",54,0,12,1979,1996,7,33,571,1,17],["Matteo Berrettini",null,35,0,3,2015,2026,0,10,225,6,10],["Michael Chang","Michael Te-Pei Chang",47,0,1,1988,2003,1,34,662,2,2],["Michael Stich","Michael Detlef Stich",40,0,11,1988,1997,1,18,385,2,2],["Mikael Pernfors",null,22,0,12,1985,1996,0,3,140,10,2],["Mikhail Youzhny","Mikhail Mikhaylovich Yuzhny",42,0,13,1999,2018,0,10,499,8,6],["Milos Raonic",null,46,0,26,2008,2026,0,8,383,3,19],["Miloslav Mečíř","Miloslav Mecir",28,0,33,1982,1990,0,11,262,4,2],["Nicolas Kiefer",null,36,0,11,1995,2010,0,6,366,4,6],["Nicolás Almagro","Nicolas Almagro",37,0,5,2003,2019,0,13,397,9,19],["Nicolás Lapentti","Nicolas Lapentti",26,0,16,1995,2011,0,5,321,6,6],["Nikolay Davydenko","Nikolay Vladimirovich Davydenko",48,0,13,1999,2014,0,21,482,3,6],["Novak Djokovic",null,155,0,34,2003,2026,24,102,1184,1,19],["Pablo Carreño Busta","PCB|Carreno Busta|Pablo Carreno Busta",29,0,5,2009,2026,0,7,295,10,19],["Pat Cash",null,37,0,9,1982,1997,1,6,238,4,2],["Pat Rafter","Patrick Michael Rafter",49,0,9,1991,2003,2,11,358,1,6],["Pete Sampras","Peter Sampras",79,0,1,1988,2002,14,64,762,1,2],["Peter Fleming","Peter Blair Fleming",23,0,1,1976,1988,0,3,null,8,17],["Peter McNamara",null,21,0,9,1974,1987,0,5,205,7,17],["Petr Korda",null,37,15,35,1987,2005,1,10,410,2,2],["Phil Dent","Philip Clive Dent",16,0,9,1968,1983,0,3,411,17,4],["Rafael Nadal",null,156,15,5,2001,2024,22,92,1080,1,19],["Rainer Schüttler","Rainer Schuttler|Rainer Shuttler",31,0,11,1995,2012,0,4,327,5,6],["Raúl Ramírez","Raul Ramirez|Raul Ramirez Lozano|Raúl Ramírez Lozano",23,0,40,1973,1983,0,19,544,4,17],["Richard Gasquet","Richard Gabriel Cyr Gasquet",48,0,22,2002,2025,0,16,610,7,19],["Richard Krajicek","Richard Krajíček|Richard Peter Stanislav Krajicek",38,0,41,1989,2003,1,17,411,4,2],["Roberto Bautista Agut","RBA|Bautista Agut",32,0,5,2005,2026,0,12,436,9,19],["Robin Söderling","Robin Bo Carl Söderling",46,0,12,2001,2015,0,10,310,4,19],["Rod Laver","Rodney George Laver",57,15,9,1963,1979,11,200,1689,1,4],["Roger Federer",null,164,0,32,1998,2022,20,103,1251,1,6],["Roscoe Tanner","Leonard Roscoe Tanner|Roscoe Leonard Tanner",31,15,1,1972,1985,1,16,592,4,17],["Sandy Mayer",null,15,0,1,1972,1986,0,11,363,7,17],["Sergi Bruguera","Sergi Bruguera i Torner",38,0,5,1988,2002,2,14,447,3,2],["Stan Smith","Stanley Roger Smith",39,0,1,1969,1985,2,64,950,1,4],["Stan Wawrinka","Stanislas Wawrinka",67,0,32,2002,2026,3,16,590,3,19],["Stefan Edberg","Stefan Bengt Edberg",56,0,12,1983,1996,6,41,801,1,2],["Stefanos Tsitsipas","Chispitas|Stef Tsitsipas",47,0,42,2016,2026,0,13,404,3,10],["Sébastien Grosjean","Sebastien Grosjean",28,0,22,1996,2010,0,4,341,4,6],["Taylor Fritz","Taylor Harry Fritz",33,0,1,2015,2026,0,12,383,4,10],["Thomas Enqvist","Karl Johan Thomas Enqvist|Thomas Karl Johan Enqvist",29,0,12,1991,2005,0,19,448,4,6],["Thomas Muster",null,46,15,24,1985,1999,1,44,625,1,2],["Tim Henman","Timothy Henry Henman",41,0,18,1993,2007,0,11,496,4,6],["Tim Mayotte","Timothy Mayotte",24,0,1,1981,1992,0,12,340,7,2],["Todd Martin","Todd Christopher Martin",27,0,1,1990,2004,0,8,411,4,6],["Tom Gorman",null,12,0,1,1968,1981,0,9,415,8,4],["Tom Okker","Thomas Samuel Okker",26,0,41,1968,1981,0,40,798,3,4],["Tommy Haas","Thomas Mario Haas",43,0,11,1996,2018,0,15,569,2,6],["Tommy Robredo","Tommy Robredo Garces",41,0,5,1998,2022,0,12,533,5,6],["Tomáš Berdych","Tomas Berdych",48,0,35,2002,2019,0,13,640,4,19],["Tomáš Šmíd","Tomas Smid",21,0,33,1976,1992,0,9,522,11,17],["Vijay Amritraj",null,30,0,43,1970,1993,0,15,399,18,17],["Vitas Gerulaitis","Vytautas Kevin Gerulaitis",36,0,1,1971,1986,1,26,535,3,17],["Víctor Pecci","Victor Pecci",18,0,44,1976,1990,0,10,358,9,17],["Wayne Ferreira","Wayne Richard Ferreira",29,0,39,1989,2005,0,15,512,6,2],["Wojciech Fibak",null,25,0,30,null,null,0,15,536,10,null],["Yannick Noah",null,50,0,22,1977,1996,1,23,478,3,17],["Yevgeny Kafelnikov","Yevgeny Aleksandrovich Kafelnikov",54,0,13,1992,2010,2,26,609,1,6]]}</script>
+<script type="application/json" id="d-w">{"f":["t","aka","s","hand","cty","y0","y1","slams","titles","wins","rank","era"],"d":["Right-handed","Poland","2000s","Japan","1990s","United States","2010s","South Africa","1980s","France","Serbia","Russia","Germany","Hungary","Estonia","Left-handed","Spain","Belarus","Australia","Austria","1970s","Czech Republic","Switzerland","West Germany","Netherlands","Canada","1960s","Denmark","Sweden","Slovakia","Kazakhstan","Ukraine","Italy","Argentina","Romania","Croatia","Latvia","Great Britain","Belgium","Bulgaria","China","Greece","Yugoslavia","2020s","Soviet Union","Tunisia","Czechoslovakia"],"p":[["Agnieszka Radwańska","Aga Radwanska|Aga Radwańska|Agnieszka Radwanska|Radwanska",53,0,1,2005,2018,0,20,594,2,2],["Ai Sugiyama",null,34,0,3,1992,2009,0,6,492,8,4],["Amanda Anisimova",null,36,0,5,2016,2026,0,4,230,3,6],["Amanda Coetzer",null,31,0,7,1988,2004,0,9,568,3,8],["Amélie Mauresmo","Amelie Mauresmo|Amelie Madeleine Andree Mauresmo|Amélie Madeleine Andrée Mauresmo",69,0,9,1993,2009,2,25,545,1,4],["Ana Ivanovic","Ana Ivanović|Ana Schweinsteiger|Anna Ivanovic",70,0,10,2003,2016,1,15,480,1,2],["Anastasia Myskina","Anastasia Andreyevna Myskina|Anastasiya Andreyevna Myskina",50,0,11,1998,2007,1,10,355,2,4],["Andrea Jaeger",null,24,0,5,1980,1985,0,10,260,2,8],["Andrea Petkovic","Andrea Petković",40,0,12,2006,2022,0,7,518,9,2],["Andrea Temesvári","Andrea Temesvari",21,0,13,1981,1997,0,5,241,7,8],["Anett Kontaveit",null,34,0,14,2010,2023,0,6,390,2,6],["Angelique Kerber",null,72,15,12,2003,2024,3,14,683,1,2],["Anke Huber",null,32,0,12,1989,2001,0,12,447,4,8],["Anna Chakvetadze","Anna Djambuliovna Chakvetadze",44,0,11,2003,2013,0,8,296,5,2],["Anna Kournikova","Anna Sergeyevna Kournikova",84,0,11,1995,2003,0,0,209,8,4],["Arantxa Sánchez Vicario","Arantxa Sanchez Vicario",57,0,16,1985,2002,4,29,764,1,8],["Aryna Sabalenka","Aryna Siarhiejeŭna Sabalenka",58,0,17,2015,2026,4,24,506,1,6],["Ashleigh Barty","Ash Barty",54,0,18,2010,2022,3,15,305,1,6],["Barbara Paulus",null,18,0,19,1986,2001,0,6,280,10,8],["Barbara Potter",null,13,15,5,1978,1989,0,6,320,7,20],["Barbara Schett","Barbara Schett Eagle|Barbara Schett-Eagle",24,0,19,1992,2005,0,3,349,7,4],["Barbora Krejčíková","Bara Krejcikova|Bára Krejčíková|Barbora Krejcikova|Krejcikova",44,0,21,2010,2026,2,9,432,2,6],["Belinda Bencic","Belinda Benčičová",47,0,22,2012,2026,0,10,458,4,6],["Bettina Bunge",null,18,0,23,1978,1989,0,4,294,6,20],["Betty Stöve",null,28,0,24,null,1983,0,1,190,5,null],["Bianca Andreescu","Bianca Vanessa Andreescu|Bibi Andreescu",46,0,25,2017,2026,1,3,258,4,6],["Billie Jean King",null,78,0,5,1968,1990,12,129,1124,1,26],["Bonnie Gadusek",null,12,0,5,1981,1987,0,5,169,8,8],["Carling Bassett-Seguso","Carling Bassett|Carling Kathrin Bassett-Seguso",17,0,25,1983,1988,0,2,168,8,8],["Caroline Garcia","Caro Garcia",40,0,9,2011,2025,0,11,470,4,6],["Caroline Wozniacki","Caro Wozniacki",72,0,27,2005,2024,1,30,655,1,2],["Catarina Lindqvist","Anna Catarina Lindqvist Ryan",15,0,28,1983,1992,0,5,297,10,8],["Chanda Rubin",null,25,0,5,1991,2006,0,7,399,6,4],["Chris Evert","Chris Evert-Lloyd|Christine Marie Evert",69,0,5,1972,1989,18,157,1309,1,20],["Claudia Kohde-Kilsch",null,24,0,12,1980,1994,0,8,408,4,8],["CoCo Vandeweghe","Colleen Vandeweghe",41,0,5,2008,2023,0,2,341,9,2],["Coco Gauff","Cori Dionne Gauff|Cori Gauff",53,0,5,2018,2026,2,12,326,2,6],["Conchita Martínez","Conchita Martinez|Inmaculada Concepción Martínez Bernat",46,0,16,1988,2006,1,33,739,2,8],["Daniela Hantuchová",null,47,0,29,1999,2017,0,7,570,5,4],["Daria Kasatkina","Daria Sergeyevna Kasatkina|Darya Kasatkina|Dasha Kasatkina",41,0,18,2014,2026,0,8,425,8,6],["Dianne Fromholtz","Dianne Fromholtz Balestrat",20,15,18,1973,1990,0,8,429,4,20],["Dinara Safina","Dinara Mikhailovna Safina|Dinara Mubinovna Safina",56,0,11,2000,2014,0,12,360,1,2],["Dominika Cibulková","Dominika Cibulkova",48,0,29,2004,2019,0,8,450,4,2],["Ekaterina Alexandrova","Ekaterina Evgenyevna Alexandrova|Ekaterina Yevgenyevna Alexandrova|Katya Alexandrova",26,0,11,2011,2026,0,5,475,10,6],["Elena Dementieva","Elena Viacheslavovna Dementieva",56,0,11,1998,2010,0,16,576,3,4],["Elena Rybakina","Elena Andreyevna Rybakina|Lena Rybakina",55,0,30,2014,2026,3,15,444,1,6],["Elina Svitolina","Elina Mykhailivna Svitolina",54,0,31,2008,2026,0,20,560,3,2],["Emma Navarro",null,29,0,5,2015,2026,0,3,261,8,6],["Eugenie Bouchard","Genie Bouchard",48,0,25,2009,2025,0,1,300,5,2],["Evonne Goolagong Cawley","Evonne Goolagong|Evonne Cawley|Evonne Fay Goolagong Cawley",49,0,18,null,1983,7,86,704,1,null],["Flavia Pennetta",null,50,0,32,2000,2015,1,11,582,6,2],["Francesca Schiavone",null,58,0,32,1998,2018,1,8,614,4,4],["Françoise Dürr",null,25,0,9,1968,1984,1,50,101,3,26],["Gabriela Sabatini","Gabriela Beatriz Sabatini|Gaby Sabatini",56,0,33,1982,1996,1,27,632,3,8],["Garbiñe Muguruza","Garbine Muguruza",63,0,16,2012,2024,2,10,449,1,6],["Greer Stevens",null,13,0,7,1974,1980,0,4,98,7,20],["Hana Mandlíková","Hana Mandlikova",42,0,18,1978,1990,4,27,565,3,20],["Helena Suková","Helena Sukova",37,0,21,1983,1998,0,10,614,4,8],["Iga Świątek","Iga Natalia Świątek|Iga Swiatek",62,0,1,2016,2026,6,26,446,1,6],["Irina Spîrlea","Irina Spirlea",17,0,34,1990,2000,0,4,291,7,4],["Iva Majoli","Iva Majoli Marić",36,0,35,1991,2004,1,8,316,4,4],["Jana Novotná","Jana Novotna",53,0,21,1987,1999,1,24,571,2,8],["Jasmine Paolini",null,37,0,32,2015,2026,0,3,452,4,6],["Jelena Dokic","Jelena Dokić",40,0,18,1998,2014,0,6,348,4,4],["Jelena Janković","Jelena Jankovic|Elena Jankovic|Elena Yankovic|Jelena Yankovic",61,0,10,2000,2017,0,15,644,1,2],["Jennifer Capriati","Jennifer Maria Capriati|Jennifer Marie Capriati",55,0,5,1990,2004,3,14,430,1,4],["Jessica Pegula","Jess Pegula|Jessie Pegula",38,0,5,2009,2026,0,11,539,3,2],["Jeļena Ostapenko","Penko|Alena Ostapenko|Alona Ostapenko|Aļona Ostapenko",48,0,36,2012,2026,1,9,396,5,6],["Jo Durie","Joanna Mary Durie",20,0,37,1977,1995,0,2,321,5,20],["Johanna Konta",null,39,0,37,2008,2021,0,4,395,4,2],["Julie Halard-Decugis",null,23,0,9,1986,2000,0,12,386,7,8],["Julie Heldman",null,16,null,5,1970,1975,0,null,70,5,20],["Justine Henin","Justine Henin-Hardenne",67,0,38,1999,2011,7,43,525,1,4],["Karolína Muchová",null,41,0,21,2013,2026,0,3,363,6,6],["Karolína Plíšková","Karolina Pliskova|Plishy|Pliskova",51,0,21,2009,2026,0,17,641,1,2],["Katerina Maleeva",null,21,0,39,1984,1997,0,11,369,6,8],["Kathy Jordan","Kathryn Jordan",25,0,5,1979,1991,0,3,247,5,20],["Kathy Rinaldi","Kathy Rinaldi-Stunkel",17,0,5,1980,1997,0,3,277,7,8],["Kazuko Sawamatsu",null,18,null,3,null,null,0,14,null,null,null],["Kerry Melville","Kerry Melville Reid",29,0,18,null,1979,1,22,null,7,null],["Kiki Bertens",null,41,0,24,2009,2021,0,10,443,4,2],["Kim Clijsters","Kim Antonie Lode Clijsters",73,0,38,1997,2022,4,41,523,1,4],["Kimiko Date","Kimiko Date-Krumm",34,0,3,1989,2017,0,8,450,4,8],["Li Na","Na Li",67,0,40,1999,2014,2,9,503,2,4],["Lindsay Davenport","Lindsay Ann Davenport|Lindsay Ann Davenport Leach",60,0,5,1993,2010,3,55,753,1,4],["Lori McNeil",null,21,0,5,1983,2002,0,10,436,9,8],["Lucie Šafářová","Lucie Safarova",41,15,21,2001,2026,0,7,449,5,2],["Madison Keys","Madi Keys",49,0,5,2009,2026,1,11,456,5,2],["Magdalena Maleeva","Magdalena Georgieva Maleeva",23,0,39,1989,2005,0,10,439,4,8],["Manuela Maleeva","Manuela Georgieva Maleeva|Manuela Maleeva Fragniere|Manuela Maleeva-Fragniere",30,0,22,1982,1994,0,19,475,3,8],["Margaret Court","Margaret Smith|Margaret Smith Court",61,0,18,1968,1977,24,192,1177,1,26],["Maria Sakkari",null,39,0,41,2015,2026,0,2,517,3,6],["Maria Sharapova","Maria Scharapowa|Maria Szarapowa|Marija Sarapova|Marija Šarapova",114,0,11,2001,2020,5,36,645,1,2],["Marion Bartoli",null,61,0,9,2000,2013,1,8,490,7,2],["Markéta Vondroušová","Marketa Vondrousova",44,15,21,2014,2026,1,3,295,6,6],["Martina Hingis","Martina Hingisová",83,0,22,1994,2017,5,43,548,1,4],["Martina Navratilova","Martina Navrátilová|Martina Subertova",98,15,5,1974,2006,18,167,1442,1,20],["Mary Joe Fernandez","Mary Jo Fernandez|Mary-Joe Fernandez",35,0,5,1986,2000,0,7,437,4,8],["Mary Pierce","Mary Caroline Pierce",49,0,9,1989,null,2,18,511,3,8],["Mima Jaušovec","Mima Jausovec",29,0,42,1975,1988,1,5,351,6,20],["Mirra Andreeva",null,39,0,11,2022,2026,1,7,204,2,43],["Monica Seles",null,67,15,5,1989,2008,9,53,595,1,8],["Nadia Petrova","Nadezhda Viktorovna Petrova",51,0,11,1999,2017,0,13,533,3,4],["Nancy Richey","Nancy Ann Richey|Nancy Gunter",26,0,5,null,null,2,73,664,2,null],["Naomi Osaka","Naomi Ōsaka|Osaka Naomi",84,0,3,2012,2026,4,7,342,1,6],["Natasha Zvereva","Natalia Zvereva|Nataliya Maratovna Zvereva",41,0,17,1988,2002,0,4,434,5,8],["Nathalie Tauziat",null,30,0,9,1984,2003,0,8,606,3,8],["Nicole Vaidišová","Nicki Vaidisova",38,0,21,2003,2016,0,6,225,7,2],["Olga Morozova","Olga Vasilyevna Morozova",22,0,44,1965,1989,0,8,354,3,26],["Ons Jabeur",null,42,0,45,2010,2026,0,5,460,2,6],["Pam Shriver","Pamela Howard Shriver",37,0,5,1979,1997,0,21,625,3,20],["Patty Schnyder",null,34,15,22,1994,2018,0,11,669,7,4],["Paula Badosa","Paula Badosa Gibert",32,0,16,2015,2026,0,4,402,2,6],["Petra Kvitová",null,64,15,21,2006,2025,2,31,634,2,2],["Regina Maršíková","Regina Marsikova",16,0,46,1974,1993,0,11,369,11,20],["Renáta Tomanová","Renata Tomanova",23,0,46,null,null,0,4,123,22,null],["Rosie Casals",null,27,0,5,1968,null,0,11,595,3,26],["Samantha Stosur","Sam Stosur|Samantha Jane Stosur",58,0,18,1999,2022,1,9,607,4,4],["Sara Errani",null,47,0,32,2002,2025,0,9,690,5,2],["Serena Williams","Serena Jameka Williams",128,0,5,1995,2022,23,73,858,1,4],["Simona Halep",null,70,0,34,2006,2025,2,24,580,1,2],["Sloane Stephens","Sloane A. Stephens",49,0,5,2009,2026,1,8,393,3,2],["Sofia Kenin","Sofia Aleksandrovna Kenina|Sofia Anna Kenin|Sonya Kenin",43,0,5,2017,2026,1,5,301,4,6],["Steffi Graf","Stefanie Maria Graf",94,0,12,1982,1999,22,107,900,1,8],["Sue Barker","Susan Barker",29,0,37,1972,1984,1,23,407,4,20],["Svetlana Kuznetsova","Svetlana Aleksandrovna Kuznetsova",56,0,11,2000,2021,2,18,670,2,2],["Sylvia Hanika",null,26,15,12,1977,1990,0,6,378,5,20],["Terry Holladay",null,7,15,5,1974,1988,0,0,84,null,20],["Tracy Austin","Tracy Ann Austin Holt",49,0,5,1978,1994,2,30,335,1,20],["Venus Williams","Venus Ebony Starr Williams",94,0,5,1994,2026,7,49,819,1,4],["Vera Zvonareva","Vera Igorevna Zvonareva|Vera Igorevna Zvonaryova",50,0,11,2000,2026,0,12,613,2,2],["Veronika Kudermetova","Veronika Eduardovna Kudermetova",29,0,11,2011,2026,0,2,397,9,6],["Victoria Azarenka","Vika|Vika Azarenka|Viktoria Asarenka|Victoria Fiodaraŭna Azarenka",76,0,17,2003,null,2,21,640,1,2],["Virginia Ruzici",null,28,0,34,1975,1987,1,12,377,8,20],["Virginia Wade",null,43,0,37,1968,1986,3,55,839,2,26],["Wendy Turnbull",null,27,0,18,1975,1989,0,11,478,3,20],["Zheng Qinwen","Qinwen Zheng",38,0,40,2018,2026,0,6,270,4,6],["Zina Garrison","Zina Lynna Garrison",34,0,5,1982,1997,0,14,587,4,8]]}</script>
+<script>
+const CFG = Object.assign({"slug": "tennis-cards", "title": "Tennis Cards", "pre": "tnc", "emoji": "🎾", "noun": "player", "article": "a", "seed": 20261202, "starter": "era", "hint": ["cty", "slams", "hand", "titles", "y0", "rank", "wins", "y1"], "bounds": {"y0": [1900, 2026], "y1": [1900, 2026], "slams": [0, 1000000000], "titles": [0, 1000000000], "wins": [0, 1000000000], "rank": [1, 1000000000]}, "verdicts": ["", "First serve. Ace.", "Two guesses. Return winner.", "Solved in three. Straight sets.", "Four guesses. Broke back.", "Five guesses. Deuce, then the point.", "Six guesses. Tiebreak.", "Seven guesses. Fifth set.", "Eight. Saved match point."], "lose": "Got into a pickle. Game, set and match.", "link": "https://pickle-arcade.com/tennis-cards/", "cats": [{"code": "m", "key": "men", "name": "Men", "nat": "Men's singles", "icon": "🎾"}, {"code": "w", "key": "women", "name": "Women", "nat": "Women's singles", "icon": "🎾"}], "slots": [{"k": "hand", "label": "Plays", "t": "cat"}, {"k": "cty", "label": "Country", "t": "cat"}, {"k": "y0", "label": "Turned pro", "t": "year", "tol": [2, 0]}, {"k": "y1", "label": "Last year", "t": "year", "tol": [2, 0]}, {"k": "slams", "label": "Majors", "t": "num", "tol": [1, 0]}, {"k": "titles", "label": "Titles", "t": "num", "tol": [5, 0.1]}, {"k": "wins", "label": "Match wins", "t": "num", "tol": [50, 0.1]}, {"k": "rank", "label": "Best rank", "t": "num", "tol": [2, 0]}, {"k": "era", "label": "Decade", "t": "cat"}], "joinSlash": ""}, {
+starterText: a => `Turned pro in the <b>${esc(a.era)}</b>.`,
+  sugMeta: p => [p.cty, p.y0 ? p.y0 + "–" + String(p.y1 || "").slice(2) : ""].filter(Boolean).join(" · "),
+  facts: a => [`<b>${esc(a.cty || "")}</b>`, a.hand ? `<b>${esc(a.hand.toLowerCase())}</b>` : "", `<b>${a.y0}–${a.y1}</b>`, `<b>${show("slams", a.slams)}</b> major${a.slams === 1 ? "" : "s"}`,
+    `<b>${show("titles", a.titles)}</b> titles`, `<b>${show("wins", a.wins)}</b> match wins`, `best rank <b>No. ${show("rank", a.rank)}</b>`].filter(Boolean).join(" · ")
+});
+const CATS = CFG.cats.filter(c => document.getElementById("d-" + c.code));
+const LAUNCH = [2026, 10, 21]; // drop #1 is midnight US Central on Nov 21, 2026 (month is 0-based), the same start as the other daily games
+const HALF = 432e5;            // a new drop every 12 hours
+const MAXG = 8;
+const SLOTS = CFG.slots;
+const NUM = SLOTS.filter(s => s.t === "num" || s.t === "year").map(s => s.k);
+const SETS = SLOTS.filter(s => s.t === "set").map(s => s.k);
+const CATK = SLOTS.filter(s => s.t === "cat").map(s => s.k);
+const TYPE = Object.fromEntries(SLOTS.map(s => [s.k, s.t]));
+const SLOT0 = Object.fromEntries(SLOTS.map(s => [s.k, s]));
+const SD = k => Object.assign({}, SLOT0[k], cat && cat.ov && cat.ov[k]);   // a category can relabel a slot or change its tolerance
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Number(n).toLocaleString("en-US");
+const show = (k, v) => v == null ? "No data" : TYPE[k] === "year" ? String(v) : SD(k).dec ? Number(v).toFixed(SD(k).dec).replace(/^0(?=\.\d{3})/, "") : fmt(v);
+// how close counts as "close", from the guessed value (so the card can work out the window)
+function tol(k, v) { const t = SD(k).tol || [0, 0]; return Math.max(t[0], SD(k).dec ? +(v * t[1]).toFixed(SD(k).dec) : Math.round(v * t[1])); }
+const STEP = k => SD(k).dec ? Math.pow(10, -SD(k).dec) : 1;
+const rnd = (k, v) => SD(k).dec ? +v.toFixed(SD(k).dec) : v;
+
+/* ---------- data ---------- */
+const DB = {};
+function load(code) {
+  if (DB[code]) return DB[code];
+  const raw = JSON.parse($("d-" + code).textContent), D = raw.d, F = raw.f;
+  const players = raw.p.map((r, i) => {
+    const p = { i };
+    F.forEach((f, j) => {
+      const v = r[j];
+      if (SETS.includes(f)) p[f] = (v || []).map(x => D[x]);
+      else if (CATK.includes(f)) p[f] = v == null ? null : D[v];
+      else p[f] = v;
+    });
+    p.aka = p.aka || ""; p.norm = norm(p.t); p.akan = p.aka ? norm(p.aka) : "";
+    return p;
+  });
+  // daily answers come from the better-known part of the list
+  const ranked = players.filter(p => p[CFG.starter] != null && (CFG.need || []).every(k => p[k] != null)).sort((a, b) => b.s - a.s || a.i - b.i);
+  const pool = ranked.slice(0, Math.min(ranked.length, Math.max(60, Math.round(ranked.length * 0.55))));
+  return (DB[code] = { players, pool });
+}
+function norm(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/ø/g, "o").replace(/ł/g, "l").replace(/ß/g, "ss").replace(/&/g, " and ").replace(/[^a-z0-9|]+/g, " ").trim(); }
+
+/* ---------- drops: midnight and noon, US Central ---------- */
+const L0 = Date.UTC(LAUNCH[0], LAUNCH[1], LAUNCH[2]);
+function centralNow() {        // wall-clock time in Chicago, written as a UTC timestamp
+  const d = new Date();
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(d).map(x => [x.type, x.value]));
+    return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
+  } catch (e) { return d.getTime() - 6 * 36e5; }
+}
+function dropNow() { return Math.max(1, Math.floor((centralNow() - L0) / HALF) + 1); }
+function msToNext() { const t = centralNow() - L0; return t < 0 ? -t : HALF - (t % HALF); }
+const isNoon = n => n % 2 === 0;
+const firstOfDay = n => isNoon(n) ? n - 1 : n;
+function dropDate(n) { return new Date(L0 + Math.floor((n - 1) / 2) * 864e5).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" }); }
+function dropName(n) { return (isNoon(n) ? "Noon" : "Midnight") + " · " + dropDate(n); }
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+let DROP = dropNow();
+function dailyAnswer(code, n) {     // one full pass through the pool before any player comes round again
+  const { pool } = load(code), L = pool.length, seed = CFG.seed + code.charCodeAt(0) * 977, k = n - 1;
+  return shuffle(pool, rng(seed + Math.floor(k / L)))[k % L];
+}
+
+/* ---------- storage, per category ---------- */
+let cat = null, view = "drop", g = null;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(CFG.pre + "-" + cat.code + ":" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(CFG.pre + "-" + cat.code + ":" + k, JSON.stringify(v)); } catch (e) {} }
+};
+function chips() {
+  if (!cat) return;
+  const s = store.get("streak", { n: 0, last: 0 });
+  $("streak").textContent = s.last >= DROP - 2 ? s.n : 0;
+  $("wins").textContent = store.get("wins", 0);
+}
+
+/* ---------- compare one guess with the answer ---------- */
+const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+function cmpSet(gv, av) {
+  if (!gv.length || !av.length) return { c: "nodata", v: gv.join(", ") || "No data" };
+  const shared = gv.filter(x => av.includes(x));
+  return { c: sameSet(gv, av) ? "ok" : shared.length ? "near" : "miss", v: gv.join(", "), shared };
+}
+function compare(p, a) {
+  const out = {};
+  for (const k of CATK) out[k] = p[k] == null || a[k] == null ? { c: "nodata", v: p[k] == null ? "No data" : p[k] } : { c: p[k] === a[k] ? "ok" : "miss", v: p[k] };
+  for (const k of SETS) out[k] = cmpSet(p[k], a[k]);
+  for (const k of NUM) {
+    if (p[k] == null || a[k] == null) { out[k] = { c: "nodata", v: show(k, p[k]), ar: "" }; continue; }
+    const d = rnd(k, a[k] - p[k]);
+    out[k] = { c: d === 0 ? "ok" : Math.abs(d) <= tol(k, p[k]) ? "near" : "miss", v: show(k, p[k]), ar: d > 0 ? "▲" : d < 0 ? "▼" : "" };
+  }
+  return out;
+}
+
+/* ---------- what the player card knows so far ---------- */
+function caseFile(st) {
+  const a = st.ans, k = { lo: {}, hi: {}, got: {}, sh: {} };
+  for (const n of NUM) { k.lo[n] = CFG.bounds[n][0]; k.hi[n] = CFG.bounds[n][1]; }
+  for (const n of SETS) k.sh[n] = new Set();
+  for (const id of st.guesses) {
+    const p = DB[cat.code].players[id], c = compare(p, a);
+    for (const n of NUM) {
+      const v = p[n], x = c[n];
+      if (x.c === "nodata") continue;
+      const t = tol(n, v), e = STEP(n);
+      if (x.c === "ok") { k.lo[n] = k.hi[n] = v; continue; }
+      if (x.ar === "▲") k.lo[n] = Math.max(k.lo[n], rnd(n, v + e)); else k.hi[n] = Math.min(k.hi[n], rnd(n, v - e));
+      if (x.c === "near") { k.lo[n] = Math.max(k.lo[n], rnd(n, v - t)); k.hi[n] = Math.min(k.hi[n], rnd(n, v + t)); }
+      else if (x.ar === "▲") k.lo[n] = Math.max(k.lo[n], rnd(n, v + t + e)); else k.hi[n] = Math.min(k.hi[n], rnd(n, v - t - e));
+    }
+    for (const n of CATK) if (c[n].c === "ok") k.got[n] = true;
+    for (const n of SETS) { if (c[n].c === "ok") k.got[n] = true; else if (c[n].shared) c[n].shared.forEach(x => k.sh[n].add(x)); }
+    if (p.i === a.i) for (const s of SLOTS) k.got[s.k] = true;
+  }
+  if (!k.got[CFG.starter]) k.got[CFG.starter] = "start";       // starter clue: open from the first guess
+  if (st.hint) k.got[st.hint] = "hint";
+  for (const n of NUM) { if (a[n] == null) { k.got[n] = k.got[n] || "none"; continue; } if (k.got[n]) k.lo[n] = k.hi[n] = a[n]; if (k.lo[n] === k.hi[n]) k.got[n] = k.got[n] || true; }
+  for (const n of CATK) if (a[n] == null) k.got[n] = k.got[n] || "none";
+  for (const n of SETS) { if (!a[n].length) k.got[n] = k.got[n] || "none"; else if (k.sh[n].size && k.sh[n].size === a[n].length) k.got[n] = k.got[n] || true; }
+  return k;
+}
+function rangeText(n, lo, hi) {
+  const f = v => show(n, v), B = CFG.bounds[n];
+  if (lo === hi) return f(lo);
+  if (lo <= B[0] && hi >= B[1]) return null;
+  if (hi >= B[1]) return f(lo) + "+";
+  if (lo <= B[0]) return "≤ " + f(hi);
+  return f(lo) + "–" + f(hi);
+}
+function slotHTML(s, k, a) {
+  const got = k.got[s.k];
+  let v = null, sub = "", cls = got === "hint" ? "slot got hinted" : got === "start" ? "slot got start" : got ? "slot got" : "slot";
+  if (got === "none") { v = "No data"; cls = "slot"; }
+  else if (NUM.includes(s.k)) { v = rangeText(s.k, k.lo[s.k], k.hi[s.k]); if (!got && v) cls = "slot part"; }
+  else if (CATK.includes(s.k)) { if (got) v = a[s.k]; }
+  else if (SETS.includes(s.k)) { if (got) v = a[s.k].join(s.k === CFG.joinSlash ? " / " : ", "); else if (k.sh[s.k].size) { v = [...k.sh[s.k]].join(", ") + " +?"; cls = "slot part"; } }
+  if (got === "hint") sub = "pickle hint"; else if (got === "start") sub = "starter clue";
+  return `<div class="${cls}"><span class="k">${SD(s.k).label}</span>${v == null ? '<span class="v q">?</span>' : `<span class="v">${esc(v)}</span>`}${sub ? `<span class="sub">${sub}</span>` : ""}</div>`;
+}
+
+/* ---------- round state ---------- */
+function newState(ans, n) { return { ans, n, guesses: [], hint: null, done: false, win: false }; }
+const isToday = n => n >= firstOfDay(DROP);
+function saved(n) { return store.get("drop:" + n, null); }
+function saveDaily() { store.set("drop:" + g.n, { a: g.ans.i, g: g.guesses, h: g.hint, d: g.done, w: g.win }); }
+function savedPoints(n) { const x = saved(n); return x && x.d ? (x.w ? Math.max(1, MAXG + 1 - x.g.length - (x.h ? 1 : 0)) : 0) : null; }
+function dayTotal() {            // both of today's drops finished: the day score out of 16
+  const a = firstOfDay(DROP), b = a + 1;
+  if (b > DROP) return null;
+  const pa = savedPoints(a), pb = savedPoints(b);
+  return pa == null || pb == null ? null : pa + pb;
+}
+function points(st) { return st.win ? Math.max(1, MAXG + 1 - st.guesses.length - (st.hint ? 1 : 0)) : 0; }
+
+function playDrop(n) {
+  view = "drop";
+  const ans = dailyAnswer(cat.code, n), x = saved(n);
+  g = newState(ans, n);
+  if (x && x.a === ans.i) { g.guesses = x.g || []; g.hint = x.h || null; g.done = !!x.d; g.win = !!x.w; }
+  modesBar(); render(true);
+}
+const hintable = (k, a) => CFG.hint.filter(s => !k.got[s] && !(SETS.includes(s) ? !a[s].length : a[s] == null));
+
+/* ---------- render ---------- */
+function render(focus) {
+  const a = g.ans, k = caseFile(g), left = MAXG - g.guesses.length, hs = hintable(k, a);
+  const pips = Array.from({ length: MAXG }, (_, i) => `<span class="pip ${i < g.guesses.length ? (g.win && i === g.guesses.length - 1 ? "win" : "used") : ""}"></span>`).join("");
+  let h = `<section class="case" aria-label="Player card">
+    <div class="casehead"><div class="ttl"><h2>${cat.name} #${g.n}<small>${dropName(g.n)}${isToday(g.n) ? "" : " · earlier drop, practice"}</small></h2></div>
+      <div class="pips" title="${left} of ${MAXG} guesses left" aria-label="${left} of ${MAXG} guesses left">${pips}</div></div>
+    ${ndHTML()}
+    <p class="starter"><span class="sl">Starter clue</span> ${CFG.starterText(a)}</p>
+    <div class="grid">${SLOTS.map(s => slotHTML(s, k, a)).join("")}</div>
+    ${g.done ? "" : `<div class="tools"><span class="note">${left} guess${left === 1 ? "" : "es"} left${g.guesses.length ? "" : `. Any ${CFG.noun} from the list works as a first guess.`}</span>
+      <button class="hintbtn" id="hint" ${g.hint || !hs.length ? "disabled" : ""}>🥒 ${g.hint ? "Hint used" : "Pickle hint (−1 pt)"}</button></div>`}
+  </section>`;
+  if (g.done) h += resultHTML();
+  else h += `<div class="guessbox">
+      <span class="ic" aria-hidden="true">${CFG.emoji}</span>
+      <input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type ${CFG.article} ${CFG.noun}'s name…" aria-label="Guess ${CFG.article} ${CFG.noun}" aria-autocomplete="list" aria-controls="sugs">
+      <ul class="sugs" id="sugs" role="listbox" hidden></ul>
+      <p class="msg" id="msg"></p>
+    </div>`;
+  h += `<div class="stubs">${g.guesses.slice().reverse().map((id, j) => stubHTML(id, g.guesses.length - j, j === 0)).join("")}</div>`;
+  $("stage").innerHTML = h;
+  if (!g.done) wireInput(focus);
+  if ($("hint")) $("hint").onclick = useHint;
+  if (g.done) wireResult();
+  modesBar(); chips(); tick();
+}
+function stubHTML(id, n, isNew) {
+  const p = DB[cat.code].players[id], c = compare(p, g.ans), win = p.i === g.ans.i;
+  return `<article class="stub${win ? " win" : ""}${isNew ? " new" : ""}" aria-label="Guess ${n}: ${esc(p.t)}">
+    <div class="top"><span class="t">${esc(p.t)}</span><span class="n">#${n}</span></div>
+    <div class="tiles">${SLOTS.map(s => {
+      const x = c[s.k], word = { ok: "match", near: "close", miss: "no match", nodata: "no data" }[x.c];
+      const lb = SD(s.k).label;
+      return `<div class="tile ${x.c}" title="${lb}: ${esc(x.v)} (${word})"><span class="k">${lb}</span><span class="v">${x.ar ? `<span class="ar" aria-label="${x.ar === "▲" ? "answer is higher" : "answer is lower"}">${x.ar}</span> ` : ""}${esc(x.v)}</span></div>`;
+    }).join("")}</div></article>`;
+}
+
+/* ---------- guessing ---------- */
+let sugIdx = 0, sugList = [];
+function search(q) {
+  const n = norm(q); if (!n) return [];
+  const toks = n.split(" "), sq = n.replace(/ /g, "");
+  const used = new Set(g.guesses), out = [];
+  for (const p of DB[cat.code].players) {
+    if (used.has(p.i)) continue;
+    const words = p.norm.split(" "), aw = p.akan ? p.akan.split(/[ |]+/) : [];
+    const starts = toks.every(t => words.some(w => w.startsWith(t)));
+    const astarts = aw.length > 0 && toks.every(t => aw.some(w => w.startsWith(t)));
+    const inside = p.norm.replace(/ /g, "").includes(sq) || (p.akan && p.akan.replace(/[ |]/g, "").includes(sq));
+    if (!starts && !astarts && !inside) continue;
+    const last = words[words.length - 1];
+    const score = p.norm.startsWith(n) ? 0 : last.startsWith(toks[0]) ? 0.5 : words[0].startsWith(toks[0]) ? 1 : starts ? 2 : astarts ? 2.5 : 3;
+    out.push({ p, score });
+  }
+  return out.sort((x, y) => x.score - y.score || y.p.s - x.p.s || x.p.t.localeCompare(y.p.t)).slice(0, 8).map(x => x.p);
+}
+function showSugs() {
+  const box = $("sugs"), q = $("q").value;
+  sugList = search(q); sugIdx = 0;
+  if (!q.trim()) { box.hidden = true; return; }
+  box.innerHTML = sugList.length
+    ? sugList.map((p, i) => `<li role="option" aria-selected="${i === 0}"><button type="button" data-i="${p.i}" class="${i === 0 ? "on" : ""}"><span>${esc(p.t)}${p.aka ? `<small class="aka">${esc(p.aka.split("|")[0])}</small>` : ""}</span><span class="y">${esc(CFG.sugMeta(p))}</span></button></li>`).join("")
+    : `<li class="none">No ${CFG.noun} in our list matches that. Try a surname or another spelling.</li>`;
+  box.hidden = false;
+  box.querySelectorAll("button").forEach(b => b.onclick = () => guess(+b.dataset.i));
+}
+function moveSug(d) {
+  const bs = $("sugs").querySelectorAll("button"); if (!bs.length) return;
+  bs[sugIdx].classList.remove("on"); sugIdx = (sugIdx + d + bs.length) % bs.length; bs[sugIdx].classList.add("on"); bs[sugIdx].scrollIntoView({ block: "nearest" });
+}
+function wireInput(focus) {
+  const q = $("q");
+  q.oninput = showSugs;
+  q.onkeydown = e => {
+    if (e.key === "ArrowDown") { e.preventDefault(); moveSug(1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); moveSug(-1); }
+    else if (e.key === "Enter") { e.preventDefault(); if (sugList[sugIdx]) guess(sugList[sugIdx].i); else if (q.value.trim()) $("msg").textContent = `Pick ${CFG.article} ${CFG.noun} from the suggestions.`; }
+    else if (e.key === "Escape") $("sugs").hidden = true;
+  };
+  if (focus && matchMedia("(hover: hover)").matches) q.focus({ preventScroll: true });
+}
+function guess(id) {
+  if (g.done || g.guesses.includes(id)) return;
+  g.guesses.push(id);
+  if (id === g.ans.i) { g.done = true; g.win = true; }
+  else if (g.guesses.length >= MAXG) g.done = true;
+  if (g.done) finish();
+  saveDaily();
+  render(true);
+  if (!g.done) { const t = $("stage").getBoundingClientRect().top; if (t < 0) window.scrollTo({ top: Math.max(0, t + window.pageYOffset - 70), behavior: "instant" }); }
+}
+function useHint() {
+  if (g.hint || g.done) return;
+  const s = hintable(caseFile(g), g.ans)[0];
+  if (!s) return;
+  g.hint = s; saveDaily(); render(false);
+}
+function finish() {
+  if (g.win) store.set("wins", store.get("wins", 0) + 1);
+  if (isToday(g.n)) {             // earlier drops are practice: they don't touch the streak
+    const s = store.get("streak", { n: 0, last: 0 });
+    if (g.win) store.set("streak", { n: s.last === g.n - 1 ? s.n + 1 : s.last === g.n ? s.n : 1, last: g.n });
+    else store.set("streak", { n: 0, last: 0 });
+  }
+}
+
+/* ---------- result + share ---------- */
+function shareText() {
+  const sq = { ok: "🟩", near: "🟨", miss: "⬛", nodata: "⬜" };
+  const rows = g.guesses.map(id => { const c = compare(DB[cat.code].players[id], g.ans); return SLOTS.map(s => sq[c[s.k].c]).join(""); });
+  const today = isToday(g.n), tot = today ? dayTotal() : null;
+  const head = `${CFG.title} ${cat.name} #${g.n}` + (today ? "" : " · earlier drop");
+  const line = g.win ? `${points(g)}/8 pts · solved in ${g.guesses.length}/${MAXG}${g.hint ? " with a hint" : ""} ${CFG.emoji}` : `0/8 pts · not solved in ${MAXG} ${CFG.emoji}`;
+  const out = [head, line, ...rows];
+  if (tot != null) out.push(`Today: ${tot}/16 pts`);
+  return [...out, CFG.link + "#" + cat.key].join("\n");
+}
+function nextUnplayed() { for (let k = DROP; k >= 1; k--) if (k !== g.n && !(saved(k) || {}).d) return k; return 0; }
+function nextHTML() {          // same as Cricket Cards: Next serves the newest unplayed drop in place
+  const k = nextUnplayed();
+  if (!k) { const m = Math.ceil(msToNext() / 6e4); return `<div class="nx done"><span class="l">All caught up. The next drop lands in ${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m.</span></div>`; }
+  return `<button class="nx" id="nxt" data-n="${k}"><span class="l">Next: ${isToday(k) ? "today's other drop" : "an earlier drop"} ▸</span><span class="s">${isNoon(k) ? "Noon" : "Midnight"} #${k} · ${isToday(k) ? "today" : dropDate(k)}</span></button>`;
+}
+function todayDrop() { const a = firstOfDay(DROP), b = a + 1; return b <= DROP && !(saved(b) || {}).d ? b : !(saved(a) || {}).d ? a : b <= DROP ? b : a; }
+function archCell(n) {
+  const p = savedPoints(n), x = saved(n), st = p == null ? (x && x.g && x.g.length ? "on" : "") : p ? "won" : "lost";
+  return `<button class="arch ${st}${view === "drop" && g && n === g.n ? " cur" : ""}" data-n="${n}"><span>${isNoon(n) ? "Noon" : "Midnight"} #${n}</span><span class="r">${p == null ? (st ? "in progress" : "play") : p ? p + "/8" : "missed"}</span></button>`;
+}
+function archDays(limit) {
+  const last = firstOfDay(DROP) - 1, days = [];
+  for (let n = last; n >= 1; n -= 2) days.push([n - 1, n]);
+  return { days, html: (limit ? days.slice(0, limit) : days).map(([m, n]) => `<div class="aday"><span class="ad">${dropDate(n)}</span>${archCell(m)}${archCell(n)}</div>`).join("") };
+}
+function resultHTML() {
+  const a = g.ans, today = isToday(g.n), tot = today ? dayTotal() : null;
+  const other = today ? (isNoon(g.n) ? g.n - 1 : g.n + 1) : null;
+  const otherOpen = other && other <= DROP && !(saved(other) || {}).d;
+  return `<section class="result" aria-label="Result">
+    <p class="verdict">${g.win ? CFG.verdicts[g.guesses.length] : CFG.lose}</p>
+    <p class="answer">${esc(a.t)}</p>
+    <div class="go"><div class="goline"><p class="score">${points(g)}/8 PTS</p>${g.n !== DROP ? `<button class="goback" id="latest">◂ Back to the latest drop</button>` : `<a class="goback" href="../">◂ All games</a>`}</div>
+    ${nextHTML()}</div>
+    <p class="facts">${CFG.facts(a)}</p>
+    ${tot != null ? `<p class="daytot">Today: <b>${tot}/16</b> across both drops</p>` : today && !otherOpen && other > DROP ? `<p class="note">Play the noon drop too. Your day score is both drops, out of 16.</p>` : ""}
+    <label class="lbl" for="sb">Share your card</label>
+    <textarea id="sb" readonly>${esc(shareText())}</textarea>
+    <div class="row"><button class="btn" id="copy">Copy result</button>
+      ${firstOfDay(DROP) > 1 ? `<button class="btn alt" id="earlier">All earlier drops ▸</button>` : ""}</div>
+  </section>`;
+}
+function wireResult() {
+  $("copy").onclick = () => { const t = $("sb"); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => $("copy").textContent = "Copied!", () => { try { document.execCommand("copy"); $("copy").textContent = "Copied!"; } catch (e) {} }); };
+  if ($("nxt")) $("nxt").onclick = () => playDrop(+$("nxt").dataset.n);      // swaps in place, nothing scrolls
+  if ($("latest")) $("latest").onclick = () => playDrop(DROP);
+  if ($("earlier")) $("earlier").onclick = () => { showArchive(); toModes(); };
+}
+// only when the drop list sits off screen: bring it into view, no animation
+function toModes() {
+  const t = $("modes").getBoundingClientRect().top;
+  if (t < 0 || t > window.innerHeight - 160) window.scrollTo({ top: Math.max(0, t + window.pageYOffset - 76), behavior: "instant" });
+}
+let cdTimer = null;
+function clock(ms) { const t = Math.max(0, Math.floor(ms / 1000)), p = x => String(x).padStart(2, "0"); return `${p(Math.floor(t / 3600))}:${p(Math.floor(t % 3600 / 60))}:${p(t % 60)}`; }
+function ndHTML() {
+  return `<p class="nextdrop" role="timer" aria-label="Time until the next drop"><span class="l">⏱ Next drop in</span><b class="t nd-t">${clock(msToNext())}</b>
+    <span class="s">${esc(cat.name)} #${DROP + 1} lands at ${isNoon(DROP + 1) ? "noon" : "midnight"} Central.</span></p>`;
+}
+function tick() {
+  clearTimeout(cdTimer);
+  const t = clock(msToNext());
+  document.querySelectorAll(".nd-t").forEach(el => el.textContent = t);
+  cdTimer = setTimeout(tick, 1000);
+}
+
+/* ---------- today's two drops + earlier drops ---------- */
+function hm(ms) { const s = Math.ceil(ms / 6e4); return Math.floor(s / 60) + "h " + String(s % 60).padStart(2, "0") + "m"; }
+function badge(n) { const p = savedPoints(n); return p == null ? "" : p ? ` · ${p}/8` : " · ✗"; }
+function modesBar() {
+  const a = firstOfDay(DROP), b = a + 1, cur = view === "drop" ? g && g.n : null;
+  $("modes").innerHTML =
+    `<button class="filter" data-n="${a}" aria-pressed="${cur === a}">Midnight #${a}${badge(a)}</button>` +
+    (b <= DROP ? `<button class="filter" data-n="${b}" aria-pressed="${cur === b}">Noon #${b}${badge(b)}</button>`
+               : `<button class="filter" disabled title="Drops at noon US Central">Noon · in ${hm(msToNext())}</button>`) +
+    `<button class="filter" id="m-arch" aria-pressed="${view === "archive" || (cur != null && !isToday(cur))}">Earlier drops</button>`;
+  $("modes").querySelectorAll("button[data-n]").forEach(x => x.onclick = () => playDrop(+x.dataset.n));
+  $("m-arch").onclick = showArchive;
+}
+let archAll = false;
+function showArchive() {
+  view = "archive"; modesBar();
+  if (firstOfDay(DROP) - 1 < 1) { $("stage").innerHTML = `${ndHTML()}<p class="note">Earlier drops show up here from tomorrow, for practice.</p>`; tick(); return; }
+  const ar = archDays(archAll ? 0 : 30);
+  $("stage").innerHTML = `<section class="archive" aria-label="Earlier drops">
+    ${ndHTML()}
+    <h3>Earlier drops</h3>
+    <p class="note">Newest first. Earlier drops are practice and don't go on the leaderboard.</p>
+    ${ar.html}
+    ${!archAll && ar.days.length > 30 ? `<button class="btn alt" id="more">Show older drops</button>` : ""}
+  </section>`;
+  $("stage").querySelectorAll(".arch").forEach(x => x.onclick = () => { playDrop(+x.dataset.n); toModes(); });
+  if ($("more")) $("more").onclick = () => { archAll = true; showArchive(); };
+  chips(); tick();
+}
+setInterval(() => { const d = dropNow(); if (d !== DROP) { DROP = d; if (cat) { modesBar(); if (g && view === "drop") render(false); } } else if (cat && DROP === firstOfDay(DROP)) modesBar(); }, 30000);
+function pickCat(c, fromHash) {
+  cat = c;
+  document.documentElement.setAttribute("data-board", CFG.slug + "-" + c.key);
+  document.dispatchEvent(new Event("pk-board"));
+  try { localStorage.setItem(CFG.pre + ":cat", c.key); } catch (e) {}
+  if (!fromHash && location.hash !== "#" + c.key) history.replaceState(null, "", "#" + c.key);
+  document.querySelectorAll(".cin").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === c.key));
+  $("modes").hidden = false;
+  playDrop(todayDrop());                      // open the newest of today's drops you haven't finished
+}
+$("cinemas").innerHTML = CATS.map(c => `<button class="cin" data-k="${c.key}" aria-pressed="false"><span class="nm">${c.icon} ${c.name}</span><span class="nat">${c.nat} · ${load(c.code).players.length}</span></button>`).join("");
+document.querySelectorAll(".cin").forEach(b => b.onclick = () => pickCat(CATS.find(c => c.key === b.dataset.k)));
+if (CATS.length < 2) $("pick").hidden = true;
+
+function fromHash() {
+  const k = location.hash.slice(1).toLowerCase();
+  let sv = null; try { sv = localStorage.getItem(CFG.pre + ":cat"); } catch (e) {}
+  const c = CATS.find(x => x.key === k) || CATS.find(x => x.key === sv) || CATS[0];   // first visit: open a category right away
+  if (c) pickCat(c, true);
+}
+window.addEventListener("hashchange", fromHash);
+fromHash();
+</script>
+<script src="../nav.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../leaderboard.js" data-game="tennis-cards" defer></script>
+<script src="../brag.js" data-game="tennis-cards" defer></script>
+</body>
+</html>
