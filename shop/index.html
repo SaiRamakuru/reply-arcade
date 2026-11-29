@@ -214,6 +214,7 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
     <p class="ul-how" id="sk-how">Play drops for 2 points each, or share your link: each friend who plays is worth 50.</p>
     <div class="ul-btns" id="sk-share-row"><button class="btn" id="sk-share" type="button">📲 Share my link</button><a class="btn alt" href="../points/">My points ▸</a></div>
     <p class="ok" id="sk-ok" role="status"></p>
+    <p class="fine" id="acct-line">Playing is free and needs no sign-up. To redeem, log in once with your email.</p>
   </section>
 
   <ul class="packs" id="sk-packs">
@@ -233,6 +234,8 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
       <button class="pick" type="button" disabled>Pick this pack</button>
     </li>
   </ul>
+
+  <div id="su-box" hidden></div>
 
   <form class="claim" id="sk-form" hidden novalidate>
     <h3 id="sk-form-h">Where should we mail your stickers?</h3>
@@ -281,7 +284,7 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
 
   <footer><b>Pickle Arcade</b> Nothing to buy. Everything here is free with Pickle Points, and every item also needs 1 friend from your link. Unofficial fan games, not affiliated with any studio, network or publisher.</footer>
 </main>
-<script src="../points.js?v=one1" defer></script>
+<script src="../points.js?v=acct1" defer></script>
 <script defer>
 document.addEventListener("DOMContentLoaded", function () {
   var P = window.PicklePoints; if (!P) return;
@@ -290,6 +293,39 @@ document.addEventListener("DOMContentLoaded", function () {
   var packs = [].slice.call(document.querySelectorAll(".pack")), chosen = null, form = $("sk-form");
   var link = P.tag(P.site, "shop-page"), text = "Come get into a pickle with me 🥒 Two-minute daily games on Pickle Arcade.\n" + link;
   function say(m) { $("sk-ok").textContent = m; }
+
+  /* ---- Redeem needs a free email login + an 18+ tick. Playing never does. ---- */
+  var su = $("su-box"), acct = null;
+  function authErr(m) { return m === "Sign up first" ? "Log in with your email first." : m === "Confirm 18+ first" ? "Confirm you're 18 or older first." : ""; }
+  function fill(a) {   // prefill the claim forms' email with the login email
+    [form, $("rw-form")].forEach(function (f) { var e = f.elements.email; if (a && a.email && !e.value) e.value = a.email; });
+  }
+  function line(a) {
+    var l = $("acct-line"); l.innerHTML = "";
+    if (a && a.email) {
+      l.appendChild(document.createTextNode("Logged in as " + a.email + ". "));
+      var out = document.createElement("a"); out.href = "#"; out.textContent = "Log out";
+      out.onclick = function (e) { e.preventDefault(); P.signOut().then(function () { acct = null; line(null); su.hidden = true; form.hidden = true; $("rw-form").hidden = true; }); };
+      l.appendChild(out);
+    } else l.textContent = "Playing is free and needs no sign-up. To redeem, log in once with your email.";
+  }
+  function gate(target, go) {
+    P.account().then(function (a) {
+      acct = a; line(a);
+      if (a && a.email && a.adult && !a.error) { su.hidden = true; fill(a); return go(a); }
+      target.parentNode.insertBefore(su, target);
+      P.loginForm(su, { title: a && a.email ? "One quick check" : "Log in to redeem",
+        why: "Redeeming needs a free login with your email, so your points and rewards stay yours on any phone. No password: we email you a link.",
+        cancel: "Not now", onCancel: function () { su.hidden = true; },
+        onDone: function (b) { acct = b; line(b); if (b && b.adult) { su.hidden = true; fill(b); go(b); } } });
+      su.hidden = false; su.scrollIntoView({ block: "center" });
+    });
+  }
+  P.account().then(function (a) { acct = a; line(a); fill(a);
+    var n = P.loginNote && P.loginNote();
+    if (n === "in" && a && a.email) say(a.adult ? "You're logged in. Pick your reward." : "You're logged in.");
+    else if (n === "expired") say("That login link expired. Tap a reward to get a new one.");
+  });
   function copy() {
     try { navigator.clipboard.writeText(link).then(function () { say("Link copied. Paste it anywhere."); }, function () { say(link); }); } catch (e) { say(link); }
   }
@@ -319,12 +355,12 @@ document.addEventListener("DOMContentLoaded", function () {
     $("sk-share-row").hidden = true;
     packs.forEach(function (p) {
       var b = p.querySelector(".pick"); b.disabled = false;
-      b.onclick = function () {
+      b.onclick = function () { gate(form, function () {
         chosen = p.dataset.pack;
         packs.forEach(function (q) { q.classList.toggle("sel", q === p); q.querySelector(".pick").textContent = q === p ? "Picked" : "Pick this pack"; });
         $("sk-form-h").textContent = "Where should we mail your " + NAMES[chosen] + " stickers?";
         form.hidden = false; form.querySelector("input").focus();
-      };
+      }); };
     });
   }
   $("sk-cancel").onclick = function () {
@@ -342,7 +378,8 @@ document.addEventListener("DOMContentLoaded", function () {
     P.claim(chosen, f).then(function (c) { claimed(c.pack); $("sk-done").scrollIntoView({ block: "center" });
       P.claimStatus().then(function (cs) { return P.stats().then(function (s) { rwPaint(s, cs); }); }).catch(function () {}); }, function (x) {
       btn.disabled = false; btn.textContent = "Send my stickers";
-      var m = x && x.message; $("sk-err").textContent = m === "Already claimed" ? "This player already claimed a pack." : m === "Needs a friend first" ? "You need 1 friend from your link first." : /^Needs \d+ points/.test(m || "") ? "You need " + NEED + " Pickle Points first." : m === "Too many from here" ? "Too many tries from here today. Try again tomorrow." : "That didn't go through. Try again in a minute.";
+      var m = x && x.message; $("sk-err").textContent = m === "Already claimed" ? "This player already claimed a pack." : m === "Needs a friend first" ? "You need 1 friend from your link first." : /^Needs \d+ points/.test(m || "") ? "You need " + NEED + " Pickle Points first." : m === "Too many from here" ? "Too many tries from here today. Try again tomorrow." : authErr(m) || "That didn't go through. Try again in a minute.";
+      if (authErr(m)) { form.hidden = true; gate(form, function () { form.hidden = false; }); }
     });
   };
 
@@ -357,11 +394,11 @@ document.addEventListener("DOMContentLoaded", function () {
       if (P.has(c, it)) { el.classList.remove("open"); b.disabled = true; b.textContent = "Claimed ✓"; st.textContent = "On the list. " + RW[it].ship; return; }
       if (n >= need && f >= 1) {
         el.classList.add("open"); b.disabled = false; st.textContent = "You have " + n + " Pickle Points.";
-        b.onclick = function () {
+        b.onclick = function () { gate(rwForm, function () {
           rwItem = it; $("rw-form-h").textContent = "Where should we mail your " + RW[it].name + "?";
           $("rw-fine").textContent = RW[it].ship + " One per player. Your address is only seen by the Pickle Arcade owner and only used to mail your reward.";
           rwForm.hidden = false; rwForm.scrollIntoView({ block: "start" }); rwForm.querySelector("input").focus();
-        };
+        }); };
       } else { el.classList.remove("open"); b.disabled = true; st.textContent = n >= need ? "You have the points. Bring 1 friend from your link to unlock it." : n + " of " + need + " Pickle Points"; }
     });
   }
@@ -378,7 +415,8 @@ document.addEventListener("DOMContentLoaded", function () {
       return P.claimStatus().then(function (c) { return P.stats().then(function (s) { rwPaint(s, c); if (!(c && c.pack)) open(s); }); });
     }, function (x) {
       btn.disabled = false; btn.textContent = "Claim it";
-      var m = x && x.message; $("rw-err").textContent = m === "Already claimed" ? "This player already claimed this one." : m === "Needs a friend first" ? "You need 1 friend from your link first." : /^Needs/.test(m || "") ? "You need more Pickle Points first." : m === "Too many from here" ? "Too many tries from here today. Try again tomorrow." : "That didn't go through. Try again in a minute.";
+      var m = x && x.message; $("rw-err").textContent = m === "Already claimed" ? "This player already claimed this one." : m === "Needs a friend first" ? "You need 1 friend from your link first." : /^Needs/.test(m || "") ? "You need more Pickle Points first." : m === "Too many from here" ? "Too many tries from here today. Try again tomorrow." : authErr(m) || "That didn't go through. Try again in a minute.";
+      if (authErr(m)) { rwForm.hidden = true; gate(rwForm, function () { rwForm.hidden = false; }); }
     });
   };
   // Spending on one item changes what the others can afford, so both sections paint from the same numbers.

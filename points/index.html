@@ -113,7 +113,10 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
     <p class="as" id="pp-as"></p>
     <div class="bar" id="pp-bar" aria-hidden="true"></div>
     <p class="next" id="pp-next"></p>
+    <p class="as" id="pp-saved" style="margin-top:10px"></p>
   </section>
+
+  <div id="save" hidden style="scroll-margin-top:90px"></div>
 
   <h2>How to earn</h2>
   <ul class="tiers" id="pp-earn">
@@ -148,7 +151,7 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
     <li><b>Each drop counts once.</b> Earlier drops count too, up to 20 play points a day.</li>
     <li><b>Each friend's phone or computer counts once.</b> Up to 10 friends a day.</li>
     <li><b>Hot Pickle is just for bragging.</b> The daily crown pays no points.</li>
-    <li><b>No sign-up.</b> Points live with this browser and your leaderboard name.</li>
+    <li><b>No sign-up to play.</b> Points live with this browser. Log in with your email to keep them on any phone, and to redeem in the Shop.</li>
   </ul>
 
   <section class="pv" id="pp-pv" hidden>
@@ -158,7 +161,7 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
 
   <footer><b>Pickle Arcade</b> Unofficial fan games, not affiliated with any studio, network or publisher.</footer>
 </main>
-<script src="../points.js?v=one1" defer></script>
+<script src="../points.js?v=acct1" defer></script>
 <script src="../tv-button.js" defer></script>
 <script src="../nav.js" defer></script>
 <script src="../push.js" defer></script>
@@ -223,6 +226,34 @@ document.addEventListener("DOMContentLoaded", function () {
     $("pp-reset").onclick = function () { PP.mock.reset(); load(); };
   }
   load();
+
+  /* ---- Save my points: optional email login ---- */
+  var box = $("save");
+  function saved(a) {
+    var l = $("pp-saved"); l.innerHTML = "";
+    if (a && a.email) {
+      l.appendChild(document.createTextNode("💾 Saved to " + a.email + ". "));
+      var out = document.createElement("a"); out.href = "#"; out.textContent = "Log out"; out.style.color = "var(--gold)";
+      out.onclick = function (e) { e.preventDefault(); PP.signOut().then(function () { saved(null); }); };
+      l.appendChild(out);
+      if (!a.adult) { PP.loginForm(box, { title: "One quick check", onDone: function (b) { saved(b); } }); box.hidden = false; } else box.hidden = true;
+      return;
+    }
+    l.appendChild(document.createTextNode("💾 These points live in this browser. "));
+    var go = document.createElement("a"); go.href = "#save"; go.textContent = "Save my points ▸"; go.style.color = "var(--gold)";
+    go.onclick = function (e) { e.preventDefault(); show(); };
+    l.appendChild(go);
+  }
+  function show() {
+    PP.loginForm(box, { cancel: "Not now", onCancel: function () { box.hidden = true; }, onDone: function (b) { saved(b); load(); } });
+    box.hidden = false; box.scrollIntoView({ block: "center" });
+  }
+  PP.account().then(function (a) {
+    saved(a);
+    if (a && a.email) { if (PP.loginNote && PP.loginNote() === "in") { $("pp-ok").textContent = ""; } load(); }
+    else if (location.hash === "#save") show();
+    if (PP.loginNote && PP.loginNote() === "expired") { $("pp-saved").insertAdjacentText("afterbegin", "That login link expired. "); }
+  });
 });
 </script>
 <script data-goatcounter="https://picklearcade.goatcounter.com/count"

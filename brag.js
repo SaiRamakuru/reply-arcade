@@ -73,6 +73,7 @@
     ".pk-brag .pk-pts{font-size:14px;line-height:1.4;color:var(--muted,#C9BCE6);margin:0}" +
     ".pk-brag .pk-pts a{color:var(--gold,#FFC83D);font-weight:700;text-decoration:none;white-space:nowrap}" +
     ".pk-brag .pk-thx{color:var(--ink,#F6F1FF)}" +
+    ".pk-brag .pk-save a.pk-skip{color:var(--muted,#C9BCE6);font-weight:400;text-decoration:underline;margin-left:6px}" +
     "@media (prefers-reduced-motion:reduce){.pk-brag .pk-s{transition:none}}";
 
   function addStyle() {
@@ -206,6 +207,21 @@
           : r.today >= e.dayCap / e.drop ? "🥒 You've earned today's " + e.dayCap + " play points. Friends who play from your link still earn you 50. "
           : "🥒 This drop's points are in. Friends who play from your link earn you 50. ";
       });
+      // After the 3rd finished drop: one quiet line offering the free email login, until saved or skipped.
+      if (PP.askSave && PP.askSave()) {
+        var sv = el("p", { "class": "pk-pts pk-save" });
+        sv.appendChild(document.createTextNode("💾 Keep your points on any phone with a free email login. "));
+        sv.appendChild(el("a", { href: new URL("points/" + (PP.live ? "" : "index.html") + "#save", PP.base).href }, "Save my points ▸"));
+        sv.appendChild(document.createTextNode(" "));
+        var skip = el("a", { href: "#", "class": "pk-skip" }, "Not now");
+        skip.addEventListener("click", function (e) {
+          e.preventDefault(); PP.skipSave();
+          sv.style.minHeight = sv.offsetHeight + "px";   // keep the line's height so nothing below moves
+          sv.textContent = "💾 No problem. You can save them any time from My points.";
+        });
+        sv.appendChild(skip);
+        wrap.appendChild(sv);
+      }
       PP.finished(slug).then(function (c) {
         if (!c) return;
         var note = el("p", { "class": "pk-pts pk-thx" }, "🥒 You came in on " + c.by + "'s link, so they just earned 50 Pickle Points. Share yours to earn your own.");
