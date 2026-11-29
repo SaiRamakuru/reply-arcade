@@ -87,6 +87,14 @@ h2::before{content:"";display:inline-block;width:.6em;height:.6em;background:var
 .board .nm{justify-self:start;padding:1px 7px;border-radius:4px;border:2px solid transparent}
 .board .nm.gold{border-color:var(--gold);box-shadow:2px 2px 0 var(--hard);color:var(--gold);font-weight:700}
 .board .sc{font-family:var(--f-mono)}
+.board-all ol{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.board-all li{display:grid;grid-template-columns:2.6em 1fr auto;gap:8px;align-items:baseline;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,.04);font-size:15px}
+.board-all li .r{font-family:var(--f-mono);color:var(--gold);font-weight:700}
+.board-all li .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board-all li .s{font-family:var(--f-mono);font-weight:700}
+.board-all li.me{background:var(--lime);color:var(--btn-ink)}.board-all li.me .r{color:var(--btn-ink)}
+.board-all .pps-empty{color:var(--muted);font-size:14px;margin-top:10px}
+.frame #pp-strip.pps{border:0;box-shadow:none;padding:0;background:none}
 .how{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:15px}
 .how b{color:var(--ink)}
 .shopnote{margin-top:12px;font-size:15px}
@@ -105,14 +113,10 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
     <div class="ra-links"><a href="../shop/">Shop</a></div>
   </nav>
   <h1>Pickle Points</h1>
-  <p class="lede">One balance. Earn it by playing and by bringing friends, then spend it in the Shop.</p>
+  <p class="lede">One balance. Earn it by playing today's drops and by bringing friends, then spend it in the Shop.</p>
 
-  <section class="frame" aria-labelledby="pp-me" style="margin-top:22px">
-    <h2 id="pp-me" style="margin-top:0">My Pickle Points</h2>
-    <div class="score"><b id="pp-n">0</b><span id="pp-unit">Pickle Points</span></div>
-    <p class="as" id="pp-as"></p>
-    <div class="bar" id="pp-bar" aria-hidden="true"></div>
-    <p class="next" id="pp-next"></p>
+  <section class="frame" aria-label="My Pickle Points" style="margin-top:22px">
+    <div id="pp-strip"></div>
     <p class="as" id="pp-saved" style="margin-top:10px"></p>
   </section>
 
@@ -120,10 +124,13 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
 
   <h2>How to earn</h2>
   <ul class="tiers" id="pp-earn">
-    <li><span class="n">+2</span><div><h3>Play</h3><p id="pp-play">For each drop you finish, up to 20 a day.</p></div><span class="st" id="pp-play-st">0/20 today</span></li>
-    <li><span class="n">+10</span><div><h3>Daily board</h3><p>For each top 3 finish on any game's daily board. Post your score with a nickname. Counted when the day closes.</p></div><span class="st" id="pp-board-st">0 so far</span></li>
+    <li><span class="n">+2</span><div><h3>Play</h3><p id="pp-play">For each of today's drops you finish, up to 20 a day. Earlier drops are practice.</p></div><span class="st" id="pp-play-st">0/20 today</span></li>
     <li><span class="n">+50</span><div><h3>Friends</h3><p>For each friend who plays a drop from your link. One friend is worth more than two days of play.</p></div><span class="st" id="pp-friend-st">0 friends</span></li>
   </ul>
+
+  <h2 id="all-time" style="scroll-margin-top:90px">All-time board</h2>
+  <p class="as">Lifetime Pickle Points, for players who log in. Spending in the Shop never lowers your rank.</p>
+  <div class="board-all" id="pp-all"></div>
 
   <h2>Your link</h2>
   <div class="link"><input id="pp-link" readonly aria-label="Your Pickle Points link"></div>
@@ -148,7 +155,8 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
 
   <h2>How it counts</h2>
   <ul class="how">
-    <li><b>Each drop counts once.</b> Earlier drops count too, up to 20 play points a day.</li>
+    <li><b>Each of today's drops counts once.</b> Up to 20 play points a day. Earlier drops are practice and earn nothing.</li>
+    <li><b>Daily boards are for bragging.</b> They pay no points.</li>
     <li><b>Each friend's phone or computer counts once.</b> Up to 10 friends a day.</li>
     <li><b>Hot Pickle is just for bragging.</b> The daily crown pays no points.</li>
     <li><b>No sign-up to play.</b> Points live with this browser. Log in with your email to keep them on any phone, and to redeem in the Shop.</li>
@@ -156,12 +164,12 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
 
   <section class="pv" id="pp-pv" hidden>
     <b>Preview only.</b> Nothing here talks to the real site. Try it:
-    <div class="btns"><button class="btn alt" id="pp-add" type="button">+ A friend played</button><button class="btn alt" id="pp-drop" type="button">+ Finished a drop</button><button class="btn alt" id="pp-top" type="button">+ Top 3 finish</button><button class="btn alt" id="pp-reset" type="button">Reset</button></div>
+    <div class="btns"><button class="btn alt" id="pp-add" type="button">+ A friend played</button><button class="btn alt" id="pp-drop" type="button">+ Finished a drop</button><button class="btn alt" id="pp-reset" type="button">Reset</button></div>
   </section>
 
   <footer><b>Pickle Arcade</b> Unofficial fan games, not affiliated with any studio, network or publisher.</footer>
 </main>
-<script src="../points.js?v=news1" defer></script>
+<script src="../points.js?v=life1" defer></script>
 <script src="../tv-button.js" defer></script>
 <script src="../nav.js" defer></script>
 <script src="../push.js" defer></script>
@@ -185,18 +193,8 @@ document.addEventListener("DOMContentLoaded", function () {
   };
   function paint(s) {
     var pts = +s.points || 0, earned = +s.earned || 0, f = +s.friends || 0, E = PP.earn, lv = PP.nextLevel(earned);
-    $("pp-n").textContent = pts;
-    $("pp-unit").textContent = pts === 1 ? "Pickle Point" : "Pickle Points";
-    $("pp-as").textContent = (name ? "Playing as " + name + ". " : "Post a score once and your leaderboard name shows here. ") +
-      (s.spent ? earned + " earned, " + s.spent + " spent." : "");
-    var goal = lv ? lv.at : earned || 1, from = lv && lv.at > 150 ? 150 : 0, fill = lv ? Math.floor(10 * Math.max(0, earned - from) / (goal - from)) : 10, bar = "";
-    for (var i = 1; i <= 10; i++) bar += '<i class="' + (i <= fill ? "on" : "") + (i === 10 ? " mark" : "") + '"></i>';
-    $("pp-bar").innerHTML = bar;
-    $("pp-next").innerHTML = lv ? "<b>" + (lv.at - earned) + " more</b> lifetime points for the " + (lv.key === "eps" ? "Elite Pickle Society" : "gold frame and pickle badge") + "."
-      : "<b>You're in the Elite Pickle Society.</b> Keep earning for the Shop.";
     var today = +s.play_today || 0;
     $("pp-play-st").textContent = Math.min(E.dayCap, today * E.drop) + "/" + E.dayCap + " today";
-    $("pp-board-st").textContent = (+s.board || 0) + " so far";
     $("pp-friend-st").textContent = f + (f === 1 ? " friend" : " friends");
     var ANCH = { stickers: "#stickers", notebook: "#notebook", surprise: "#surprise" };
     $("pp-shop").innerHTML = PP.items.map(function (t) {
@@ -216,13 +214,13 @@ document.addEventListener("DOMContentLoaded", function () {
   var claims = null;
   function load() {
     var c = PP.claimStatus().then(function (x) { claims = x; }, function () {});
-    PP.stats().then(function (st) { c.then(function () { paint(st); }); }, function () { paint({ points: 0 }); });
+    PP.strip($("pp-strip"), { board: "#all-time", onLogin: show }).then(function (r) { c.then(function () { paint(r.stats || { points: 0 }); }); }, function () { paint({ points: 0 }); });
+    PP.boardList($("pp-all"), 10);
   }
   if (!PP.live) {
     $("pp-pv").hidden = false;
     $("pp-add").onclick = function () { PP.mock.add(); load(); };
     $("pp-drop").onclick = function () { PP.mock.play().then(load); };
-    $("pp-top").onclick = function () { PP.mock.board(); load(); };
     $("pp-reset").onclick = function () { PP.mock.reset(); load(); };
   }
   load();

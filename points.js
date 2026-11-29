@@ -1,6 +1,7 @@
 /* Pickle Arcade: Pickle Points, the one points balance on the site.
-   Earn: 2 points for each drop you finish (20 a day max), 10 for a top-3 finish on any game's daily board
-   (counted once that game day closes), 50 for each friend who plays a drop from your link.
+   Earn: 2 points for each of today's drops you finish (20 a day max; Earlier drops earn nothing, checked server side),
+   50 for each friend who plays a drop from your link. That's it. (A +10 daily top-3 bonus ran until Nov 28; those points stay.)
+   All-time board: signed-in players ranked by lifetime points earned, so spending never lowers a rank.
    Spend them in the Shop. Every Shop item also needs 1 friend, so play alone can't pull mailed items.
    Each device gets a random code. Brag share links carry it as ?pp=CODE. Playing needs no sign-up.
    An optional email login (Supabase Auth link) keeps points across devices; Shop claims need it plus an 18+ tick.
@@ -16,7 +17,7 @@
   var LIVE = /(^|\.)pickle-arcade\.com$/.test(location.hostname);
   var ABC = "abcdefghjkmnpqrstuvwxyz23456789";          // no i, l, o, 0, 1
   var CODE_RE = /^[a-hjkmnp-z2-9]{7}$/;
-  var EARN = { drop: 2, dayCap: 20, board: 10, friend: 50 };
+  var EARN = { drop: 2, dayCap: 20, friend: 50 };
   // Shop prices (spend points) and the two badges you keep once your lifetime points reach them.
   var ITEMS = [
     { key: "stickers", price: 100, name: "Pickle Sticker Pack", what: "Pick one of three sticker packs. We mail it to you." },
@@ -248,19 +249,20 @@
   function mockStats() {
     var f = S.get("mock", 0), plays = S.get("mock-plays", {}), play = 0, today = S.get("mock-day", "") === dayKey() ? (plays[dayKey()] || []).length : 0;
     Object.keys(plays).forEach(function (d) { play += Math.min(10, plays[d].length) * EARN.drop; });
-    var board = S.get("mock-board", 0) * EARN.board, earned = f * EARN.friend + play + board, spent = 0, c = S.get("mock-claim", null);
+    var board = S.get("mock-board", 0) * 10, earned = f * EARN.friend + play + board, spent = 0, c = S.get("mock-claim", null);
     ((c && c.items) || []).forEach(function (x) { spent += price(x.item); });
     return { code: mine(), friends: f, today: S.get("mock-today", 0), play: play, board: board, earned: earned, spent: spent, points: earned - spent, play_today: today, mock: true };
   }
   function dayKey() { return new Date().toISOString().slice(0, 10); }
   function price(item) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].key === item) return ITEMS[i].price; return 0; }
 
-  /* ---- a finished drop: +2 points, once per drop, 20 a day ---- */
-  function play(game, drop) {
+  /* ---- a finished drop: +2 points, once per drop, 20 a day, today's drops only ---- */
+  function play(game, drop, earlier) {
     drop = String(drop || "").replace(/\s+/g, " ").trim().slice(0, 80);
     game = String(game || "").toLowerCase();
     if (!drop || !/^[a-z0-9-]{2,40}$/.test(game)) return Promise.resolve(null);
     noteFinished(game + "|" + drop);
+    if (earlier) return Promise.resolve({ added: false, earlier: true });
     if (!LIVE) {
       var plays = S.get("mock-plays", {}), d = dayKey(), list = plays[d] || [], k = game + "|" + drop, added = false;
       if (list.length < 10 && list.indexOf(k) < 0) { list.push(k); plays[d] = list; S.set("mock-plays", plays); S.set("mock-day", d); added = true; }
@@ -272,12 +274,86 @@
       S.del("reg"); return register().then(send);
     }).catch(function () { return null; });
   }
-  /* ---- after posting a leaderboard score: tie it to this player, so a top-3 finish pays 10 ---- */
-  function boardLink(game, nickname) {
-    if (!LIVE || !game || !nickname) return Promise.resolve(false);
-    return register().then(function () {
-      return rpc("pp_board_link", { p_code: mine(), p_secret: S.get("secret", ""), p_game: game, p_nickname: nickname });
-    }).catch(function () { return false; });
+  /* ---- board posts no longer pay points (the +10 top-3 bonus ended Nov 28). Kept so old callers don't break. ---- */
+  function boardLink() { return Promise.resolve(false); }
+
+  /* ---- all-time board: signed-in players by lifetime points earned ---- */
+  function lifetime(limit) {
+    if (!LIVE) {
+      var m = mockStats(), acct = S.get("mock-auth", null), nick = nickname() || null;
+      var rows = [{ rank: 1, nickname: "Brine Wizard", points: 612 }, { rank: 2, nickname: "Salty Dill", points: 388 }, { rank: 3, nickname: "Gherkin Ghost", points: 140 }];
+      if (acct) { rows.push({ rank: 0, nickname: nick, points: m.earned, me: true }); rows.sort(function (a, b) { return b.points - a.points; }); rows.forEach(function (r, i) { r.rank = i + 1; }); }
+      var me = rows.filter(function (r) { return r.me; })[0];
+      return Promise.resolve({ players: rows.length, top: rows.slice(0, limit || 25), me: me || null, signed_in: !!acct });
+    }
+    return register().then(function () { return rpc("pp_alltime", { p_code: mine(), p_limit: limit || 25 }); });
+  }
+
+  /* ---- the strip at the top of My points and the Shop: balance, lifetime points, all-time rank, EPS bar ---- */
+  var STRIP_CSS = ".pps{background:var(--panel-2,#22103F);border:4px solid var(--gold,#FFC83D);border-radius:10px;padding:16px;box-shadow:6px 6px 0 var(--hard,#0B0414);color:var(--ink,#F6F1FF)}" +
+    ".pps h2.pps-h{font-family:var(--f-pixel,monospace);font-weight:400;font-size:13px;line-height:1.4;color:var(--lime,#A3E635);text-transform:uppercase;margin:0 0 12px}" +
+    ".pps h2.pps-h::before{content:'';display:inline-block;width:.6em;height:.6em;background:var(--gold,#FFC83D);margin-right:.7em;box-shadow:2px 2px 0 var(--hard,#0B0414)}" +
+    ".pps-score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0}" +
+    ".pps-score b{font-family:var(--f-pixel,monospace);font-weight:400;font-size:40px;line-height:1;color:var(--gold,#FFC83D);text-shadow:3px 3px 0 var(--hard,#0B0414)}" +
+    ".pps-score span{font-family:var(--f-display,system-ui);font-weight:700;font-size:20px}" +
+    ".pps-as{color:var(--muted,#C9BCE6);font-size:14px;margin:6px 0 0}" +
+    ".pps-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}" +
+    ".pps-stats div{border:2px solid var(--line,#7E62AE);border-radius:8px;padding:8px 10px;min-width:0}" +
+    ".pps-stats .k{display:block;font-family:var(--f-mono,monospace);font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted,#C9BCE6)}" +
+    ".pps-stats .v{display:block;font-family:var(--f-display,system-ui);font-weight:700;font-size:20px;line-height:1.3;color:var(--ink,#F6F1FF)}" +
+    ".pps-stats .v small{font-family:var(--f-body,system-ui);font-weight:400;font-size:13px;color:var(--muted,#C9BCE6)}" +
+    ".pps-stats a{color:var(--gold,#FFC83D);font-weight:700;font-size:15px}" +
+    ".pps-bar{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:14px}" +
+    ".pps-bar i{height:14px;background:var(--bg,#1B0B2E);border:2px solid var(--line,#7E62AE);border-radius:2px}" +
+    ".pps-bar i.on{background:var(--lime,#A3E635);border-color:var(--lime-deep,#4F8A12)}.pps-bar i.mark{border-color:var(--gold,#FFC83D)}" +
+    ".pps-next{margin:10px 0 0;font-size:15px}.pps-next b{color:var(--gold,#FFC83D)}";
+  // box: an element to fill. opts.login: the href for "Log in" (default My points #save). Returns a promise of { stats, lifetime }.
+  function strip(box, opts) {
+    opts = opts || {};
+    if (!document.getElementById("pps-css")) { var st = el("style", { id: "pps-css" }); st.textContent = STRIP_CSS; document.head.appendChild(st); }
+    box.classList.add("pps");
+    var login = opts.login || new URL("points/" + (LIVE ? "" : "index.html") + "#save", BASE).href;
+    var board = opts.board || new URL("leaderboards/" + (LIVE ? "" : "index.html") + "#all-time", BASE).href;
+    if (!box.firstChild) box.innerHTML = '<h2 class="pps-h">My Pickle Points</h2><p class="pps-score"><b>…</b><span>Pickle Points</span></p><p class="pps-as"></p>' +
+      '<div class="pps-stats"><div><span class="k">Lifetime</span><span class="v pps-life">…</span></div><div><span class="k">All-time rank</span><span class="v pps-rank">…</span></div></div>' +
+      '<div class="pps-bar" aria-hidden="true"></div><p class="pps-next"></p>';
+    var q = function (c) { return box.querySelector(c); };
+    return Promise.all([stats().catch(function () { return { points: 0, earned: 0 }; }), lifetime(3).catch(function () { return null; })]).then(function (r) {
+      var s = r[0] || {}, lt = r[1], pts = +s.points || 0, earned = +s.earned || 0, name = nickname(), lv = nextLevel(earned);
+      q(".pps-score b").textContent = pts;
+      q(".pps-score span").textContent = pts === 1 ? "Pickle Point" : "Pickle Points";
+      q(".pps-as").textContent = (name ? "Playing as " + name + ". " : "") + (s.spent ? earned + " earned, " + s.spent + " spent." : "");
+      q(".pps-life").textContent = earned;
+      var rk = q(".pps-rank"); rk.innerHTML = "";
+      if (lt && lt.signed_in && lt.me) {
+        rk.appendChild(document.createTextNode("#" + lt.me.rank + " "));
+        var sm = el("small", {}, "of " + lt.players); rk.appendChild(sm);
+        rk.appendChild(document.createTextNode(" "));
+        rk.appendChild(el("a", { href: board }, "Board ▸"));
+      } else {
+        var a = el("a", { href: login }, "Log in to get ranked ▸"); rk.appendChild(a);
+        if (opts.onLogin) a.onclick = function (e) { e.preventDefault(); opts.onLogin(); };
+      }
+      var goal = lv ? lv.at : earned || 1, from = lv && lv.at > 150 ? 150 : 0, fill = lv ? Math.floor(10 * Math.max(0, earned - from) / (goal - from)) : 10, bar = "";
+      for (var i = 1; i <= 10; i++) bar += '<i class="' + (i <= fill ? "on" : "") + (i === 10 ? " mark" : "") + '"></i>';
+      q(".pps-bar").innerHTML = bar;
+      q(".pps-next").innerHTML = lv ? "<b>" + (lv.at - earned) + " more</b> lifetime points for the " + (lv.key === "eps" ? "Elite Pickle Society" : "gold frame and pickle badge") + "."
+        : "<b>You're in the Elite Pickle Society.</b> Keep earning for the Shop.";
+      return { stats: s, lifetime: lt };
+    });
+  }
+
+  /* ---- the all-time board list: rank, nickname (or "A pickle"), lifetime points. Your row is lime. ---- */
+  function boardList(box, limit) {
+    function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    return lifetime(limit || 10).then(function (lt) {
+      var rows = (lt && lt.top) || [];
+      if (!rows.length) { box.innerHTML = '<p class="pps-empty">No one on the all-time board yet. Log in to be the first pickle.</p>'; return lt; }
+      var shown = rows.some(function (r) { return r.me; });
+      function li(r) { return '<li class="' + (r.me ? "me" : "") + '"><span class="r">#' + r.rank + '</span><span class="n">' + (r.nickname ? esc(r.nickname) : "A pickle") + (r.me ? " (you)" : "") + '</span><span class="s">' + r.points + "</span></li>"; }
+      box.innerHTML = "<ol>" + rows.map(li).join("") + "</ol>" + (lt.me && !shown ? "<ol>" + li({ rank: lt.me.rank, nickname: lt.me.nickname, points: lt.me.points, me: true }) + "</ol>" : "");
+      return lt;
+    }, function () { box.innerHTML = '<p class="pps-empty">Couldn\'t load the all-time board right now.</p>'; return null; });
   }
 
   function register() {
@@ -348,7 +424,7 @@
   window.PicklePoints = {
     live: LIVE, earn: EARN, items: ITEMS, levels: LEVELS, tiers: TIERS, demo: DEMO, price: price,
     code: mine, nickname: nickname, stats: stats, claimStatus: claimStatus, claim: claim, claimItem: claimItem, has: has, register: register, finished: finished, tag: tag,
-    play: play, boardLink: boardLink, levelOf: levelOf, nextLevel: nextLevel, site: SITE, base: BASE,
+    play: play, boardLink: boardLink, lifetime: lifetime, strip: strip, boardList: boardList, levelOf: levelOf, nextLevel: nextLevel, site: SITE, base: BASE,
     account: account, sendLogin: sendLogin, news: news, confirmAdult: confirmAdult, signOut: signOut, loginForm: loginForm, loginNote: function () { return authNote; },
     askSave: askSave, skipSave: skipSave,
     mock: {   // preview controls only

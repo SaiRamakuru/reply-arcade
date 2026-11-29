@@ -191,6 +191,21 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 .film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
 .gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
 .score{font-size:clamp(38px,9vw,48px)!important}
+.lb-tabs{display:flex;gap:8px;margin:14px 0 16px}
+.lb-tabs button{font-family:var(--f-display);font-weight:700;font-size:16px;padding:8px 14px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.lb-tabs button[aria-selected="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.lb-all{background:var(--panel-2);border:3px solid var(--gold);border-radius:10px;padding:14px}
+.lb-all h2{font-family:var(--f-display);font-size:20px;color:var(--gold);margin:0 0 4px}
+.lb-all p.sub{font-size:14px;color:var(--muted);margin:0 0 10px}
+.lb-all ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.lb-all ol+ol{margin-top:4px}
+.lb-all li{display:grid;grid-template-columns:2.6em 1fr auto;gap:8px;align-items:baseline;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,.04);font-size:15px}
+.lb-all li .r{font-family:var(--f-mono,monospace);color:var(--gold);font-weight:700}
+.lb-all li .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-all li .s{font-family:var(--f-mono,monospace);font-weight:700}
+.lb-all li.me{background:var(--lime);color:var(--hi-ink)}.lb-all li.me .r{color:var(--hi-ink)}
+.lb-all .pps-empty{font-size:14px;color:var(--muted);margin:0}
+.lb-all a{color:var(--lime);font-weight:700}
 </style>
 </head>
 <body>
@@ -205,8 +220,19 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
     <h1 class="logo">TODAY'S <span class="mark">TOP 10</span></h1>
   </header>
   <p class="howto">Every daily game gets a fresh board each day, <span id="pk-day">today</span>. Play both of today's drops, at 11:30 AM and 8:30 PM US Eastern, then pick a nickname and post your day score.</p>
-  <div id="pk-hot"></div>
-  <main id="pk-boards" aria-live="polite"></main>
+  <div class="lb-tabs" role="tablist" aria-label="Leaderboards">
+    <button type="button" role="tab" id="tab-today" aria-selected="true" aria-controls="lb-today">Today</button>
+    <button type="button" role="tab" id="tab-all" aria-selected="false" aria-controls="lb-all">All-time</button>
+  </div>
+  <div id="lb-today" role="tabpanel" aria-labelledby="tab-today">
+    <div id="pk-hot"></div>
+    <main id="pk-boards" aria-live="polite"></main>
+  </div>
+  <section id="lb-all" class="lb-all" role="tabpanel" aria-labelledby="tab-all" hidden>
+    <h2>All-time Pickle Points</h2>
+    <p class="sub">Lifetime points for players who log in. Spending in the Shop never lowers your rank. <a href="../points/#save">Log in on My points</a></p>
+    <div id="lb-all-list"><p class="pps-empty">Loading…</p></div>
+  </section>
 
   <footer class="foot">
     <p>Boards reset when the 11:30 AM US Eastern drop lands. One post per nickname per game per day. No sign-up, no email.</p>
@@ -214,7 +240,20 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   </footer>
 </div>
 <script src="../leaderboard.js" data-page="all" defer></script>
-<script src="../points.js" defer></script>
+<script src="../points.js?v=life1" defer></script>
+<script defer>
+document.addEventListener("DOMContentLoaded", function () {
+  var t = document.getElementById("tab-today"), a = document.getElementById("tab-all"), pt = document.getElementById("lb-today"), pa = document.getElementById("lb-all"), loaded = false;
+  function show(all) {
+    t.setAttribute("aria-selected", all ? "false" : "true"); a.setAttribute("aria-selected", all ? "true" : "false");
+    pt.hidden = all; pa.hidden = !all;
+    if (all && !loaded && window.PicklePoints) { loaded = true; window.PicklePoints.boardList(document.getElementById("lb-all-list"), 25); }
+  }
+  t.onclick = function () { show(false); try { history.replaceState(null, "", location.pathname); } catch (e) {} };
+  a.onclick = function () { show(true); try { history.replaceState(null, "", "#all-time"); } catch (e) {} };
+  show(location.hash === "#all-time");
+});
+</script>
 <script src="../tv-button.js" defer></script>
 <script src="../nav.js" defer></script>
 <script src="../push.js" defer></script>

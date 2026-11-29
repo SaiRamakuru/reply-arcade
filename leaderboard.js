@@ -396,7 +396,7 @@
     wrap.className = "pk-lb"; wrap.setAttribute("aria-label", "Today's leaderboard");
     var day = today(), saved = store.get(game + ":" + day, null);
     if (got.why) {
-      wrap.innerHTML = "<h3>🏆 Today's top</h3><p class=\"pk-sub\">" + esc(got.why) + '</p><div class="pk-list"></div><p class="pk-sub"><a href="' + BOARDS + '">All leaderboards</a></p>';
+      wrap.innerHTML = "<h3>🏆 Today's top</h3><p class=\"pk-sub\">" + esc(got.why) + '</p><div class="pk-list"></div><p class="pk-sub"><a href="' + BOARDS + '">All leaderboards</a> · <a href="' + BOARDS + '#all-time">All-time</a></p>';
       fill(wrap.querySelector(".pk-list"), game, saved);
       return wrap;
     }
@@ -444,7 +444,6 @@
         store.set("name", n);
         store.set(game + ":" + saved.day, entry);
         showPosted(wrap, game, entry);
-        try { if (window.PicklePoints && window.PicklePoints.boardLink) window.PicklePoints.boardLink(game, saved.nickname); } catch (e3) {}
       }).catch(function (e2) {
         btn.disabled = false; btn.textContent = "Post my score";
         /* A rolled name got snapped up today: roll a fresh one instead of making them think of one */
@@ -456,7 +455,7 @@
   }
   function showPosted(wrap, game, entry) {
     wrap.innerHTML = "<h3>🏆 Today's top</h3><p class=\"pk-you\" aria-live=\"polite\"></p><div class=\"pk-list\"></div>" +
-      '<p class="pk-sub">Posted as <b>' + esc(entry.nickname) + "</b>. Finish today in the top 3 and you earn 10 Pickle Points. <a href=\"" + BOARDS + '">All leaderboards</a></p>';
+      '<p class="pk-sub">Posted as <b>' + esc(entry.nickname) + "</b>. <a href=\"" + BOARDS + '">All leaderboards</a> · <a href="' + BOARDS + '#all-time">All-time</a></p>';
     fill(wrap.querySelector(".pk-list"), game, entry).then(function (r) {
       if (r && r.rank) wrap.querySelector(".pk-you").textContent = "You're #" + r.rank + " of " + r.total + " today 🥒";
     });
@@ -470,7 +469,7 @@
     d.className = "pk-lb pk-drawer";
     function label() { return "🏆 Today's top 10" + (game !== base ? " · " + GAMES[game].name.split(" · ").pop() : "") + " · " + niceDay(today()); }
     d.innerHTML = "<summary>" + esc(label()) + '</summary><div class="pk-in"><div class="pk-list"></div><p class="pk-sub">Finish today\'s ' +
-      (game === "fandom-trivia" ? "round" : "daily round") + ' to post your score. <a href="' + BOARDS + '">All leaderboards</a></p></div>';
+      (game === "fandom-trivia" ? "round" : "daily round") + ' to post your score. <a href="' + BOARDS + '">All leaderboards</a> · <a href="' + BOARDS + '#all-time">All-time</a></p></div>';
     var loaded = null;
     function load() { if (d.open && loaded !== game) { loaded = game; fill(d.querySelector(".pk-list"), game, store.get(game + ":" + today(), null)); } }
     d.addEventListener("toggle", load);
@@ -510,7 +509,7 @@
     s.innerHTML = (pageAll ? "<h3>Hot Pickle: best combined score today</h3>" : "") + '<div class="pk-crown"><span class="b" aria-hidden="true">🥒🔥</span><span class="t"><span class="k">Yesterday\'s Hot Pickle</span><span class="w">…</span></span></div>' +
       '<p class="pk-lead" aria-live="polite">Loading today\'s race…</p><div class="pk-list"></div><p class="pk-you" hidden></p>' +
       '<p class="pk-sub">Your Hot Pickle score: each daily game adds up to 100 (your score as a share of that game\'s max). Use the same nickname in each game. A perfect day is 500. The crown is for bragging only and pays no Pickle Points.' +
-      (pageAll ? "" : ' <a href="' + BOARDS + '">All leaderboards</a>') + "</p>";
+      (pageAll ? "" : ' <a href="' + BOARDS + '">All leaderboards</a> · <a href="' + BOARDS + '#all-time">All-time</a>') + "</p>";
     var day = today(), mine = myTotal(day), win = s.querySelector(".w"), lead = s.querySelector(".pk-lead"), you = s.querySelector(".pk-you"), list = s.querySelector(".pk-list");
     hot(dayBefore(day), 1).then(function (rows) {
       win.textContent = rows.length ? rows[0].nickname + " · score " + rows[0].points : "No winner yet. Today it could be you.";

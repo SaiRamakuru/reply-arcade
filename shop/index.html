@@ -194,7 +194,7 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
     <div class="copy">
       <h1><span>Pickle</span><span>Shop</span></h1>
       <p class="tag">First drop: the Pickle Sticker Pack.</p>
-      <p class="lede">Earn Pickle Points by playing and bringing friends, then spend them on free pickle stuff in the mail: stickers for 100, the Pickle-Book for 250 and a surprise gift for 500.</p>
+      <p class="lede">Earn Pickle Points by playing today's drops and bringing friends, then spend them on free pickle stuff in the mail: stickers for 100, the Pickle-Book for 250 and a surprise gift for 500.</p>
       <a class="cta-btn" href="#stickers">See the packs</a>
     </div>
     <div class="art">
@@ -204,6 +204,8 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
     </div>
   </section>
 
+  <section id="pp-strip-shop" aria-label="My Pickle Points" style="margin:22px 0 0"></section>
+
   <section class="sec" id="stickers"><h2>Pickle Sticker Pack</h2><span class="count">100 Pickle Points</span></section>
 
   <section class="unlock" aria-live="polite">
@@ -211,7 +213,7 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
       <p class="ul-msg" id="sk-msg">Checking your Pickle Points…</p>
       <div class="ul-bar" id="sk-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     </div>
-    <p class="ul-how" id="sk-how">Play drops for 2 points each, or share your link: each friend who plays is worth 50.</p>
+    <p class="ul-how" id="sk-how">Play today's drops for 2 points each, or share your link: each friend who plays is worth 50.</p>
     <div class="ul-btns" id="sk-share-row"><button class="btn" id="sk-share" type="button">📲 Share my link</button><a class="btn alt" href="../points/">My points ▸</a></div>
     <p class="ok" id="sk-ok" role="status"></p>
     <p class="fine" id="acct-line">Playing is free and needs no sign-up. To redeem, log in once with your email.</p>
@@ -284,7 +286,7 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
 
   <footer><b>Pickle Arcade</b> Nothing to buy. Everything here is free with Pickle Points, and every item also needs 1 friend from your link. Unofficial fan games, not affiliated with any studio, network or publisher.</footer>
 </main>
-<script src="../points.js?v=news1" defer></script>
+<script src="../points.js?v=life1" defer></script>
 <script defer>
 document.addEventListener("DOMContentLoaded", function () {
   var P = window.PicklePoints; if (!P) return;
@@ -321,6 +323,7 @@ document.addEventListener("DOMContentLoaded", function () {
       su.hidden = false; su.scrollIntoView({ block: "center" });
     });
   }
+  P.strip($("pp-strip-shop"));
   P.account().then(function (a) { acct = a; line(a); fill(a);
     var n = P.loginNote && P.loginNote();
     if (n === "in" && a && a.email) say(a.adult ? "You're logged in. Pick your reward." : "You're logged in.");
@@ -346,7 +349,7 @@ document.addEventListener("DOMContentLoaded", function () {
     bar(Math.min(5, Math.floor(5 * n / NEED)));
     if (n < NEED || f < 1) {
       $("sk-msg").innerHTML = "<b>" + n + "</b> of " + NEED + " Pickle Points";
-      $("sk-how").textContent = n < NEED ? "Play drops for 2 points each, or share your link: each friend who plays is worth 50." + (f < 1 ? " You also need 1 friend from your link." : "")
+      $("sk-how").textContent = n < NEED ? "Play today's drops for 2 points each, or share your link: each friend who plays is worth 50." + (f < 1 ? " You also need 1 friend from your link." : "")
         : "You have the points. Bring 1 friend from your link to unlock the Shop.";
       return;
     }
