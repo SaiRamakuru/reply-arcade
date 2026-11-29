@@ -1,0 +1,12 @@
+/* Pickle Arcade: what a player can do after finishing a drop. Shared by every drop game.
+   One row of three moves: play the next unplayed drop, play another game, brag (one share button).
+   The share text stays in a hidden textarea: the leaderboard reads it and Brag copies from it. */
+.pk-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:2px 0 0}
+.pk-act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;margin:0;padding:9px 10px;box-sizing:border-box;border-radius:9px;border:2px solid var(--line,#7E62AE);background:var(--paper,#2C1650);color:var(--ink,#F6F1FF);font-family:var(--f-display,'Pixelify Sans'),system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1.15;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--hard,#0B0414);-webkit-tap-highlight-color:transparent}
+.pk-act:hover{border-color:var(--lime,#A3E635);color:var(--ink,#F6F1FF)}
+.pk-act:active{transform:translateY(2px);box-shadow:0 1px 0 var(--hard,#0B0414)}
+.pk-act.pri{grid-column:1/-1;background:var(--lime,#A3E635);border-color:var(--hard,#0B0414);color:var(--hi-ink,#1B0B2E)}
+.pk-act.pri:hover{color:var(--hi-ink,#1B0B2E)}
+.pk-act .s{font-family:var(--f-body,'Atkinson Hyperlegible'),system-ui,sans-serif;font-weight:400;font-size:13px;line-height:1.2;opacity:.85}
+.pk-acts .pk-done{grid-column:1/-1;margin:0;font-size:14px;line-height:1.4;color:var(--muted,#C9BCE6);text-align:left}
+.pk-sharebox{position:absolute!important;left:-9999px!important;top:auto!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;overflow:hidden;resize:none}

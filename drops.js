@@ -172,20 +172,20 @@
       return saved(other) ? "" : '<p class="pkd-day">Play today\'s ' + slot(other) + " drop #" + other + " too. Your day score is both, out of " + (2 * o.max) + ".</p>";
     }
     function nextUnplayed(n) { for (var k = DROP; k >= 1; k--) if (k !== n && !saved(k)) return k; return 0; }
+    // the first of the three after-drop moves: the newest drop this player hasn't played yet, swapped in place
     function nextHTML(n) {
       var k = nextUnplayed(n);
-      if (!k) return '<div class="pkd-nx done"><span class="l">All caught up. The next drop lands in ' + hm(msToNext()) + ".</span></div>";
-      var when = slot(k) + " #" + k + " · " + (isToday(k) ? "today" : dropDate(k));
-      return '<button type="button" class="pkd-nx" id="pkd-next" data-n="' + k + '"><span class="l">Next: ' + (isToday(k) ? "today's other drop" : "an earlier drop") + ' ▸</span><span class="s">' + when + "</span></button>";
+      if (!k) return '<p class="pk-done">All caught up. The next drop lands in ' + hm(msToNext()) + ".</p>";
+      var sub = slot(k) + " #" + k + " · " + (isToday(k) ? "today, earns points" : dropDate(k) + ", just for fun");
+      return '<button type="button" class="pk-act pri" id="pkd-next" data-n="' + k + '"><span class="l">' + (k === DROP ? "Play the latest drop ▸" : "Play earlier drops ▸") + '</span><span class="s">' + sub + "</span></button>";
     }
+    // result, score, then just three moves: next unplayed drop, other games, brag (brag.js wires Brag and Other games)
     function resultHTML(n, q, res) {
-      var back = n !== DROP ? '<button type="button" class="pkd-back" id="pkd-latest">◂ Back to the latest drop</button>'
-        : '<a class="pkd-back" href="../">◂ All games</a>';
       return '<section class="pkd-res result" aria-label="Result">' + o.reveal(q, res, n) +
-        '<div class="pkd-go"><div class="pkd-goline"><p class="pkd-pts">' + res.p + "/" + o.max + " PTS</p>" + back + "</div>" + nextHTML(n) + "</div>" + dayLine(n) +
-        '<label class="pkd-cd" for="' + o.boxId + '">Share your drop</label><textarea id="' + o.boxId + '" readonly rows="4">' + esc(shareText(n, res)) + "</textarea>" +
-        '<div class="pkd-row"><button type="button" class="pkd-btn" id="pkd-copy">Copy result</button>' +
-        (DROP > 1 ? '<button type="button" class="pkd-btn alt" id="pkd-earlier">All earlier drops ▾</button>' : "") + "</div></section>";
+        '<div class="pkd-go"><p class="pkd-pts">' + res.p + "/" + o.max + " PTS</p>" +
+        '<div class="pk-acts">' + nextHTML(n) + '<a class="pk-act" href="../" data-act="games">Play other games</a><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div></div>' +
+        dayLine(n) +
+        '<textarea id="' + o.boxId + '" class="pk-sharebox" readonly rows="4" tabindex="-1" aria-hidden="true">' + esc(shareText(n, res)) + "</textarea></section>";
     }
     function show(n) {
       DROP = dropNow(); view = n = Math.min(n, DROP);
@@ -207,7 +207,7 @@
         if (o.onView) o.onView(n, today, streak());
         el.innerHTML = resultHTML(n, q, r); wireResult(n);
         refreshArch();
-        var b = document.getElementById("pkd-next") || document.getElementById("pkd-copy"); if (b) b.focus({ preventScroll: true });
+        var b = document.getElementById("pkd-next"); if (b) b.focus({ preventScroll: true });
       });
       tick();
       if (o.onView) o.onView(n, today, streak());
@@ -217,20 +217,7 @@
       var t = document.createElement("div"); t.innerHTML = archHTML(); old.replaceWith(t.firstChild); wireArch();
     }
     function wireResult(n) {
-      var box = document.getElementById(o.boxId);
-      document.getElementById("pkd-copy").onclick = function () {
-        var b = this;
-        var done = function () { b.textContent = "Copied!"; };
-        var fall = function () { box.focus(); box.select(); try { document.execCommand("copy"); done(); } catch (e) {} };
-        try { navigator.clipboard.writeText(box.value).then(done, fall); } catch (e) { fall(); }
-      };
-      var x = document.getElementById("pkd-next"); if (x) x.onclick = function () { show(+x.dataset.n); };
-      var l = document.getElementById("pkd-latest"); if (l) l.onclick = function () { show(dropNow()); };
-      var e = document.getElementById("pkd-earlier"); if (e) e.onclick = function () {
-        var sec = document.getElementById("pkd-arch"); if (!sec) return;
-        sec.scrollIntoView({ behavior: "instant", block: "start" });
-        var f = sec.querySelector(".pkd-a[data-n]"); if (f) f.focus({ preventScroll: true });
-      };
+      var x = document.getElementById("pkd-next"); if (x) x.onclick = function () { show(+x.dataset.n); };   // swaps in place, nothing scrolls
     }
     var iv = setInterval(function () { if (stop) return clearInterval(iv); var d = dropNow(); if (d !== DROP) { var wasLatest = view === DROP; DROP = d; if (wasLatest && !o.stage.querySelector("input:focus")) show(d); else refreshArch(); } }, 30000);
     // open the latest drop; if it's done and today's other one isn't, that one comes next only when the player taps it

@@ -180,6 +180,7 @@ details.rules li{margin:3px 0}
 /* no motion (SK: a flat experience) */
 .stub.new{animation:none}html{scroll-behavior:auto}.result a.goback{text-decoration:none}.arch.cur{border-color:var(--gold)}
 </style>
+<link rel="stylesheet" href="../acts.css">
 </head>
 <body>
 <div class="wrap">
@@ -535,8 +536,8 @@ function shareText() {
 function nextUnplayed() { for (let k = DROP; k >= 1; k--) if (k !== g.n && !(saved(k) || {}).d) return k; return 0; }
 function nextHTML() {          // same as Cricket Cards: Next serves the newest unplayed drop in place
   const k = nextUnplayed();
-  if (!k) { const m = Math.ceil(msToNext() / 6e4); return `<div class="nx done"><span class="l">All caught up. The next drop lands in ${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m.</span></div>`; }
-  return `<button class="nx" id="nxt" data-n="${k}"><span class="l">Next: ${isToday(k) ? "today's other drop" : "an earlier drop"} ▸</span><span class="s">${slot(k)} #${k} · ${isToday(k) ? "today" : dropDate(k)}</span></button>`;
+  if (!k) { const m = Math.ceil(msToNext() / 6e4); return `<p class="pk-done">All caught up. The next drop lands in ${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m.</p>`; }
+  return `<button type="button" class="pk-act pri" id="nxt" data-n="${k}"><span class="l">${k === DROP ? "Play the latest drop" : "Play earlier drops"} ▸</span><span class="s">${slot(k)} #${k} · ${isToday(k) ? "today, earns points" : dropDate(k) + ", just for fun"}</span></button>`;
 }
 function todayDrop() { const a = firstOfDay(DROP), b = a + 1; return b <= DROP && !(saved(b) || {}).d ? b : !(saved(a) || {}).d ? a : b <= DROP ? b : a; }
 function archCell(n) {
@@ -555,21 +556,15 @@ function resultHTML() {
   return `<section class="result" aria-label="Result">
     <p class="verdict">${g.win ? CFG.verdicts[g.guesses.length] : CFG.lose}</p>
     <p class="answer">${esc(a.t)}</p>
-    <div class="go"><div class="goline"><p class="score">${points(g)}/8 PTS</p>${g.n !== DROP ? `<button class="goback" id="latest">◂ Back to the latest drop</button>` : `<a class="goback" href="../">◂ All games</a>`}</div>
-    ${nextHTML()}</div>
+    <div class="go"><p class="score">${points(g)}/8 PTS</p>
+    <div class="pk-acts">${nextHTML()}<a class="pk-act" href="../" data-act="games">Play other games</a><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div></div>
     <p class="facts">${CFG.facts(a)}</p>
     ${tot != null ? `<p class="daytot">Today: <b>${tot}/16</b> across both drops</p>` : today && !otherOpen && other > DROP ? `<p class="note">Play today's ${slot(other)} drop too. Your day score is both drops, out of 16.</p>` : ""}
-    <label class="lbl" for="sb">Share your card</label>
-    <textarea id="sb" readonly>${esc(shareText())}</textarea>
-    <div class="row"><button class="btn" id="copy">Copy result</button>
-      ${firstOfDay(DROP) > 1 ? `<button class="btn alt" id="earlier">All earlier drops ▸</button>` : ""}</div>
+    <textarea id="sb" class="pk-sharebox" readonly tabindex="-1" aria-hidden="true">${esc(shareText())}</textarea>
   </section>`;
 }
 function wireResult() {
-  $("copy").onclick = () => { const t = $("sb"); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => $("copy").textContent = "Copied!", () => { try { document.execCommand("copy"); $("copy").textContent = "Copied!"; } catch (e) {} }); };
   if ($("nxt")) $("nxt").onclick = () => playDrop(+$("nxt").dataset.n);      // swaps in place, nothing scrolls
-  if ($("latest")) $("latest").onclick = () => playDrop(DROP);
-  if ($("earlier")) $("earlier").onclick = () => { showArchive(); toModes(); };
 }
 // only when the drop list sits off screen: bring it into view, no animation
 function toModes() {
