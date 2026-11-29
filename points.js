@@ -106,6 +106,7 @@
       })
       .then(function (r) {
         S.del("auth-pending");
+        if (pend && pend.news && Date.now() - pend.at < 864e5) news(true, "login").catch(function () {});
         if (r && r.code && r.code !== mine()) { S.set("code", r.code); S.del("reg"); }   // this browser now plays as the account's player
         var x = S.get("auth", null); if (x) { x.adult = !!(r && r.adult); x.email = (r && r.email) || x.email; x.linked = true; S.set("auth", x); }
         return r;
@@ -122,11 +123,11 @@
       return { email: x.email, adult: !!x.adult };
     });
   }
-  function sendLogin(email, adult, back) {
+  function sendLogin(email, adult, back, wantsNews) {
     email = String(email || "").trim().toLowerCase();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return Promise.reject({ message: "Check your email." });
-    S.set("auth-pending", { adult: !!adult, at: Date.now() });
-    if (!LIVE) { S.set("mock-auth", { email: email, adult: !!adult }); return Promise.resolve({ mock: true }); }
+    S.set("auth-pending", { adult: !!adult, news: !!wantsNews, at: Date.now() });
+    if (!LIVE) { S.set("mock-auth", { email: email, adult: !!adult }); if (wantsNews) S.set("mock-news", true); return Promise.resolve({ mock: true }); }
     var to = back || (location.origin + location.pathname);
     return fetch(AUTH + "otp?redirect_to=" + encodeURIComponent(to), { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" },
       body: JSON.stringify({ email: email, create_user: true }) })
@@ -138,6 +139,12 @@
             : /not authori[sz]ed/i.test(m) ? "Email login isn't open yet. Try again soon." : /invalid/i.test(m) || b.error_code === "email_address_invalid" ? "That email doesn't look right. Check it and try again." : "That didn't go through. Try again in a minute." };
         });
       }, function () { throw { message: "That didn't go through. Check your connection." }; });
+  }
+  /* ---- drop news: opt-in only, never the login email list. Off unless the player ticks it. ---- */
+  function news(on, source) {
+    if (!LIVE) { if (on != null) S.set("mock-news", !!on); return Promise.resolve({ on: !!S.get("mock-news", false) }); }
+    if (!session()) return Promise.resolve({ on: false });
+    return on == null ? rpc("pp_news_get", {}) : rpc("pp_news_set", { p_on: !!on, p_source: source || "points" });
   }
   function confirmAdult() {
     if (!LIVE) { var m = S.get("mock-auth", null); if (m) { m.adult = true; S.set("mock-auth", m); } return Promise.resolve(m); }
@@ -181,17 +188,18 @@
     var f = el("form", { novalidate: "" }), msg = el("p", { "class": "pk-su-msg", role: "status", "aria-live": "polite" });
     var lab = el("label", {}, "Email"), inp = el("input", { type: "email", name: "email", autocomplete: "email", maxlength: "120", required: "" }); lab.appendChild(inp);
     var tl = el("label", { "class": "tick" }), tick = el("input", { type: "checkbox", name: "adult" }); tl.appendChild(tick); tl.appendChild(document.createTextNode("I'm 18 or older."));
+    var nl = el("label", { "class": "tick" }), ntick = el("input", { type: "checkbox", name: "news" }); nl.appendChild(ntick); nl.appendChild(document.createTextNode("Email me when new games drop. Unsubscribe any time."));
     var row = el("div", { "class": "pk-su-btns" }), go = el("button", { type: "submit", "class": "btn" }, "Email me a login link");
     row.appendChild(go);
     if (opts.cancel) { var no = el("button", { type: "button", "class": "btn alt" }, opts.cancel); no.onclick = function () { if (opts.onCancel) opts.onCancel(); }; row.appendChild(no); }
-    var fine = el("p", { "class": "fine" }, "We only use your email to log you in. Playing never needs it.");
+    var fine = el("p", { "class": "fine" }, "We use your email to log you in. We only send game news if you tick that box. Playing never needs any of it.");
     function err(m) { msg.className = "pk-su-msg err"; msg.textContent = m; }
     function paint(a) {
       f.innerHTML = ""; msg.textContent = ""; msg.className = "pk-su-msg";
       if (a && a.email && !a.adult) {       // logged in on a link opened elsewhere: just the 18+ tick
         why.textContent = "Logged in as " + a.email + ". Confirm your age to use the Shop.";
         go.textContent = "Confirm"; f.appendChild(tl); f.appendChild(row);
-      } else { f.appendChild(lab); f.appendChild(tl); f.appendChild(row); f.appendChild(fine); }
+      } else { f.appendChild(lab); f.appendChild(tl); f.appendChild(nl); f.appendChild(row); f.appendChild(fine); }
     }
     f.onsubmit = function (e) {
       e.preventDefault();
@@ -201,7 +209,7 @@
         confirmAdult().then(function () { go.disabled = false; return account(); }).then(function (a) { if (opts.onDone) opts.onDone(a); }, function () { go.disabled = false; err("That didn't go through. Try again in a minute."); });
         return;
       }
-      sendLogin(inp.value, true, opts.back).then(function (r) {
+      sendLogin(inp.value, true, opts.back, ntick.checked).then(function (r) {
         go.disabled = false;
         if (r && r.mock) { account().then(function (a) { if (opts.onDone) opts.onDone(a); }); return; }
         f.hidden = true; msg.className = "pk-su-msg";
@@ -341,13 +349,13 @@
     live: LIVE, earn: EARN, items: ITEMS, levels: LEVELS, tiers: TIERS, demo: DEMO, price: price,
     code: mine, nickname: nickname, stats: stats, claimStatus: claimStatus, claim: claim, claimItem: claimItem, has: has, register: register, finished: finished, tag: tag,
     play: play, boardLink: boardLink, levelOf: levelOf, nextLevel: nextLevel, site: SITE, base: BASE,
-    account: account, sendLogin: sendLogin, confirmAdult: confirmAdult, signOut: signOut, loginForm: loginForm, loginNote: function () { return authNote; },
+    account: account, sendLogin: sendLogin, news: news, confirmAdult: confirmAdult, signOut: signOut, loginForm: loginForm, loginNote: function () { return authNote; },
     askSave: askSave, skipSave: skipSave,
     mock: {   // preview controls only
       add: function () { S.set("mock", S.get("mock", 0) + 1); S.set("mock-today", Math.min(10, S.get("mock-today", 0) + 1)); },
       play: function () { return play("real-or-fake", "Mock drop " + Date.now()); },
       board: function () { S.set("mock-board", S.get("mock-board", 0) + 1); },
-      reset: function () { ["mock", "mock-today", "mock-plays", "mock-day", "mock-board", "via", "credited", "mock-claim", "mock-auth", "done", "save-skip"].forEach(S.del); }
+      reset: function () { ["mock", "mock-today", "mock-plays", "mock-day", "mock-board", "via", "credited", "mock-claim", "mock-auth", "mock-news", "done", "save-skip"].forEach(S.del); }
     }
   };
 })();
