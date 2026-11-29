@@ -50,6 +50,23 @@
   }
   function device() { var d = S.get("device", ""); if (!/^[a-hjkmnp-z2-9]{12}$/.test(d)) { d = rand(12); S.set("device", d); } return d; }
   function nickname() { try { var v = localStorage.getItem("pk-lb:name"); return v ? JSON.parse(v) : ""; } catch (e) { return ""; } }
+  // A logged-in player has one nickname, kept on the account. Guests keep a nickname per browser.
+  function useNick(n) { try { localStorage.setItem("pk-lb:name", JSON.stringify(n)); } catch (e) {} S.set("reg", { nick: n }); }
+  function accountNick() {
+    if (!LIVE) { var m = S.get("mock-auth", null); return (m && m.nick) || ""; }
+    var x = session(); return (x && x.linked && x.nick) || "";
+  }
+  function setNickname(n) {
+    n = String(n || "").trim().replace(/\s+/g, " ");
+    if (!/^[A-Za-z0-9][A-Za-z0-9 _.\-]{1,14}[A-Za-z0-9]$/.test(n)) return Promise.reject({ message: "Use 3 to 16 letters, numbers, spaces, dots, dashes or underscores." });
+    if (!LIVE) { var m = S.get("mock-auth", null); if (m) { m.nick = n; S.set("mock-auth", m); } useNick(n); return Promise.resolve(n); }
+    return rpc("pp_set_nickname", { p_code: mine(), p_secret: S.get("secret", ""), p_nickname: n }).then(function (v) {
+      var x = S.get("auth", null); if (x) { x.nick = v; S.set("auth", x); } useNick(v); return v;
+    }, function (x) {
+      var m = (x && x.message) || "";
+      throw { message: m === "Nickname taken" ? "Another saved player has that name. Try another." : m === "Bad nickname" ? "Keep it friendly: 3 to 16 letters or numbers." : "That didn't go through. Try again in a minute." };
+    });
+  }
 
   function rpc(fn, body) {
     return token().then(function (t) {
@@ -109,7 +126,8 @@
         S.del("auth-pending");
         if (pend && pend.news && Date.now() - pend.at < 864e5) news(true, "login").catch(function () {});
         if (r && r.code && r.code !== mine()) { S.set("code", r.code); S.del("reg"); }   // this browser now plays as the account's player
-        var x = S.get("auth", null); if (x) { x.adult = !!(r && r.adult); x.email = (r && r.email) || x.email; x.linked = true; S.set("auth", x); }
+        var x = S.get("auth", null); if (x) { x.adult = !!(r && r.adult); x.email = (r && r.email) || x.email; x.linked = true; x.nick = (r && r.nickname) || ""; S.set("auth", x); }
+        if (r && r.nickname) useNick(r.nickname);   // one nickname per login: this browser plays under the account's name
         return r;
       });
   }
@@ -120,8 +138,8 @@
     if (!linking) linking = link(null).catch(function (x) { linking = null; return { error: (x && x.message) || "failed" }; });
     return linking.then(function (r) {
       var x = session(); if (!x) return null;
-      if (r && r.error) return { email: x.email, adult: !!x.adult, error: r.error };
-      return { email: x.email, adult: !!x.adult };
+      if (r && r.error) return { email: x.email, adult: !!x.adult, nick: x.nick || "", error: r.error };
+      return { email: x.email, adult: !!x.adult, nick: x.nick || "" };
     });
   }
   function sendLogin(email, adult, back, wantsNews) {
@@ -425,7 +443,7 @@
     live: LIVE, earn: EARN, items: ITEMS, levels: LEVELS, tiers: TIERS, demo: DEMO, price: price,
     code: mine, nickname: nickname, stats: stats, claimStatus: claimStatus, claim: claim, claimItem: claimItem, has: has, register: register, finished: finished, tag: tag,
     play: play, boardLink: boardLink, lifetime: lifetime, strip: strip, boardList: boardList, levelOf: levelOf, nextLevel: nextLevel, site: SITE, base: BASE,
-    account: account, sendLogin: sendLogin, news: news, confirmAdult: confirmAdult, signOut: signOut, loginForm: loginForm, loginNote: function () { return authNote; },
+    account: account, accountNick: accountNick, setNickname: setNickname, authToken: token, sendLogin: sendLogin, news: news, confirmAdult: confirmAdult, signOut: signOut, loginForm: loginForm, loginNote: function () { return authNote; },
     askSave: askSave, skipSave: skipSave,
     mock: {   // preview controls only
       add: function () { S.set("mock", S.get("mock", 0) + 1); S.set("mock-today", Math.min(10, S.get("mock-today", 0) + 1)); },

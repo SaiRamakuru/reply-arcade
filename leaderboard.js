@@ -232,7 +232,12 @@
       { Prefer: "count=exact" }).then(function (r) { return (r.total || 0) + 1; });
   }
   function post(row) {
-    return fetch(API, { method: "POST", headers: headers({ Prefer: "return=representation" }), body: JSON.stringify(row) })
+    // Logged-in players post with their login, so the server knows a saved nickname is theirs.
+    var PPx = window.PicklePoints, tok = PPx && PPx.authToken && PPx.accountNick && PPx.accountNick() ? PPx.authToken().catch(function () { return null; }) : Promise.resolve(null);
+    return tok.then(function (t) {
+      var x = { Prefer: "return=representation" }; if (t) x.Authorization = "Bearer " + t;
+      return fetch(API, { method: "POST", headers: headers(x), body: JSON.stringify(row) });
+    })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (b) {
           if (r.ok) return Array.isArray(b) ? b[0] : b;
@@ -252,6 +257,7 @@
     return "";
   }
   function serverProblem(e) {
+    if (e.code === "23505" && /saved player/.test(e.detail)) return "That name belongs to a saved player. Try another.";
     if (e.code === "23505") return "Someone already posted as that name today. Try another.";
     if (e.code === "P0001") return "Too many scores from here. Try again in a few minutes.";
     if (e.code === "23514" && /nickname/.test(e.detail)) return "Keep it friendly. Try another name.";
@@ -421,8 +427,13 @@
         if (msg) err.textContent = msg;
       }).then(function () { roll.disabled = false; }, function () { roll.disabled = false; });
     }
-    var mineName = store.get("name", "");
-    if (mineName) input.value = mineName;
+    var mineName = store.get("name", ""), accNick = window.PicklePoints && window.PicklePoints.accountNick ? window.PicklePoints.accountNick() : "";
+    if (accNick) {   // logged in: one nickname everywhere, changed only on My points
+      input.value = accNick; input.readOnly = true; roll.style.display = "none";
+      var note = document.createElement("p"); note.className = "pk-sub";
+      note.innerHTML = 'Your saved nickname. <a href="' + (pageHome ? "" : "../") + 'points/">Change it on My points</a>';
+      err.parentNode.insertBefore(note, err);
+    } else if (mineName) input.value = mineName;
     else {
       /* First visit: start with the rolled name from last time (if nobody took it since), or roll one */
       var prev = store.get("auto", "");

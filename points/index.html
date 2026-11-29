@@ -169,7 +169,7 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
 
   <footer><b>Pickle Arcade</b> Unofficial fan games, not affiliated with any studio, network or publisher.</footer>
 </main>
-<script src="../points.js?v=life2" defer></script>
+<script src="../points.js?v=nick1" defer></script>
 <script src="../tv-button.js" defer></script>
 <script src="../nav.js" defer></script>
 <script src="../push.js" defer></script>
@@ -234,6 +234,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var out = document.createElement("a"); out.href = "#"; out.textContent = "Log out"; out.style.color = "var(--gold)";
       out.onclick = function (e) { e.preventDefault(); PP.signOut().then(function () { saved(null); }); };
       l.appendChild(out);
+      nickLine(l, a);
       newsLine(l);
       if (!a.adult) { PP.loginForm(box, { title: "One quick check", onDone: function (b) { saved(b); } }); box.hidden = false; } else box.hidden = true;
       return;
@@ -242,6 +243,34 @@ document.addEventListener("DOMContentLoaded", function () {
     var go = document.createElement("a"); go.href = "#save"; go.textContent = "Save my points ▸"; go.style.color = "var(--gold)";
     go.onclick = function (e) { e.preventDefault(); show(); };
     l.appendChild(go);
+  }
+  // One nickname per login: shown on every board and every device. Change it here.
+  function nickLine(l, a) {
+    if (!PP.setNickname) return;
+    var p = document.createElement("span"); p.style.display = "block"; p.style.marginTop = "6px"; l.appendChild(p);
+    function draw(n) {
+      p.innerHTML = "";
+      p.appendChild(document.createTextNode("🏷️ Nickname: " + (n || "not set yet") + ". "));
+      var c = document.createElement("a"); c.href = "#"; c.textContent = n ? "Change" : "Set one"; c.style.color = "var(--gold)";
+      c.onclick = function (e) { e.preventDefault(); edit(n); };
+      p.appendChild(c);
+    }
+    function edit(n) {
+      p.innerHTML = "";
+      var f = document.createElement("form"); f.style.display = "flex"; f.style.gap = "8px"; f.style.flexWrap = "wrap"; f.style.alignItems = "center";
+      var i = document.createElement("input"); i.value = n || ""; i.maxLength = 16; i.setAttribute("aria-label", "Nickname"); i.autocomplete = "nickname";
+      i.style.cssText = "font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:6px 9px;min-width:0;flex:1;max-width:240px";
+      var s = document.createElement("button"); s.type = "submit"; s.className = "btn"; s.textContent = "Save"; s.style.cssText = "font-size:15px;padding:6px 12px";
+      var x = document.createElement("button"); x.type = "button"; x.className = "btn alt"; x.textContent = "Cancel"; x.style.cssText = "font-size:15px;padding:6px 12px";
+      var m = document.createElement("span"); m.style.cssText = "flex-basis:100%;color:#FF9DB5;min-height:1.2em";
+      x.onclick = function () { draw(n); };
+      f.onsubmit = function (e) {
+        e.preventDefault(); s.disabled = true; m.textContent = "";
+        PP.setNickname(i.value).then(function (v) { name = v; draw(v); load(); }, function (er) { s.disabled = false; m.textContent = (er && er.message) || "That didn't go through."; });
+      };
+      f.appendChild(i); f.appendChild(s); f.appendChild(x); f.appendChild(m); p.appendChild(f); i.focus();
+    }
+    draw((a && a.nick) || "");
   }
   // Drop news toggle for a signed-in player. Off unless they turn it on.
   function newsLine(l) {
