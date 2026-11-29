@@ -135,7 +135,7 @@
         return r.json().catch(function () { return {}; }).then(function (b) {
           var m = (b && (b.msg || b.message || b.error_description)) || "";
           throw { message: r.status === 429 || /rate limit|security purposes/i.test(m) ? "Too many login emails right now. Try again in a little while."
-            : /not authori[sz]ed/i.test(m) ? "Email login isn't open yet. Try again soon." : "That didn't go through. Try again in a minute." };
+            : /not authori[sz]ed/i.test(m) ? "Email login isn't open yet. Try again soon." : /invalid/i.test(m) || b.error_code === "email_address_invalid" ? "That email doesn't look right. Check it and try again." : "That didn't go through. Try again in a minute." };
         });
       }, function () { throw { message: "That didn't go through. Check your connection." }; });
   }
