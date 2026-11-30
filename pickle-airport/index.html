@@ -256,7 +256,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 // Pickle Airport. The live sky and each drop's rounds come from our Supabase function, which reads adsb.lol (ODbL) once a minute for everyone.
 const FN = "https://qkvxzcrpgxivuvzptwzq.supabase.co/functions/v1/pickle-airport";
 const LINK = "https://pickle-arcade.com/pickle-airport/";
-const FIRST = +new URLSearchParams(location.search).get("from") || 19;   // Pickle Spotter's first drop: 11:30 AM ET, Nov 30 2026 (TEMP test param)
+const FIRST = 19;                       // Pickle Spotter's first drop: 11:30 AM ET, Nov 30 2026
 const AP = { code: "JFK", lat: 40.6413, lon: -73.7781 };
 const KX = Math.cos(AP.lat * Math.PI / 180) * 60, KY = 60;     // nautical miles per degree
 const D = PKDrops, $ = id => document.getElementById(id), esc = D.esc;
