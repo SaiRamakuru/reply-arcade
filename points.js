@@ -292,6 +292,16 @@
       S.del("reg"); return register().then(send);
     }).catch(function () { return null; });
   }
+  /* ---- a database call as this player (code and secret added), for game features like Pickle Dilemma votes.
+     Off the live site it rejects, so the game uses its own in-browser stand-in. ---- */
+  function asPlayer(fn, args) {
+    if (!LIVE) return Promise.reject({ message: "offline" });
+    function send() { var b = { p_code: mine(), p_secret: S.get("secret", "") }; for (var k in args) b[k] = args[k]; return rpc(fn, b); }
+    return register().then(send).catch(function (x) {
+      if (!x || x.message !== "Unknown player") throw x;
+      S.del("reg"); return register().then(send);
+    });
+  }
   /* ---- board posts no longer pay points (the +10 top-3 bonus ended Nov 28). Kept so old callers don't break. ---- */
   function boardLink() { return Promise.resolve(false); }
 
@@ -441,7 +451,7 @@
 
   window.PicklePoints = {
     live: LIVE, earn: EARN, items: ITEMS, levels: LEVELS, tiers: TIERS, demo: DEMO, price: price,
-    code: mine, nickname: nickname, stats: stats, claimStatus: claimStatus, claim: claim, claimItem: claimItem, has: has, register: register, finished: finished, tag: tag,
+    code: mine, asPlayer: asPlayer, nickname: nickname, stats: stats, claimStatus: claimStatus, claim: claim, claimItem: claimItem, has: has, register: register, finished: finished, tag: tag,
     play: play, boardLink: boardLink, lifetime: lifetime, strip: strip, boardList: boardList, levelOf: levelOf, nextLevel: nextLevel, site: SITE, base: BASE,
     account: account, accountNick: accountNick, setNickname: setNickname, authToken: token, sendLogin: sendLogin, news: news, confirmAdult: confirmAdult, signOut: signOut, loginForm: loginForm, loginNote: function () { return authNote; },
     askSave: askSave, skipSave: skipSave,

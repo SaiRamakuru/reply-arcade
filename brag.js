@@ -46,12 +46,23 @@
       score: function (t) { var f = frac(t, /Today: (\d+)\/(16) pts/) || frac(t, /(\d+)\/(8) pts/); return f && { r: f.n / f.d, s: f.n + "/" + f.d }; } },
     "higher-or-lower": { box: "#sh", name: function () { return "Higher or Lower"; },
       score: function (t) { var f = drop(t); if (f) f.v = "called"; return f; } },
-    "who-said-it": { box: "#sh", name: function () { return "Who Said It?"; }, score: drop }
+    "who-said-it": { box: "#sh", name: function () { return "Who Said It?"; }, score: drop },
+    // Pickle Dilemma has no right answer: the brag is your pick and how many agree.
+    "pickle-dilemma": { box: "#pdsb", name: function () { return "Pickle Dilemma"; }, score: function () { return null; },
+      brag: function (t) {
+        var m = /^I picked: (.+?) \((\d+)% agree\)$/m.exec(t);
+        if (!m) return "I picked a side on Pickle Dilemma 🥒 Pick yours.";
+        var p = +m[2];
+        return p <= 30 ? "Bold pick on Pickle Dilemma: " + m[1] + ". Only " + p + "% agree 🥒 Pick yours."
+          : p >= 70 ? "I picked " + m[1] + " on Pickle Dilemma, with " + p + "% of everyone 🥒 Pick yours."
+          : "I picked " + m[1] + " on Pickle Dilemma. It's " + p + "% vs " + (100 - p) + "% 🥒 Pick yours.";
+      } }
   };
   var G = GAMES[slug];
   if (!G) return;
 
   function bragLine(t) {
+    if (G.brag) return G.brag(t);
     var name = G.name(t), sc = G.score(t);
     if (!sc) return "I just played " + name + " on Pickle Arcade 🥒 Can you beat me?";
     if (sc.r >= 1) return "I aced " + name + " with " + sc.s + " 🥒 Beat that.";

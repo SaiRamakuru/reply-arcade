@@ -91,7 +91,12 @@
      item(n)     the question for drop n
      play(el, q, n, finish)   draw the question into el; call finish({ p: points, g: "🟩", x: anything to keep })
      reveal(q, res, n)        HTML for the answer, shown with the result
-     onView(n, isToday)       optional: called whenever a drop is shown (games use it to update their header) */
+     onView(n, isToday)       optional: called whenever a drop is shown (games use it to update their header)
+     score(res)               optional: the big line under the result (default "p/max PTS")
+     badge(res)               optional: an Earlier drops badge for a played drop (default "🟩 p/max")
+     share(n, res, isToday)   optional: the share text's lines after the first ("Title · Drop #n"), as an array
+     noDay                    optional: true for games with no day score (no "Today: x/y" line)
+     nextLabel                optional: the label of the first after-drop move (default "Play earlier drops ▸") */
   function mount(o) {
     css();
     var DROP = dropNow(), view = DROP, archAll = false, timer = null, stop = false;
@@ -115,8 +120,10 @@
       store.set("streak", won ? { n: s.last === n - 1 ? s.n + 1 : 1, last: n } : { n: 0, last: n });
     }
     function shareText(n, res) {
-      var today = isToday(n), tot = today ? dayTotal() : null;
-      var out = [o.title + " · Drop #" + n + (today ? "" : " · earlier drop"), res.g + " " + res.p + "/" + o.max + " · " + dropName(n)];
+      var today = isToday(n), tot = today && !o.noDay ? dayTotal() : null;
+      var head = o.title + " · Drop #" + n + (today ? "" : " · earlier drop");
+      if (o.share) return [head].concat(o.share(n, res, today), [o.link]).join("\n");
+      var out = [head, res.g + " " + res.p + "/" + o.max + " · " + dropName(n)];
       if (tot != null) out.push("Today: " + tot + "/" + (2 * o.max) + " pts");
       out.push(o.link);
       return out.join("\n");
@@ -137,7 +144,7 @@
       el.textContent = clock(msToNext());
       timer = setTimeout(tick, 1000);
     }
-    function badge(n) { var x = saved(n); return x ? x.g + " " + x.p + "/" + o.max : n === DROP ? "new" : "play"; }
+    function badge(n) { var x = saved(n); return x ? (o.badge ? o.badge(x) : x.g + " " + x.p + "/" + o.max) : n === DROP ? "new" : "play"; }
     function archHTML() {
       var top = DROP - 1;
       if (top < 1) return '<section class="pkd-arch"><h3>Earlier drops</h3><p class="n">Earlier drops show up here for practice.</p></section>';
@@ -164,7 +171,7 @@
       var m = document.getElementById("pkd-more"); if (m) m.onclick = function () { archAll = true; show(view); };
     }
     function dayLine(n) {
-      if (!isToday(n)) return "";
+      if (!isToday(n) || o.noDay) return "";
       var tot = dayTotal(), a = firstOfDay(DROP), b = a + 1;
       if (tot != null) return '<p class="pkd-day">Today: <b>' + tot + "/" + (2 * o.max) + "</b> across both drops. That's your leaderboard score.</p>";
       if (b > DROP) return '<p class="pkd-day">Your day score is both of today\'s drops, out of ' + (2 * o.max) + ". The " + slot(b) + " drop lands in " + hm(msToNext()) + ".</p>";
@@ -177,12 +184,12 @@
       var k = nextUnplayed(n);
       if (!k) return '<p class="pk-done">All caught up. The next drop lands in ' + hm(msToNext()) + ".</p>";
       var sub = slot(k) + " #" + k + " · " + (isToday(k) ? "today, earns points" : dropDate(k) + ", just for fun");
-      return '<button type="button" class="pk-act pri" id="pkd-next" data-n="' + k + '"><span class="l">' + (k === DROP ? "Play the latest drop ▸" : "Play earlier drops ▸") + '</span><span class="s">' + sub + "</span></button>";
+      return '<button type="button" class="pk-act pri" id="pkd-next" data-n="' + k + '"><span class="l">' + (o.nextLabel || (k === DROP ? "Play the latest drop ▸" : "Play earlier drops ▸")) + '</span><span class="s">' + sub + "</span></button>";
     }
     // result, score, then just three moves: next unplayed drop, other games, brag (brag.js wires Brag and Other games)
     function resultHTML(n, q, res) {
       return '<section class="pkd-res result" aria-label="Result">' + o.reveal(q, res, n) +
-        '<div class="pkd-go"><p class="pkd-pts">' + res.p + "/" + o.max + " PTS</p>" +
+        '<div class="pkd-go"><p class="pkd-pts">' + (o.score ? o.score(res) : res.p + "/" + o.max + " PTS") + "</p>" +
         '<div class="pk-acts">' + nextHTML(n) + '<a class="pk-act" href="../" data-act="games">Play other games</a><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div></div>' +
         dayLine(n) +
         '<textarea id="' + o.boxId + '" class="pk-sharebox" readonly rows="4" tabindex="-1" aria-hidden="true">' + esc(shareText(n, res)) + "</textarea></section>";
