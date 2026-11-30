@@ -47,6 +47,7 @@
     "higher-or-lower": { box: "#sh", name: function () { return "Higher or Lower"; },
       score: function (t) { var f = drop(t); if (f) f.v = "called"; return f; } },
     "who-said-it": { box: "#sh", name: function () { return "Who Said It?"; }, score: drop },
+    "pickle-airport": { box: "#pasb", name: function () { return "Pickle Airport"; }, score: drop },
     // Pickle Dilemma has no right answer: the brag is your pick and how many agree.
     "pickle-dilemma": { box: "#pdsb", name: function () { return "Pickle Dilemma"; }, score: function () { return null; },
       brag: function (t) {

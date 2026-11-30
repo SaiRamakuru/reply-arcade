@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%231C3A0B' d='M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z'/><path fill='%23B4EB5A' d='M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z'/><path fill='%237BC63A' d='M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z'/><path fill='%23559A22' d='M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z'/><path fill='%233E7A16' d='M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z'/><path fill='%23121016' d='M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z'/><path fill='%23FFFFFF' d='M5 5h1v1h-1zM10 5h1v1h-1z'/><path fill='%233A0D1A' d='M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z'/><path fill='%23FF7096' d='M8 9h2v1h-2z'/></svg>"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Pickle Airport · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Watch every real flight over New York JFK as a little pixel pickle, live. Then spot the airline, the highest, the fastest and the biggest pickle in two daily drops.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Pickle Airport · Pickle Arcade"><meta property="og:description" content="Watch every real flight over New York JFK as a little pixel pickle, live. Then spot the airline, the highest, the fastest and the biggest pickle in two daily drops."><meta property="og:url" content="https://pickle-arcade.com/pickle-airport/"><meta property="og:image" content="https://pickle-arcade.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Arcade: a pixel pickle in sunglasses on an arcade joystick"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pickle Airport · Pickle Arcade"><meta name="twitter:description" content="Watch every real flight over New York JFK as a little pixel pickle, live. Then spot the airline, the highest, the fastest and the biggest pickle in two daily drops."><meta name="twitter:image" content="https://pickle-arcade.com/og.png"><link rel="canonical" href="https://pickle-arcade.com/pickle-airport/"><!-- /pickle-og -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, an airport picker (JFK live, the rest coming soon), the live sky as a pixel radar, then the daily Pickle Spotter drop. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<link rel="stylesheet" href="../acts.css">
+<style>
+/* Pickle Airport */
+.ap-pick{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ap-pick .lbl{font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.ap-code{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:5px 10px;font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--ink)}
+.ap-code[aria-current="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.ap-code.soon{opacity:.6;cursor:not-allowed}
+.ap-code .s{font-family:var(--f-mono);font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
+.sky{position:relative;border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);background:#120720;overflow:hidden}
+.sky canvas{display:block;width:100%;aspect-ratio:1/1;max-height:560px;touch-action:manipulation;cursor:pointer}
+.sky-bar{position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.sky-live{font-family:var(--f-mono);font-size:11.5px;font-weight:700;color:var(--ink);background:rgba(11,4,20,.82);border:2px solid var(--line);border-radius:6px;padding:3px 8px}
+.sky-live .dot{display:inline-block;width:8px;height:8px;background:#FF5A5F;margin-right:6px;vertical-align:0}
+.sky-live.ok .dot{background:var(--lime)}
+.sky-zoom{display:flex;gap:4px;pointer-events:auto}
+.sky-zoom button{font-family:var(--f-display);font-weight:700;font-size:13.5px;padding:4px 9px;border-radius:6px;border:2px solid var(--line);background:rgba(11,4,20,.82);color:var(--ink);cursor:pointer}
+.sky-zoom button[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.sky-info{min-height:66px;margin:0;padding:10px 12px;background:var(--paper);border:2px solid var(--line);border-radius:8px;font-size:15px;line-height:1.45}
+.sky-info b{font-family:var(--f-read);color:var(--lime)}
+.sky-info .m{color:var(--muted);font-size:13.5px}
+.sec-h{margin:6px 0 0;font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--gold)}
+.sec-p{margin:-8px 0 0;color:var(--muted);font-size:15px}
+.ps{display:flex;flex-direction:column;gap:10px}
+.ps-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ps-rn{font-family:var(--f-pixel);font-size:11px;color:var(--gold)}
+.ps-pips{display:flex;gap:4px}.ps-pips i{width:12px;height:12px;border:2px solid var(--line);background:var(--paper)}
+.ps-pips i.ok{background:var(--ok);border-color:var(--ok)}.ps-pips i.no{background:var(--no);border-color:var(--no)}.ps-pips i.on{border-color:var(--gold)}
+.ps-map{border:3px solid var(--gold-deep);border-radius:8px;background:#120720;overflow:hidden}
+.ps-map canvas{display:block;width:100%;height:220px}
+.ps-q{margin:0;font-family:var(--f-read);font-weight:700;font-size:clamp(18px,5vw,22px);line-height:1.3}
+.ps-clue{margin:-4px 0 0;color:var(--muted);font-size:15px}
+.ps-clue b{color:var(--ink);font-family:var(--f-read)}
+.ps-opts{display:flex;flex-direction:column;gap:8px}
+.ps-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:52px;padding:8px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font-size:15.5px;line-height:1.3;box-shadow:var(--shadow)}
+.ps-opt:hover:not(:disabled){border-color:var(--lime)}
+.ps-opt:disabled{cursor:default}
+.ps-opt .k{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:4px;background:var(--gold);color:var(--hi-ink);font-family:var(--f-pixel);font-size:11px}
+.ps-opt .t{flex:1;min-width:0}.ps-opt .t small{display:block;color:var(--muted);font-size:13px}
+.ps-opt .v{flex:none;font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--muted)}
+.ps-opt.ok{border-color:var(--ok);background:var(--ok-soft)}.ps-opt.ok .v{color:var(--ok)}
+.ps-opt.no{border-color:var(--no);background:var(--no-soft)}
+.ps-say{margin:0;min-height:1.4em;font-weight:700}
+.ps-say.ok{color:var(--ok)}.ps-say.no{color:var(--no)}
+.ps-wait{margin:0;padding:14px;border:2px dashed var(--line);border-radius:8px;color:var(--muted);text-align:center}
+.ps-res{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.ps-res li{display:flex;gap:8px;font-size:15px;line-height:1.35}.ps-res li .m{color:var(--muted)}
+.soon-first{margin:0;padding:12px 14px;border:3px solid var(--gold);border-radius:10px;background:var(--hard);color:var(--ink)}
+.soon-first b{color:var(--lime);font-variant-numeric:tabular-nums}
+.foot a{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+
+  <header class="mast">
+    <h1 class="logo">PICKLE <span class="mark">AIRPORT</span></h1>
+    <div class="chips">
+      <span class="chip" title="Pickles in the sky right now">🥒 <b id="nup">0</b> flying</span>
+      <span class="chip" title="Latest drop">🛬 drop #<b id="dayno">1</b></span>
+    </div>
+  </header>
+  <p class="howto">Every real flight around New York JFK, live, as a little pickle. Tap one to see who it is.</p>
+
+  <div class="ap-pick" role="group" aria-label="Airport">
+    <span class="lbl">Airport</span>
+    <span class="ap-code" aria-current="true">JFK</span>
+    <span class="ap-code soon" title="Coming soon">LAX <span class="s">Soon</span></span>
+    <span class="ap-code soon" title="Coming soon">LHR <span class="s">Soon</span></span>
+    <span class="ap-code soon" title="Coming soon">DXB <span class="s">Soon</span></span>
+    <span class="ap-code soon" title="Coming soon">HYD <span class="s">Soon</span></span>
+    <span class="ap-code soon" title="Coming soon">BOM <span class="s">Soon</span></span>
+    <span class="ap-code soon" title="Coming soon">AUS <span class="s">Soon</span></span>
+  </div>
+
+  <section class="sky" aria-label="Live sky around JFK">
+    <canvas id="sky" role="img" aria-label="Pixel radar of live flights around JFK, each shown as a pickle"></canvas>
+    <div class="sky-bar">
+      <span class="sky-live" id="live"><span class="dot"></span>Finding pickles…</span>
+      <span class="sky-zoom" role="group" aria-label="Zoom">
+        <button type="button" data-z="sky" aria-pressed="true">Sky</button>
+        <button type="button" data-z="rwy" aria-pressed="false">Runways</button>
+      </span>
+    </div>
+  </section>
+  <p class="sky-info" id="info" aria-live="polite"><span class="m">Tap any pickle for its flight. Bright pickles are flying, faded ones are on the ground. Positions update about once a minute.</span></p>
+
+  <h2 class="sec-h">Pickle Spotter</h2>
+  <p class="sec-p">Five quick calls on pickles from the real sky at drop time. Which airline? Who's highest, fastest, biggest?</p>
+  <main id="stage" aria-live="polite"></main>
+
+  <footer class="foot">
+    <p>New pickles drop at 11:30 AM and 8:30 PM US Eastern, each frozen from the real sky over JFK. Today's drops earn Pickle Points. Earlier drops wait below for fun.</p>
+    <p>Flight data from <a href="https://adsb.lol/" rel="noopener">adsb.lol</a> and its volunteer feeders, under the Open Database License (ODbL). Positions can lag a minute or two, and some flights don't show. Just for fun, never for navigation.</p>
+    <p>An unofficial fan game. Airlines, airports and aircraft named here belong to their owners, and none of them is connected to Pickle Arcade.</p>
+  </footer>
+</div>
+
+<script src="../drops.js"></script>
+<script>
+// Pickle Airport. The live sky and each drop's rounds come from our Supabase function, which reads adsb.lol (ODbL) once a minute for everyone.
+const FN = "https://qkvxzcrpgxivuvzptwzq.supabase.co/functions/v1/pickle-airport";
+const LINK = "https://pickle-arcade.com/pickle-airport/";
+const FIRST = 19;                       // Pickle Spotter's first drop: 11:30 AM ET, Nov 30 2026
+const AP = { code: "JFK", lat: 40.6413, lon: -73.7781 };
+const KX = Math.cos(AP.lat * Math.PI / 180) * 60, KY = 60;     // nautical miles per degree
+const D = PKDrops, $ = id => document.getElementById(id), esc = D.esc;
+
+const AIRLINES = {AAL:"American",DAL:"Delta",UAL:"United",JBU:"JetBlue",SWA:"Southwest",ASA:"Alaska",NKS:"Spirit",FFT:"Frontier",AAY:"Allegiant",SCX:"Sun Country",BAW:"British Airways",VIR:"Virgin Atlantic",AFR:"Air France",DLH:"Lufthansa",KLM:"KLM",IBE:"Iberia",ITY:"ITA Airways",SWR:"Swiss",AUA:"Austrian",SAS:"SAS",FIN:"Finnair",EIN:"Aer Lingus",TAP:"TAP Air Portugal",THY:"Turkish Airlines",UAE:"Emirates",ETD:"Etihad",QTR:"Qatar Airways",SVA:"Saudia",ELY:"El Al",AIC:"Air India",CPA:"Cathay Pacific",JAL:"Japan Airlines",ANA:"ANA",KAL:"Korean Air",AAR:"Asiana",CCA:"Air China",CES:"China Eastern",CSN:"China Southern",EVA:"EVA Air",CAL:"China Airlines",SIA:"Singapore Airlines",QFA:"Qantas",ACA:"Air Canada",JZA:"Air Canada Jazz",WJA:"WestJet",AMX:"Aeromexico",VOI:"Volaris",AVA:"Avianca",CMP:"Copa",LAN:"LATAM",TAM:"LATAM Brasil",ARG:"Aerolineas Argentinas",BWA:"Caribbean Airlines",ICE:"Icelandair",NBT:"Norse Atlantic",LOT:"LOT Polish",CFG:"Condor",RAM:"Royal Air Maroc",ETH:"Ethiopian",KQA:"Kenya Airways",MSR:"EgyptAir",RJA:"Royal Jordanian",KAC:"Kuwait Airways",UZB:"Uzbekistan Airways",BBC:"Biman",RPA:"Republic Airways",EDV:"Endeavor Air",SKW:"SkyWest",ENY:"Envoy",JIA:"PSA Airlines",PDT:"Piedmont",GJS:"GoJet",ASH:"Mesa",FDX:"FedEx",UPS:"UPS",GTI:"Atlas Air",ABX:"ABX Air",CLX:"Cargolux",EJA:"NetJets",LXJ:"Flexjet",XSR:"Wheels Up",BRE:"Breeze",AEA:"Air Europa",VJT:"VistaJet",PAL:"Philippine Airlines",AZA:"ITA Airways",CSS:"SF Airlines",JSX:"JSX",TWY:"Solairus",JRE:"Jet Edge"};
+const TYPES = {A319:"Airbus A319",A320:"Airbus A320",A321:"Airbus A321",A20N:"Airbus A320neo",A21N:"Airbus A321neo",A332:"Airbus A330-200",A333:"Airbus A330-300",A339:"Airbus A330neo",A359:"Airbus A350-900",A35K:"Airbus A350-1000",A388:"Airbus A380",BCS1:"Airbus A220-100",BCS3:"Airbus A220-300",B712:"Boeing 717",B737:"Boeing 737-700",B738:"Boeing 737-800",B739:"Boeing 737-900",B38M:"Boeing 737 MAX 8",B39M:"Boeing 737 MAX 9",B752:"Boeing 757-200",B753:"Boeing 757-300",B762:"Boeing 767-200",B763:"Boeing 767-300",B764:"Boeing 767-400",B772:"Boeing 777-200",B77L:"Boeing 777-200LR",B77W:"Boeing 777-300ER",B788:"Boeing 787-8",B789:"Boeing 787-9",B78X:"Boeing 787-10",B744:"Boeing 747-400",B748:"Boeing 747-8",E170:"Embraer 170",E75L:"Embraer 175",E75S:"Embraer 175",E190:"Embraer 190",E195:"Embraer 195",E290:"Embraer E190-E2",CRJ2:"Bombardier CRJ200",CRJ7:"Bombardier CRJ700",CRJ9:"Bombardier CRJ900",DH8D:"Dash 8-400",C172:"Cessna 172",SR22:"Cirrus SR22",PC12:"Pilatus PC-12",BE20:"King Air 200",C56X:"Citation Excel",C68A:"Citation Latitude",E50P:"Phenom 100",E55P:"Phenom 300",E545:"Praetor 500",H25B:"Hawker 800",GLF4:"Gulfstream IV",GLF5:"Gulfstream V",GLF6:"Gulfstream G650",GL5T:"Global 5000",GLEX:"Global Express",CL35:"Challenger 350",CL60:"Challenger 600",B06:"Bell 206 helicopter",EC35:"Airbus H135 helicopter",S76:"Sikorsky S-76 helicopter"};
+const SIZE = {A5:"Heavy jet",A4:"Big jet",A3:"Airliner",A2:"Small jet",A1:"Light plane",A7:"Helicopter"};
+const PLACES = [["JFK",40.6413,-73.7781,1],["LGA",40.7769,-73.874,1],["EWR",40.6895,-74.1745,1],["TEB",40.8501,-74.0608,1],
+  ["MANHATTAN",40.7685,-73.98,0],["BROOKLYN",40.655,-73.95,0],["LONG ISLAND",40.75,-73.45,0],["NEW JERSEY",40.62,-74.32,0],["ATLANTIC",40.43,-73.78,0]];
+const RWY = [[40.6219,-73.7856,40.6513,-73.7637],[40.6253,-73.7697,40.6450,-73.7549],[40.6581,-73.7899,40.6433,-73.7571],[40.6484,-73.8168,40.6275,-73.7714]];
+
+const airlineOf = c => /^[A-Z]{3}\d/.test(c || "") ? AIRLINES[c.slice(0, 3)] || null : null;
+const typeOf = t => TYPES[t] || t || "Unknown plane";
+const ft = n => Math.round(n).toLocaleString("en-US") + " ft";
+const nmFrom = p => Math.hypot((p.lo - AP.lon) * KX, (p.la - AP.lat) * KY);
+const DIRS = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"];
+const dirOf = k => DIRS[Math.round(((k % 360) + 360) % 360 / 45) % 8];
+function nearestPort(p) { let best = null, bd = 2.2; PLACES.forEach(x => { if (!x[3]) return; const d = Math.hypot((p.lo - x[2]) * KX, (p.la - x[1]) * KY); if (d < bd) { bd = d; best = x[0]; } }); return best; }
+
+/* ---------- the pickle sprite (points east; rotated to each flight's track) ---------- */
+const SPR = ["....ww.......","....www......","..ddddddddd..",".dLLLLLLLkkd.","dLlLLlLLLLLLd",".dLLLLLLLLLd.","..ddddddddd..","....www......","....ww......."];
+const PAL = { d: "#1C3A0B", L: "#7BC63A", l: "#B4EB5A", k: "#121016", w: "#FFC83D" };
+function sprite(px) {
+  const c = document.createElement("canvas"); c.width = SPR[0].length * px; c.height = SPR.length * px;
+  const x = c.getContext("2d");
+  SPR.forEach((row, j) => [...row].forEach((ch, i) => { if (PAL[ch]) { x.fillStyle = PAL[ch]; x.fillRect(i * px, j * px, px, px); } }));
+  return c;
+}
+const SPRITES = {};
+function spr(px) { return SPRITES[px] || (SPRITES[px] = sprite(px)); }
+
+/* ---------- drawing the radar ---------- */
+function setup(cv) {
+  const r = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+  const x = cv.getContext("2d"); x.setTransform(r, 0, 0, r, 0, 0); x.imageSmoothingEnabled = false;
+  return { x, w, h };
+}
+function proj(v, la, lo) { return [v.w / 2 + (lo - v.lon) * KX * v.s, v.h / 2 - (la - v.lat) * KY * v.s]; }
+function board(v, rings) {
+  const x = v.x;
+  x.fillStyle = "#120720"; x.fillRect(0, 0, v.w, v.h);
+  x.fillStyle = "#24113F";
+  for (let i = 8; i < v.w; i += 16) for (let j = 8; j < v.h; j += 16) x.fillRect(i, j, 2, 2);
+  const [cx, cy] = proj(v, AP.lat, AP.lon);
+  x.strokeStyle = "#3B2266"; x.lineWidth = 2; x.setLineDash([4, 6]);
+  x.font = "700 10px 'JetBrains Mono', monospace"; x.fillStyle = "#6F5A99";
+  rings.forEach(nm => { x.beginPath(); x.arc(cx, cy, nm * v.s, 0, Math.PI * 2); x.stroke(); x.fillText(nm + " NM", cx + 4, cy - nm * v.s + 12); });
+  x.setLineDash([]);
+  // runways
+  const thick = v.s > 30 ? 6 : 2;
+  RWY.forEach(r => {
+    const [a, b] = proj(v, r[0], r[1]), [c, d] = proj(v, r[2], r[3]);
+    x.strokeStyle = v.s > 30 ? "#4A4458" : "#FFC83D"; x.lineWidth = thick; x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke();
+    if (v.s > 30) { x.strokeStyle = "#F6F1FF"; x.lineWidth = 1; x.setLineDash([6, 6]); x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); x.setLineDash([]); }
+  });
+  // places
+  PLACES.forEach(p => {
+    const [px, py] = proj(v, p[1], p[2]);
+    if (px < -60 || py < -20 || px > v.w + 60 || py > v.h + 20) return;
+    if (p[3]) {
+      if (p[0] === "JFK" && v.s > 30) return;
+      x.fillStyle = p[0] === "JFK" ? "#FFC83D" : "#7E62AE"; x.fillRect(px - 3, py - 3, 6, 6);
+      x.font = "700 11px 'JetBrains Mono', monospace"; x.fillStyle = p[0] === "JFK" ? "#FFC83D" : "#9D88C7"; x.fillText(p[0], px + 6, py + 4);
+    } else if (v.s < 30) {
+      x.font = "600 11px 'Pixelify Sans', sans-serif"; x.fillStyle = "#5C4785"; x.textAlign = "center"; x.fillText(p[0], px, py); x.textAlign = "left";
+    }
+  });
+  if (v.s > 30) { const [jx, jy] = proj(v, 40.6441, -73.7822); x.font = "700 12px 'Press Start 2P', monospace"; x.fillStyle = "#FFC83D"; x.fillText("JFK", jx - 16, jy + 4); }
+  // north arrow
+  x.fillStyle = "#9D88C7"; x.font = "700 11px 'JetBrains Mono', monospace"; x.fillText("N ▲", v.w - 34, v.h - 10);
+}
+function pickle(v, px, py, k, ghost, scale) {
+  const s = spr(scale), x = v.x;
+  x.save(); x.translate(Math.round(px), Math.round(py)); x.rotate((k - 90) * Math.PI / 180);
+  x.globalAlpha = ghost ? 0.45 : 1; x.drawImage(s, -s.width / 2, -s.height / 2); x.restore();
+}
+
+/* ---------- live sky ---------- */
+const sky = { planes: [], at: 0, got: 0, zoom: "sky", sel: null, pts: [] };
+function view(cv) { const v = setup(cv); v.lat = AP.lat; v.lon = AP.lon; v.s = Math.min(v.w, v.h) / 2 / (sky.zoom === "sky" ? 25 : 3.2); return v; }
+function where(p, t) {
+  if (p.g || !p.s) return [p.la, p.lo];
+  const dt = Math.min(120, Math.max(0, (t - sky.at) / 1000)), d = p.s * dt / 3600, a = p.k * Math.PI / 180;
+  return [p.la + Math.cos(a) * d / KY, p.lo + Math.sin(a) * d / KX];
+}
+function drawSky() {
+  const cv = $("sky"); if (!cv.clientWidth) return;
+  const v = view(cv), t = Date.now(), big = sky.zoom !== "sky";
+  board(v, big ? [1, 2, 3] : [5, 10, 15, 20, 25]);
+  sky.pts = [];
+  const order = sky.planes.slice().sort((a, b) => a.al - b.al);
+  order.forEach(p => {
+    const [la, lo] = where(p, t), [px, py] = proj(v, la, lo);
+    if (px < -20 || py < -20 || px > v.w + 20 || py > v.h + 20) return;
+    sky.pts.push([px, py, p]);
+    if (p.g && !big) { v.x.fillStyle = "rgba(123,198,58,.55)"; v.x.fillRect(Math.round(px) - 1, Math.round(py) - 1, 3, 3); return; }
+    pickle(v, px, py, p.k, p.g, big ? 2 : (p.al > 15000 ? 1 : 2));
+  });
+  const s = sky.sel && sky.planes.find(p => p.h === sky.sel);
+  if (s) {
+    const [la, lo] = where(s, t), [px, py] = proj(v, la, lo);
+    v.x.strokeStyle = "#FFC83D"; v.x.lineWidth = 2; v.x.strokeRect(Math.round(px) - 15, Math.round(py) - 15, 30, 30);
+    v.x.font = "700 11px 'JetBrains Mono', monospace"; v.x.fillStyle = "#FFC83D"; v.x.fillText(s.c || s.r || "?", Math.round(px) + 18, Math.round(py) + 4);
+  }
+}
+function loop() { drawSky(); requestAnimationFrame(() => setTimeout(loop, 100)); }
+function infoFor(p) {
+  if (!p) return '<span class="m">That pickle has left our patch of sky. Tap another one.</span>';
+  const an = airlineOf(p.c), name = p.c || p.r || "No callsign";
+  const port = nearestPort(p);
+  const motion = p.g ? "On the ground" + (port ? " at " + port : "") + (p.s > 5 ? ", taxiing" : ", parked")
+    : ft(p.al) + " · " + p.s + " knots · " + (p.v > 300 ? "climbing ↗" : p.v < -300 ? "descending ↘" : "level →") + " · heading " + dirOf(p.k);
+  return "<b>" + esc(name) + "</b>" + (an ? " · " + esc(an) : "") + " · " + esc(typeOf(p.t)) + "<br>" + esc(motion) +
+    '<br><span class="m">' + (p.g ? "" : Math.round(nmFrom(p)) + " nautical miles from JFK · ") + esc(SIZE[p.cat] || "Aircraft") + "</span>";
+}
+function showInfo() { const p = sky.planes.find(q => q.h === sky.sel); $("info").innerHTML = infoFor(p); }
+function liveLine() {
+  const el = $("live"), up = sky.planes.filter(p => !p.g).length;
+  $("nup").textContent = up;
+  if (!sky.at) { el.className = "sky-live"; el.innerHTML = '<span class="dot"></span>Finding pickles…'; return; }
+  const ago = Math.max(0, Math.round((Date.now() - sky.at) / 1000));
+  el.className = "sky-live" + (ago < 240 ? " ok" : "");
+  el.innerHTML = '<span class="dot"></span>' + (ago < 240 ? "LIVE" : "LAST SEEN") + " · " + up + " flying · " + (ago < 90 ? ago + "s ago" : Math.round(ago / 60) + " min ago");
+}
+async function pull() {
+  if (document.visibilityState === "hidden") return;
+  try {
+    const r = await fetch(FN + "?a=" + AP.code, { cache: "no-store" });
+    const j = await r.json();
+    if (Array.isArray(j.planes)) { sky.planes = j.planes; sky.at = j.at ? Date.parse(j.at) : 0; }
+  } catch (e) {}
+  liveLine(); if (sky.sel) showInfo();
+}
+$("sky").addEventListener("click", e => {
+  const b = e.currentTarget.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top;
+  let best = null, bd = 22;
+  sky.pts.forEach(([x, y, p]) => { const d = Math.hypot(x - mx, y - my); if (d < bd) { bd = d; best = p; } });
+  sky.sel = best ? best.h : null;
+  if (best) showInfo(); else $("info").innerHTML = '<span class="m">No pickle there. Tap right on one.</span>';
+});
+document.querySelectorAll(".sky-zoom button").forEach(b => b.onclick = () => {
+  sky.zoom = b.dataset.z; document.querySelectorAll(".sky-zoom button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+});
+setInterval(liveLine, 5000);
+setInterval(pull, 30000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pull(); });
+pull(); loop();
+
+/* ---------- Pickle Spotter: five calls on one frozen moment of the real sky ---------- */
+const QS = { airline: "Whose pickle is this?", highest: "Which pickle is flying highest?", fastest: "Which pickle is fastest?", biggest: "Which pickle is the biggest plane?" };
+const SHORT = { airline: "Airline", highest: "Highest", fastest: "Fastest", biggest: "Biggest" };
+const cache = {};
+function getDrop(n) {
+  if (cache[n]) return Promise.resolve(cache[n]);
+  return fetch(FN + "?a=" + AP.code + "&drop=" + n).then(r => r.json().then(j => ({ ok: r.ok, status: r.status, j }))).then(x => {
+    if (x.ok && x.j.rounds) cache[n] = x.j.rounds;
+    return x.ok ? x.j.rounds : Promise.reject(x);
+  });
+}
+function miniMap(cv, ps, pick, reveal) {
+  const v = setup(cv); v.lat = AP.lat; v.lon = AP.lon;
+  const far = Math.max(4, ...ps.map(nmFrom)) * 1.25;
+  v.s = Math.min(v.w, v.h) / 2 / far;
+  board(v, far > 12 ? [5, 10, 15, 20, 25].filter(n => n < far) : [1, 2, 4, 8].filter(n => n < far));
+  ps.forEach((p, i) => {
+    const [px, py] = proj(v, p.la, p.lo);
+    pickle(v, px, py, p.k, false, 2);
+    if (ps.length > 1) {
+      v.x.fillStyle = reveal != null && i === reveal ? "#6EE7A0" : i === pick ? "#FFC83D" : "#F6F1FF";
+      v.x.fillRect(Math.round(px) + 12, Math.round(py) - 20, 16, 16);
+      v.x.fillStyle = "#1B0B2E"; v.x.font = "10px 'Press Start 2P', monospace"; v.x.fillText("ABC"[i], Math.round(px) + 15, Math.round(py) - 7);
+    }
+  });
+}
+function motion(p) { return p.v > 300 ? "climbing" : p.v < -300 ? "descending" : "level"; }
+function optRows(r) {
+  if (r.k === "airline") return r.o.map(o => ({ t: esc(o), s: "", v: "" }));
+  return r.p.map(p => {
+    const who = "<b>" + esc(p.c) + "</b>" + (p.an ? " · " + esc(p.an) : "");
+    const sub = r.k === "biggest" ? esc(p.tn) : esc(p.tn) + " · " + Math.round(nmFrom(p)) + " nm out" + (r.k === "fastest" ? " · " + ft(p.al) : "") + ", " + motion(p);
+    const v = r.k === "highest" ? ft(p.al) : r.k === "fastest" ? p.s + " kt" : SIZE[p.cat] || "";
+    return { t: who, s: sub, v };
+  });
+}
+function clue(r) {
+  if (r.k !== "airline") return "";
+  const p = r.p[0];
+  return '<p class="ps-clue">Callsign <b>' + esc(p.c) + "</b> · " + esc(p.tn) + " · " + ft(p.al) + ", " + motion(p) + "</p>";
+}
+function rightText(r) { return r.k === "airline" ? r.o[r.a] : r.p[r.a].c + " (" + optRows(r)[r.a].v + ")"; }
+
+function whenReady(go) {
+  const n = D.dropNow();
+  if (n >= FIRST) return go();
+  const st = $("stage"), at = D.dropAt(FIRST);
+  st.innerHTML = '<p class="soon-first">✈️ The first Pickle Spotter drop lands at 11:30 AM US Eastern, in <b id="sf"></b>. The live sky above is already flying.</p>';
+  const t = setInterval(() => { const ms = at - Date.now(); if (ms <= 0) { clearInterval(t); go(); return; } const el = $("sf"); if (el) el.textContent = new Date(ms).toISOString().substr(11, 8); }, 1000);
+}
+
+whenReady(() => D.mount({
+  stage: $("stage"), ns: "pap-jfk", title: "Pickle Airport JFK", label: "Pickle Spotter", boxId: "pasb", max: 5, link: LINK, noDay: true, first: FIRST,
+  item: n => ({ n }),
+  play(el, q, n, finish) {
+    let tries = 0, rounds = null, i = 0, got = 0, marks = [], log = [];
+    const wait = msg => { el.innerHTML = '<p class="ps-wait">' + msg + "</p>"; };
+    const load = () => getDrop(n).then(r => { rounds = r; round(); }, x => {
+      if (x && x.status === 404) return wait("No pickles were saved for this drop. Try the latest one.");
+      if (++tries > 12) return wait("The control tower is busy. Try again in a few minutes.");
+      wait("Rounding up today's pickles from the sky over JFK…"); setTimeout(load, 15000);
+    });
+    function round() {
+      const r = rounds[i], rows = optRows(r), many = r.k !== "airline";
+      el.innerHTML = '<div class="ps"><div class="ps-top"><span class="ps-rn">ROUND ' + (i + 1) + "/" + rounds.length + '</span><span class="ps-pips">' +
+        rounds.map((_, k) => '<i class="' + (marks[k] || (k === i ? "on" : "")) + '"></i>').join("") + "</span></div>" +
+        '<div class="ps-map"><canvas aria-label="Map of the pickles in this round"></canvas></div>' +
+        '<p class="ps-q">' + QS[r.k] + "</p>" + clue(r) +
+        '<div class="ps-opts" role="group" aria-label="Answers">' + rows.map((o, k) =>
+          '<button type="button" class="ps-opt" data-k="' + k + '"><span class="k">' + (many ? "ABC"[k] : k + 1) + '</span><span class="t">' + o.t + (o.s ? "<small>" + o.s + "</small>" : "") +
+          '</span><span class="v" hidden>' + esc(o.v) + "</span></button>").join("") + "</div>" +
+        '<p class="ps-say" aria-live="polite"></p></div>';
+      const cv = el.querySelector("canvas");
+      miniMap(cv, r.p, null, null);
+      el.querySelectorAll(".ps-opt").forEach(b => b.onclick = () => {
+        const k = +b.dataset.k, ok = k === r.a;
+        el.querySelectorAll(".ps-opt").forEach(x => { x.disabled = true; x.querySelector(".v").hidden = false; });
+        el.querySelector('.ps-opt[data-k="' + r.a + '"]').classList.add("ok");
+        if (!ok) b.classList.add("no");
+        if (many) miniMap(cv, r.p, k, r.a);
+        marks[i] = ok ? "ok" : "no"; if (ok) got++;
+        log.push([SHORT[r.k], rightText(r), ok ? 1 : 0]);
+        const say = el.querySelector(".ps-say"); say.className = "ps-say " + (ok ? "ok" : "no");
+        say.textContent = ok ? "Spot on! 🥒" : "Not quite. It was " + rightText(r) + ".";
+        const nx = document.createElement("button"); nx.type = "button"; nx.className = "pkd-btn"; nx.textContent = i + 1 < rounds.length ? "Next round ▸" : "See my score ▸";
+        nx.onclick = () => { i++; if (i < rounds.length) round(); else finish({ p: got, g: marks.map(m => m === "ok" ? "🟩" : "🟥").join(""), x: { r: log } }); };
+        el.querySelector(".ps").appendChild(nx); nx.focus({ preventScroll: true });
+      });
+    }
+    wait("Rounding up today's pickles from the sky over JFK…"); load();
+  },
+  reveal(q, res) {
+    const rows = (res.x && res.x.r) || [];
+    return '<ul class="ps-res">' + rows.map(r => "<li>" + (r[2] ? "🟩" : "🟥") + " <span><b>" + esc(r[0]) + ':</b> <span class="m">' + esc(r[1]) + "</span></span></li>").join("") + "</ul>";
+  },
+  onView() { $("dayno").textContent = D.dropNow(); }
+}));
+</script>
+
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../brag.js" data-game="pickle-airport" defer></script>
+</body>
+</html>

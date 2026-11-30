@@ -96,10 +96,11 @@
      badge(res)               optional: an Earlier drops badge for a played drop (default "🟩 p/max")
      share(n, res, isToday)   optional: the share text's lines after the first ("Title · Drop #n"), as an array
      noDay                    optional: true for games with no day score (no "Today: x/y" line)
-     nextLabel                optional: the label of the first after-drop move (default "Play earlier drops ▸") */
+     nextLabel                optional: the label of the first after-drop move (default "Play earlier drops ▸")
+     first                    optional: the game's first drop number; nothing older shows (default 1) */
   function mount(o) {
     css();
-    var DROP = dropNow(), view = DROP, archAll = false, timer = null, stop = false;
+    var FIRST = o.first || 1, DROP = dropNow(), view = DROP, archAll = false, timer = null, stop = false;
     var store = {
       get: function (k, d) { try { var v = localStorage.getItem(o.ns + ":" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
       set: function (k, v) { try { localStorage.setItem(o.ns + ":" + k, JSON.stringify(v)); } catch (e) {} }
@@ -147,12 +148,12 @@
     function badge(n) { var x = saved(n); return x ? (o.badge ? o.badge(x) : x.g + " " + x.p + "/" + o.max) : n === DROP ? "new" : "play"; }
     function archHTML() {
       var top = DROP - 1;
-      if (top < 1) return '<section class="pkd-arch"><h3>Earlier drops</h3><p class="n">Earlier drops show up here for practice.</p></section>';
+      if (top < FIRST) return '<section class="pkd-arch"><h3>Earlier drops</h3><p class="n">Earlier drops show up here for practice.</p></section>';
       var rows = [], last = firstOfDay(top);
-      for (var a = last; a >= 1; a -= 2) rows.push(a);
+      for (var a = last; a >= FIRST - 1 && a >= 1; a -= 2) rows.push(a);
       var shown = archAll ? rows : rows.slice(0, 14);
       var cell = function (n) {
-        if (n > top) return '<span class="pkd-a blank" aria-hidden="true"></span>';
+        if (n > top || n < FIRST) return '<span class="pkd-a blank" aria-hidden="true"></span>';
         var x = saved(n);
         return '<button type="button" class="pkd-a' + (x && x.p > 0 ? " won" : "") + '" data-n="' + n + '" aria-current="' + (n === view) + '"><span>' + slot(n) + " #" + n + '</span><span class="r">' + badge(n) + "</span></button>";
       };
@@ -178,7 +179,7 @@
       var other = n === a ? b : a;
       return saved(other) ? "" : '<p class="pkd-day">Play today\'s ' + slot(other) + " drop #" + other + " too. Your day score is both, out of " + (2 * o.max) + ".</p>";
     }
-    function nextUnplayed(n) { for (var k = DROP; k >= 1; k--) if (k !== n && !saved(k)) return k; return 0; }
+    function nextUnplayed(n) { for (var k = DROP; k >= FIRST; k--) if (k !== n && !saved(k)) return k; return 0; }
     // the first of the three after-drop moves: the newest drop this player hasn't played yet, swapped in place
     function nextHTML(n) {
       var k = nextUnplayed(n);
@@ -195,7 +196,7 @@
         '<textarea id="' + o.boxId + '" class="pk-sharebox" readonly rows="4" tabindex="-1" aria-hidden="true">' + esc(shareText(n, res)) + "</textarea></section>";
     }
     function show(n) {
-      DROP = dropNow(); view = n = Math.min(n, DROP);
+      DROP = dropNow(); view = n = Math.max(FIRST, Math.min(n, DROP));
       var q = o.item(n), res = saved(n), today = isToday(n);
       var el = document.getElementById("pkd-play"), root = el && o.stage.contains(el) && el.parentNode;
       if (root) {                    // swap in place: same spot on screen, nothing scrolls
