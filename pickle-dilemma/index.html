@@ -247,6 +247,7 @@ function bars(q, c, s) {
   const bar = k => `<div class="pd-bar ${k}${c === k ? " mine" : ""}" data-k="${k}"><span class="f" style="width:${s ? s[k] : 0}%"></span><span class="t">${esc(q[k])}${c === k ? " ✓" : ""}</span><b>${s && s.t ? s[k] + "%" : ""}</b></div>`;
   return bar("a") + bar("b");
 }
+function scoreText(c, s) { return s && s.t >= 5 ? s[c] + "% AGREE" : "VOTE IN ✓"; }
 function card(q) { return `<div class="pd-tagrow"><span class="pd-track">${q.track}</span></div><p class="pd-q">${esc(q.q)}</p>`; }
 function voted() { let k = 0; try { for (let i = 0; i < localStorage.length; i++) if (/^pd:drop:/.test(localStorage.key(i))) k++; } catch (e) {} return k; }
 
@@ -261,7 +262,7 @@ function refresh(n) {
     const s = split(+r.a || 0, +r.b || 0);
     box.querySelectorAll(".pd-bar").forEach(el => { const k = el.dataset.k; el.querySelector(".f").style.width = s[k] + "%"; el.querySelector("b").textContent = s.t ? s[k] + "%" : ""; });
     box.querySelector(".pd-hook").textContent = hook(c, s);
-    const sc = $("pd-score"); if (sc) sc.textContent = s.t ? s[c] + "% AGREE" : "VOTE IN";
+    const sc = $("pd-score"); if (sc) sc.textContent = scoreText(c, s);
   }).catch(() => {});
 }
 
@@ -286,7 +287,7 @@ D.mount({
     const x = res.x || {}, c = x.c || "a", s = split(x.a || 0, x.b || 0);
     return `<div class="pd-res" data-n="${n}" data-c="${c}" data-sync="${x.ok === false ? 0 : 1}">${card(q)}${bars(q, c, s)}<p class="pd-hook">${esc(hook(c, s))}</p></div>`;
   },
-  score(res) { const x = res.x || {}, s = split(x.a || 0, x.b || 0); return '<span id="pd-score">' + (s.t ? s[x.c || "a"] + "% AGREE" : "VOTE IN") + "</span>"; },
+  score(res) { const x = res.x || {}, s = split(x.a || 0, x.b || 0); return '<span id="pd-score">' + scoreText(x.c || "a", s) + "</span>"; },
   badge(res) { return (res.g || "") + " voted"; },
   share(n, res) {
     const q = item(n), x = res.x || {}, c = x.c || "a", s = split(x.a || 0, x.b || 0);

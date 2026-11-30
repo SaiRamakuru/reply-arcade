@@ -156,7 +156,7 @@
         var x = saved(n);
         return '<button type="button" class="pkd-a' + (x && x.p > 0 ? " won" : "") + '" data-n="' + n + '" aria-current="' + (n === view) + '"><span>' + slot(n) + " #" + n + '</span><span class="r">' + badge(n) + "</span></button>";
       };
-      return '<section class="pkd-arch" id="pkd-arch" aria-label="Earlier drops"><h3>Earlier drops</h3><p class="n">Newest first. Earlier drops are practice and don\'t go on the leaderboard, except today\'s other drop, which counts toward your day score.</p>' +
+      return '<section class="pkd-arch" id="pkd-arch" aria-label="Earlier drops"><h3>Earlier drops</h3><p class="n">' + (o.noDay ? "Newest first. Earlier drops are just for fun." : "Newest first. Earlier drops are practice and don\'t go on the leaderboard, except today\'s other drop, which counts toward your day score.") + '</p>' +
         shown.map(function (a) { return '<div class="pkd-aday"><span class="d">' + dropDate(a) + "</span>" + cell(a) + cell(a + 1) + "</div>"; }).join("") +
         (!archAll && rows.length > shown.length ? '<button type="button" class="pkd-btn alt" id="pkd-more">Show older drops</button>' : "") + "</section>";
     }
