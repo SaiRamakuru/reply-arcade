@@ -256,14 +256,14 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 // Pickle Airport. The live sky and each drop's rounds come from our Supabase function, which reads adsb.lol (ODbL) once a minute for everyone.
 const FN = "https://qkvxzcrpgxivuvzptwzq.supabase.co/functions/v1/pickle-airport";
 const LINK = "https://pickle-arcade.com/pickle-airport/";
-const FIRST = 19;                       // Pickle Spotter's first drop: 11:30 AM ET, Nov 30 2026
+const FIRST = +new URLSearchParams(location.search).get("from") || 19;   // Pickle Spotter's first drop: 11:30 AM ET, Nov 30 2026 (TEMP test param)
 const AP = { code: "JFK", lat: 40.6413, lon: -73.7781 };
 const KX = Math.cos(AP.lat * Math.PI / 180) * 60, KY = 60;     // nautical miles per degree
 const D = PKDrops, $ = id => document.getElementById(id), esc = D.esc;
 
 const AIRLINES = {AAL:"American",DAL:"Delta",UAL:"United",JBU:"JetBlue",SWA:"Southwest",ASA:"Alaska",NKS:"Spirit",FFT:"Frontier",AAY:"Allegiant",SCX:"Sun Country",BAW:"British Airways",VIR:"Virgin Atlantic",AFR:"Air France",DLH:"Lufthansa",KLM:"KLM",IBE:"Iberia",ITY:"ITA Airways",SWR:"Swiss",AUA:"Austrian",SAS:"SAS",FIN:"Finnair",EIN:"Aer Lingus",TAP:"TAP Air Portugal",THY:"Turkish Airlines",UAE:"Emirates",ETD:"Etihad",QTR:"Qatar Airways",SVA:"Saudia",ELY:"El Al",AIC:"Air India",CPA:"Cathay Pacific",JAL:"Japan Airlines",ANA:"ANA",KAL:"Korean Air",AAR:"Asiana",CCA:"Air China",CES:"China Eastern",CSN:"China Southern",EVA:"EVA Air",CAL:"China Airlines",SIA:"Singapore Airlines",QFA:"Qantas",ACA:"Air Canada",JZA:"Air Canada Jazz",WJA:"WestJet",AMX:"Aeromexico",VOI:"Volaris",AVA:"Avianca",CMP:"Copa",LAN:"LATAM",TAM:"LATAM Brasil",ARG:"Aerolineas Argentinas",BWA:"Caribbean Airlines",ICE:"Icelandair",NBT:"Norse Atlantic",LOT:"LOT Polish",CFG:"Condor",RAM:"Royal Air Maroc",ETH:"Ethiopian",KQA:"Kenya Airways",MSR:"EgyptAir",RJA:"Royal Jordanian",KAC:"Kuwait Airways",UZB:"Uzbekistan Airways",BBC:"Biman",RPA:"Republic Airways",EDV:"Endeavor Air",SKW:"SkyWest",ENY:"Envoy",JIA:"PSA Airlines",PDT:"Piedmont",GJS:"GoJet",ASH:"Mesa",FDX:"FedEx",UPS:"UPS",GTI:"Atlas Air",ABX:"ABX Air",CLX:"Cargolux",EJA:"NetJets",LXJ:"Flexjet",XSR:"Wheels Up",BRE:"Breeze",AEA:"Air Europa",VJT:"VistaJet",PAL:"Philippine Airlines",AZA:"ITA Airways",CSS:"SF Airlines",JSX:"JSX",TWY:"Solairus",JRE:"Jet Edge"};
 const TYPES = {A319:"Airbus A319",A320:"Airbus A320",A321:"Airbus A321",A20N:"Airbus A320neo",A21N:"Airbus A321neo",A332:"Airbus A330-200",A333:"Airbus A330-300",A339:"Airbus A330neo",A359:"Airbus A350-900",A35K:"Airbus A350-1000",A388:"Airbus A380",BCS1:"Airbus A220-100",BCS3:"Airbus A220-300",B712:"Boeing 717",B737:"Boeing 737-700",B738:"Boeing 737-800",B739:"Boeing 737-900",B38M:"Boeing 737 MAX 8",B39M:"Boeing 737 MAX 9",B752:"Boeing 757-200",B753:"Boeing 757-300",B762:"Boeing 767-200",B763:"Boeing 767-300",B764:"Boeing 767-400",B772:"Boeing 777-200",B77L:"Boeing 777-200LR",B77W:"Boeing 777-300ER",B788:"Boeing 787-8",B789:"Boeing 787-9",B78X:"Boeing 787-10",B744:"Boeing 747-400",B748:"Boeing 747-8",E170:"Embraer 170",E75L:"Embraer 175",E75S:"Embraer 175",E190:"Embraer 190",E195:"Embraer 195",E290:"Embraer E190-E2",CRJ2:"Bombardier CRJ200",CRJ7:"Bombardier CRJ700",CRJ9:"Bombardier CRJ900",DH8D:"Dash 8-400",C172:"Cessna 172",SR22:"Cirrus SR22",PC12:"Pilatus PC-12",BE20:"King Air 200",C56X:"Citation Excel",C68A:"Citation Latitude",E50P:"Phenom 100",E55P:"Phenom 300",E545:"Praetor 500",H25B:"Hawker 800",GLF4:"Gulfstream IV",GLF5:"Gulfstream V",GLF6:"Gulfstream G650",GL5T:"Global 5000",GLEX:"Global Express",CL35:"Challenger 350",CL60:"Challenger 600",B06:"Bell 206 helicopter",EC35:"Airbus H135 helicopter",S76:"Sikorsky S-76 helicopter"};
-const SIZE = {A5:"Heavy jet",A4:"Big jet",A3:"Airliner",A2:"Small jet",A1:"Light plane",A7:"Helicopter"};
+const SIZE = {A5:"Heavy jet",A4:"Large jet",A3:"Large jet",A2:"Small jet",A1:"Light plane",A7:"Helicopter"};
 const PLACES = [["JFK",40.6413,-73.7781,1],["LGA",40.7769,-73.874,1],["EWR",40.6895,-74.1745,1],["TEB",40.8501,-74.0608,1],
   ["MANHATTAN",40.7685,-73.98,0],["BROOKLYN",40.655,-73.95,0],["LONG ISLAND",40.75,-73.45,0],["NEW JERSEY",40.62,-74.32,0],["ATLANTIC",40.43,-73.78,0]];
 const RWY = [[40.6219,-73.7856,40.6513,-73.7637],[40.6253,-73.7697,40.6450,-73.7549],[40.6581,-73.7899,40.6433,-73.7571],[40.6484,-73.8168,40.6275,-73.7714]];
@@ -382,6 +382,7 @@ function liveLine() {
   el.className = "sky-live" + (ago < 240 ? " ok" : "");
   el.innerHTML = '<span class="dot"></span>' + (ago < 240 ? "LIVE" : "LAST SEEN") + " · " + up + " flying · " + (ago < 90 ? ago + "s ago" : Math.round(ago / 60) + " min ago");
 }
+let quick = 0;
 async function pull() {
   if (document.visibilityState === "hidden") return;
   try {
@@ -390,6 +391,8 @@ async function pull() {
     if (Array.isArray(j.planes)) { sky.planes = j.planes; sky.at = j.at ? Date.parse(j.at) : 0; }
   } catch (e) {}
   liveLine(); if (sky.sel) showInfo();
+  // the server fetches a fresh sky in the background when it's stale: come back for it in a few seconds
+  if ((!sky.at || Date.now() - sky.at > 90000) && quick < 4) { quick++; setTimeout(pull, 6000); } else if (sky.at && Date.now() - sky.at < 90000) quick = 0;
 }
 $("sky").addEventListener("click", e => {
   const b = e.currentTarget.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top;
@@ -451,6 +454,7 @@ function rightText(r) { return r.k === "airline" ? r.o[r.a] : r.p[r.a].c + " (" 
 
 function whenReady(go) {
   const n = D.dropNow();
+  $("dayno").textContent = n;
   if (n >= FIRST) return go();
   const st = $("stage"), at = D.dropAt(FIRST);
   st.innerHTML = '<p class="soon-first">✈️ The first Pickle Spotter drop lands at 11:30 AM US Eastern, in <b id="sf"></b>. The live sky above is already flying.</p>';
