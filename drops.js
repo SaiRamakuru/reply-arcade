@@ -76,6 +76,7 @@
     ".pkd-a:hover{border-color:var(--lime,#A3E635)}.pkd-a[aria-current=true]{border-color:var(--gold,#FFC83D)}" +
     ".pkd-a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pkd-a .r{font-size:12.5px;color:var(--muted,#C9BCE6);font-variant-numeric:tabular-nums}" +
     ".pkd-a.won{border-color:var(--ok,#6EE7A0)}.pkd-a.won .r{color:var(--ink,#F6F1FF)}.pkd-a.blank{visibility:hidden}" +
+    ".pkd-qt{display:inline-flex;align-items:baseline;gap:4px;font-family:var(--f-mono,monospace);font-size:13px;font-weight:700;color:var(--muted,#C9BCE6);font-variant-numeric:tabular-nums}.pkd-qt b{color:var(--gold,#FFC83D);font-size:15px}.pkd-qt.low b{color:var(--no,#FF8A8A)}" +
     "@media (max-width:420px){.pkd-aday{grid-template-columns:1fr 1fr}.pkd-aday .d{grid-column:1/-1}}";
   function css() { if (document.getElementById("pkd-css")) return; var s = document.createElement("style"); s.id = "pkd-css"; s.textContent = CSS; document.head.appendChild(s); }
 
@@ -97,7 +98,9 @@
      share(n, res, isToday)   optional: the share text's lines after the first ("Title · Drop #n"), as an array
      noDay                    optional: true for games with no day score (no "Today: x/y" line)
      nextLabel                optional: the label of the first after-drop move (default "Play earlier drops ▸")
-     first                    optional: the game's first drop number; nothing older shows (default 1) */
+     first                    optional: the game's first drop number; nothing older shows (default 1)
+     nextMove(n)              optional: the first after-drop move instead of the next unplayed drop here, e.g. the next show or cinema.
+                              Return { label, sub, go } or null to fall back to the default. */
   function mount(o) {
     css();
     var FIRST = o.first || 1, DROP = dropNow(), view = DROP, archAll = false, timer = null, stop = false;
@@ -181,7 +184,10 @@
     }
     function nextUnplayed(n) { for (var k = DROP; k >= FIRST; k--) if (k !== n && !saved(k)) return k; return 0; }
     // the first of the three after-drop moves: the newest drop this player hasn't played yet, swapped in place
+    var move = null;
     function nextHTML(n) {
+      move = o.nextMove ? o.nextMove(n) : null;
+      if (move) return '<button type="button" class="pk-act pri" id="pkd-next" data-move="1"><span class="l">' + esc(move.label) + '</span><span class="s">' + esc(move.sub) + "</span></button>";
       var k = nextUnplayed(n);
       if (!k) return '<p class="pk-done">All caught up. The next drop lands in ' + hm(msToNext()) + ".</p>";
       var sub = slot(k) + " #" + k + " · " + (isToday(k) ? "today, earns points" : dropDate(k) + ", just for fun");
@@ -225,7 +231,9 @@
       var t = document.createElement("div"); t.innerHTML = archHTML(); old.replaceWith(t.firstChild); wireArch();
     }
     function wireResult(n) {
-      var x = document.getElementById("pkd-next"); if (x) x.onclick = function () { show(+x.dataset.n); };   // swaps in place, nothing scrolls
+      var x = document.getElementById("pkd-next"); if (!x) return;
+      if (x.dataset.move) { var m = move; x.onclick = function () { if (m) m.go(); }; }
+      else x.onclick = function () { show(+x.dataset.n); };   // swaps in place, nothing scrolls
     }
     var iv = setInterval(function () { if (stop) return clearInterval(iv); var d = dropNow(); if (d !== DROP) { var wasLatest = view === DROP; DROP = d; if (wasLatest && !o.stage.querySelector("input:focus")) show(d); else refreshArch(); } }, 30000);
     // open the latest drop; if it's done and today's other one isn't, that one comes next only when the player taps it
@@ -233,6 +241,31 @@
     return { show: show, stop: function () { stop = true; clearTimeout(timer); clearInterval(iv); }, streak: streak, store: store };
   }
 
-  window.PKDrops = { mount: mount, dropNow: dropNow, msToNext: msToNext, isNoon: isNoon, firstOfDay: firstOfDay, dropName: dropName, dropDate: dropDate, dropAt: dropAt, slot: slot, slotAt: slotAt,
+  /* A per-question countdown. t = PKDrops.qtimer(45, onUp); put t.html() in the question; it ticks on its own,
+     keeps going across re-renders (it finds its chip again each second) and stops when the player leaves or t.stop() is called. */
+  var qtSeq = 0;
+  function qtimer(secs, onUp) {
+    css();
+    var id = "pkd-qt-" + (++qtSeq), until = Date.now() + secs * 1000, iv = null, gone = 0, over = false;
+    function left() { return Math.max(0, Math.ceil((until - Date.now()) / 1000)); }
+    function stopT() { over = true; clearInterval(iv); }
+    function step() {
+      if (over) return;
+      var el = document.getElementById(id);
+      if (!el) { if (++gone > 2) stopT(); return; }
+      gone = 0;
+      var s = left(), b = el.querySelector("b");
+      if (b && b.textContent !== String(s)) b.textContent = s;
+      el.classList.toggle("low", s <= 10);
+      if (s <= 0) { stopT(); onUp(); }
+    }
+    iv = setInterval(step, 250);
+    return {
+      html: function () { var s = left(); return '<span class="pkd-qt' + (s <= 10 ? " low" : "") + '" id="' + id + '" role="timer" aria-label="Seconds left">⏱ <b>' + s + "</b>s</span>"; },
+      stop: stopT, left: left
+    };
+  }
+
+  window.PKDrops = { mount: mount, qtimer: qtimer, dropNow: dropNow, msToNext: msToNext, isNoon: isNoon, firstOfDay: firstOfDay, dropName: dropName, dropDate: dropDate, dropAt: dropAt, slot: slot, slotAt: slotAt,
     pick: pick, rngFor: rngFor, rng: rng, shuffle: shuffle, hash: hash, esc: esc };
 })();

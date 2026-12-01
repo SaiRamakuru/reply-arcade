@@ -413,7 +413,7 @@ function lobby() {
       <button class="back" id="cins">← Cinemas</button>
       <span class="cin-now">${CINEMA_ICONS[CIN.k]}${esc(CIN.name)}</span>
     </div>
-    <p class="howto">One emoji clue drops at 11:30 AM and at 8:30 PM, US Eastern. Name the movie. It's worth 5 points, and each hint takes 1 off. Today's two drops make your day score, out of 10.</p>
+    <p class="howto">Name the movie in 45 seconds. It's worth 5 points, and each hint takes 1 off. After each one, the next cinema's movie is one tap away.</p>
     <div id="emn-drops"></div>
     <section class="rules" aria-labelledby="rh">
       <h2 id="rh">How scoring works</h2>
@@ -421,7 +421,7 @@ function lobby() {
         <li>Every drop starts at 5 points.</li>
         <li>Each hint takes 1 point off: year, genre, a lead actor or director, then the title's first letters. A right answer always scores at least 1.</li>
         <li>A wrong guess shows the next hint for free, but still costs the point.</li>
-        <li>Five wrong guesses or a skip scores 0 and shows the answer.</li>
+        <li>You get 45 seconds a movie. Running out of time, five wrong guesses or a skip scores 0 and shows the answer.</li>
         <li>Earlier drops are practice and don't go on the leaderboard.</li>
       </ul>
     </section>`;
@@ -432,8 +432,24 @@ function lobby() {
     boxId: "sb", max: DROP_MAX, link: "https://pickle-arcade.com/emoji-movie-night/" + c.url,
     item: n => PKDrops.pick(MOVIES, "emoji-movie-night-" + c.k, n),
     play: playDrop, reveal: revealDrop,
+    nextMove() {
+      const nx = nextCinema(c.k); if (!nx) return null;
+      return { label: "Next movie ▸", sub: nx.name + " cinema · latest drop", go: () => {
+        useCinema(nx); setHash(nx.hash); lobby();
+        const p = document.getElementById("pkd-play"), t = p && p.getBoundingClientRect().top;   // keep the new clue in view, no animation
+        if (p && (t < 0 || t > innerHeight - 200)) window.scrollTo({ top: Math.max(0, t + pageYOffset - 76), behavior: "instant" });
+      } };
+    },
     onView(n, today, streak) { document.getElementById("streak").textContent = streak; refreshChips(); }
   });
+}
+
+/* ---------- rotation: after a movie, the next cinema's latest drop is one tap away, no picking ---------- */
+function latestPlayed(c) { try { return !!localStorage.getItem(c.pfx.slice(0, -1) + ":drop:" + PKDrops.dropNow()); } catch (e) { return false; } }
+function nextCinema(from) {
+  const r = CINEMAS.filter(c => c.ready), i = r.findIndex(c => c.k === from);
+  for (let k = 1; k < r.length; k++) { const c = r[(i + k) % r.length]; if (!latestPlayed(c)) return c; }
+  return null;
 }
 
 /* ---------- cinemas ---------- */
@@ -480,15 +496,18 @@ function picker() {
 /* ---------- one movie per drop ---------- */
 const DROP_MAX = 5;
 let BYKEY = {};
+const QSECS = 45;
 function playDrop(el, m, n, finish) {
-  round = { el, finish, q: { m, hints: 0, wrong: 0, done: false, pts: 0 } };
+  const q = { m, hints: 0, wrong: 0, done: false, pts: 0 };
+  q.clock = PKDrops.qtimer(QSECS, () => { if (round && round.q === q && !q.done) { q.timeout = true; finishQ(q, false); } });
+  round = { el, finish, q };
   renderQ(true);
 }
 function renderQ(pop) {
   const q = round.q, m = q.m, L = LEVELS[m.d], hl = hintList(m);
   const shown = hl.slice(0, q.hints);
   round.el.innerHTML = `
-    <div class="qhead"><span><span class="lvl lvl-${m.d}">${L.name}</span></span></div>
+    <div class="qhead"><span><span class="lvl lvl-${m.d}">${L.name}</span></span>${q.clock.html()}</div>
     <div class="clue${pop ? " pop" : ""}" role="img" aria-label="Emoji clue: ${esc(m.c)}">${esc(m.c)}</div>
     ${shown.length ? `<ul class="hints">${shown.map(([k, v]) => `<li class="hint"><span class="k">${esc(k)}</span><span class="v${k === "Title" ? " mask" : ""}">${esc(v)}</span></li>`).join("")}</ul>` : ""}
       <p class="worth">Worth <b>${worth(q)}</b> point${worth(q) === 1 ? "" : "s"} right now</p>
@@ -542,7 +561,8 @@ function submit(q, val) {
   focusInput();
 }
 function finishQ(q, right) {
-  q.done = true;
+  if (q.done) return;
+  q.done = true; q.clock.stop();
   q.pts = right ? worth(q) : 0;
   if (right) {
     const solved = new Set(store.get("solved", []));
@@ -550,11 +570,11 @@ function finishQ(q, right) {
     store.set("solved", [...solved]);
   }
   const fin = round.finish; round = null;
-  fin({ p: q.pts, g: q.pts === 0 ? "🟥" : q.hints ? "🟨" : "🟩", x: { h: q.hints, w: q.wrong } });
+  fin({ p: q.pts, g: q.pts === 0 ? "🟥" : q.hints ? "🟨" : "🟩", x: q.timeout ? { h: q.hints, w: q.wrong, t: 1 } : { h: q.hints, w: q.wrong } });
 }
 function revealDrop(m, res) {
   const right = res.p > 0, h = (res.x && res.x.h) || 0, w = (res.x && res.x.w) || 0;
-  const say = right ? (h === 0 ? "Nailed it, no hints!" : `Got it with ${h} hint${h === 1 ? "" : "s"}.`) : (w >= MAX_WRONG ? "Out of guesses." : "Skipped.");
+  const say = right ? (h === 0 ? "Nailed it, no hints!" : `Got it with ${h} hint${h === 1 ? "" : "s"}.`) : (res.x && res.x.t ? "Time's up." : w >= MAX_WRONG ? "Out of guesses." : "Skipped.");
   const [pk, pv] = m.p ? person(m.p) : ["", ""];
   return `
     <div class="clue" role="img" aria-label="Emoji clue: ${esc(m.c)}">${esc(m.c)}</div>
