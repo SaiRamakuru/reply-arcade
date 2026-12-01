@@ -169,6 +169,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 .pd-bar b{font-family:var(--f-mono);font-size:16px;white-space:nowrap}
 .pd-bar.mine{border-color:var(--gold)}
 .pd-hook{margin:0;color:var(--muted);font-size:15px;text-align:center}
+.pd-early{font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:2px dashed var(--line);border-radius:4px;padding:2px 7px}
 .pd-res{display:flex;flex-direction:column;gap:10px}
 </style>
 </head>
@@ -213,8 +214,19 @@ function item(n) {
   const desi = n % 2 === 1, list = desi ? DESI : US, d = list[Math.floor((n - 1) / 2) % list.length];
   return { n, track: desi ? "Desi" : "US", q: d[0], a: d[1], b: d[2] };
 }
-function split(a, b) { const t = a + b; if (!t) return { a: 0, b: 0, t: 0 }; const pa = Math.round(a * 100 / t); return { a: pa, b: 100 - pa, t }; }
+// Early split: each question opens with a believable starter split (A gets 34-46% or 54-66%), worth up to 15 votes.
+// It fades out as real votes arrive and is gone at 25 real votes, when the bars show real votes only.
+// Display only: never stored, counted, sent or used for points or analytics.
+const EARLY = 25, PRIOR = 15;
+function prior(q) { const h = D.hash(q.q), off = 4 + h % 13; return (h >>> 8) % 2 ? 50 + off : 50 - off; }
+function split(a, b, q) {
+  const t = a + b, w = q && t < EARLY ? PRIOR * (1 - t / EARLY) : 0;
+  if (!t && !w) return { a: 0, b: 0, t: 0, early: false };
+  const pa = Math.round((a + (w ? w * prior(q) / 100 : 0)) * 100 / (t + w));
+  return { a: pa, b: 100 - pa, t, early: w > 0 };
+}
 function hook(c, s) {
+  if (s && s.early) { const p = s[c]; return p >= 55 ? "You're with the " + p + "% so far." : p <= 40 ? "Bold. Only " + p + "% agree so far." : "A close one so far."; }
   if (!s || !s.t) return "Your vote's in. The split fills in as people vote.";
   const p = s[c], v = s.t + " vote" + (s.t === 1 ? "" : "s");
   if (s.t < 5) return "Early vote. " + v + " so far.";
@@ -247,8 +259,8 @@ function bars(q, c, s) {
   const bar = k => `<div class="pd-bar ${k}${c === k ? " mine" : ""}" data-k="${k}"><span class="f" style="width:${s ? s[k] : 0}%"></span><span class="t">${esc(q[k])}${c === k ? " ✓" : ""}</span><b>${s && s.t ? s[k] + "%" : ""}</b></div>`;
   return bar("a") + bar("b");
 }
-function scoreText(c, s) { return s && s.t >= 5 ? s[c] + "% AGREE" : "VOTE IN ✓"; }
-function card(q) { return `<div class="pd-tagrow"><span class="pd-track">${q.track}</span></div><p class="pd-q">${esc(q.q)}</p>`; }
+function scoreText(c, s) { return s && (s.early || s.t >= 5) ? s[c] + "% AGREE" : "VOTE IN ✓"; }
+function card(q, s) { return `<div class="pd-tagrow"><span class="pd-track">${q.track}</span><span class="pd-early"${s && s.early ? "" : " hidden"} title="A starting guess, blended with real votes until 25 come in">Early split</span></div><p class="pd-q">${esc(q.q)}</p>`; }
 function voted() { let k = 0; try { for (let i = 0; i < localStorage.length; i++) if (/^pd:drop:/.test(localStorage.key(i))) k++; } catch (e) {} return k; }
 
 // After a result shows: fetch the live split (and resend a vote that didn't reach the database), then update the bars in place.
@@ -259,13 +271,15 @@ function refresh(n) {
   go.then(r => {
     if (!box.isConnected) return;
     box.dataset.sync = "1";
-    const s = split(+r.a || 0, +r.b || 0);
+    const s = split(+r.a || 0, +r.b || 0, item(n));
+    const tag = box.querySelector(".pd-early"); if (tag) tag.hidden = !s.early;
     box.querySelectorAll(".pd-bar").forEach(el => { const k = el.dataset.k; el.querySelector(".f").style.width = s[k] + "%"; el.querySelector("b").textContent = s.t ? s[k] + "%" : ""; });
     box.querySelector(".pd-hook").textContent = hook(c, s);
     const sc = $("pd-score"); if (sc) sc.textContent = scoreText(c, s);
   }).catch(() => {});
 }
 
+let lastQ = null;   // the question the result screen is showing (score() runs right after reveal())
 D.mount({
   stage: $("stage"), ns: "pd", title: "Pickle Dilemma", label: "Pickle Dilemma", boxId: "pdsb", max: 1, link: LINK, noDay: true, nextLabel: "Next dilemma 👉",
   item,
@@ -284,13 +298,14 @@ D.mount({
     });
   },
   reveal(q, res, n) {
-    const x = res.x || {}, c = x.c || "a", s = split(x.a || 0, x.b || 0);
-    return `<div class="pd-res" data-n="${n}" data-c="${c}" data-sync="${x.ok === false ? 0 : 1}">${card(q)}${bars(q, c, s)}<p class="pd-hook">${esc(hook(c, s))}</p></div>`;
+    const x = res.x || {}, c = x.c || "a", s = split(x.a || 0, x.b || 0, q);
+    lastQ = q;
+    return `<div class="pd-res" data-n="${n}" data-c="${c}" data-sync="${x.ok === false ? 0 : 1}">${card(q, s)}${bars(q, c, s)}<p class="pd-hook">${esc(hook(c, s))}</p></div>`;
   },
-  score(res) { const x = res.x || {}, s = split(x.a || 0, x.b || 0); return '<span id="pd-score">' + scoreText(x.c || "a", s) + "</span>"; },
+  score(res) { const x = res.x || {}, s = split(x.a || 0, x.b || 0, lastQ); return '<span id="pd-score">' + scoreText(x.c || "a", s) + "</span>"; },
   badge(res) { return (res.g || "") + " voted"; },
   share(n, res) {
-    const q = item(n), x = res.x || {}, c = x.c || "a", s = split(x.a || 0, x.b || 0);
+    const q = item(n), x = res.x || {}, c = x.c || "a", s = split(x.a || 0, x.b || 0, q);
     return [q.q, "I picked: " + q[c] + " (" + (s.t ? s[c] : 100) + "% agree)"];
   },
   onView(n) { $("dayno").textContent = D.dropNow(); $("votes").textContent = voted(); setTimeout(() => refresh(n), 0); }
