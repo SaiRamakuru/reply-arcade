@@ -40,6 +40,9 @@
     ".pa-push-ask .pa-bell,.pa-push-nope .pa-bell,.pa-push-err .pa-bell{white-space:normal;color:var(--gold,#FFC83D)}" +
     ".pa-push-on .pa-bell{color:var(--lime,#A3E635);text-decoration:none}" +
     ".pa-push-blocked .pa-bell{color:var(--gold,#FFC83D)}" +
+    ".pa-ask{margin:12px 0 0;font-size:14px;line-height:1.45;color:var(--muted,#C9BCE6);text-align:left}" +
+    ".pa-ask .pa-bell{font-size:14px;white-space:normal}" +
+    ".pa-ask .q{display:none}.pa-push-off .pa-ask .q-off,.pa-push-ios .pa-ask .q-ios{display:inline}" +
     ".pa-tip-bg{position:fixed;inset:0;z-index:80;background:rgba(11,4,20,.6)}" +
     ".pa-tip{position:fixed;left:50%;bottom:0;z-index:81;width:min(520px,100%);transform:translateX(-50%);background:var(--panel,#2C1650);color:var(--ink,#F6F1FF);" +
     "border:3px solid var(--gold,#FFC83D);border-bottom:0;border-radius:14px 14px 0 0;padding:18px 18px max(18px,env(safe-area-inset-bottom,0px));font-family:var(--f-body,system-ui);font-size:15px;line-height:1.5}" +
@@ -48,10 +51,10 @@
     ".pa-tip button{appearance:none;font:inherit;font-weight:700;border:2px solid var(--line,#7E62AE);background:var(--panel-2,#22103F);color:inherit;border-radius:8px;padding:8px 16px;cursor:pointer}";
   document.head.appendChild(css);
 
-  function bell() {
+  function bell(offLabel, iosLabel) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "pa-bell";
-    b.innerHTML = '<span class="off">🔔 Ping me when it lands</span><span class="ios">🔔 Ping me when it lands</span>' +
+    b.innerHTML = '<span class="off">' + (offLabel || "🔔 Ping me when it lands") + '</span><span class="ios">' + (iosLabel || "🔔 Ping me when it lands") + '</span>' +
       '<span class="on">🔔 Pings on</span><span class="blk">🔕 Pings blocked. Tap to fix</span>' +
       '<span class="ask">🔔 Tap Allow when your browser asks…</span><span class="nope">🔔 Not allowed yet. Tap and choose Allow</span>' +
       '<span class="err">🔔 Couldn\u2019t turn on. Tap to retry</span>';
@@ -67,6 +70,30 @@
     }
   }
 
+  // After a finished drop: one quiet line under the three moves, at most one page a day, never once pings are on.
+  var askHere = false;
+  function day() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function askAfterDrop() {
+    var acts = document.querySelectorAll(".pk-acts");
+    if (!acts.length) return;
+    if (!askHere) {
+      if (state !== "off" && state !== "ios") return;
+      var last = "", had = ""; try { last = localStorage.getItem("pa-push:askday") || ""; had = localStorage.getItem("pa-push:ep") || ""; } catch (e) {}
+      if (had || last === day()) return;
+      try { localStorage.setItem("pa-push:askday", day()); } catch (e) {}
+      askHere = true; count(state === "ios" ? "push-ask-shown-ios" : "push-ask-shown");
+    }
+    for (var i = 0; i < acts.length; i++) {
+      var nx = acts[i].nextElementSibling;
+      if (nx && nx.classList.contains("pa-ask")) continue;
+      var p = document.createElement("p");
+      p.className = "pa-ask";
+      p.innerHTML = '<span class="q q-off">Want a ping when the next one lands?</span><span class="q q-ios">On iPhone, pings need Pickle Arcade on your Home Screen.</span> ';
+      p.appendChild(bell("🔔 Yes, ping me", "📲 Show me how"));
+      acts[i].insertAdjacentElement("afterend", p);
+    }
+  }
+
   function b64(s) {
     var p = "=".repeat((4 - s.length % 4) % 4), raw = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")), a = new Uint8Array(raw.length);
     for (var i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i);
@@ -74,12 +101,23 @@
   }
   function rpc(fn, body) {
     return fetch(RPC + fn, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
-      .then(function (r) { if (!r.ok) throw new Error(fn + " " + r.status); });
+      .then(function (r) { if (!r.ok) throw new Error(fn + " " + r.status); return r.text(); })
+      .then(function (t) { try { return JSON.parse(t); } catch (e) { return t; } });
   }
-  function save(sub) {
+  function remember(ep) { try { localStorage.setItem("pa-push:seen", String(Date.now())); localStorage.setItem("pa-push:ep", ep); } catch (e) {} }
+  function forget() { try { localStorage.removeItem("pa-push:ep"); localStorage.removeItem("pa-push:seen"); } catch (e) {} }
+  function fresh(r) { return r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID) }); }
+  // Save the alert address. If Supabase says this address already went dead (the phone's push service
+  // dropped it), swap it for a fresh one: permission is already granted, so nobody sees a prompt.
+  function save(sub, r, again) {
     var j = sub.toJSON();
-    return rpc("push_subscribe", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth })
-      .then(function () { try { localStorage.setItem("pa-push:seen", String(Date.now())); } catch (e) {} });
+    return rpc("push_subscribe", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth }).then(function (res) {
+      if (res === "gone" && r && !again) {
+        count("push-heal-gone");
+        return sub.unsubscribe().catch(function () {}).then(function () { return fresh(r); }).then(function (n) { return save(n, r, true); });
+      }
+      remember(j.endpoint);
+    });
   }
   function count(path) { try { window.goatcounter && window.goatcounter.count({ path: path, title: path, event: true }); } catch (e) {} }
 
@@ -94,9 +132,8 @@
       if (p !== "granted") { setState(p === "denied" ? "blocked" : "nope"); return; }
       step = "sw";
       return getReg().then(function (r) { return navigator.serviceWorker.ready.then(function () { return r; }); })
-        .then(function (r) { step = "sub"; return r.pushManager.getSubscription().then(function (old) {
-          return old || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID) }); }); })
-        .then(function (sub) { step = "save"; return save(sub); })
+        .then(function (r) { step = "sub"; return r.pushManager.getSubscription().then(function (old) { return old || fresh(r); })
+          .then(function (sub) { step = "save"; return save(sub, r); }); })
         .then(function () { setState("on"); count("push-on"); });
     });
   }
@@ -105,7 +142,7 @@
       if (!sub) return;
       var ep = sub.endpoint;
       return sub.unsubscribe().then(function () { return rpc("push_unsubscribe", { p_endpoint: ep }).catch(function () {}); });
-    }).then(function () { setState("off"); count("push-off"); });
+    }).then(function () { forget(); setState("off"); count("push-off"); });
   }
   function onTap() {
     if (busy) return;
@@ -155,16 +192,21 @@
     else {
       setState("off");
       if (Notification.permission === "granted") {
-        getReg().then(function (r) { return r.pushManager.getSubscription(); }).then(function (sub) {
-          if (!sub) return;
-          setState("on");
-          var seen = 0; try { seen = +localStorage.getItem("pa-push:seen") || 0; } catch (e) {}
-          if (Date.now() - seen > 864e5) save(sub).catch(function () {});   // once a day: keeps the address fresh
+        // Self-heal for anyone who turned pings on: re-save the address every 6 hours, swap a dead one,
+        // and quietly make a new one if the browser lost it (permission is still granted, so no prompt).
+        var ep = "", seen = 0; try { ep = localStorage.getItem("pa-push:ep") || ""; seen = +localStorage.getItem("pa-push:seen") || 0; } catch (e) {}
+        getReg().then(function (r) {
+          return r.pushManager.getSubscription().then(function (sub) {
+            if (!sub && !ep && !seen) return;                     // never opted in on this browser
+            if (!sub) { count("push-heal-new"); return fresh(r).then(function (n) { return save(n, r).then(function () { setState("on"); }); }); }
+            setState("on");
+            if (sub.endpoint !== ep || Date.now() - seen > 6 * 36e5) return save(sub, r);
+          });
         }).catch(function () {});
       }
     }
-    decorate();
-    new MutationObserver(decorate).observe(document.body, { childList: true, subtree: true });
+    decorate(); askAfterDrop();
+    new MutationObserver(function () { decorate(); askAfterDrop(); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
