@@ -437,7 +437,7 @@ function lobby() {
       return { label: "Next movie ▸", sub: nx.name + " cinema · latest drop", go: () => {
         useCinema(nx); setHash(nx.hash); lobby();
         const p = document.getElementById("pkd-play"), t = p && p.getBoundingClientRect().top;   // keep the new clue in view, no animation
-        if (p && (t < 0 || t > innerHeight - 200)) window.scrollTo({ top: Math.max(0, t + pageYOffset - 76), behavior: "instant" });
+        if (p && (t < 76 || t > innerHeight - 200)) window.scrollTo({ top: Math.max(0, t + pageYOffset - 76), behavior: "instant" });
       } };
     },
     onView(n, today, streak) { document.getElementById("streak").textContent = streak; refreshChips(); }
