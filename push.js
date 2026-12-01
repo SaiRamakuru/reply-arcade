@@ -45,7 +45,7 @@
     ".pa-ask .q{display:none}.pa-push-off .pa-ask .q-off,.pa-push-ios .pa-ask .q-ios{display:inline}" +
     ".pa-home{margin:14px 0 4px}" +
     ".pa-home .pa-bell.pa-hb{display:flex;align-items:center;gap:12px;width:100%;padding:0;text-align:left;text-decoration:none;white-space:normal;color:var(--ink,#F6F1FF)}" +
-    ".pa-hb img{flex:none;width:102px;height:78px;image-rendering:pixelated;margin-left:-8px}" +
+    ".pa-hb img{flex:none;width:136px;height:104px;image-rendering:pixelated;margin:-6px -8px -6px -10px}" +
     ".pa-hb .t{display:flex;flex-direction:column;gap:3px;min-width:0}" +
     ".pa-hb .l{font-family:var(--f-display,system-ui);font-size:19px;line-height:1.2;color:var(--lime,#A3E635)}" +
     ".pa-hb .l span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(163,230,53,.45)}" +
@@ -89,7 +89,7 @@
       '<span class="p2">Max 2 a day. Tap to turn off.</span>';
     t.appendChild(label); t.appendChild(promise);
     var img = document.createElement("img");
-    img.src = new URL("icons/pickle-bell.gif", root).href; img.alt = ""; img.width = 102; img.height = 78; img.decoding = "async";
+    img.src = new URL("icons/pickle-bell.gif", root).href; img.alt = ""; img.width = 136; img.height = 104; img.decoding = "async";
     b.appendChild(img); b.appendChild(t);
     spot.className = "pa-home";
     spot.appendChild(b);
