@@ -577,7 +577,7 @@
       win.textContent = rows.length ? rows[0].nickname + " · score " + rows[0].points : "No winner yet. Today it could be you.";
     }).catch(function () { win.textContent = "Couldn't load right now."; });
     hot(day, 50).then(function (rows) {
-      var house = housePickles("hot:" + day, rows.map(function (r) { return +r.points; }), rows.length, 500, n);
+      var house = housePickles("hot:" + day, rows.map(function (r) { return +r.points; }), rows.length, 150, n);   // 150 keeps an empty day modest (about 25 to 70)
       if (!rows.length) lead.textContent = "Nobody's on the board today. Finish a daily game and post a nickname to take the lead.";
       else lead.innerHTML = "Leading today: <b>" + esc(rows[0].nickname) + "</b> with a score of " + rows[0].points + ". Whoever's on top when the 11:30 AM Eastern drop lands takes the crown.";
       if (rows.length || house.length) list.innerHTML = hotRows(rows.slice(0, n), mine.name, house);
