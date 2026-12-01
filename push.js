@@ -1,5 +1,5 @@
 /* Pickle Arcade: new-drop alerts (Web Push).
-   Home page: a big bell panel (#pa-home-bell) with the "max 2 a day" promise. In games: a once-a-day line
+   Home page: a pixel pickle ringing a bell (#pa-home-bell, icons/pickle-bell.gif) with the "max 2 a day" promise. In games: a once-a-day line
    after a finished drop (no bells in the timers any more). Android and desktop: one tap asks the browser for permission and saves the
    alert address in Supabase. iPhone: alerts only work once Pickle Arcade is on the Home Screen
    (iOS 16.4+), so the link shows a short how-to there instead.
@@ -43,20 +43,18 @@
     ".pa-ask{margin:12px 0 0;font-size:14px;line-height:1.45;color:var(--muted,#C9BCE6);text-align:left}" +
     ".pa-ask .pa-bell{font-size:14px;white-space:normal}" +
     ".pa-ask .q{display:none}.pa-push-off .pa-ask .q-off,.pa-push-ios .pa-ask .q-ios{display:inline}" +
-    ".pa-home{margin:18px 0 6px;padding:16px 16px 14px;background:var(--panel-2,#22103F);border:4px solid var(--gold,#FFC83D);border-radius:10px;box-shadow:0 5px 0 var(--hard,#0B0414);text-align:center}" +
-    ".pa-home-h{margin:0 0 10px;font-family:var(--f-pixel,var(--f-display,system-ui));font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--lime,#A3E635)}" +
-    ".pa-home .pa-bell.pa-big{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;min-height:60px;padding:10px 18px 14px;border-radius:10px;" +
-    "background:var(--lime,#A3E635);color:var(--btn-ink,#1B0B2E);font-family:var(--f-display,system-ui);font-size:21px;font-weight:700;line-height:1.15;text-decoration:none;white-space:normal;" +
-    "box-shadow:inset 0 -6px 0 var(--lime-deep,#4F8A12),0 5px 0 var(--hard,#0B0414)}" +
-    ".pa-home .pa-bell.pa-big:active{transform:translateY(3px);box-shadow:inset 0 -6px 0 var(--lime-deep,#4F8A12),0 2px 0 var(--hard,#0B0414)}" +
-    ".pa-home .pa-bell.pa-big:focus-visible{outline:3px solid var(--gold,#FFC83D);outline-offset:3px}" +
-    ".pa-home .pa-big::before{content:'\\1F514';font-size:34px;line-height:1}" +
-    ".pa-home .pa-big span{font:inherit}" +
-    ".pa-push-on .pa-home .pa-bell.pa-big{background:var(--panel,#2C1650);color:var(--lime,#A3E635);box-shadow:inset 0 0 0 3px var(--lime,#A3E635),0 5px 0 var(--hard,#0B0414);font-size:19px}" +
-    ".pa-push-blocked .pa-home .pa-bell.pa-big,.pa-push-ask .pa-home .pa-bell.pa-big,.pa-push-nope .pa-home .pa-bell.pa-big,.pa-push-err .pa-home .pa-bell.pa-big{background:var(--gold,#FFC83D);color:var(--btn-ink,#1B0B2E);box-shadow:inset 0 -6px 0 var(--gold-deep,#A8740C),0 5px 0 var(--hard,#0B0414);font-size:18px}" +
-    ".pa-push-blocked .pa-home .pa-big::before{content:'\\1F515'}" +
-    ".pa-home-promise{margin:12px auto 0;max-width:420px;font-size:14px;line-height:1.45;color:var(--muted,#C9BCE6)}" +
-    ".pa-home-promise b{color:var(--gold,#FFC83D)}" +
+    ".pa-home{margin:14px 0 4px}" +
+    ".pa-home .pa-bell.pa-hb{display:flex;align-items:center;gap:12px;width:100%;padding:0;text-align:left;text-decoration:none;white-space:normal;color:var(--ink,#F6F1FF)}" +
+    ".pa-hb img{flex:none;width:102px;height:78px;image-rendering:pixelated;margin-left:-8px}" +
+    ".pa-hb .t{display:flex;flex-direction:column;gap:3px;min-width:0}" +
+    ".pa-hb .l{font-family:var(--f-display,system-ui);font-size:19px;line-height:1.2;color:var(--lime,#A3E635)}" +
+    ".pa-hb .l span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(163,230,53,.45)}" +
+    ".pa-hb .p{font-size:13px;line-height:1.35;color:var(--muted,#C9BCE6)}" +
+    ".pa-home .pa-hb:hover .l span,.pa-home .pa-hb:focus-visible .l span{text-decoration-color:currentColor}" +
+    ".pa-home .pa-hb:focus-visible{outline:2px solid var(--gold,#FFC83D);outline-offset:4px;border-radius:6px}" +
+    ".pa-push-on .pa-hb .l span{text-decoration:none}" +
+    ".pa-hb .p2,.pa-push-on .pa-hb .p1{display:none}.pa-push-on .pa-hb .p2{display:inline}" +
+    ".pa-push-blocked .pa-hb .l,.pa-push-ask .pa-hb .l,.pa-push-nope .pa-hb .l,.pa-push-err .pa-hb .l{color:var(--gold,#FFC83D);font-size:17px}" +
     ".pa-tip-bg{position:fixed;inset:0;z-index:80;background:rgba(11,4,20,.6)}" +
     ".pa-tip{position:fixed;left:50%;bottom:0;z-index:81;width:min(520px,100%);transform:translateX(-50%);background:var(--panel,#2C1650);color:var(--ink,#F6F1FF);" +
     "border:3px solid var(--gold,#FFC83D);border-bottom:0;border-radius:14px 14px 0 0;padding:18px 18px max(18px,env(safe-area-inset-bottom,0px));font-family:var(--f-body,system-ui);font-size:15px;line-height:1.5}" +
@@ -78,17 +76,23 @@
   function decorate() {
     var spot = document.getElementById("pa-home-bell");
     if (!spot || spot.querySelector(".pa-bell")) return;
-    var b = bell("🔔 Ping me when drops land", "📲 Get pings on iPhone");
-    b.classList.add("pa-big");
-    b.setAttribute("aria-describedby", "pa-home-promise");
-    var sp = b.querySelectorAll("span");   // the big button draws its own bell, so drop the emoji from each label
-    for (var i = 0; i < sp.length; i++) sp[i].textContent = sp[i].textContent.replace(/^\S+\s/, "");
-    b.querySelector(".on").textContent = "Pings on. Tap to turn off";
-    var h = document.createElement("p"); h.className = "pa-home-h"; h.textContent = "Never miss a drop";
-    var p = document.createElement("p"); p.className = "pa-home-promise"; p.id = "pa-home-promise";
-    p.innerHTML = '<b>Max 2 pings a day</b>, only when new drops land (11:30 AM and 8:30 PM ET). No spam. Turn off anytime.';
+    var b = bell("Ping me when a drop lands", "Get drop pings on iPhone");
+    b.classList.add("pa-hb");
+    var sp = b.querySelectorAll("span");   // the pickle rings the bell, so the labels drop their emoji
+    for (var i = 0; i < sp.length; i++) sp[i].textContent = sp[i].textContent.replace(/^[^A-Za-z]+/, "");
+    b.querySelector(".on").textContent = "Pings on \u2713";
+    var label = document.createElement("span"); label.className = "l";
+    while (b.firstChild) label.appendChild(b.firstChild);
+    var t = document.createElement("span"); t.className = "t";
+    var promise = document.createElement("span"); promise.className = "p";
+    promise.innerHTML = '<span class="p1">Max 2 pings a day, only when a new drop lands. Turn off anytime.</span>' +
+      '<span class="p2">Max 2 a day. Tap to turn off.</span>';
+    t.appendChild(label); t.appendChild(promise);
+    var img = document.createElement("img");
+    img.src = new URL("icons/pickle-bell.gif", root).href; img.alt = ""; img.width = 102; img.height = 78; img.decoding = "async";
+    b.appendChild(img); b.appendChild(t);
     spot.className = "pa-home";
-    spot.appendChild(h); spot.appendChild(b); spot.appendChild(p);
+    spot.appendChild(b);
     count("push-home-shown");
   }
 
