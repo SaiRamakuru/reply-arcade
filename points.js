@@ -371,15 +371,44 @@
     });
   }
 
-  /* ---- the all-time board list: rank, nickname (or "A pickle"), lifetime points. Your row is lime. ---- */
+  /* ---- the all-time board list: rank, nickname (or "A pickle"), lifetime points. Your row is lime. ----
+     House pickles: 3 display-only mascot rivals (same as the daily boards in leaderboard.js). Drawn here only, never stored,
+     never ranked, never earn points or rewards. Their points always sit a bit below the median real player, so they never
+     come near the top. With no real players yet they show modest points anyone can pass. */
+  var HOUSE = ["Dill Bot", "Sour Sam", "Gherkin Gus", "Brine Bea", "Kosher Kev"];
+  function houseRows(seed, scores, total, shown) {
+    var h = 2166136261, i, n = total || 0, mid = Math.floor(n / 2), cap, lo, names = HOUSE.slice();
+    for (i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h = h || 1;
+    function rnd() { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }
+    if (n && mid >= scores.length) return [];
+    for (i = names.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = names[i]; names[i] = names[j]; names[j] = t; }
+    if (n) { cap = Math.max(0, scores[mid] - 1); lo = Math.floor(cap * 0.6); } else { cap = 40; lo = 14; }
+    var cut = n > shown ? scores[shown - 1] : -1;
+    return names.slice(0, 3).map(function (nm) { return { nickname: nm, points: lo + Math.floor(rnd() * (cap - lo + 1)), house: true }; })
+      .filter(function (x) { return x.points > cut; }).sort(function (a, b) { return b.points - a.points; });
+  }
+  function houseCss() {
+    if (document.getElementById("pp-house-css")) return;
+    var st = document.createElement("style"); st.id = "pp-house-css";
+    st.textContent = "li.pp-house-row{background:transparent!important;border:1px dashed var(--line,#7E62AE);color:var(--muted,#C9BCE6)}li.pp-house-row .r{color:var(--muted,#C9BCE6)!important;font-weight:400}" +
+      ".pp-house-tag{margin-left:6px;font-family:var(--f-mono,monospace);font-size:10px;font-weight:700;letter-spacing:.04em;padding:1px 5px;border-radius:4px;border:1px solid var(--line,#7E62AE);color:var(--muted,#C9BCE6);vertical-align:1px}";
+    document.head.appendChild(st);
+  }
   function boardList(box, limit) {
     function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     return lifetime(limit || 10).then(function (lt) {
-      var rows = (lt && lt.top) || [];
-      if (!rows.length) { box.innerHTML = '<p class="pps-empty">No one on the all-time board yet. Log in to be the first pickle.</p>'; return lt; }
-      var shown = rows.some(function (r) { return r.me; });
-      function li(r) { return '<li class="' + (r.me ? "me" : "") + '"><span class="r">#' + r.rank + '</span><span class="n">' + (r.nickname ? esc(r.nickname) : "A pickle") + (r.me ? " (you)" : "") + '</span><span class="s">' + r.points + "</span></li>"; }
-      box.innerHTML = "<ol>" + rows.map(li).join("") + "</ol>" + (lt.me && !shown ? "<ol>" + li({ rank: lt.me.rank, nickname: lt.me.nickname, points: lt.me.points, me: true }) + "</ol>" : "");
+      var rows = (lt && lt.top) || [], total = lt && lt.players != null ? +lt.players : rows.length;
+      var house = houseRows("alltime:" + new Date().toISOString().slice(0, 10), rows.map(function (r) { return +r.points; }), total, limit || 10);
+      if (!rows.length && !house.length) { box.innerHTML = '<p class="pps-empty">No one on the all-time board yet. Log in to be the first pickle.</p>'; return lt; }
+      houseCss();
+      var shown = rows.some(function (r) { return r.me; }), all = rows.slice();
+      house.forEach(function (x) { var i = 0; while (i < all.length && +all[i].points >= x.points) i++; all.splice(i, 0, x); });
+      function li(r) {
+        if (r.house) return '<li class="pp-house-row" title="House pickle: a practice rival. Not a real player. Never ranked, never earns points or rewards."><span class="r" aria-label="house pickle">·</span><span class="n">' + esc(r.nickname) + '<span class="pp-house-tag">HOUSE</span></span><span class="s">' + r.points + "</span></li>";
+        return '<li class="' + (r.me ? "me" : "") + '"><span class="r">#' + r.rank + '</span><span class="n">' + (r.nickname ? esc(r.nickname) : "A pickle") + (r.me ? " (you)" : "") + '</span><span class="s">' + r.points + "</span></li>";
+      }
+      box.innerHTML = "<ol>" + all.map(li).join("") + "</ol>" + (lt.me && !shown ? "<ol>" + li({ rank: lt.me.rank, nickname: lt.me.nickname, points: lt.me.points, me: true }) + "</ol>" : "");
       return lt;
     }, function () { box.innerHTML = '<p class="pps-empty">Couldn\'t load the all-time board right now.</p>'; return null; });
   }
