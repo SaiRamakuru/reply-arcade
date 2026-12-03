@@ -182,7 +182,7 @@
      never stored, never posted, never counted, and they earn no Pickle Points, prizes or crowns.
      They look like any other row and take a place number like everyone else, with a small jar after the name.
      Tapping the jar says what they are. They only show on boards with 10 or fewer real players, and their
-     scores always sit in the bottom 25% of the real scores, so they never get near the top.
+     scores always sit under the lowest real score, so every real player ranks above them.
           With no real scores yet, they show modest scores anyone can beat. Same rivals and scores all day. */
   var HOUSE = ["Dill Bot", "Sour Sam", "Gherkin Gus", "Brine Bea", "Kosher Kev"];
   var HOUSE_TIP = "House pickle: a practice rival from Pickle Arcade. Not a real player, and never earns points or prizes.";
@@ -201,7 +201,7 @@
     var n = total || 0, q = Math.floor(n * 0.75), cap, lo, rnd = seeded(seed), names = HOUSE.slice();
     if (n > 10 || q > scores.length - 1 && n) return [];
     for (var i = names.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = names[i]; names[i] = names[j]; names[j] = t; }
-    if (n) { cap = Math.max(0, scores[q] - 1); lo = Math.floor(cap * 0.6); }     // under the bottom-quarter real score
+    if (n) { cap = Math.max(0, scores[n - 1] - 1); lo = Math.floor(cap * 0.6); } // under the lowest real score, so every real player ranks above them
     else { cap = Math.max(1, Math.round(max * 0.45)); lo = Math.round(max * 0.15); } // nobody yet: modest and beatable
     return names.slice(0, 3).map(function (nm) { return { nickname: nm, score: lo + Math.floor(rnd() * (cap - lo + 1)), house: true }; })
       .sort(function (a, b) { return b.score - a.score; });

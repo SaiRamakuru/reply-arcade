@@ -375,12 +375,12 @@
   /* ---- the all-time board list: rank, nickname (or "A pickle"), lifetime points. Your row is lime. ----
      House pickles: 3 display-only mascot rivals (same as the daily boards in leaderboard.js). They look like any row and take
      a place number, with a tappable jar after the name. Drawn here only, never stored, never earn points or rewards.
-     They only show with 10 or fewer real players, always in the bottom 25%. With no real players yet they show modest points. */
+     They only show with 10 or fewer real players, always below every real player. With no real players yet they show modest points. */
   var HOUSE = ["Dill Bot", "Sour Sam", "Gherkin Gus", "Brine Bea", "Kosher Kev"];
   var HOUSE_TIP = "House pickle: a practice rival from Pickle Arcade. Not a real player, and never earns points or rewards.";
   var JAR = '<svg viewBox="0 0 8 10" width="11" height="14" shape-rendering="crispEdges" aria-hidden="true">' +
     '<path fill="#FFC83D" d="M1 0h6v2H1z"/><path fill="#C9BCE6" d="M0 2h8v8H0z"/><path fill="#2C1650" d="M1 3h6v6H1z"/><path fill="#4F8A12" d="M3 4h2v4H3z"/><path fill="#A3E635" d="M3 4h1v3H3z"/></svg>';
-  /* Only on boards with 10 or fewer real players; points always in the bottom 25% of the real players. Same rivals and points all day. */
+  /* Only on boards with 10 or fewer real players; points always below the lowest real player. Same rivals and points all day. */
   function houseRows(seed, scores, total) {
     var h = 2166136261, i, n = total || 0, q = Math.floor(n * 0.75), cap, lo, names = HOUSE.slice();
     for (i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -388,7 +388,7 @@
     function rnd() { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }
     if (n > 10 || (n && q > scores.length - 1)) return [];
     for (i = names.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = names[i]; names[i] = names[j]; names[j] = t; }
-    if (n) { cap = Math.max(0, scores[q] - 1); lo = Math.floor(cap * 0.6); } else { cap = 40; lo = 14; }
+    if (n) { cap = Math.max(0, scores[n - 1] - 1); lo = Math.floor(cap * 0.6); } else { cap = 40; lo = 14; }   // under the lowest real player
     return names.slice(0, 3).map(function (nm) { return { nickname: nm, points: lo + Math.floor(rnd() * (cap - lo + 1)), house: true }; })
       .sort(function (a, b) { return b.points - a.points; });
   }
