@@ -413,7 +413,7 @@ function lobby() {
       <button class="back" id="cins">← Cinemas</button>
       <span class="cin-now">${CINEMA_ICONS[CIN.k]}${esc(CIN.name)}</span>
     </div>
-    <p class="howto">Name the movie in 45 seconds. It's worth 5 points, and each hint takes 1 off. After each one, the next cinema's movie is one tap away.</p>
+    <p class="howto">Name the movie from its emoji. It's worth 5 points, and each hint takes 1 off. After each one, the next cinema's movie is one tap away.</p>
     <div id="emn-drops"></div>
     <section class="rules" aria-labelledby="rh">
       <h2 id="rh">How scoring works</h2>
@@ -421,7 +421,7 @@ function lobby() {
         <li>Every drop starts at 5 points.</li>
         <li>Each hint takes 1 point off: year, genre, a lead actor or director, then the title's first letters. A right answer always scores at least 1.</li>
         <li>A wrong guess shows the next hint for free, but still costs the point.</li>
-        <li>You get 45 seconds a movie. Running out of time, five wrong guesses or a skip scores 0 and shows the answer.</li>
+        <li>Five wrong guesses or a skip scores 0 and shows the answer.</li>
         <li>Earlier drops are practice and don't go on the leaderboard.</li>
       </ul>
     </section>`;
@@ -496,10 +496,8 @@ function picker() {
 /* ---------- one movie per drop ---------- */
 const DROP_MAX = 5;
 let BYKEY = {};
-const QSECS = 45;
 function playDrop(el, m, n, finish) {
   const q = { m, hints: 0, wrong: 0, done: false, pts: 0 };
-  q.clock = PKDrops.qtimer(QSECS, () => { if (round && round.q === q && !q.done) { q.timeout = true; finishQ(q, false); } });
   round = { el, finish, q };
   renderQ(true);
 }
@@ -507,7 +505,7 @@ function renderQ(pop) {
   const q = round.q, m = q.m, L = LEVELS[m.d], hl = hintList(m);
   const shown = hl.slice(0, q.hints);
   round.el.innerHTML = `
-    <div class="qhead"><span><span class="lvl lvl-${m.d}">${L.name}</span></span>${q.clock.html()}</div>
+    <div class="qhead"><span><span class="lvl lvl-${m.d}">${L.name}</span></span></div>
     <div class="clue${pop ? " pop" : ""}" role="img" aria-label="Emoji clue: ${esc(m.c)}">${esc(m.c)}</div>
     ${shown.length ? `<ul class="hints">${shown.map(([k, v]) => `<li class="hint"><span class="k">${esc(k)}</span><span class="v${k === "Title" ? " mask" : ""}">${esc(v)}</span></li>`).join("")}</ul>` : ""}
       <p class="worth">Worth <b>${worth(q)}</b> point${worth(q) === 1 ? "" : "s"} right now</p>
@@ -562,7 +560,7 @@ function submit(q, val) {
 }
 function finishQ(q, right) {
   if (q.done) return;
-  q.done = true; q.clock.stop();
+  q.done = true;
   q.pts = right ? worth(q) : 0;
   if (right) {
     const solved = new Set(store.get("solved", []));

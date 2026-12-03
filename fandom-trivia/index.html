@@ -311,7 +311,7 @@ function renderShelf(keepFocus) {
   const q = norm(ui.q).trim();
   const list = SHOWS.filter(s => (ui.genre === "All" || s.genre === ui.genre) && (!q || norm(s.title).includes(q)));
   stage.innerHTML = `
-    <p class="howto">One question per show, 45 seconds each. Tap Play and the questions keep coming, show after show. New ones drop at 11:30 AM and 8:30 PM, US Eastern.</p>
+    <p class="howto">One question per show. Tap Play and the questions keep coming, show after show. New ones drop at 11:30 AM and 8:30 PM, US Eastern.</p>
     <button class="btn" id="playnow">▶ Play</button>
     <div class="tools">
       <label for="search" class="rk" style="font-weight:500">Find a show</label>
@@ -341,7 +341,6 @@ function renderShelf(keepFocus) {
 }
 
 /* ---------- Rotation: after a question, the next show's latest drop comes straight up, no picking ---------- */
-const QSECS = 45;
 function latestPlayed(id) { try { return !!localStorage.getItem("ft:" + id + ":drop:" + PKDrops.dropNow()); } catch (e) { return false; } }
 function rotation() {   // the same order for everyone on a given drop, a fresh mix each drop
   return PKDrops.shuffle(SHOWS.map(s => s.id), PKDrops.rngFor("fandom-rot", PKDrops.dropNow()));
@@ -387,14 +386,13 @@ function startRound(id) {
       play(el, q, n, finish) {
         let over = false;
         const end = picked => {
-          if (over) return; over = true; clock.stop();
+          if (over) return; over = true;
           const ok = picked === q.answer;
           const t = store.get("drops", {}), r = t[id] || { p: 0, max: 0 };
           t[id] = { p: r.p + (ok ? 1 : 0), max: r.max + 1 }; store.set("drops", t); refreshChips();
           finish({ p: ok ? 1 : 0, g: ok ? "🟩" : "🟥", x: picked });
         };
-        const clock = PKDrops.qtimer(QSECS, () => end(""));
-        el.innerHTML = qHtml(q, null, clock.html());
+        el.innerHTML = qHtml(q);
         el.querySelectorAll(".opt").forEach(b => b.onclick = () => end(b.dataset.o));
       },
       nextMove() {

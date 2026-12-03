@@ -198,13 +198,14 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   </footer>
 </div>
 
-<script src="../drops.js"></script>
+<script src="../drops.js?v=qt1"></script>
 <script>
 // Pickle Dilemma bank: [question, button A, button B]. Odd drops are Desi (11:30 AM ET), even drops are US (8:30 PM ET).
 // Drop n shows question floor((n-1)/2) of its track, cycling. The Reddit app (picklearcadehq) uses the same order.
 const DESI = [["Delete one movie forever: Baahubali 2 or RRR?", "Delete Baahubali 2", "Delete RRR"], ["My cousin wants a 15-minute Pushpa-style baraat entry at MY wedding. Do I let him?", "Thaggede le, let him", "My wedding, my rules"], ["Who would win in a fight: Pushpa or Rocky Bhai?", "Pushpa", "Rocky Bhai"], ["Hot take: the interval is the best part of an Indian movie.", "Samosa time, agree", "Disagree"], ["Watch a romantic scene with your parents, or explain Inception to your nani?", "Romantic scene", "Inception to nani"], ["Delete one forever: Diwali crackers or Diwali sweets?", "Crackers", "Sweets"], ["Delete one song from every wedding playlist forever: Naatu Naatu or Kala Chashma?", "Naatu Naatu", "Kala Chashma"], ["Aunty asked my salary at the reception in front of everyone. Do I answer?", "Answer (and add 20%)", "Ask hers first"], ["Who would win in a fight: Baahubali or Bheem from RRR?", "Baahubali", "Bheem"], ["A 3-hour runtime is...", "Epic", "Editor on strike"], ["Bowl to Gayle at Chinnaswamy, or keep wicket to Bumrah for 50 overs?", "Bowl to Gayle", "Keep to Bumrah"], ["Delete one forever: chai or coffee?", "Chai", "Coffee"], ["Delete one dialogue forever: \"Thaggede Le\" or \"Violence, violence, violence\"?", "Thaggede Le", "Violence x3"], ["My parents posted my biodata on the family WhatsApp group. Do I leave the group?", "Leave, dramatically", "Stay and mute"], ["Who would win in a fight: you or a Mumbai local at 9 AM?", "Me", "The local"], ["Test cricket is...", "Boring, 5 days?!", "The purest form"], ["Need 6 off the last ball. Who walks out?", "Dhoni", "Your tennis-ball uncle"], ["Delete one franchise forever: Golmaal or Housefull?", "Golmaal", "Housefull"], ["My friend spoiled the climax of the new Rajamouli film in the group chat. What now?", "Remove him", "Spoil his next one"], ["Aloo in biryani is...", "A crime", "Culture"], ["Delete one forever: the 20-minute item song or the slow-mo hero entry?", "Item song", "Hero entry"], ["Mom wants to join my honeymoon \"just for 2 days\". Do I let her?", "Sure, 2 days", "Absolutely not"], ["Ketchup on Maggi is...", "Genius", "A crime"], ["Delete one forever: Bigg Boss or every saas-bahu serial?", "Bigg Boss", "Saas-bahu serials"], ["Dad sends a good-morning image with 40 flowers every day. Do I reply?", "Reply with 41 flowers", "Seen-zone"], ["Delete one forever: Hindi remakes of South hits, or South remakes of Hindi hits?", "Hindi remakes", "South remakes"], ["Delete one forever: the IPL or the World Cup?", "Bye IPL", "Bye World Cup"], ["Delete one forever: SRK's open-arms pose or Rajini's sunglasses flip?", "Arms pose", "Sunglasses flip"], ["Delete one from every sangeet forever: the dance numbers or the uncle speeches?", "Dance numbers", "Uncle speeches"], ["Delete one forever: the Super Over or the DLS method?", "Super Over", "DLS"]];
 const US = [["Delete one discography forever: Taylor Swift or Drake?", "Taylor", "Drake"], ["My sister wants to announce her pregnancy at MY wedding. Do I let her?", "Let her, it's sweet", "Absolutely not"], ["Who would win in a fight: John Wick or the Home Alone kid?", "John Wick", "Kevin"], ["Hot take: Die Hard is a Christmas movie.", "Yippee-ki-yay, agree", "Disagree"], ["Have your browser history read out at Thanksgiving, or your Spotify Wrapped?", "Browser history", "Spotify Wrapped"], ["Ranch on pizza is...", "Culture", "A crime"], ["Delete one forever: pumpkin spice or Mariah's Christmas song?", "Pumpkin spice", "Mariah"], ["My roommate keeps eating my labeled leftovers. Do I eat his birthday cake?", "Revenge cake", "Be the bigger person"], ["Who would win in a fight: Barbie or Oppenheimer?", "Barbie", "Oppenheimer"], ["Is a hot dog a sandwich?", "Yes", "Absolutely not"], ["Date someone who claps when the plane lands, or someone who reclines all flight?", "The clapper", "The recliner"], ["Pineapple on pizza?", "Yes", "Jail"], ["Delete one forever: Marvel movies or reality TV?", "Marvel", "Reality TV"], ["My friend proposed at MY birthday dinner.", "Romantic", "Villain"], ["Who would win in a fight: you or a goose at the park?", "Me", "The goose"], ["At the Super Bowl you're here for...", "The football", "The ads"], ["Sit through a 4-hour Scorsese movie, or a 4-hour baby shower?", "Scorsese", "Baby shower"], ["Delete one forever: tipping screens or self-checkout?", "Tipping screens", "Self-checkout"], ["Mom invited my ex to Thanksgiving \"because he's basically family\". Do I go?", "Go, bring a date", "Skip the turkey"], ["Who would win in a fight: Ross or Chandler?", "Ross", "Chandler"], ["The GOAT is...", "Jordan", "LeBron"], ["No phone for a month, or no AC for a Texas summer?", "No phone", "No AC"], ["Delete one forever: daylight saving time or Monday mornings?", "Daylight saving", "Mondays"], ["My coworker microwaves fish every day. Do I tell the boss?", "Tell the boss", "Microwave popcorn back"], ["Thanksgiving turkey is...", "Best meal of the year", "Dry, fight me"], ["Delete coffee forever, or lose Wi-Fi every Sunday?", "Delete coffee", "No Sunday Wi-Fi"], ["Tipping 25% on a coffee you poured yourself is...", "Fine", "Absurd"], ["Delete one show forever: Friends or The Office?", "Friends", "The Office"], ["Christmas music is allowed from...", "Nov 1, let's go", "Dec 1, have some respect"], ["Delete one franchise forever: Fast & Furious or Transformers?", "Fast & Furious", "Transformers"]];
 const LINK = "https://pickle-arcade.com/pickle-dilemma/";
+const QSECS = 45;   // seconds to pick a side
 const RPC = "https://qkvxzcrpgxivuvzptwzq.supabase.co/rest/v1/rpc/";
 const KEY = "sb_publishable_FcDEuF1AOC5HgzFGrEUmdA_giruVnns";
 const LIVE = /(^|\.)pickle-arcade\.com$/.test(location.hostname);
@@ -226,6 +227,7 @@ function split(a, b, q) {
   return { a: pa, b: 100 - pa, t, early: w > 0 };
 }
 function hook(c, s) {
+  if (!c) return "Time's up, no vote this time. Here's how everyone else picked.";
   if (s && s.early) { const p = s[c]; return p >= 55 ? "You're with the " + p + "% so far." : p <= 40 ? "Bold. Only " + p + "% agree so far." : "A close one so far."; }
   if (!s || !s.t) return "Your vote's in. The split fills in as people vote.";
   const p = s[c], v = s.t + " vote" + (s.t === 1 ? "" : "s");
@@ -259,8 +261,8 @@ function bars(q, c, s) {
   const bar = k => `<div class="pd-bar ${k}${c === k ? " mine" : ""}" data-k="${k}"><span class="f" style="width:${s ? s[k] : 0}%"></span><span class="t">${esc(q[k])}${c === k ? " ✓" : ""}</span><b>${s && s.t ? s[k] + "%" : ""}</b></div>`;
   return bar("a") + bar("b");
 }
-function scoreText(c, s) { return s && (s.early || s.t >= 5) ? s[c] + "% AGREE" : "VOTE IN ✓"; }
-function card(q, s) { return `<div class="pd-tagrow"><span class="pd-track">${q.track}</span><span class="pd-early"${s && s.early ? "" : " hidden"} title="A starting guess, blended with real votes until 25 come in">Early split</span></div><p class="pd-q">${esc(q.q)}</p>`; }
+function scoreText(c, s) { if (!c) return "TIME'S UP ⏰"; return s && (s.early || s.t >= 5) ? s[c] + "% AGREE" : "VOTE IN ✓"; }
+function card(q, s, timer) { return `<div class="pd-tagrow"><span class="pd-track">${q.track}</span>${timer || ""}<span class="pd-early"${s && s.early ? "" : " hidden"} title="A starting guess, blended with real votes until 25 come in">Early split</span></div><p class="pd-q">${esc(q.q)}</p>`; }
 function voted() { let k = 0; try { for (let i = 0; i < localStorage.length; i++) if (/^pd:drop:/.test(localStorage.key(i))) k++; } catch (e) {} return k; }
 
 // After a result shows: fetch the live split (and resend a vote that didn't reach the database), then update the bars in place.
@@ -284,10 +286,16 @@ D.mount({
   stage: $("stage"), ns: "pd", title: "Pickle Dilemma", label: "Pickle Dilemma", boxId: "pdsb", max: 1, link: LINK, noDay: true, nextLabel: "Next dilemma 👉",
   item,
   play(el, q, n, finish) {
-    el.innerHTML = `<div class="pd">${card(q)}<div class="pd-opts" role="group" aria-label="Pick one">` +
+    let picked = false;
+    const clock = D.qtimer(QSECS, () => {   // time's up: no vote, just show the split
+      if (picked) return; picked = true;
+      finish({ p: 0, g: "⏰", x: { c: "", a: 0, b: 0, ok: true, t: 1 } });
+    });
+    el.innerHTML = `<div class="pd">${card(q, null, clock.html())}<div class="pd-opts" role="group" aria-label="Pick one">` +
       `<button type="button" class="pd-opt a" data-c="a">${esc(q.a)}</button><button type="button" class="pd-opt b" data-c="b">${esc(q.b)}</button></div>` +
       `<p class="pd-hook">${n >= D.firstOfDay(D.dropNow()) ? "Pick one to see the split." : "An earlier dilemma: vote for fun and see the split."}</p></div>`;
     el.querySelectorAll(".pd-opt").forEach(btn => btn.onclick = () => {
+      if (picked) return; picked = true; clock.stop();
       const c = btn.dataset.c;
       el.querySelectorAll(".pd-opt").forEach(b => { b.disabled = true; b.classList.add("wait"); });
       btn.classList.add("on");
@@ -298,14 +306,15 @@ D.mount({
     });
   },
   reveal(q, res, n) {
-    const x = res.x || {}, c = x.c || "a", s = split(x.a || 0, x.b || 0, q);
+    const x = res.x || {}, c = x.t ? "" : x.c || "a", s = split(x.a || 0, x.b || 0, q);
     lastQ = q;
     return `<div class="pd-res" data-n="${n}" data-c="${c}" data-sync="${x.ok === false ? 0 : 1}">${card(q, s)}${bars(q, c, s)}<p class="pd-hook">${esc(hook(c, s))}</p></div>`;
   },
-  score(res) { const x = res.x || {}, s = split(x.a || 0, x.b || 0, lastQ); return '<span id="pd-score">' + scoreText(x.c || "a", s) + "</span>"; },
-  badge(res) { return (res.g || "") + " voted"; },
+  score(res) { const x = res.x || {}, s = split(x.a || 0, x.b || 0, lastQ); return '<span id="pd-score">' + scoreText(x.t ? "" : x.c || "a", s) + "</span>"; },
+  badge(res) { return (res.x && res.x.t) ? "⏰ missed" : (res.g || "") + " voted"; },
   share(n, res) {
     const q = item(n), x = res.x || {}, c = x.c || "a", s = split(x.a || 0, x.b || 0, q);
+    if (x.t) return [q.q, "⏰ Ran out of time to pick"];
     return [q.q, "I picked: " + q[c] + " (" + (s.t ? s[c] : 100) + "% agree)"];
   },
   onView(n) { $("dayno").textContent = D.dropNow(); $("votes").textContent = voted(); setTimeout(() => refresh(n), 0); }
