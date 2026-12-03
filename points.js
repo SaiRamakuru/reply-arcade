@@ -372,10 +372,11 @@
   }
 
   /* ---- the all-time board list: rank, nickname (or "A pickle"), lifetime points. Your row is lime. ----
-     House pickles: 3 display-only mascot rivals (same as the daily boards in leaderboard.js). Drawn here only, never stored,
+     House pickles: 3 display-only mascot rivals (same as the daily boards in leaderboard.js). They look like any row, with a tappable 🥒 for a rank. Drawn here only, never stored,
      never ranked, never earn points or rewards. Their points always sit a bit below the median real player, so they never
      come near the top. With no real players yet they show modest points anyone can pass. */
   var HOUSE = ["Dill Bot", "Sour Sam", "Gherkin Gus", "Brine Bea", "Kosher Kev"];
+  var HOUSE_TIP = "House pickle: a practice rival from Pickle Arcade. Not a real player, so it&#39;s never ranked and never earns points or rewards.";
   function houseRows(seed, scores, total, shown) {
     var h = 2166136261, i, n = total || 0, mid = Math.floor(n / 2), cap, lo, names = HOUSE.slice();
     for (i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -391,8 +392,15 @@
   function houseCss() {
     if (document.getElementById("pp-house-css")) return;
     var st = document.createElement("style"); st.id = "pp-house-css";
-    st.textContent = "li.pp-house-row{background:transparent!important;border:1px dashed var(--line,#7E62AE);color:var(--muted,#C9BCE6)}li.pp-house-row .r{color:var(--muted,#C9BCE6)!important;font-weight:400}" +
-      ".pp-house-tag{margin-left:6px;font-family:var(--f-mono,monospace);font-size:10px;font-weight:700;letter-spacing:.04em;padding:1px 5px;border-radius:4px;border:1px solid var(--line,#7E62AE);color:var(--muted,#C9BCE6);vertical-align:1px}";
+    st.textContent = ".pp-hp{all:unset;cursor:pointer;font-size:14px;line-height:1;padding:2px;border-radius:4px}.pp-hp:focus-visible{outline:2px solid var(--lime,#A3E635)}" +
+      ".pp-hp-note{display:block;white-space:normal;font-size:12.5px;color:var(--muted,#C9BCE6)}";
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest(".pp-hp") : null;
+      if (!b) return;
+      e.preventDefault();
+      var note = b.closest("li").querySelector(".pp-hp-note"), open = note.hidden;
+      note.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
     document.head.appendChild(st);
   }
   function boardList(box, limit) {
@@ -405,7 +413,7 @@
       var shown = rows.some(function (r) { return r.me; }), all = rows.slice();
       house.forEach(function (x) { var i = 0; while (i < all.length && +all[i].points >= x.points) i++; all.splice(i, 0, x); });
       function li(r) {
-        if (r.house) return '<li class="pp-house-row" title="House pickle: a practice rival. Not a real player. Never ranked, never earns points or rewards."><span class="r" aria-label="house pickle">·</span><span class="n">' + esc(r.nickname) + '<span class="pp-house-tag">HOUSE</span></span><span class="s">' + r.points + "</span></li>";
+        if (r.house) return '<li><span class="r"><button type="button" class="pp-hp" aria-expanded="false" aria-label="What is ' + esc(r.nickname) + '?" title="' + HOUSE_TIP + '">🥒</button></span><span class="n">' + esc(r.nickname) + '<small class="pp-hp-note" hidden>' + HOUSE_TIP + '</small></span><span class="s">' + r.points + "</span></li>";
         return '<li class="' + (r.me ? "me" : "") + '"><span class="r">#' + r.rank + '</span><span class="n">' + (r.nickname ? esc(r.nickname) : "A pickle") + (r.me ? " (you)" : "") + '</span><span class="s">' + r.points + "</span></li>";
       }
       box.innerHTML = "<ol>" + all.map(li).join("") + "</ol>" + (lt.me && !shown ? "<ol>" + li({ rank: lt.me.rank, nickname: lt.me.nickname, points: lt.me.points, me: true }) + "</ol>" : "");

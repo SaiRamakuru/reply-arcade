@@ -180,11 +180,12 @@
   /* ---------- House pickles: display-only mascot rivals ----------
      A few named house rivals so a quiet board never looks dead. They are drawn in the browser only:
      never stored, never posted, never counted, and they earn no Pickle Points, prizes or crowns.
-     Each row has a HOUSE tag and no rank number, so real players keep their true ranks.
+     They look like any other row, with a small 🥒 in place of the rank number. Tapping it says what they are.
+     Real players keep their true ranks.
      Their scores always sit a bit below the median of today's real scores, so they never take a top spot.
      With no real scores yet, they show modest scores anyone can beat. Same rivals and scores all day. */
   var HOUSE = ["Dill Bot", "Sour Sam", "Gherkin Gus", "Brine Bea", "Kosher Kev"];
-  var HOUSE_TIP = "House pickle: a practice rival. Not a real player. Never ranked, never earns points or prizes.";
+  var HOUSE_TIP = "House pickle: a practice rival from Pickle Arcade. Not a real player, so it's never ranked and never earns points or prizes.";
   function seeded(str) {
     var h = 2166136261;
     for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -385,9 +386,9 @@
     ".pk-lb li.me .r,.pk-lb li.me small{color:var(--hi-ink,#1B0B2E)}" +
     ".pk-lb .pk-you{font-family:var(--f-display,system-ui);font-weight:700;font-size:18px;color:var(--gold,#FFC83D);margin:0}" +
     ".pk-lb .pk-empty{font-size:14px;color:var(--muted,#C9BCE6);margin:0}" +
-    ".pk-lb li.house{background:transparent;border:1px dashed var(--line,#7E62AE);color:var(--muted,#C9BCE6)}" +
-    ".pk-lb li.house .r{color:var(--muted,#C9BCE6);font-weight:400}" +
-    ".pk-house{margin-left:6px;font-family:var(--f-mono,monospace);font-size:10px;font-weight:700;letter-spacing:.04em;padding:1px 5px;border-radius:4px;border:1px solid var(--line,#7E62AE);color:var(--muted,#C9BCE6);vertical-align:1px}" +
+    ".pk-lb .pk-hp{all:unset;cursor:pointer;font-size:14px;line-height:1;padding:2px;border-radius:4px}" +
+    ".pk-lb .pk-hp:focus-visible{outline:2px solid var(--lime,#A3E635)}" +
+    ".pk-lb li .n small.pk-hp-note{white-space:normal}" +
     ".pk-lb a{color:var(--lime,#A3E635);font-weight:700}" +
     "details.pk-lb{padding:0}details.pk-lb>summary{cursor:pointer;padding:12px 14px;font-family:var(--f-pixel,monospace);font-size:12px;line-height:1.5;color:var(--gold,#FFC83D);text-transform:uppercase;list-style:none}" +
     "details.pk-lb>summary::-webkit-details-marker{display:none}details.pk-lb>summary::after{content:' ▸'}details.pk-lb[open]>summary::after{content:' ▾'}" +
@@ -410,9 +411,17 @@
 
   /* ---------- rendering ---------- */
   function houseLi(r, val) {
-    return '<li class="house" title="' + esc(HOUSE_TIP) + '"><span class="r" aria-label="house pickle">·</span><span class="n" data-pp="1">' + esc(r.nickname) +
-      '<span class="pk-house">HOUSE</span></span><span class="s">' + val + "</span></li>";
+    return '<li class="house"><span class="r"><button type="button" class="pk-hp" aria-expanded="false" aria-label="What is ' + esc(r.nickname) + '?" title="' + esc(HOUSE_TIP) + '">🥒</button></span>' +
+      '<span class="n" data-pp="1">' + esc(r.nickname) + '<small class="pk-hp-note" hidden>' + esc(HOUSE_TIP) + '</small></span><span class="s">' + val + "</span></li>";
   }
+  /* Tap the 🥒 on a house pickle row to show or hide what it is */
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest(".pk-hp") : null;
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var note = b.closest("li").querySelector(".pk-hp-note"), open = note.hidden;
+    note.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false");
+  });
   function listHtml(game, rows, mineId, house) {
     var G = GAMES[game], all = withHouse(rows, house || [], "score"), k = 0;
     if (!all.length) return '<p class="pk-empty">No scores yet today. Be the first pickle on the board.</p>';
