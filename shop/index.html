@@ -583,9 +583,10 @@ document.addEventListener("DOMContentLoaded", function () {
   /* carousels (sticker packs, cars): arrows and dots follow the swipe */
   function carousel(track, items, prev, next, dots) {
     items.forEach(function () { dots.appendChild(document.createElement("i")); });
-    function at() { var w = items[0].offsetWidth + 14; return Math.max(0, Math.min(items.length - 1, Math.round(track.scrollLeft / w))); }
+    function off(it) { var r = it.getBoundingClientRect(), t = track.getBoundingClientRect(); return r.left + r.width / 2 - (t.left + t.width / 2); }
+    function at() { var best = 0; items.forEach(function (it, k) { if (Math.abs(off(it)) < Math.abs(off(items[best]))) best = k; }); return best; }
     function nav() { var i = at(); [].slice.call(dots.children).forEach(function (d, k) { d.className = k === i ? "on" : ""; }); prev.disabled = i === 0; next.disabled = i === items.length - 1; }
-    function go(d) { var i = Math.max(0, Math.min(items.length - 1, at() + d)); track.scrollTo({ left: items[i].offsetLeft - track.offsetLeft - (track.clientWidth - items[i].offsetWidth) / 2, behavior: "smooth" }); }
+    function go(d) { var i = Math.max(0, Math.min(items.length - 1, at() + d)); track.scrollBy({ left: off(items[i]), behavior: "smooth" }); }
     prev.onclick = function () { go(-1); }; next.onclick = function () { go(1); };
     track.addEventListener("scroll", function () { window.requestAnimationFrame(nav); }, { passive: true });
     nav();
