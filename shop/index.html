@@ -142,9 +142,9 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
 .btn.alt{background:var(--panel);color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 14px 10px}
 .ok{min-height:1.2em;font-size:14px;color:var(--lime)}
 .ok.err{color:#FF9DB5}
-.packs{list-style:none;padding:0;display:grid;gap:16px;grid-template-columns:1fr;margin-top:18px}
-@media (min-width:720px){.packs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.pack{display:flex;flex-direction:column;gap:8px;background:var(--panel-2);border:3px solid var(--line);border-radius:10px;padding:12px}
+.packs{list-style:none;padding:4px 2px 8px;margin:18px 0 0;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.packs::-webkit-scrollbar{display:none}
+.pack{flex:0 0 min(86%,420px);scroll-snap-align:center;display:flex;flex-direction:column;gap:8px;background:var(--panel-2);border:3px solid var(--line);border-radius:10px;padding:12px}
 .pack.sel{border-color:var(--lime)}
 .pack.dim{opacity:.55}
 .pk-art{display:grid;gap:6px;align-items:center;background:var(--panel);border-radius:6px;padding:8px}
@@ -177,6 +177,27 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
 .rw h3 small{font-family:var(--f-mono);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-left:8px}
 .rw p{color:var(--muted);font-size:14.5px;line-height:1.35}
 .rw .rw-st{color:var(--ink);font-weight:700;font-size:15px}
+.car-wrap{position:relative}
+.car-track{list-style:none;padding:4px 2px 8px;margin:0;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car-track::-webkit-scrollbar{display:none}
+.car-slide{flex:0 0 min(86%,420px);scroll-snap-align:center;display:flex;flex-direction:column;gap:8px;background:var(--panel-2);border:3px solid var(--line);border-radius:10px;padding:12px}
+.car-slide.own{border-color:var(--gold)}
+.car-slide .rw-art{display:flex;justify-content:center;align-items:center;background:var(--panel);border-radius:6px;padding:12px;min-height:150px}
+.car-slide .rw-art img{display:block;height:128px;width:auto;image-rendering:pixelated}
+.car-slide h3{font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--lime);line-height:1.1}
+.car-slide h3 small{font-family:var(--f-mono);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-left:8px}
+.car-slide p{color:var(--muted);font-size:14.5px;line-height:1.35}
+.car-slide .rw-st{color:var(--ink);font-weight:700;font-size:15px}
+.car-slide .tag{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:700;text-transform:uppercase;color:var(--hard,#1B0B2E);background:var(--gold);border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+.stats{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+.stats li{display:grid;grid-template-columns:150px 1fr;align-items:center;font-size:13.5px;color:var(--ink)}
+.pips{display:flex;gap:4px}.pips i{width:16px;height:8px;border-radius:2px;background:var(--line)}.pips i.on{background:var(--lime)}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 0}
+.car-nav button{font:inherit;font-weight:700;background:var(--panel-2);color:var(--ink);border:2px solid var(--line);border-radius:8px;width:40px;height:36px;cursor:pointer}
+.car-nav button:disabled{opacity:.4;cursor:default}
+.car-dots{display:flex;gap:6px}.car-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.car-dots i.on{background:var(--lime)}
+.cars-lede{color:var(--muted);font-size:15px;line-height:1.4;margin:0 0 14px}
+#car-ok{margin:12px 0 0}
 .rw .pick{margin-top:auto}
 .rw-art.photo{padding:0;min-height:0;overflow:hidden}
 .rw-art.photo img{width:100%;height:auto;image-rendering:auto}
@@ -194,7 +215,7 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
     <div class="copy">
       <h1><span>Pickle</span><span>Shop</span></h1>
       <p class="tag">First drop: the Pickle Sticker Pack.</p>
-      <p class="lede">Earn Pickle Points by playing today's drops and bringing friends, then spend them on free pickle stuff in the mail: stickers for 100, the Pickle-Book for 250 and a surprise gift for 500.</p>
+      <p class="lede">Earn Pickle Points by playing today's drops and bringing friends, then spend them on free pickle stuff in the mail: stickers for 100, the Pickle-Book for 250 and a surprise gift for 500. Dill Drive cars start at 80, plus a winter-only Dill Sleigh.</p>
       <a class="cta-btn" href="#stickers">See the packs</a>
     </div>
     <div class="art">
@@ -219,7 +240,7 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
     <p class="fine" id="acct-line">Playing is free and needs no sign-up. To redeem, log in once with your email.</p>
   </section>
 
-  <ul class="packs" id="sk-packs">
+  <ul class="packs" id="sk-packs" aria-label="Sticker packs">
     <li class="pack" data-pack="fun">
       <div class="pk-art"><img src="stickers/fun-1-big-dill-energy.webp" alt="Big Dill Energy sticker" loading="lazy" width="285" height="360"><img src="stickers/fun-2-in-a-pickle-again.webp" alt="In a pickle. Again. sticker" loading="lazy" width="360" height="331"><img src="stickers/fun-3-i-blame-the-lag.webp" alt="I blame the lag sticker" loading="lazy" width="360" height="348"></div>
       <h3>Fun Pickle</h3><p>3 stickers: Big Dill Energy, In a pickle. Again., I blame the lag.</p>
@@ -236,6 +257,7 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
       <button class="pick" type="button" disabled>Pick this pack</button>
     </li>
   </ul>
+  <div class="car-nav"><button type="button" id="pk-prev" aria-label="Previous pack">◀</button><span class="car-dots" id="pk-dots" aria-hidden="true"></span><button type="button" id="pk-next" aria-label="Next pack">▶</button></div>
 
   <div id="su-box" hidden></div>
 
@@ -284,7 +306,88 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
     <p class="ok err" id="rw-err" role="alert"></p>
   </form>
 
-  <footer><b>Pickle Arcade</b> Nothing to buy. Everything here is free with Pickle Points, and every item also needs 1 friend from your link. Unofficial fan games, not affiliated with any studio, network or publisher.</footer>
+  <section class="sec" id="cars"><h2>Dill Drive cars</h2><span class="count">Yours for good</span></section>
+  <p class="cars-lede">Swipe through the cars. Buy one once and it stays in your garage for good. The Pickle Buggy is free. Log in once with your email to keep your cars on every device. <a href="../dill-drive/">Play Dill Drive ▸</a></p>
+  <div class="car-wrap">
+  <ul class="car-track" id="dd-cars" aria-label="Dill Drive cars">
+    <li class="car-slide" data-car="buggy" data-price="0" aria-label="Pickle Buggy">
+      <div class="rw-art"><img src="cars/buggy.png" alt="Pickle Buggy: a purple pixel buggy with a gold roll bar" width="184" height="128" loading="lazy"></div>
+      <h3>Pickle Buggy<small>Free</small></h3>
+      <p>Steady starter. Easy to steer, a bit slow.</p>
+      <ul class="stats">
+        <li><span>Speed</span><span class="pips" aria-label="2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></li>
+        <li><span>Mileage</span><span class="pips" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+        <li><span>Obstacle resistance</span><span class="pips" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+      </ul>
+      <p class="rw-st"></p>
+      <button class="pick" type="button" disabled>Owned ✓</button>
+    </li>
+    <li class="car-slide" data-car="gherkin-gt" data-price="80" aria-label="Gherkin GT">
+      <div class="rw-art"><img src="cars/gherkin-gt.png" alt="Gherkin GT: a coral pixel buggy with a black spoiler" width="184" height="128" loading="lazy"></div>
+      <h3>Gherkin GT<small>80 points</small></h3>
+      <p>Fastest car. Drinks brine faster while boosting.</p>
+      <ul class="stats">
+        <li><span>Speed</span><span class="pips" aria-label="5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+        <li><span>Mileage</span><span class="pips" aria-label="2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></li>
+        <li><span>Obstacle resistance</span><span class="pips" aria-label="1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></span></li>
+      </ul>
+      <p class="rw-st"></p>
+      <button class="pick" type="button" disabled>Buy for 80</button>
+    </li>
+    <li class="car-slide" data-car="dill-van" data-price="150" aria-label="Dill Van">
+      <div class="rw-art"><img src="cars/dill-van.png" alt="Dill Van: a teal pixel van" width="184" height="128" loading="lazy"></div>
+      <h3>Dill Van<small>150 points</small></h3>
+      <p>Big 125 tank. Slowest on the road.</p>
+      <ul class="stats">
+        <li><span>Speed</span><span class="pips" aria-label="1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></span></li>
+        <li><span>Mileage</span><span class="pips" aria-label="5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+        <li><span>Obstacle resistance</span><span class="pips" aria-label="5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+      </ul>
+      <p class="rw-st"></p>
+      <button class="pick" type="button" disabled>Buy for 150</button>
+    </li>
+    <li class="car-slide" data-car="cuke-cruiser" data-price="250" aria-label="Cuke Cruiser">
+      <div class="rw-art"><img src="cars/cuke-cruiser.png" alt="Cuke Cruiser: a yellow pixel buggy" width="184" height="128" loading="lazy"></div>
+      <h3>Cuke Cruiser<small>250 points</small></h3>
+      <p>Quick, with sticky steering. Smaller 85 tank.</p>
+      <ul class="stats">
+        <li><span>Speed</span><span class="pips" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
+        <li><span>Mileage</span><span class="pips" aria-label="2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></li>
+        <li><span>Obstacle resistance</span><span class="pips" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+      </ul>
+      <p class="rw-st"></p>
+      <button class="pick" type="button" disabled>Buy for 250</button>
+    </li>
+    <li class="car-slide" data-car="dill-sleigh" data-price="300" data-season="1" aria-label="Dill Sleigh">
+      <div class="rw-art"><img src="cars/dill-sleigh.png" alt="Dill Sleigh: a red pixel buggy with a pickle in a Santa hat" width="184" height="128" loading="lazy"></div>
+      <h3>Dill Sleigh<small>300 points</small><span class="tag">Winter only</span></h3>
+      <p>Big 110 tank and shrugs off salt rocks. On sale Dec 1 to Jan 6, yours for good after.</p>
+      <ul class="stats">
+        <li><span>Speed</span><span class="pips" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+        <li><span>Mileage</span><span class="pips" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
+        <li><span>Obstacle resistance</span><span class="pips" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
+      </ul>
+      <p class="rw-st"></p>
+      <button class="pick" type="button" disabled>Buy for 300</button>
+    </li>
+    <li class="car-slide" data-car="jar-rover" data-price="500" aria-label="Jar Rover">
+      <div class="rw-art"><img src="cars/jar-rover.png" alt="Jar Rover: a pickle riding inside a glass jar on wheels" width="184" height="128" loading="lazy"></div>
+      <h3>Jar Rover<small>500 points</small></h3>
+      <p>Ride inside a giant pickle jar. Fast and balanced.</p>
+      <ul class="stats">
+        <li><span>Speed</span><span class="pips" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
+        <li><span>Mileage</span><span class="pips" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+        <li><span>Obstacle resistance</span><span class="pips" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
+      </ul>
+      <p class="rw-st"></p>
+      <button class="pick" type="button" disabled>Buy for 500</button>
+    </li>
+  </ul>
+  <div class="car-nav"><button type="button" id="car-prev" aria-label="Previous car">◀</button><span class="car-dots" id="car-dots" aria-hidden="true"></span><button type="button" id="car-next" aria-label="Next car">▶</button></div>
+  </div>
+  <p class="ok" id="car-ok" role="status"></p>
+
+  <footer><b>Pickle Arcade</b> Nothing to buy. Everything here is free with Pickle Points, and every mailed item also needs 1 friend from your link. Cars don't. Unofficial fan games, not affiliated with any studio, network or publisher.</footer>
 </main>
 <script src="../points.js?v=house1" defer></script>
 <script defer>
@@ -427,6 +530,68 @@ document.addEventListener("DOMContentLoaded", function () {
   P.claimStatus().catch(function () { return null; }).then(function (c) {
     return P.stats().then(function (s) { paintAll(s, c); }, function () { paintAll({}, c); });
   });
+  /* ---- Dill Drive cars: bought once with Pickle Points, kept for good (pp_garage on the server) ---- */
+  var cars = [].slice.call(document.querySelectorAll("#dd-cars .car-slide")), carOwned = [], carBal = null, carArmed = null, carBusy = false;
+  function mockCars() { try { return JSON.parse(localStorage.getItem("shop-mock-cars") || "[]"); } catch (e) { return []; } }
+  function inSeason() { var d = new Date(), m = d.getMonth(); return m === 11 || (m === 0 && d.getDate() <= 6); }
+  function mockSpent() { return mockCars().reduce(function (t, id) { var li = document.querySelector('#dd-cars [data-car="' + id + '"]'); return t + (li ? +li.dataset.price : 0); }, 0); }
+  function carName(li) { return li.querySelector("h3").firstChild.textContent; }
+  function carPaint() {
+    cars.forEach(function (li) {
+      var id = li.dataset.car, price = +li.dataset.price, b = li.querySelector(".pick"), st = li.querySelector(".rw-st"), own = price === 0 || carOwned.indexOf(id) >= 0;
+      li.classList.toggle("own", own); b.onclick = null;
+      if (own) { st.textContent = price === 0 ? "Every player starts with it." : "In your garage for good."; b.textContent = "Owned ✓"; b.disabled = true; return; }
+      st.textContent = "";
+      if (li.dataset.season && !inSeason()) { b.textContent = "Back next winter"; b.disabled = true; return; }
+      if (carBusy && carArmed === id) { b.textContent = "Buying…"; b.disabled = true; }
+      else if (carArmed === id) { b.textContent = "Pay " + price + " points"; b.disabled = false; b.onclick = function () { buyCar(li); }; }
+      else if (carBal === null) { b.textContent = "Buy for " + price; b.disabled = true; }
+      else if (carBal < price) { b.textContent = "Need " + (price - carBal) + " more"; b.disabled = true; }
+      else { b.textContent = "Buy for " + price; b.disabled = false; b.onclick = function () { carArmed = id; $("car-ok").textContent = ""; carPaint(); }; }
+    });
+  }
+  function carLoad() {
+    var mine = P.live ? P.asPlayer("pp_my_cars", {}).catch(function () { return null; }) : Promise.resolve(mockCars());
+    return Promise.all([P.stats().catch(function () { return null; }), mine]).then(function (r) {
+      carBal = r[0] && r[0].points != null ? +r[0].points : null;
+      if (carBal !== null && !P.live) carBal = Math.max(0, carBal - mockSpent());
+      carOwned = Array.isArray(r[1]) ? r[1] : [];
+      carPaint();
+    });
+  }
+  function buyCar(li) {
+    if (carBusy) return;
+    var id = li.dataset.car, price = +li.dataset.price, name = carName(li);
+    if (!P.live) {
+      var m = mockCars(); if (m.indexOf(id) < 0) m.push(id); try { localStorage.setItem("shop-mock-cars", JSON.stringify(m)); } catch (e) {}
+      carOwned = m; carBal = Math.max(0, carBal - price); carArmed = null; $("car-ok").textContent = "Preview: the " + name + " is yours. No real points were spent."; carPaint(); return;
+    }
+    carBusy = true; carPaint();
+    P.asPlayer("pp_buy_car", { p_car: id }).then(function (r) {
+      carBusy = false; carArmed = null; if (carOwned.indexOf(id) < 0) carOwned.push(id);
+      if (r && typeof r.points === "number") carBal = r.points;
+      $("car-ok").textContent = "The " + name + " is in your garage for good. Pick it in Dill Drive.";
+      carPaint(); P.strip($("pp-strip-shop"));
+      P.claimStatus().catch(function () { return null; }).then(function (c) { return P.stats().then(function (s) { rwPaint(s, c); }); }).catch(function () {});
+    }, function (e) {
+      carBusy = false; carArmed = null; var m = (e && e.message) || "";
+      $("car-ok").textContent = /Needs/.test(m) ? "Not enough points for the " + name + " yet." : "That didn't go through, so no points were spent. Try again in a moment.";
+      carLoad();
+    });
+  }
+  carLoad();
+  /* carousels (sticker packs, cars): arrows and dots follow the swipe */
+  function carousel(track, items, prev, next, dots) {
+    items.forEach(function () { dots.appendChild(document.createElement("i")); });
+    function at() { var w = items[0].offsetWidth + 14; return Math.max(0, Math.min(items.length - 1, Math.round(track.scrollLeft / w))); }
+    function nav() { var i = at(); [].slice.call(dots.children).forEach(function (d, k) { d.className = k === i ? "on" : ""; }); prev.disabled = i === 0; next.disabled = i === items.length - 1; }
+    function go(d) { var i = Math.max(0, Math.min(items.length - 1, at() + d)); track.scrollTo({ left: items[i].offsetLeft - track.offsetLeft - (track.clientWidth - items[i].offsetWidth) / 2, behavior: "smooth" }); }
+    prev.onclick = function () { go(-1); }; next.onclick = function () { go(1); };
+    track.addEventListener("scroll", function () { window.requestAnimationFrame(nav); }, { passive: true });
+    nav();
+  }
+  carousel($("dd-cars"), cars, $("car-prev"), $("car-next"), $("car-dots"));
+  carousel($("sk-packs"), packs, $("pk-prev"), $("pk-next"), $("pk-dots"));
 });
 </script>
 <script src="../tv-button.js" defer></script>
