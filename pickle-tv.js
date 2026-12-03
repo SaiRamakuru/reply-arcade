@@ -1,7 +1,8 @@
-/* Pickle TV: a 90s pixel TV on the home page that flips through four channels.
+/* Pickle TV: a 90s pixel TV on the home page that flips through five channels.
      CH 1 Next drop: countdown to the next drop, from drops.js (load ../drops.js first), in Eastern and the viewer's own time.
      CH 2 Trivia questions packed, CH 4 Cards to guess: real counts from tv-stats.json (made by node tools/tv-stats.js).
      CH 3 Games live: counted from the home page grid when the page loads.
+    CH 5 Dill Drive: our own pixel map of the Hyderabad ORR; features each drivable highway in turn, with a button to drive it.
    A pixel pickle news anchor reads each channel out from the desk.
    Flips every 6 seconds and on tap. With reduced motion it only flips on tap, with no static and a still anchor.
    Fills <div id="pickle-tv"></div>. Home page: <script src="pickle-tv.js" defer>.
@@ -13,7 +14,7 @@
   var STATS = me && me.src ? new URL("tv-stats.json", me.src).href : "tv-stats.json";
   var host = document.getElementById("pickle-tv");
   if (!host || !window.PKDrops) return;
-  var D = window.PKDrops, SPIN = 6000;
+  var D = window.PKDrops, SPIN = 6000, DD = me && me.src ? new URL("dill-drive/", me.src).pathname : "/dill-drive/";
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var S = null; // tv-stats.json once loaded
 
@@ -31,6 +32,21 @@
     return { live: live, soon: all.length - live };
   }
 
+  // Dill Drive's highways, featured one at a time on CH 5 (same order players care about: Hyderabad first).
+  var ROADS = [["orr", "ORR", "the ORR", "158 km round Hyderabad, all 22 exits"], ["i35", "I-35", "I-35", "Laredo to Duluth, 1,569 miles"],
+    ["n44", "NH 44", "NH 44", "Srinagar to Kanyakumari, 3,745 km"], ["i10", "I-10", "I-10", "Los Angeles to Jacksonville, 2,460 miles"],
+    ["n48", "NH 48", "NH 48", "Delhi to Chennai, 2,807 km"], ["i95", "I-95", "I-95", "Miami to Houlton, 1,906 miles"],
+    ["h65", "NH 65", "NH 65", "Pune to Vijayawada via Hyderabad, about 855 km"], ["i5", "I-5", "I-5", "San Diego to Blaine, 1,381 miles"],
+    ["n16", "NH 16", "NH 16", "Kolkata to Chennai, 1,711 km"], ["i90", "I-90", "I-90", "Seattle to Boston, 3,100 miles"],
+    ["n66", "NH 66", "NH 66", "Panvel to Kanyakumari, 1,622 km"], ["i40", "I-40", "I-40", "Barstow to Wilmington, 2,557 miles"],
+    ["n27", "NH 27", "NH 27", "Porbandar to Silchar, 3,507 km"], ["i80", "I-80", "I-80", "San Francisco to Teaneck, 2,901 miles"],
+    ["n19", "NH 19", "NH 19", "Delhi to Kolkata, 1,435 km"], ["i75", "I-75", "I-75", "Miami to Sault Ste. Marie, 1,786 miles"],
+    ["n53", "NH 53", "NH 53", "Hajira to Paradip, 1,781 km"], ["i70", "I-70", "I-70", "Cove Fort to Baltimore, 2,061 miles"],
+    ["h163", "NH 163", "NH 163", "Chevella to Warangal, about 195 km"], ["i15", "I-15", "I-15", "San Diego to Sweetgrass, 1,434 miles"],
+    ["h765", "NH 765", "NH 765", "Hyderabad to Srisailam, about 180 km"], ["i55", "I-55", "I-55", "New Orleans to Chicago, 964 miles"],
+    ["h765d", "NH 765D", "NH 765D", "Hyderabad to Medak, about 85 km"], ["h930p", "NH 930P", "NH 930P", "Hyderabad to Kothagudem, about 255 km"],
+    ["h161", "NH 161", "NH 161", "Hyderabad to Akola, about 465 km"], ["h161aa", "NH 161AA", "NH 161AA", "Narsapur to Bhongir, about 100 km"]];
+  var road = 0, roadT = null;
   var CH = [
     { k: "Next drop", v: function () { return clock(D.msToNext()); }, s: function () {
         var n = D.dropNow() + 1, at = D.dropAt(n), et = D.slot(n) + " ET";
@@ -44,6 +60,9 @@
       } },
     { k: "Cards to guess", v: function () { return S ? fmt(S.cards) : "…"; }, s: function () {
         return S ? S.shows + " TV shows · " + S.cinemas + " cinemas · " + fmt(S.players) + " players" : "";
+      } },
+    { k: "Drive across highways", v: function () { return ROADS[road][1]; }, s: function () {
+        return ROADS[road][3] + " · 11 in the US, 16 in India";
       } }
   ];
 
@@ -75,7 +94,7 @@
     ".ptv-dots{margin-top:auto;padding-top:10px;display:flex;gap:4px}" +
     ".ptv-anchor{flex:none;position:relative;z-index:1;width:" + (PAGE ? "clamp(84px,20vw,150px)" : "58px") + ";margin:0 -4px -8px 0;image-rendering:pixelated;filter:drop-shadow(0 0 6px rgba(163,230,53,.22))}" +
     ".ptv-anchor .hd{animation:ptvBob 1.6s steps(1) infinite}" +
-    ".ptv-anchor .sc{display:none}.ptv-anchor[data-ch='0'] .sc0,.ptv-anchor[data-ch='1'] .sc1,.ptv-anchor[data-ch='2'] .sc2,.ptv-anchor[data-ch='3'] .sc3{display:inline}" +
+    ".ptv-anchor .sc{display:none}.ptv-anchor[data-ch='0'] .sc0,.ptv-anchor[data-ch='1'] .sc1,.ptv-anchor[data-ch='2'] .sc2,.ptv-anchor[data-ch='3'] .sc3,.ptv-anchor[data-ch='4'] .sc4{display:inline}" +
     ".ptv-anchor .mo,.ptv-anchor .a2,.ptv-anchor .l2,.ptv-anchor .w2,.ptv-anchor .sp2{opacity:0}" +
     ".ptv-anchor .sc0 .mo,.ptv-anchor.talk .sc1 .mo{animation:ptvOn .4s linear infinite}.ptv-anchor .sc0 .mc,.ptv-anchor.talk .sc1 .mc{animation:ptvOff .4s linear infinite}" +
     ".ptv-anchor .dz{animation:ptvSway .7s steps(1) infinite}.ptv-anchor .a1{animation:ptvOn .7s linear infinite}.ptv-anchor .a2{animation:ptvOff .7s linear infinite}" +
@@ -85,6 +104,8 @@
     ".ptv-anchor .tw{animation:ptvRoll 3.6s steps(28) infinite}.ptv-anchor .l1{animation:ptvOn .5s linear infinite}.ptv-anchor .l2{animation:ptvOff .5s linear infinite}" +
     ".ptv-anchor .car{animation:ptvShake .2s steps(1) infinite}.ptv-anchor .ds{animation:ptvDash .3s steps(3) infinite}.ptv-anchor .sl{animation:ptvOn .3s linear infinite}" +
     ".ptv-anchor .w1{animation:ptvOn .16s linear infinite}.ptv-anchor .w2{animation:ptvOff .16s linear infinite}" +
+    ".ptv-anchor .bp{opacity:0;animation:ptvBp 3s linear infinite}" +
+    "@keyframes ptvBp{0%,8.2%{opacity:1}8.4%,100%{opacity:0}}" +
     "@keyframes ptvOn{0%,49.9%{opacity:1}50%,100%{opacity:0}}@keyframes ptvOff{0%,49.9%{opacity:0}50%,100%{opacity:1}}" +
     "@keyframes ptvBob{0%{transform:translateY(0)}50%{transform:translateY(1px)}}" +
     "@keyframes ptvSway{0%{transform:translateX(-1px)}50%{transform:translateX(1px)}}" +
@@ -106,8 +127,11 @@
     ".ptv-knob.sm{width:24px;height:24px;cursor:default;pointer-events:none}.ptv-knob.sm::after{top:2px;height:8px;transform-origin:50% 8px}" +
     ".ptv-grill{width:34px;flex:1;min-height:24px;background:repeating-linear-gradient(0deg,#2A1209 0 2px,transparent 2px 5px)}" +
     ".ptv-feet{display:flex;justify-content:space-between;padding:0 28px}.ptv-feet i{width:22px;height:7px;background:#2A1209;border-radius:0 0 4px 4px}" +
+    ".ptv-go{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin-top:10px;visibility:hidden}.ptv-go.on{visibility:visible}" +
+    ".ptv-go a{font-family:var(--f-display,system-ui);font-weight:700;font-size:15px;color:var(--lime,#A3E635);text-decoration:none;border:2px solid var(--line,#7E62AE);border-radius:8px;padding:6px 12px;background:var(--panel-2,#22103F)}" +
+    ".ptv-go a:hover,.ptv-go a:focus-visible{border-color:var(--lime,#A3E635)}" +
     "@media (max-width:380px){.ptv-pnl{width:40px}.ptv-knob{width:30px;height:30px}.ptv-scr{padding:9px 11px 11px}}" +
-    "@media (prefers-reduced-motion:reduce){.ptv-scr.zap::before{display:none}.ptv-knob::after{transition:none}.ptv-anchor *{animation:none!important}.ptv-anchor .mo{opacity:0!important}.ptv-anchor .mc{opacity:1!important}}" +
+    "@media (prefers-reduced-motion:reduce){.ptv-scr.zap::before{display:none}.ptv-knob::after{transition:none}.ptv-anchor *{animation:none!important}.ptv-anchor .mo{opacity:0!important}.ptv-anchor .bp:first-of-type{opacity:1!important}.ptv-anchor .mc{opacity:1!important}}" +
     ".ptv-guide{margin-top:26px;display:grid;gap:12px}@media (min-width:640px){.ptv-guide{grid-template-columns:repeat(2,minmax(0,1fr))}}" +
     ".ptv-row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;background:var(--panel-2,#22103F);border:3px solid var(--line,#7E62AE)}" +
     ".ptv-row:hover{border-color:var(--lime,#A3E635)}.ptv-row[aria-pressed=true]{border-color:var(--gold,#FFC83D)}.ptv-row:focus-visible{outline:3px solid var(--gold,#FFC83D);outline-offset:2px}" +
@@ -149,7 +173,13 @@
     px("#121016", [[3, 17, 4, 4], [14, 17, 4, 4]]) +
     '<g class="w1">' + px("#C9BCE6", [[4, 18, 1, 1], [5, 19, 1, 1], [15, 18, 1, 1], [16, 19, 1, 1]]) + "</g>" +
     '<g class="w2">' + px("#C9BCE6", [[5, 18, 1, 1], [4, 19, 1, 1], [16, 18, 1, 1], [15, 19, 1, 1]]) + "</g></g></g>";
-  var ANCHOR = '<svg class="ptv-anchor" id="ptv-anchor" data-ch="0" viewBox="0 0 22 24" shape-rendering="crispEdges" aria-hidden="true">' + S0 + S1 + S2 + S3 + "</svg>";
+  // Our own pixel map of the Hyderabad ORR: the ring's shape and the exits' order traced by eye from SK's reference map (Dec 2).
+  var S4 = '<g class="sc sc4">' +
+    px("#4A4A56", [[7, 1, 8, 1], [3, 2, 14, 1], [1, 3, 7, 1], [13, 3, 6, 1], [0, 4, 6, 1], [16, 4, 4, 1], [0, 5, 2, 1], [17, 5, 3, 1], [0, 6, 2, 1], [18, 6, 3, 1], [0, 7, 2, 1], [18, 7, 3, 1], [0, 8, 2, 1], [19, 8, 3, 1], [0, 9, 3, 1], [19, 9, 3, 1], [0, 10, 4, 1], [19, 10, 3, 1], [1, 11, 5, 1], [19, 11, 2, 1], [3, 12, 3, 1], [19, 12, 2, 1], [4, 13, 3, 1], [19, 13, 2, 1], [5, 14, 2, 1], [18, 14, 3, 1], [5, 15, 2, 1], [18, 15, 3, 1], [5, 16, 2, 1], [17, 16, 3, 1], [5, 17, 2, 1], [16, 17, 3, 1], [5, 18, 3, 1], [15, 18, 4, 1], [5, 19, 3, 1], [13, 19, 5, 1], [6, 20, 11, 1], [6, 21, 9, 1]]) +
+    px(GOLD, [[2, 11, 1, 1], [1, 4, 1, 1], [12, 2, 1, 1], [20, 9, 1, 1], [19, 15, 1, 1], [10, 21, 1, 1], [6, 18, 1, 1]]) +
+    px("#7B3FCF", [[8, 11, 1, 3], [9, 9, 2, 5], [11, 10, 1, 4], [12, 12, 1, 2], [7, 12, 1, 2]]) + px("#FFE08A", [[9, 10, 1, 1], [10, 12, 1, 1], [11, 11, 1, 1]]) +
+    '<g class="bp" style="animation-delay:-3.00s">' + px("#A3E635", [[1, 10, 2, 2]]) + px(DK, [[2, 10, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-2.75s">' + px("#A3E635", [[0, 6, 2, 2]]) + px(DK, [[1, 6, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-2.50s">' + px("#A3E635", [[3, 2, 2, 2]]) + px(DK, [[4, 2, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-2.25s">' + px("#A3E635", [[8, 1, 2, 2]]) + px(DK, [[9, 1, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-2.00s">' + px("#A3E635", [[14, 2, 2, 2]]) + px(DK, [[15, 2, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-1.75s">' + px("#A3E635", [[18, 5, 2, 2]]) + px(DK, [[19, 5, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-1.50s">' + px("#A3E635", [[19, 9, 2, 2]]) + px(DK, [[20, 9, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-1.25s">' + px("#A3E635", [[18, 14, 2, 2]]) + px(DK, [[19, 14, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-1.00s">' + px("#A3E635", [[15, 19, 2, 2]]) + px(DK, [[16, 19, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-0.75s">' + px("#A3E635", [[10, 20, 2, 2]]) + px(DK, [[11, 20, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-0.50s">' + px("#A3E635", [[6, 19, 2, 2]]) + px(DK, [[7, 19, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-0.25s">' + px("#A3E635", [[5, 13, 2, 2]]) + px(DK, [[6, 13, 1, 1]]) + '</g>' + "</g>";
+  var ANCHOR = '<svg class="ptv-anchor" id="ptv-anchor" data-ch="0" viewBox="0 0 22 24" shape-rendering="crispEdges" aria-hidden="true">' + S0 + S1 + S2 + S3 + S4 + "</svg>";
 
   var st = document.createElement("style"); st.id = "ptv-css"; st.textContent = CSS; document.head.appendChild(st);
   host.className = "ptv";
@@ -161,10 +191,14 @@
     '<span class="ptv-dots" aria-hidden="true">' + CH.map(function () { return "<i></i>"; }).join("") + "</span></span>" + ANCHOR + "</button></div>" +
     '<div class="ptv-pnl"><button type="button" class="ptv-knob" id="ptv-knob" aria-label="Next channel"></button><span class="ptv-knob sm" aria-hidden="true"></span><span class="ptv-grill" aria-hidden="true"></span></div></div>' +
     '<div class="ptv-feet" aria-hidden="true"><i></i><i></i></div></div>' +
+    '<p class="ptv-go" id="ptv-go"><a id="ptv-drive" href="' + DD + '?route=orr">Drive the ORR ▸</a><a href="' + DD + '">All routes ▸</a></p>' +
     (PAGE ? '<div class="ptv-guide" id="ptv-guide" role="group" aria-label="Channel guide">' + CH.map(function (c, i) {
       return '<button type="button" class="ptv-row" data-i="' + i + '" aria-pressed="false"><small>CH ' + (i + 1) + '</small><b>' + c.k + '</b><span class="gv"></span><span class="gs"></span></button>';
     }).join("") + "</div>" : "");
 
+  var goRow = host.querySelector("#ptv-go"), DRIVE = CH.length - 1;
+  ["mouseenter", "focusin"].forEach(function (e) { goRow.addEventListener(e, function () { goBusy = true; }); });
+  ["mouseleave", "focusout"].forEach(function (e) { goRow.addEventListener(e, function () { goBusy = false; }); });
   var scr = host.querySelector("#ptv-scr"), body = host.querySelector("#ptv-body"), chEl = host.querySelector("#ptv-ch"),
     kEl = host.querySelector("#ptv-k"), vEl = host.querySelector("#ptv-v"), sEl = host.querySelector("#ptv-s"),
     knob = host.querySelector("#ptv-knob"), dots = [].slice.call(host.querySelectorAll(".ptv-dots i")),
@@ -189,20 +223,30 @@
     kEl.textContent = c.k; vEl.textContent = c.v(); sEl.textContent = c.s();
     dots.forEach(function (d, i) { d.className = i === cur ? "on" : ""; });
     anchor.setAttribute("data-ch", String(cur));
-    knob.style.setProperty("--r", (cur * 90 - 45) + "deg");
+    goRow.classList.toggle("on", cur === DRIVE);
+    var r = ROADS[road], dl = host.querySelector("#ptv-drive"); dl.href = DD + "?route=" + r[0]; dl.textContent = "Drive " + r[2] + " ▸";
+    knob.style.setProperty("--r", (cur * 360 / CH.length - 45) + "deg");
     guide();
   }
   function zap() {
     if (calm) return;
     scr.classList.remove("zap"); void scr.offsetWidth; scr.classList.add("zap");
   }
+  var driveSeen = false;
   function go(i, byHand) {
     cur = (i + CH.length) % CH.length;
+    if (cur === DRIVE) { if (driveSeen) road = (road + 1) % ROADS.length; driveSeen = true; }
     body.setAttribute("aria-live", byHand ? "polite" : "off");
     zap(); paint(); talk(); arm();
   }
+  var goBusy = false;
+  function roadTick() {
+    clearTimeout(roadT);
+    if (cur !== DRIVE || calm || document.hidden) return;
+    roadT = setTimeout(function () { if (cur === DRIVE && !goBusy) { road = (road + 1) % ROADS.length; paint(); } roadTick(); }, 3000);
+  }
   function arm() {
-    clearTimeout(flipT);
+    clearTimeout(flipT); roadTick();
     if (!calm && seen && !document.hidden) flipT = setTimeout(function () { go(cur + 1, false); }, SPIN);
   }
   scr.onclick = knob.onclick = function () { go(cur + 1, true); };
