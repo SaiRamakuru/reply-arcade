@@ -346,7 +346,7 @@
       '<div class="pps-stats"><div><span class="k">Lifetime</span><span class="v pps-life">…</span></div><div><span class="k">All-time rank</span><span class="v pps-rank">…</span></div></div>' +
       '<div class="pps-bar" aria-hidden="true"></div><p class="pps-next"></p>';
     var q = function (c) { return box.querySelector(c); };
-    return Promise.all([stats().catch(function () { return { points: 0, earned: 0 }; }), lifetime(3).catch(function () { return null; })]).then(function (r) {
+    return Promise.all([stats().catch(function () { return { points: 0, earned: 0 }; }), lifetime(25).catch(function () { return null; })]).then(function (r) {
       var s = r[0] || {}, lt = r[1], pts = +s.points || 0, earned = +s.earned || 0, name = nickname(), lv = nextLevel(earned);
       q(".pps-score b").textContent = pts;
       q(".pps-score span").textContent = pts === 1 ? "Pickle Point" : "Pickle Points";
@@ -354,8 +354,9 @@
       q(".pps-life").textContent = earned;
       var rk = q(".pps-rank"); rk.innerHTML = "";
       if (lt && lt.signed_in && lt.me) {
-        rk.appendChild(document.createTextNode("#" + lt.me.rank + " "));
-        var sm = el("small", {}, "of " + lt.players); rk.appendChild(sm);
+        var hs = houseFor(lt), up = hs.filter(function (x) { return x.points > +lt.me.points; }).length;   // same place as on the board
+        rk.appendChild(document.createTextNode("#" + (+lt.me.rank + up) + " "));
+        var sm = el("small", {}, "of " + (+lt.players + hs.length)); rk.appendChild(sm);
         rk.appendChild(document.createTextNode(" "));
         rk.appendChild(el("a", { href: board }, "Board ▸"));
       } else {
@@ -372,27 +373,33 @@
   }
 
   /* ---- the all-time board list: rank, nickname (or "A pickle"), lifetime points. Your row is lime. ----
-     House pickles: 3 display-only mascot rivals (same as the daily boards in leaderboard.js). They look like any row, with a tappable 🥒 for a rank. Drawn here only, never stored,
-     never ranked, never earn points or rewards. Their points always sit a bit below the median real player, so they never
-     come near the top. With no real players yet they show modest points anyone can pass. */
+     House pickles: 3 display-only mascot rivals (same as the daily boards in leaderboard.js). They look like any row and take
+     a place number, with a tappable jar after the name. Drawn here only, never stored, never earn points or rewards.
+     They only show with 10 or fewer real players, always in the bottom 25%. With no real players yet they show modest points. */
   var HOUSE = ["Dill Bot", "Sour Sam", "Gherkin Gus", "Brine Bea", "Kosher Kev"];
-  var HOUSE_TIP = "House pickle: a practice rival from Pickle Arcade. Not a real player, so it&#39;s never ranked and never earns points or rewards.";
-  function houseRows(seed, scores, total, shown) {
-    var h = 2166136261, i, n = total || 0, mid = Math.floor(n / 2), cap, lo, names = HOUSE.slice();
+  var HOUSE_TIP = "House pickle: a practice rival from Pickle Arcade. Not a real player, and never earns points or rewards.";
+  var JAR = '<svg viewBox="0 0 8 10" width="11" height="14" shape-rendering="crispEdges" aria-hidden="true">' +
+    '<path fill="#FFC83D" d="M1 0h6v2H1z"/><path fill="#C9BCE6" d="M0 2h8v8H0z"/><path fill="#2C1650" d="M1 3h6v6H1z"/><path fill="#4F8A12" d="M3 4h2v4H3z"/><path fill="#A3E635" d="M3 4h1v3H3z"/></svg>';
+  /* Only on boards with 10 or fewer real players; points always in the bottom 25% of the real players. Same rivals and points all day. */
+  function houseRows(seed, scores, total) {
+    var h = 2166136261, i, n = total || 0, q = Math.floor(n * 0.75), cap, lo, names = HOUSE.slice();
     for (i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
     h = h || 1;
     function rnd() { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }
-    if (n && mid >= scores.length) return [];
+    if (n > 10 || (n && q > scores.length - 1)) return [];
     for (i = names.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = names[i]; names[i] = names[j]; names[j] = t; }
-    if (n) { cap = Math.max(0, scores[mid] - 1); lo = Math.floor(cap * 0.6); } else { cap = 40; lo = 14; }
-    var cut = n > shown ? scores[shown - 1] : -1;
+    if (n) { cap = Math.max(0, scores[q] - 1); lo = Math.floor(cap * 0.6); } else { cap = 40; lo = 14; }
     return names.slice(0, 3).map(function (nm) { return { nickname: nm, points: lo + Math.floor(rnd() * (cap - lo + 1)), house: true }; })
-      .filter(function (x) { return x.points > cut; }).sort(function (a, b) { return b.points - a.points; });
+      .sort(function (a, b) { return b.points - a.points; });
+  }
+  function houseFor(lt) {
+    var rows = (lt && lt.top) || [], total = lt && lt.players != null ? +lt.players : rows.length;
+    return houseRows("alltime:" + new Date().toISOString().slice(0, 10), rows.map(function (r) { return +r.points; }), total);
   }
   function houseCss() {
     if (document.getElementById("pp-house-css")) return;
     var st = document.createElement("style"); st.id = "pp-house-css";
-    st.textContent = ".pp-hp{all:unset;cursor:pointer;font-size:14px;line-height:1;padding:2px;border-radius:4px}.pp-hp:focus-visible{outline:2px solid var(--lime,#A3E635)}" +
+    st.textContent = ".pp-hp{all:unset;cursor:pointer;display:inline-block;margin-left:6px;padding:1px 2px;border-radius:4px;line-height:0;vertical-align:-1px}.pp-hp:focus-visible{outline:2px solid var(--lime,#A3E635)}" +
       ".pp-hp-note{display:block;white-space:normal;font-size:12.5px;color:var(--muted,#C9BCE6)}";
     document.addEventListener("click", function (e) {
       var b = e.target && e.target.closest ? e.target.closest(".pp-hp") : null;
@@ -407,14 +414,16 @@
     function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     return lifetime(limit || 10).then(function (lt) {
       var rows = (lt && lt.top) || [], total = lt && lt.players != null ? +lt.players : rows.length;
-      var house = houseRows("alltime:" + new Date().toISOString().slice(0, 10), rows.map(function (r) { return +r.points; }), total, limit || 10);
+      var house = houseFor(lt);
       if (!rows.length && !house.length) { box.innerHTML = '<p class="pps-empty">No one on the all-time board yet. Log in to be the first pickle.</p>'; return lt; }
       houseCss();
       var shown = rows.some(function (r) { return r.me; }), all = rows.slice();
       house.forEach(function (x) { var i = 0; while (i < all.length && +all[i].points >= x.points) i++; all.splice(i, 0, x); });
+      var hb = 0;   // place numbers count every row; real rows keep the server's ties, moved down by the house rows above them
+      all.forEach(function (r, i) { if (r.house) { r.place = i + 1; hb++; } else r.place = +r.rank + hb; });
       function li(r) {
-        if (r.house) return '<li><span class="r"><button type="button" class="pp-hp" aria-expanded="false" aria-label="What is ' + esc(r.nickname) + '?" title="' + HOUSE_TIP + '">🥒</button></span><span class="n">' + esc(r.nickname) + '<small class="pp-hp-note" hidden>' + HOUSE_TIP + '</small></span><span class="s">' + r.points + "</span></li>";
-        return '<li class="' + (r.me ? "me" : "") + '"><span class="r">#' + r.rank + '</span><span class="n">' + (r.nickname ? esc(r.nickname) : "A pickle") + (r.me ? " (you)" : "") + '</span><span class="s">' + r.points + "</span></li>";
+        if (r.house) return '<li><span class="r">#' + r.place + '</span><span class="n">' + esc(r.nickname) + '<button type="button" class="pp-hp" aria-expanded="false" aria-label="What is ' + esc(r.nickname) + '?" title="' + HOUSE_TIP + '">' + JAR + '</button><small class="pp-hp-note" hidden>' + HOUSE_TIP + '</small></span><span class="s">' + r.points + "</span></li>";
+        return '<li class="' + (r.me ? "me" : "") + '"><span class="r">#' + (r.place || r.rank) + '</span><span class="n">' + (r.nickname ? esc(r.nickname) : "A pickle") + (r.me ? " (you)" : "") + '</span><span class="s">' + r.points + "</span></li>";
       }
       box.innerHTML = "<ol>" + all.map(li).join("") + "</ol>" + (lt.me && !shown ? "<ol>" + li({ rank: lt.me.rank, nickname: lt.me.nickname, points: lt.me.points, me: true }) + "</ol>" : "");
       return lt;

@@ -180,29 +180,30 @@
   /* ---------- House pickles: display-only mascot rivals ----------
      A few named house rivals so a quiet board never looks dead. They are drawn in the browser only:
      never stored, never posted, never counted, and they earn no Pickle Points, prizes or crowns.
-     They look like any other row, with a small 🥒 in place of the rank number. Tapping it says what they are.
-     Real players keep their true ranks.
-     Their scores always sit a bit below the median of today's real scores, so they never take a top spot.
-     With no real scores yet, they show modest scores anyone can beat. Same rivals and scores all day. */
+     They look like any other row and take a place number like everyone else, with a small jar after the name.
+     Tapping the jar says what they are. They only show on boards with 10 or fewer real players, and their
+     scores always sit in the bottom 25% of the real scores, so they never get near the top.
+          With no real scores yet, they show modest scores anyone can beat. Same rivals and scores all day. */
   var HOUSE = ["Dill Bot", "Sour Sam", "Gherkin Gus", "Brine Bea", "Kosher Kev"];
-  var HOUSE_TIP = "House pickle: a practice rival from Pickle Arcade. Not a real player, so it's never ranked and never earns points or prizes.";
+  var HOUSE_TIP = "House pickle: a practice rival from Pickle Arcade. Not a real player, and never earns points or prizes.";
+  /* A tiny pixel pickle jar: the house pickle marker (the 🥒 badge already means 150+ Pickle Points) */
+  var JAR = '<svg viewBox="0 0 8 10" width="11" height="14" shape-rendering="crispEdges" aria-hidden="true">' +
+    '<path fill="#FFC83D" d="M1 0h6v2H1z"/><path fill="#C9BCE6" d="M0 2h8v8H0z"/><path fill="#2C1650" d="M1 3h6v6H1z"/><path fill="#4F8A12" d="M3 4h2v4H3z"/><path fill="#A3E635" d="M3 4h1v3H3z"/></svg>';
   function seeded(str) {
     var h = 2166136261;
     for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
     h = h || 1;
     return function () { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; };
   }
-  /* scores: real scores fetched, high to low. total: all real scores on the board. max: the board's best possible score.
-     shown: how many real rows the board lists. Returns 3 house rows that land inside the shown part of the board. */
-  function housePickles(seed, scores, total, max, shown) {
-    var n = total || 0, mid = Math.floor(n / 2), cap, lo, rnd = seeded(seed), names = HOUSE.slice();
-    if (n && mid >= scores.length) return [];          // the median is below the shown rows, so house rows would be off the board
+  /* scores: today's real scores, high to low. total: how many real scores the board has. max: the board's best possible score.
+     Returns 3 house rows, or none once the board has more than 10 real players (they'd be off the top 10 anyway). */
+  function housePickles(seed, scores, total, max) {
+    var n = total || 0, q = Math.floor(n * 0.75), cap, lo, rnd = seeded(seed), names = HOUSE.slice();
+    if (n > 10 || q > scores.length - 1 && n) return [];
     for (var i = names.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = names[i]; names[i] = names[j]; names[j] = t; }
-    if (n) { cap = Math.max(0, scores[mid] - 1); lo = Math.floor(cap * 0.6); }   // a bit lower than the median
+    if (n) { cap = Math.max(0, scores[q] - 1); lo = Math.floor(cap * 0.6); }     // under the bottom-quarter real score
     else { cap = Math.max(1, Math.round(max * 0.45)); lo = Math.round(max * 0.15); } // nobody yet: modest and beatable
-    var cut = n > shown ? scores[shown - 1] : -1;
     return names.slice(0, 3).map(function (nm) { return { nickname: nm, score: lo + Math.floor(rnd() * (cap - lo + 1)), house: true }; })
-      .filter(function (h) { return h.score > cut; })
       .sort(function (a, b) { return b.score - a.score; });
   }
   /* Real rows keep their order. Each house row goes after every real row with the same or a higher score. */
@@ -214,8 +215,15 @@
       var r = { nickname: h.nickname, house: true }; r[key] = h.score;
       out.splice(i, 0, r);
     });
+    // Place numbers count every row on the board. Real rows keep the server's ties, moved down by the house rows above them.
+    var hb = 0;
+    out.forEach(function (r, i) {
+      if (r.house) { r.place = i + 1; hb++; }
+      else r.place = r.rank != null ? +r.rank + hb : i + 1;
+    });
     return out;
   }
+  function houseAbove(house, v) { return house.filter(function (h) { return h.score > v; }).length; }
   function houseName(n) { return HOUSE.some(function (h) { return h.toLowerCase() === String(n).trim().toLowerCase(); }); }
   /* Two drops a day. Up to drop #15 (Nov 28) they landed at midnight and noon US Central.
      From #16 on they land at 11:30 AM and 8:30 PM US Eastern, daylight saving included.
@@ -386,7 +394,7 @@
     ".pk-lb li.me .r,.pk-lb li.me small{color:var(--hi-ink,#1B0B2E)}" +
     ".pk-lb .pk-you{font-family:var(--f-display,system-ui);font-weight:700;font-size:18px;color:var(--gold,#FFC83D);margin:0}" +
     ".pk-lb .pk-empty{font-size:14px;color:var(--muted,#C9BCE6);margin:0}" +
-    ".pk-lb .pk-hp{all:unset;cursor:pointer;font-size:14px;line-height:1;padding:2px;border-radius:4px}" +
+    ".pk-lb .pk-hp{all:unset;cursor:pointer;display:inline-block;margin-left:6px;padding:1px 2px;border-radius:4px;line-height:0;vertical-align:-1px}" +
     ".pk-lb .pk-hp:focus-visible{outline:2px solid var(--lime,#A3E635)}" +
     ".pk-lb li .n small.pk-hp-note{white-space:normal}" +
     ".pk-lb a{color:var(--lime,#A3E635);font-weight:700}" +
@@ -411,10 +419,11 @@
 
   /* ---------- rendering ---------- */
   function houseLi(r, val) {
-    return '<li class="house"><span class="r"><button type="button" class="pk-hp" aria-expanded="false" aria-label="What is ' + esc(r.nickname) + '?" title="' + esc(HOUSE_TIP) + '">🥒</button></span>' +
-      '<span class="n" data-pp="1">' + esc(r.nickname) + '<small class="pk-hp-note" hidden>' + esc(HOUSE_TIP) + '</small></span><span class="s">' + val + "</span></li>";
+    return '<li class="house"><span class="r">#' + r.place + '</span><span class="n" data-pp="1">' + esc(r.nickname) +
+      '<button type="button" class="pk-hp" aria-expanded="false" aria-label="What is ' + esc(r.nickname) + '?" title="' + esc(HOUSE_TIP) + '">' + JAR + '</button>' +
+      '<small class="pk-hp-note" hidden>' + esc(HOUSE_TIP) + '</small></span><span class="s">' + val + "</span></li>";
   }
-  /* Tap the 🥒 on a house pickle row to show or hide what it is */
+  /* Tap the jar on a house pickle row to show or hide what it is */
   document.addEventListener("click", function (e) {
     var b = e.target && e.target.closest ? e.target.closest(".pk-hp") : null;
     if (!b) return;
@@ -423,12 +432,11 @@
     note.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false");
   });
   function listHtml(game, rows, mineId, house) {
-    var G = GAMES[game], all = withHouse(rows, house || [], "score"), k = 0;
+    var G = GAMES[game], all = withHouse(rows, house || [], "score");
     if (!all.length) return '<p class="pk-empty">No scores yet today. Be the first pickle on the board.</p>';
     return "<ol>" + all.map(function (r) {
       if (r.house) return houseLi(r, r.score + G.unit);
-      k++;
-      return '<li class="' + (r.id === mineId ? "me" : "") + '"><span class="r">#' + k + '</span><span class="n">' + esc(r.nickname) +
+      return '<li class="' + (r.id === mineId ? "me" : "") + '"><span class="r">#' + r.place + '</span><span class="n">' + esc(r.nickname) +
         (r.detail ? "<small>" + esc(showTitle(r.detail)) + "</small>" : "") + '</span><span class="s">' + r.score + G.unit + "</span></li>";
     }).join("") + "</ol>" + (rows.length ? "" : '<p class="pk-empty">No players yet today. Beat the house pickles to top the board.</p>');
   }
@@ -436,7 +444,7 @@
     var day = (mine && mine.day) || today();
     el.innerHTML = '<p class="pk-empty">Loading today\'s top 10…</p>';
     return top(game, day, 10).then(function (res) {
-      var house = housePickles(game + ":" + day, res.rows.map(function (r) { return +r.score; }), res.total == null ? res.rows.length : res.total, GAMES[game].max, 10);
+      var house = housePickles(game + ":" + day, res.rows.map(function (r) { return +r.score; }), res.total == null ? res.rows.length : res.total, GAMES[game].max);
       var html = listHtml(game, res.rows, mine && mine.id, house);
       var shown = mine && res.rows.some(function (r) { return r.id === mine.id; });
       if (mine && !shown) {
@@ -446,8 +454,8 @@
         });
       }
       el.innerHTML = html;
-      var rank = shown ? res.rows.findIndex(function (r) { return r.id === mine.id; }) + 1 : null;
-      return { rank: rank, total: res.total };
+      var rank = shown ? res.rows.findIndex(function (r) { return r.id === mine.id; }) + 1 + houseAbove(house, +mine.score) : null;
+      return { rank: rank, total: (res.total || 0) + house.length };
     }).catch(function () {
       el.innerHTML = '<p class="pk-err">Couldn\'t load the leaderboard right now.</p>';
       return null;
@@ -570,7 +578,7 @@
     return "<ol>" + withHouse(rows, house || [], "points").map(function (r) {
       if (r.house) return houseLi(r, r.points);
       var isMe = mine && r.nickname.toLowerCase() === mine.toLowerCase();
-      return '<li class="' + (isMe ? "me" : "") + '"><span class="r">#' + r.rank + '</span><span class="n">' + esc(r.nickname) +
+      return '<li class="' + (isMe ? "me" : "") + '"><span class="r">#' + r.place + '</span><span class="n">' + esc(r.nickname) +
         "<small>" + r.games + (r.games === 1 ? " game" : " games") + '</small></span><span class="s">' + r.points + "</span></li>";
     }).join("") + "</ol>";
   }
@@ -586,13 +594,13 @@
       win.textContent = rows.length ? rows[0].nickname + " · score " + rows[0].points : "No winner yet. Today it could be you.";
     }).catch(function () { win.textContent = "Couldn't load right now."; });
     hot(day, 50).then(function (rows) {
-      var house = housePickles("hot:" + day, rows.map(function (r) { return +r.points; }), rows.length, 150, n);   // 150 keeps an empty day modest (about 25 to 70)
+      var house = housePickles("hot:" + day, rows.map(function (r) { return +r.points; }), rows.length, 150);   // 150 keeps an empty day modest (about 25 to 70)
       if (!rows.length) lead.textContent = "Nobody's on the board today. Finish a daily game and post a nickname to take the lead.";
       else lead.innerHTML = "Leading today: <b>" + esc(rows[0].nickname) + "</b> with a score of " + rows[0].points + ". Whoever's on top when the 11:30 AM Eastern drop lands takes the crown.";
       if (rows.length || house.length) list.innerHTML = hotRows(rows.slice(0, n), mine.name, house);
       if (mine.games) {
         var at = rows.filter(function (r) { return r.nickname.toLowerCase() === mine.name.toLowerCase(); })[0];
-        you.textContent = "Your Hot Pickle score today: " + (at ? at.points : mine.pts) + " from " + (at ? at.games : mine.games) + " of 5 games" + (at ? ", #" + at.rank : "") + " 🥒";
+        you.textContent = "Your Hot Pickle score today: " + (at ? at.points : mine.pts) + " from " + (at ? at.games : mine.games) + " of 5 games" + (at ? ", #" + (+at.rank + houseAbove(house, +at.points)) : "") + " 🥒";
         you.hidden = false;
       }
     }).catch(function () { lead.textContent = "Couldn't load the Hot Pickle right now."; });
