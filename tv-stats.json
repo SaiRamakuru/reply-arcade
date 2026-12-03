@@ -1,13 +1,14 @@
 {
- "updated": "2026-11-28",
- "games": 13,
- "questions": 21787,
+ "updated": "2026-12-03",
+ "games": 16,
+ "questions": 22445,
  "trivia": {
   "fandom-trivia": 19467,
   "who-said-it": 94,
   "real-or-fake": 70,
   "higher-or-lower": 1081,
-  "emoji-movie-night": 1075
+  "emoji-movie-night": 1075,
+  "pickle-tv": 658
  },
  "cards": 6712,
  "deck": {

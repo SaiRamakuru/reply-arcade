@@ -44,6 +44,9 @@ trivia["higher-or-lower"] = pairs;
 const emn = read("emoji-movie-night/index.html"), emnOpen = lit(emn, "CINEMAS").filter(c => c.ready).map(c => c.k), emnMovies = lit(emn, "CINEMA_MOVIES");
 trivia["emoji-movie-night"] = emnOpen.reduce((n, k) => n + (emnMovies[k] || []).length, 0);
 
+// Pickle TV Quiz Hour: Dill and Gherk's question bank
+trivia["pickle-tv"] = JSON.parse(read("pickle-tv/quiz-hour.json")).q.length;
+
 // Card games: every film or player in the deck
 const cards = {};
 const rp = blocks(read("reel-pickle/index.html"));

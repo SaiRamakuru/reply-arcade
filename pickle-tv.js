@@ -3,6 +3,9 @@
      CH 2 Trivia questions packed, CH 4 Cards to guess: real counts from tv-stats.json (made by node tools/tv-stats.js).
      CH 3 Games live: counted from the home page grid when the page loads.
     CH 5 Dill Drive: our own pixel map of the Hyderabad ORR; features each drivable highway in turn, with a button to drive it.
+    CH 6 Quiz Hour: two pickle hosts trade pop culture trivia from pickle-tv/quiz-hour.json. Dill asks, Gherk blurts a guess
+      (usually wrong), Dill reveals. It plays like a broadcast: the clock picks the question on air, the same for every viewer.
+      The big page also shows the banter as a running feed under the TV.
    A pixel pickle news anchor reads each channel out from the desk.
    Flips every 6 seconds and on tap. With reduced motion it only flips on tap, with no static and a still anchor.
    Fills <div id="pickle-tv"></div>. Home page: <script src="pickle-tv.js" defer>.
@@ -47,6 +50,33 @@
     ["h765d", "NH 765D", "NH 765D", "Hyderabad to Medak, about 85 km"], ["h930p", "NH 930P", "NH 930P", "Hyderabad to Kothagudem, about 255 km"],
     ["h161", "NH 161", "NH 161", "Hyderabad to Akola, about 465 km"], ["h161aa", "NH 161AA", "NH 161AA", "Narsapur to Bhongir, about 100 km"]];
   var road = 0, roadT = null;
+
+  // CH 6 Quiz Hour. Every question gets a 14 s slot: Dill asks (0-6.5 s), Gherk guesses (6.5-10 s), Dill reveals (10-14 s).
+  // Each loop through the bank is a fresh shuffle seeded by the UTC day and loop number, so everyone sees the same question.
+  var QH = me && me.src ? new URL("pickle-tv/quiz-hour.json", me.src).href : "/pickle-tv/quiz-hour.json";
+  var QSLOT = 14000, QASK = 6500, QGUESS = 3500, Q = null, qOrd = {};
+  var QG = ["Ooh ooh! {x}!", "Easy. {x}.", "Final answer: {x}!", "I'm 100% brined on this. {x}.", "{x}! Don't even check.", "Pickle intuition says {x}.",
+    "Buzz! {x}!", "My gut says {x}. My gut is a pickle.", "{x}, obviously.", "Lock it in. {x}!", "Ooh, I know this one. {x}!", "Is it {x}? It's {x}."];
+  var QW = ["Nope. It's {x}.", "Brine-dead wrong. It's {x}.", "Not even close. It's {x}.", "Swing and a miss. It's {x}.", "Sour answer. It's {x}.",
+    "Wrong jar, Gherk. It's {x}.", "Dill-appointing. It's {x}.", "You're in a pickle. It's {x}.", "Ha. No. It's {x}."];
+  var QR = ["Ugh. Correct. It's {x}.", "Fine. Yes. It's {x}.", "Even a soggy pickle gets one right. {x}!", "Correct! Somebody check his brine. {x}!"];
+  function qFill(t, x) { x = String(x).replace(/[.!?]+$/, ""); return t.split("{x}").join(x); }
+  function qAt(t) {               // the question on air at instant t
+    if (!Q) return null;
+    var n = Q.q.length, day = Math.floor(t / 864e5), into = t - day * 864e5, s = Math.floor(into / QSLOT), key = day + ":" + Math.floor(s / n);
+    if (!qOrd[key]) {
+      if (Object.keys(qOrd).length > 3) qOrd = {};
+      qOrd[key] = D.shuffle(Q.q.map(function (_, i) { return i; }), D.rng(D.hash("quiz-hour:" + key)));
+    }
+    var at = into - s * QSLOT;
+    return { i: qOrd[key][s % n], no: s % n + 1, n: n, into: at, left: QSLOT - at, ph: at < QASK ? 0 : at < QASK + QGUESS ? 1 : 2 };
+  }
+  function qLines(i) {            // [Dill asks, Gherk guesses, Dill reveals]; Gherk gets about one in seven right
+    var x = Q.q[i], h = D.hash(x[1]), right = h % 7 === 0, R = right ? QR : QW;
+    return [{ w: "d", t: x[1] }, { w: "g", t: qFill(QG[h % QG.length], right ? x[2] : x[3]) }, { w: "d", t: qFill(R[(h >>> 5) % R.length], x[2]), right: right, a: x[2] }];
+  }
+  function qCat(i) { return Q.c[Q.q[i][0]]; }
+
   var CH = [
     { k: "Next drop", v: function () { return clock(D.msToNext()); }, s: function () {
         var n = D.dropNow() + 1, at = D.dropAt(n), et = D.slot(n) + " ET";
@@ -63,6 +93,9 @@
       } },
     { k: "Drive across highways", v: function () { return ROADS[road][1]; }, s: function () {
         return ROADS[road][3] + " · 11 in the US, 16 in India";
+      } },
+    { k: "Quiz Hour", quiz: true, v: function () { return Q ? fmt(Q.q.length) : "…"; }, s: function () {
+        return "pop culture questions. Dill asks, Gherk guesses, on air all day.";
       } }
   ];
 
@@ -94,7 +127,29 @@
     ".ptv-dots{margin-top:auto;padding-top:10px;display:flex;gap:4px}" +
     ".ptv-anchor{flex:none;position:relative;z-index:1;width:" + (PAGE ? "clamp(84px,20vw,150px)" : "58px") + ";margin:0 -4px -8px 0;image-rendering:pixelated;filter:drop-shadow(0 0 6px rgba(163,230,53,.22))}" +
     ".ptv-anchor .hd{animation:ptvBob 1.6s steps(1) infinite}" +
-    ".ptv-anchor .sc{display:none}.ptv-anchor[data-ch='0'] .sc0,.ptv-anchor[data-ch='1'] .sc1,.ptv-anchor[data-ch='2'] .sc2,.ptv-anchor[data-ch='3'] .sc3,.ptv-anchor[data-ch='4'] .sc4{display:inline}" +
+    ".ptv-anchor .sc{display:none}.ptv-anchor[data-ch='0'] .sc0,.ptv-anchor[data-ch='1'] .sc1,.ptv-anchor[data-ch='2'] .sc2,.ptv-anchor[data-ch='3'] .sc3,.ptv-anchor[data-ch='4'] .sc4,.ptv-anchor[data-ch='5'] .sc5{display:inline}" +
+    ".ptv-anchor[data-spk='d'] .sc5 .dl .mo,.ptv-anchor[data-spk='g'] .sc5 .gk .mo{animation:ptvOn .4s linear infinite}" +
+    ".ptv-anchor[data-spk='d'] .sc5 .dl .mc,.ptv-anchor[data-spk='g'] .sc5 .gk .mc{animation:ptvOff .4s linear infinite}" +
+    ".ptv-anchor .sc5 .bang,.ptv-anchor .sc5 .crd{opacity:0}.ptv-anchor[data-spk='g'] .sc5 .bang{opacity:1}.ptv-anchor[data-spk='d'] .sc5 .crd{opacity:1}" +
+    ".ptv-anchor[data-spk='g'] .sc5 .gk{animation:ptvShake .3s steps(1) infinite}" +
+    ".ptv-qz{display:none;position:absolute;left:0;right:0;bottom:0;overflow:hidden;font-size:" + (PAGE ? "clamp(15px,3vw,21px)" : "15px") + ";line-height:1.3;color:#E6FFD2}" +
+    ".ptv-scr.quiz .ptv-qz{display:block}.ptv-scr.quiz .ptv-v,.ptv-scr.quiz .ptv-s{visibility:hidden}" +
+    ".ptv-qz .qq{display:block}.ptv-qz.mid .qq{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.82em;color:rgba(230,255,210,.6)}" +
+    ".ptv-qz .ql{display:block;margin-top:4px;color:var(--gold,#FFC83D);font-weight:700}.ptv-qz .ql.dl{color:var(--lime,#A3E635)}" +
+    ".ptv-qh{margin-top:22px;border:3px solid var(--line,#7E62AE);border-radius:12px;background:var(--panel-2,#22103F);padding:12px 14px}" +
+    ".ptv-qh-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}" +
+    ".ptv-qh-hd b{font-family:var(--f-pixel,monospace);font-weight:400;font-size:11px;text-transform:uppercase;color:var(--gold,#FFC83D)}" +
+    ".ptv-qh-hd b i{font-style:normal;color:#FF5A5A;margin-right:6px}.ptv-qh-hd span{font-size:13px;color:var(--muted,#C9BCE6)}" +
+    ".ptv-qh-feed{list-style:none;padding:0;margin:10px 0 0;height:330px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;" +
+      "-webkit-mask-image:linear-gradient(to bottom,transparent,#000 70px);mask-image:linear-gradient(to bottom,transparent,#000 70px)}" +
+    ".ptv-qh-feed li{display:flex;gap:8px;align-items:flex-end;max-width:92%}.ptv-qh-feed li.g{align-self:flex-end;flex-direction:row-reverse}" +
+    ".ptv-qh-feed svg{flex:none;width:30px;height:30px;image-rendering:pixelated}" +
+    ".ptv-qh-feed .bb{padding:7px 11px 8px;border-radius:12px 12px 12px 3px;background:#2C1650;border:2px solid var(--line,#7E62AE)}" +
+    ".ptv-qh-feed li.g .bb{border-radius:12px 12px 3px 12px;background:#1E3A12;border-color:#4F8A12}" +
+    ".ptv-qh-feed li.r .bb{border-color:var(--lime,#A3E635)}" +
+    ".ptv-qh-feed small{display:block;font-family:var(--f-display,system-ui);font-weight:700;font-size:12px;color:var(--gold,#FFC83D)}.ptv-qh-feed li.g small{color:var(--lime,#A3E635)}" +
+    ".ptv-qh-feed p{font-size:15px;line-height:1.35;color:var(--ink,#F6F1FF)}.ptv-qh-feed p b{color:var(--lime,#A3E635)}" +
+    ".ptv-qh-ft{margin-top:10px;font-size:13px;color:var(--muted,#C9BCE6)}" +
     ".ptv-anchor .mo,.ptv-anchor .a2,.ptv-anchor .l2,.ptv-anchor .w2,.ptv-anchor .sp2{opacity:0}" +
     ".ptv-anchor .sc0 .mo,.ptv-anchor.talk .sc1 .mo{animation:ptvOn .4s linear infinite}.ptv-anchor .sc0 .mc,.ptv-anchor.talk .sc1 .mc{animation:ptvOff .4s linear infinite}" +
     ".ptv-anchor .dz{animation:ptvSway .7s steps(1) infinite}.ptv-anchor .a1{animation:ptvOn .7s linear infinite}.ptv-anchor .a2{animation:ptvOff .7s linear infinite}" +
@@ -179,7 +234,16 @@
     px(GOLD, [[2, 11, 1, 1], [1, 4, 1, 1], [12, 2, 1, 1], [20, 9, 1, 1], [19, 15, 1, 1], [10, 21, 1, 1], [6, 18, 1, 1]]) +
     px("#7B3FCF", [[8, 11, 1, 3], [9, 9, 2, 5], [11, 10, 1, 4], [12, 12, 1, 2], [7, 12, 1, 2]]) + px("#FFE08A", [[9, 10, 1, 1], [10, 12, 1, 1], [11, 11, 1, 1]]) +
     '<g class="bp" style="animation-delay:-3.00s">' + px("#A3E635", [[1, 10, 2, 2]]) + px(DK, [[2, 10, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-2.75s">' + px("#A3E635", [[0, 6, 2, 2]]) + px(DK, [[1, 6, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-2.50s">' + px("#A3E635", [[3, 2, 2, 2]]) + px(DK, [[4, 2, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-2.25s">' + px("#A3E635", [[8, 1, 2, 2]]) + px(DK, [[9, 1, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-2.00s">' + px("#A3E635", [[14, 2, 2, 2]]) + px(DK, [[15, 2, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-1.75s">' + px("#A3E635", [[18, 5, 2, 2]]) + px(DK, [[19, 5, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-1.50s">' + px("#A3E635", [[19, 9, 2, 2]]) + px(DK, [[20, 9, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-1.25s">' + px("#A3E635", [[18, 14, 2, 2]]) + px(DK, [[19, 14, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-1.00s">' + px("#A3E635", [[15, 19, 2, 2]]) + px(DK, [[16, 19, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-0.75s">' + px("#A3E635", [[10, 20, 2, 2]]) + px(DK, [[11, 20, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-0.50s">' + px("#A3E635", [[6, 19, 2, 2]]) + px(DK, [[7, 19, 1, 1]]) + '</g>' + '<g class="bp" style="animation-delay:-0.25s">' + px("#A3E635", [[5, 13, 2, 2]]) + px(DK, [[6, 13, 1, 1]]) + '</g>' + "</g>";
-  var ANCHOR = '<svg class="ptv-anchor" id="ptv-anchor" data-ch="0" viewBox="0 0 22 24" shape-rendering="crispEdges" aria-hidden="true">' + S0 + S1 + S2 + S3 + S4 + "</svg>";
+  // CH6 Quiz Hour: a game show stage. Dill in a bow tie with a cue card on the left, Gherk at the buzzer on the right.
+  var BOW = px("#E8423F", [[6, 11, 2, 3], [10, 11, 2, 3]]) + px(GOLD, [[8, 12, 2, 1]]);
+  var S5 = '<g class="sc sc5">' +
+    px("#3A1868", [[0, 21, 22, 3]]) + px("#7B3FCF", [[0, 20, 22, 1]]) + '<g class="lt">' + px(GOLD, [[1, 22, 1, 1], [6, 22, 1, 1], [11, 22, 1, 1], [16, 22, 1, 1], [21, 22, 1, 1]]) + "</g>" +
+    '<g class="dl"><g transform="translate(-1,6) scale(.64)">' + head(BOW) + px(DK, [[7, 17, 1, 4], [11, 17, 1, 4]]) + px("#7BC63A", [[15, 12, 2, 1]]) + "</g>" +
+      px("#F6F1FF", [[10, 9, 3, 4]]) + '<g class="crd">' + px("#7B3FCF", [[11, 10, 1, 1], [11, 12, 1, 1]]) + "</g></g>" +
+    '<g class="gk"><g transform="translate(12.5,7) scale(.5)">' + head() + "</g></g>" +
+    px("#7B3FCF", [[14, 16, 8, 4]]) + px("#5A2C9E", [[14, 19, 8, 1]]) + px("#E8423F", [[16, 15, 3, 1]]) + px(GOLD, [[17, 17, 1, 1]]) +
+    '<g class="bang">' + px(GOLD, [[20, 1, 1, 3], [20, 5, 1, 1]]) + "</g></g>";
+  var ANCHOR = '<svg class="ptv-anchor" id="ptv-anchor" data-ch="0" viewBox="0 0 22 24" shape-rendering="crispEdges" aria-hidden="true">' + S0 + S1 + S2 + S3 + S4 + S5 + "</svg>";
 
   var st = document.createElement("style"); st.id = "ptv-css"; st.textContent = CSS; document.head.appendChild(st);
   host.className = "ptv";
@@ -187,22 +251,25 @@
     '<div class="ptv-set"><div class="ptv-ears" aria-hidden="true"><i></i><i></i><b></b></div>' +
     '<div class="ptv-cab"><div class="ptv-bez"><button type="button" class="ptv-scr" id="ptv-scr" aria-label="Pickle TV. Tap to change channel">' +
     '<span class="ptv-txt"><span class="ptv-top" aria-hidden="true"><span class="ptv-ch" id="ptv-ch">CH 1</span><span class="ptv-brand">Pickle TV</span></span>' +
-    '<span class="ptv-body" id="ptv-body" aria-live="off"><span class="ptv-k" id="ptv-k"></span><span class="ptv-v" id="ptv-v"></span><span class="ptv-s" id="ptv-s"></span></span>' +
+    '<span class="ptv-body" id="ptv-body" aria-live="off"><span class="ptv-k" id="ptv-k"></span><span class="ptv-v" id="ptv-v"></span><span class="ptv-s" id="ptv-s"></span><span class="ptv-qz" id="ptv-qz"></span></span>' +
     '<span class="ptv-dots" aria-hidden="true">' + CH.map(function () { return "<i></i>"; }).join("") + "</span></span>" + ANCHOR + "</button></div>" +
     '<div class="ptv-pnl"><button type="button" class="ptv-knob" id="ptv-knob" aria-label="Next channel"></button><span class="ptv-knob sm" aria-hidden="true"></span><span class="ptv-grill" aria-hidden="true"></span></div></div>' +
     '<div class="ptv-feet" aria-hidden="true"><i></i><i></i></div></div>' +
     '<p class="ptv-go" id="ptv-go"><a id="ptv-drive" href="' + DD + '?route=orr">Drive the ORR ▸</a><a href="' + DD + '">All routes ▸</a></p>' +
+    (PAGE ? '<section class="ptv-qh" aria-label="Quiz Hour banter"><div class="ptv-qh-hd"><b><i>●</i>Quiz Hour · on air</b><span id="ptv-qh-no"></span></div>' +
+      '<ol class="ptv-qh-feed" id="ptv-qh-feed"></ol><p class="ptv-qh-ft" id="ptv-qh-ft">Dill asks. Gherk guesses. You shout the answer at your screen.</p></section>' : "") +
     (PAGE ? '<div class="ptv-guide" id="ptv-guide" role="group" aria-label="Channel guide">' + CH.map(function (c, i) {
       return '<button type="button" class="ptv-row" data-i="' + i + '" aria-pressed="false"><small>CH ' + (i + 1) + '</small><b>' + c.k + '</b><span class="gv"></span><span class="gs"></span></button>';
     }).join("") + "</div>" : "");
 
-  var goRow = host.querySelector("#ptv-go"), DRIVE = CH.length - 1;
+  var goRow = host.querySelector("#ptv-go"), DRIVE = 4;
   ["mouseenter", "focusin"].forEach(function (e) { goRow.addEventListener(e, function () { goBusy = true; }); });
   ["mouseleave", "focusout"].forEach(function (e) { goRow.addEventListener(e, function () { goBusy = false; }); });
   var scr = host.querySelector("#ptv-scr"), body = host.querySelector("#ptv-body"), chEl = host.querySelector("#ptv-ch"),
     kEl = host.querySelector("#ptv-k"), vEl = host.querySelector("#ptv-v"), sEl = host.querySelector("#ptv-s"),
     knob = host.querySelector("#ptv-knob"), dots = [].slice.call(host.querySelectorAll(".ptv-dots i")),
-    anchor = host.querySelector("#ptv-anchor"), rows = [].slice.call(host.querySelectorAll(".ptv-row"));
+    anchor = host.querySelector("#ptv-anchor"), rows = [].slice.call(host.querySelectorAll(".ptv-row")),
+    qzEl = host.querySelector("#ptv-qz"), feed = host.querySelector("#ptv-qh-feed"), feedNo = host.querySelector("#ptv-qh-no");
   var cur = 0, flipT = null, talkT = null, seen = true;
   function talk() {
     if (calm) return;
@@ -217,10 +284,55 @@
   }
   rows.forEach(function (r) { r.onclick = function () { go(+r.dataset.i, true); }; });
 
+  // Quiz Hour on the screen. The question stays up (dimmed, two lines) while Gherk guesses and Dill reveals,
+  // so anyone tuning in mid-question still knows what was asked. The text shrinks to fit, never the screen.
+  var qKey = "", fKey = "";
+  function qPaint(force) {
+    var on = qAt(Date.now()), k = on ? on.i + ":" + on.ph : "wait";
+    if (k === qKey && !force) return;
+    qKey = k; qzEl.className = "ptv-qz";
+    if (!on) { kEl.textContent = "Quiz Hour"; qzEl.textContent = "Dill is shuffling the cue cards…"; anchor.setAttribute("data-spk", "d"); qFit(); return; }
+    var L = qLines(on.i), cat = qCat(on.i), e = D.esc;
+    kEl.textContent = on.ph === 0 ? "Dill asks · " + cat : on.ph === 1 ? "Gherk buzzes in" : L[2].right ? "Dill, grudgingly" : "Dill reveals";
+    anchor.setAttribute("data-spk", on.ph === 1 ? "g" : "d");
+    if (on.ph === 0) qzEl.innerHTML = '<span class="qq">' + e(L[0].t) + "</span>";
+    else { qzEl.className = "ptv-qz mid"; qzEl.innerHTML = '<span class="qq">' + e(L[0].t) + '</span><span class="ql' + (on.ph === 2 ? " dl" : "") + '">' + e(L[on.ph].t) + "</span>"; }
+    qFit();
+  }
+  function qFit() {
+    if (!scr.classList.contains("quiz")) return;
+    qzEl.style.top = (kEl.offsetTop + kEl.offsetHeight + 4) + "px"; qzEl.style.fontSize = "";
+    var fs = parseFloat(getComputedStyle(qzEl).fontSize);
+    while (qzEl.scrollHeight > qzEl.clientHeight + 1 && fs > 10.5) { fs -= 0.5; qzEl.style.fontSize = fs + "px"; }
+  }
+  // The big page's running feed: the last two questions in full, then the one on air so far.
+  var AV_D = '<svg viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true">' + head(BOW) + "</svg>",
+    AV_G = '<svg viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true">' + head() + "</svg>";
+  function feedPaint() {
+    if (!feed) return;
+    var now = Date.now(), on = qAt(now);
+    if (!on) { feed.innerHTML = '<li class="d">' + AV_D + '<div class="bb"><small>Dill</small><p>Shuffling the cue cards…</p></div></li>'; return; }
+    var k = on.i + ":" + on.ph; if (k === fKey) return; fKey = k;
+    var out = [], e = D.esc;
+    [2, 1, 0].forEach(function (back) {
+      var q = back ? qAt(now - back * QSLOT) : on, L = qLines(q.i), upto = back ? 2 : q.ph;
+      for (var j = 0; j <= upto; j++) {
+        var l = L[j], t = e(l.t);
+        if (j === 2) t = t.split(e(qFill("{x}", l.a))).join("<b>" + e(qFill("{x}", l.a)) + "</b>");
+        out.push('<li class="' + l.w + (j === 2 ? " r" : "") + '">' + (l.w === "d" ? AV_D : AV_G) + '<div class="bb"><small>' +
+          (l.w === "d" ? "Dill" + (j === 0 ? " · " + e(qCat(q.i)) : "") : "Gherk") + "</small><p>" + t + "</p></div></li>");
+      }
+    });
+    feed.innerHTML = out.join("");
+    feedNo.textContent = "Question " + fmt(on.no) + " of " + fmt(on.n) + " this loop";
+  }
+
   function paint() {
     var c = CH[cur];
     chEl.textContent = "CH " + (cur + 1);
     kEl.textContent = c.k; vEl.textContent = c.v(); sEl.textContent = c.s();
+    scr.classList.toggle("quiz", !!c.quiz);
+    if (c.quiz) qPaint(true); else anchor.removeAttribute("data-spk");
     dots.forEach(function (d, i) { d.className = i === cur ? "on" : ""; });
     anchor.setAttribute("data-ch", String(cur));
     goRow.classList.toggle("on", cur === DRIVE);
@@ -247,12 +359,15 @@
   }
   function arm() {
     clearTimeout(flipT); roadTick();
-    if (!calm && seen && !document.hidden) flipT = setTimeout(function () { go(cur + 1, false); }, SPIN);
+    var wait = SPIN, on = CH[cur].quiz && qAt(Date.now());
+    if (on) wait = (on.into < 4000 ? on.left : on.left + QSLOT) + 600; // stay for one whole question, ask to reveal
+    if (!calm && seen && !document.hidden) flipT = setTimeout(function () { go(cur + 1, false); }, wait);
   }
   scr.onclick = knob.onclick = function () { go(cur + 1, true); };
   document.addEventListener("visibilitychange", arm);
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; arm(); }).observe(host);
   setInterval(function () { if (cur === 0 && !document.hidden) { vEl.textContent = CH[0].v(); sEl.textContent = CH[0].s(); } if (rows.length) guide(); }, 1000);
+  setInterval(function () { if (document.hidden) return; if (CH[cur].quiz) qPaint(); feedPaint(); }, 500);
 
   // One size for the big number on every channel: fit the widest value ("88:88:88") to the screen once,
   // and again on resize, so switching channels never moves anything.
@@ -264,6 +379,7 @@
     vEl.style.fontSize = probe.style.fontSize = "";
     var base = parseFloat(getComputedStyle(vEl).fontSize), w = probe.scrollWidth, room = body.clientWidth;
     if (w > room && room > 0) vEl.style.fontSize = Math.max(14, Math.floor(base * room / w * 0.96)) + "px";
+    qFit();
   }
   fit();
   window.addEventListener("resize", fit);
@@ -272,4 +388,7 @@
   paint(); talk(); arm();
   fetch(STATS, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) { if (j) { S = j; paint(); } }).catch(function () {});
+  feedPaint();
+  fetch(QH).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && j.q && j.q.length) { Q = j; paint(); feedPaint(); arm(); } }).catch(function () {});
 })();
