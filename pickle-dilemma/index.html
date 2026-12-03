@@ -263,7 +263,7 @@ function bars(q, c, s) {
 }
 function scoreText(c, s) { if (!c) return "TIME'S UP ⏰"; return s && (s.early || s.t >= 5) ? s[c] + "% AGREE" : "VOTE IN ✓"; }
 function card(q, s, timer) { return `<div class="pd-tagrow"><span class="pd-track">${q.track}</span>${timer || ""}<span class="pd-early"${s && s.early ? "" : " hidden"} title="A starting guess, blended with real votes until 25 come in">Early split</span></div><p class="pd-q">${esc(q.q)}</p>`; }
-function voted() { let k = 0; try { for (let i = 0; i < localStorage.length; i++) if (/^pd:drop:/.test(localStorage.key(i))) k++; } catch (e) {} return k; }
+function voted() { let k = 0; try { for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i); if (/^pd:drop:/.test(key) && !/"t":1/.test(localStorage.getItem(key) || "")) k++; } } catch (e) {} return k; }
 
 // After a result shows: fetch the live split (and resend a vote that didn't reach the database), then update the bars in place.
 function refresh(n) {
