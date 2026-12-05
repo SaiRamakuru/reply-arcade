@@ -47,6 +47,15 @@
     "higher-or-lower": { box: "#sh", name: function () { return "Higher or Lower"; },
       score: function (t) { var f = drop(t); if (f) f.v = "called"; return f; } },
     "who-said-it": { box: "#sh", name: function () { return "Who Said It?"; }, score: drop },
+    // Pickle Jars brags in mistakes: "🫙 Telugu jars · 1 mistake" is the share's second line.
+    "pickle-jars": { box: "#sb", name: function () { return "Pickle Jars"; }, score: drop,
+      brag: function (t) {
+        var m = /^🫙 (\w+) jars · (\d) mistakes?/m.exec(t), won = /^🟩 \d\/6 · /m.test(t);
+        if (!m) return "I just played Pickle Jars on Pickle Arcade 🥒 Can you sort them?";
+        if (!won) return "Today's " + m[1] + " jars spilled my brine on Pickle Jars 🥒 Can you sort them?";
+        return m[2] === "0" ? "I sorted today's " + m[1] + " jars with no mistakes on Pickle Jars 🥒 Beat that."
+          : "I sorted today's " + m[1] + " jars with " + m[2] + (m[2] === "1" ? " mistake" : " mistakes") + " on Pickle Jars 🥒 Can you do better?";
+      } },
     "pickle-airport": { box: "#pasb", name: function () { return "Pickle Airport"; }, score: drop },
     // Pickle Dilemma has no right answer: the brag is your pick and how many agree.
     "pickle-dilemma": { box: "#pdsb", name: function () { return "Pickle Dilemma"; }, score: function () { return null; },

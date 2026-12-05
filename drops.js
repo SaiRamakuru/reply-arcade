@@ -99,6 +99,7 @@
      noDay                    optional: true for games with no day score (no "Today: x/y" line)
      nextLabel                optional: the label of the first after-drop move (default "Play earlier drops ▸")
      first                    optional: the game's first drop number; nothing older shows (default 1)
+     cell(n, saved)           optional: the Earlier drops button's label for drop n (default "8:30 PM #n"), e.g. its theme
      nextMove(n)              optional: the first after-drop move instead of the next unplayed drop here, e.g. the next show or cinema.
                               Return { label, sub, go } or null to fall back to the default. */
   function mount(o) {
@@ -158,7 +159,7 @@
       var cell = function (n) {
         if (n > top || n < FIRST) return '<span class="pkd-a blank" aria-hidden="true"></span>';
         var x = saved(n);
-        return '<button type="button" class="pkd-a' + (x && x.p > 0 ? " won" : "") + '" data-n="' + n + '" aria-current="' + (n === view) + '"><span>' + slot(n) + " #" + n + '</span><span class="r">' + badge(n) + "</span></button>";
+        return '<button type="button" class="pkd-a' + (x && x.p > 0 ? " won" : "") + '" data-n="' + n + '" aria-current="' + (n === view) + '"><span>' + (o.cell ? esc(o.cell(n, x)) : slot(n) + " #" + n) + '</span><span class="r">' + badge(n) + "</span></button>";
       };
       return '<section class="pkd-arch" id="pkd-arch" aria-label="Earlier drops"><h3>Earlier drops</h3><p class="n">' + (o.noDay ? "Newest first. Earlier drops are just for fun." : "Newest first. Earlier drops are practice and don\'t go on the leaderboard, except today\'s other drop, which counts toward your day score.") + '</p>' +
         shown.map(function (a) { return '<div class="pkd-aday"><span class="d">' + dropDate(a) + "</span>" + cell(a) + cell(a + 1) + "</div>"; }).join("") +

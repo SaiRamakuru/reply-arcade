@@ -18,6 +18,7 @@
       modes: [{ label: "Hollywood", hash: "hollywood" }, { label: "Hindi", hash: "hindi" }, { label: "Telugu", hash: "telugu" },
               { label: "Tamil", hash: "tamil" }, { label: "Kannada", hash: "kannada" }] },
     { slug: "pickle-airport", name: "Pickle Airport", icon: "🛬", blurb: "Real flights over JFK, as pickles." },
+    { slug: "pickle-jars", name: "Pickle Jars", icon: "🫙", blurb: "Sort 16 films into 4 jars." },
     { slug: "pickle-dilemma", name: "Pickle Dilemma", icon: "⚖️", blurb: "Pick one. Defend it." },
     { slug: "higher-or-lower", name: "Higher or Lower", icon: "💰", blurb: "Which blockbuster made more?" },
     { slug: "reel-pickle", name: "Reel Pickle", icon: "🎬", blurb: "Guess the movie from clue tiles.",
