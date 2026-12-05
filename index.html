@@ -8,6 +8,7 @@
 <!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Pickle Arcade"><meta property="og:description" content="Pickle Arcade: small, silly browser games. Get into a pickle in two minutes."><meta property="og:url" content="https://pickle-arcade.com/"><meta property="og:image" content="https://pickle-arcade.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Arcade: a pixel pickle in sunglasses on an arcade joystick"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pickle Arcade"><meta name="twitter:description" content="Pickle Arcade: small, silly browser games. Get into a pickle in two minutes."><meta name="twitter:image" content="https://pickle-arcade.com/og.png"><link rel="canonical" href="https://pickle-arcade.com/"><!-- /pickle-og -->
 <meta name="theme-color" content="#1B0B2E">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes">
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__paBip=e;});</script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,7 +148,7 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
     </div>
   </section>
 
-  <section aria-label="Drop alerts"><div id="pa-home-bell"></div></section>
+  <section aria-label="Drop alerts"><div id="pa-home-bell"></div><div id="pa-install"></div></section>
 
   <section aria-label="Pickle TV"><div id="pickle-tv"></div></section>
 
@@ -330,6 +331,7 @@ footer b{font-family:var(--f-pixel);font-weight:400;font-size:10px;color:var(--l
 <script src="tv-button.js" defer></script>
 <script src="nav.js" defer></script>
 <script src="push.js" defer></script>
+<script src="install.js" defer></script>
 <script data-goatcounter="https://picklearcade.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>

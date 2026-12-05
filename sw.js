@@ -1,5 +1,6 @@
-/* Pickle Arcade service worker. Only job: show a "new drop" alert and open the arcade when it's tapped.
-   No offline cache, so pages always load fresh. Pushes arrive with no payload; the worker works out
+/* Pickle Arcade service worker. Jobs: show a "new drop" alert and open the arcade when it's tapped, and
+   make the site installable as a phone app. Pages always load fresh from the network; the only thing kept
+   on the phone is a tiny "you're offline" page shown when there's no signal. Pushes arrive with no payload; the worker works out
    which drop just landed from the clock (same timing as drops.js: 11:30 AM and 8:30 PM US Eastern). */
 /* Two drops a day. Up to drop #15 (Nov 28) they landed at midnight and noon US Central.
    From #16 on they land at 11:30 AM and 8:30 PM US Eastern, daylight saving included.
@@ -21,8 +22,25 @@ function msToNext() { return dropAt(dropNow() + 1) - Date.now(); }
 function slot(n) { return n < CUT ? (n % 2 ? "Midnight" : "Noon") : (n % 2 ? "11:30 AM" : "8:30 PM"); }
 function slotAt(n) { return n < CUT ? (n % 2 ? "midnight Central" : "noon Central") : (n % 2 ? "11:30 AM Eastern" : "8:30 PM Eastern"); }
 
-self.addEventListener("install", function () { self.skipWaiting(); });
-self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });
+var SHELL = "pa-shell-v1", OFFLINE = "/offline.html";
+self.addEventListener("install", function (e) {
+  self.skipWaiting();
+  e.waitUntil(caches.open(SHELL).then(function (c) { return c.addAll([OFFLINE, "/icons/icon-192.png"]); }).catch(function () {}));
+});
+self.addEventListener("activate", function (e) {
+  e.waitUntil(Promise.all([
+    caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf("pa-shell-") === 0 && k !== SHELL; }).map(function (k) { return caches.delete(k); })); }),
+    self.registration.navigationPreload ? self.registration.navigationPreload.enable().catch(function () {}) : null
+  ]).then(function () { return self.clients.claim(); }));
+});
+
+// Page loads go straight to the network (navigation preload keeps that as fast as with no worker).
+// Only when the phone has no signal do we show the offline page. Everything else is left to the browser.
+self.addEventListener("fetch", function (e) {
+  if (e.request.mode !== "navigate") return;
+  e.respondWith(Promise.resolve(e.preloadResponse).catch(function () {}).then(function (pre) { return pre || fetch(e.request); })
+    .catch(function () { return caches.match(OFFLINE).then(function (r) { return r || Response.error(); }); }));
+});
 
 self.addEventListener("push", function (e) {
   var n = dropNow(), d = {};
@@ -33,7 +51,7 @@ self.addEventListener("push", function (e) {
   e.waitUntil(self.registration.showNotification(title, {
     body: body,
     icon: "/icons/icon-192.png",
-    badge: "/icons/icon-192.png",
+    badge: "/icons/badge-96.png",
     tag: "pa-drop",
     renotify: true,
     data: { url: d.url || "/?utm_source=push" }

@@ -203,7 +203,7 @@
     bg.className = "pa-tip-bg";
     t.className = "pa-tip"; t.setAttribute("role", "dialog"); t.setAttribute("aria-label", "Drop alerts on iPhone");
     t.innerHTML = "<h3>Drop alerts on iPhone</h3><p>iPhone only sends alerts to games on your Home Screen. Takes 10 seconds:</p>" +
-      "<ol><li>Tap <b>Share</b> (the square with the arrow).</li><li>Tap <b>Add to Home Screen</b>.</li>" +
+      "<ol><li>Tap <b>Share</b> (the square with the arrow; on newer iPhones it's inside <b>•••</b>).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li>" +
       "<li>Open Pickle Arcade from your Home Screen and tap <b>🔔</b> again.</li></ol><button type=\"button\">Got it</button>";
     function close() { bg.remove(); t.remove(); }
     bg.onclick = close; t.querySelector("button").onclick = close;
