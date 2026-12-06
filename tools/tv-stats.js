@@ -39,6 +39,9 @@ trivia["real-or-fake"] = lit(read("real-or-fake/index.html"), "PUZZLES").flat().
 // Higher or Lower: every pair of films with different grosses, same rule as the game
 const films = lit(read("higher-or-lower/index.html"), "FILMS");
 let pairs = 0; films.forEach((a, i) => films.forEach((b, j) => { if (i < j && a.g !== b.g) pairs++; }));
+// plus the other categories' pairs (at least 4% apart, same rule as the game)
+const hol = lit(read("higher-or-lower/index.html"), "CATS");
+Object.values(hol).forEach(c => c.items.forEach((a, i) => c.items.forEach((b, j) => { if (i < j && Math.max(a.g, b.g) >= 1.04 * Math.min(a.g, b.g)) pairs++; })));
 trivia["higher-or-lower"] = pairs;
 // Emoji Movie Night: one emoji clue per movie, open cinemas only
 const emn = read("emoji-movie-night/index.html"), emnOpen = lit(emn, "CINEMAS").filter(c => c.ready).map(c => c.k), emnMovies = lit(emn, "CINEMA_MOVIES");

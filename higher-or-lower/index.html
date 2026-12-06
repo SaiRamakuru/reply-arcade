@@ -8,8 +8,8 @@
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Higher or Lower · Pickle Arcade</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Which blockbuster made more at the worldwide box office? A daily Higher or Lower game on Pickle Arcade.">
-<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Higher or Lower · Pickle Arcade"><meta property="og:description" content="Which blockbuster made more at the worldwide box office? A daily Higher or Lower game on Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/higher-or-lower/"><meta property="og:image" content="https://pickle-arcade.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Arcade: a pixel pickle in sunglasses on an arcade joystick"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Higher or Lower · Pickle Arcade"><meta name="twitter:description" content="Which blockbuster made more at the worldwide box office? A daily Higher or Lower game on Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og.png"><link rel="canonical" href="https://pickle-arcade.com/higher-or-lower/"><!-- /pickle-og -->
+<meta name="description" content="Which is bigger? Box office hits, YouTubers, TikTokers, music videos, Indian film songs and world leaders on X. A daily Higher or Lower game on Pickle Arcade.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Higher or Lower · Pickle Arcade"><meta property="og:description" content="Which is bigger? Box office hits, YouTubers, TikTokers, music videos, Indian film songs and world leaders on X. A daily Higher or Lower game on Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/higher-or-lower/"><meta property="og:image" content="https://pickle-arcade.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Arcade: a pixel pickle in sunglasses on an arcade joystick"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Higher or Lower · Pickle Arcade"><meta name="twitter:description" content="Which is bigger? Box office hits, YouTubers, TikTokers, music videos, Indian film songs and world leaders on X. A daily Higher or Lower game on Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og.png"><link rel="canonical" href="https://pickle-arcade.com/higher-or-lower/"><!-- /pickle-og -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -85,6 +85,8 @@ button{font:inherit;color:inherit}
 .verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
 .diff{font-size:14.5px;color:var(--muted)}
 .next{margin-top:12px;align-self:flex-start}
+.cat{margin:0 0 8px;font-family:var(--f-display);font-weight:700;font-size:16px;color:var(--lime)}
+.src{margin:10px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted)}
 
 /* Result */
 .result{background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);padding:18px;display:flex;flex-direction:column;gap:12px}
@@ -203,12 +205,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
       <span class="chip" title="Drops in a row you called right">🔥 <b id="dstreak">0</b> streak</span>
     </div>
   </header>
-  <p class="howto">Which blockbuster made more at the worldwide box office? Call it: higher or lower.</p>
+  <p class="howto">Which one is bigger? Box office, YouTube subs, TikTok followers, music videos, Indian film songs and world leaders on X take turns. Call it: higher or lower.</p>
   <main id="stage" aria-live="polite"></main>
 
   <footer class="foot">
-    <p>Figures: worldwide box office gross in US dollars, not adjusted for inflation, from the top 50 of Wikipedia's "List of highest-grossing films", read Nov 27, 2026. Three films still in cinemas are left out because their totals still change.</p>
-    <p>An unofficial fan game. Not affiliated with, endorsed by or connected to any studio or distributor. Film titles belong to their owners.</p>
+    <p>Figures, each with its as-of date. Box office: worldwide gross in US dollars, not adjusted for inflation, top 50 of Wikipedia's "List of highest-grossing films", read Nov 27, 2026 (three films still in cinemas left out). YouTube subscribers: vidIQ's top 100 channels, Dec 4, 2026. TikTok followers: Wikipedia's "List of most-followed TikTok accounts", Oct 23, 2026. Music video and Indian film song views: kworb.net's YouTube pages, read late Nov to early Dec 2026. World leaders on X: DigiTips' world leaders atlas, May 1, 2026, personal and official accounts added up. Counts keep moving, so today's numbers may be higher.</p>
+    <p>An unofficial fan game. Not affiliated with, endorsed by or connected to any studio, label, creator, platform or government. Names and titles belong to their owners.</p>
     <p>A new pair of films drops at 11:30 AM and at 8:30 PM, US Eastern. Today's two drops make your day score, out of 2. Earlier drops wait below for practice. Your scores stay in this browser unless you post one to today's leaderboard with a nickname.</p>
   </footer>
 </div>
@@ -227,8 +229,6 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = id => document.getElementById(id);
 const stage = $("stage");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const money = n => "$" + Math.round(n).toLocaleString("en-US");
-const short = n => n >= 1e9 ? "$" + (n / 1e9).toFixed(2) + "B" : "$" + Math.round(n / 1e6) + "M";
 
 function dayNumber(d = new Date()) {
   const a = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
@@ -241,39 +241,74 @@ function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i >
 // Every pair of films, once. A drop is one random pair, the same for everyone.
 const PAIRS = [];
 FILMS.forEach((a, i) => FILMS.forEach((b, j) => { if (i < j && a.g !== b.g) PAIRS.push([i, j]); }));
+// More rounds: creators, music, Indian film songs, world leaders. Numbers and sources live in tools/hol-data/*.tsv (python3 tools/hol-rounds.py).
+const CATS = {"yt":{"label":"YouTube subscribers","unit":"subscribers","fmt":"millions","src":"vidIQ, top 100 most subscribed YouTube channels","asof":"Dec 4, 2026","items":[{"t":"MrBeast","g":529000000,"s":"USA · entertainment"},{"t":"Vlad and Niki","g":151000000,"s":"USA · family"},{"t":"Stokes Twins","g":151000000,"s":"USA · entertainment"},{"t":"Kids Diana Show","g":139000000,"s":"USA · family"},{"t":"KIMPRO","g":135000000,"s":"South Korea · entertainment"},{"t":"Like Nastya","g":134000000,"s":"USA · family"},{"t":"Alejo Igoa","g":127000000,"s":"Argentina · entertainment"},{"t":"PewDiePie","g":109000000,"s":"Japan · gaming and vlogs"},{"t":"Alan's Universe","g":104000000,"s":"USA · entertainment"},{"t":"Topper Guild","g":96200000,"s":"USA · entertainment"},{"t":"A4","g":93000000,"s":"Belarus · entertainment"},{"t":"KL BRO Biju Rithvik","g":91700000,"s":"India · family vlogs"},{"t":"Mark Rober","g":88000000,"s":"USA · science"},{"t":"ZAMZAM BROTHERS","g":85000000,"s":"UAE · entertainment"},{"t":"UR · Cristiano","g":83800000,"s":"Portugal · Cristiano Ronaldo's channel"},{"t":"Fede Vigevani","g":83100000,"s":"Mexico · entertainment"},{"t":"Zhong","g":81800000,"s":"USA · entertainment"},{"t":"Anaya Kandhal","g":77000000,"s":"India · entertainment"},{"t":"ISSEI","g":75600000,"s":"Japan · comedy"},{"t":"YOLO AVENTURAS","g":71600000,"s":"Mexico · entertainment"},{"t":"IShowSpeed","g":63500000,"s":"USA · gaming and streams"},{"t":"Dude Perfect","g":62900000,"s":"USA · sports"},{"t":"PANDA BOI","g":62300000,"s":"Italy · entertainment"},{"t":"Alfredo Larin","g":61000000,"s":"El Salvador · entertainment"},{"t":"Natan por Aí","g":59100000,"s":"Brazil · entertainment"},{"t":"Mikecrack","g":58800000,"s":"Spain · gaming"},{"t":"JuegaGerman","g":57100000,"s":"Chile · gaming"},{"t":"Sierra & Rhia FAM","g":55300000,"s":"Canada · family"},{"t":"Techno Gamerz","g":54100000,"s":"India · gaming"},{"t":"Ben Azelart","g":52100000,"s":"USA · entertainment"}]},"india":{"label":"YouTube views","unit":"views","fmt":"exact","src":"kworb.net, from YouTube's public view counts","asof":"early Dec 2026","items":[{"t":"Rowdy Baby · Maari 2","g":1769472445,"s":"Tamil · video song, 2019"},{"t":"Jhoome Jo Pathaan · Pathaan","g":1297842641,"s":"Hindi · video song, 2023"},{"t":"Aaj Ki Raat · Stree 2","g":1094583551,"s":"Hindi · video song, 2024"},{"t":"Butta Bomma · Ala Vaikunthapurramuloo","g":956859139,"s":"Telugu · video song, 2020"},{"t":"Kurchi Madathapetti · Guntur Kaaram","g":851967729,"s":"Telugu · video song, 2024"},{"t":"Arabic Kuthu · Beast","g":841886715,"s":"Tamil · video song, 2022"},{"t":"Teri Baaton Mein Aisa Uljha Jiya · title track","g":636609266,"s":"Hindi · video song, 2024"},{"t":"Raanjhan · Do Patti","g":566277110,"s":"Hindi · video song, 2024"},{"t":"Oo Antava · Pushpa","g":523583188,"s":"Telugu · video song, 2022"},{"t":"Tillu Anna DJ Pedithe · DJ Tillu","g":402874359,"s":"Telugu · video song, 2022"},{"t":"Saranga Dariya · Love Story","g":375645474,"s":"Telugu · song, 2021"},{"t":"O Maahi · Dunki","g":321018774,"s":"Hindi · video song, 2024"},{"t":"Mastaaru Mastaaru · Sir","g":276914545,"s":"Telugu · video song, 2023"},{"t":"Angaaron · Pushpa 2 (Hindi)","g":259281507,"s":"Hindi · lyrical, 2024"},{"t":"Samajavaragamana · Ala Vaikunthapurramuloo","g":256092065,"s":"Telugu · video song, 2020"},{"t":"Sajni · Laapataa Ladies","g":227708478,"s":"Hindi · video song, 2024"},{"t":"Nasha · Raid 2","g":199387339,"s":"Hindi · video song, 2025"},{"t":"College Papa · MAD","g":187808236,"s":"Telugu · video song, 2023"},{"t":"Kissik · Pushpa 2 (Hindi)","g":169517002,"s":"Hindi · video song, 2024"},{"t":"Bhool Bhulaiyaa 3 · title track","g":142754274,"s":"Hindi · video song, 2024"},{"t":"Bujji Thalli · Thandel","g":129524118,"s":"Telugu · lyrical, 2024"},{"t":"Viral Vayyari · Junior","g":90141354,"s":"Telugu · video song, 2025"},{"t":"Whistle Podu · The Greatest of All Time","g":83707203,"s":"Tamil · lyrical, 2024"},{"t":"Hilesso Hilessa · Thandel","g":66876969,"s":"Telugu · lyrical, 2025"},{"t":"Zamaana Lage · Metro... In Dino","g":65739486,"s":"Hindi · video song, 2025"},{"t":"Marjaana · Baaghi 4","g":60086737,"s":"Hindi · lyrical, 2025"},{"t":"Dabidi Dibidi · Daaku Maharaaj","g":55512924,"s":"Telugu · lyrical, 2025"},{"t":"Ragile Ragile · Kingdom","g":36709738,"s":"Telugu · lyrical, 2025"},{"t":"Hridayam Lopala · Kingdom","g":25361694,"s":"Telugu · video song, 2025"}]},"leaders":{"label":"X followers","unit":"followers","fmt":"exact","src":"DigiTips world leaders atlas. Personal and official X accounts added up","asof":"May 1, 2026","items":[{"t":"Narendra Modi","g":165120716,"s":"Prime Minister of India"},{"t":"Donald Trump","g":115722159,"s":"President of the United States"},{"t":"Droupadi Murmu","g":28146454,"s":"President of India"},{"t":"Recep Tayyip Erdoğan","g":23470219,"s":"President of Türkiye"},{"t":"Emmanuel Macron","g":10512536,"s":"President of France"},{"t":"Lula da Silva","g":10184158,"s":"President of Brazil"},{"t":"Mohammed bin Rashid Al Maktoum","g":10030192,"s":"Prime Minister of the UAE"},{"t":"King Salman","g":9683523,"s":"King of Saudi Arabia"},{"t":"Gustavo Petro","g":8446271,"s":"President of Colombia"},{"t":"Nayib Bukele","g":7943154,"s":"President of El Salvador"},{"t":"William Ruto","g":6942779,"s":"President of Kenya"},{"t":"Abdel Fattah el-Sisi","g":6302090,"s":"President of Egypt"},{"t":"Mohamed bin Zayed","g":5192823,"s":"President of the UAE"},{"t":"Prabowo Subianto","g":4764027,"s":"President of Indonesia"},{"t":"Claudia Sheinbaum","g":4703621,"s":"President of Mexico"},{"t":"Javier Milei","g":4128917,"s":"President of Argentina"},{"t":"Giorgia Meloni","g":3266162,"s":"Prime Minister of Italy"},{"t":"Cyril Ramaphosa","g":3199408,"s":"President of South Africa"},{"t":"Bola Tinubu","g":2957646,"s":"President of Nigeria"},{"t":"Sanae Takaichi","g":2876170,"s":"Prime Minister of Japan"},{"t":"Donald Tusk","g":2760587,"s":"Prime Minister of Poland"},{"t":"King Abdullah II","g":2475595,"s":"King of Jordan"},{"t":"Pedro Sánchez","g":2465408,"s":"Prime Minister of Spain"},{"t":"Anwar Ibrahim","g":1897579,"s":"Prime Minister of Malaysia"},{"t":"Bongbong Marcos","g":1293449,"s":"President of the Philippines"},{"t":"Kyriakos Mitsotakis","g":1216154,"s":"Prime Minister of Greece"},{"t":"Lee Jae Myung","g":1095946,"s":"President of South Korea"},{"t":"Friedrich Merz","g":753798,"s":"Chancellor of Germany"},{"t":"Lawrence Wong","g":121254,"s":"Prime Minister of Singapore"}]},"music":{"label":"YouTube views","unit":"views","fmt":"exact","src":"kworb.net, from YouTube's public view counts","asof":"early Dec 2026","items":[{"t":"Die With A Smile · Lady Gaga, Bruno Mars","g":1944046075,"s":"official video, 2024"},{"t":"Dai Dai · Shakira, Burna Boy","g":1490153967,"s":"official video, 2026"},{"t":"Birds of a Feather · Billie Eilish","g":1023172952,"s":"official video, 2024"},{"t":"Espresso · Sabrina Carpenter","g":721017018,"s":"official video, 2024"},{"t":"The Fate of Ophelia · Taylor Swift","g":597831612,"s":"official video, 2025"},{"t":"JUMP · Blackpink","g":455261187,"s":"official video, 2025"},{"t":"Soltera · Shakira","g":387455225,"s":"official video, 2024"},{"t":"Please Please Please · Sabrina Carpenter","g":324915373,"s":"official video, 2024"},{"t":"Taste · Sabrina Carpenter","g":277088284,"s":"official video, 2024"},{"t":"Abracadabra · Lady Gaga","g":273169797,"s":"official video, 2025"},{"t":"Manchild · Sabrina Carpenter","g":252995111,"s":"official video, 2025"},{"t":"CHIHIRO · Billie Eilish","g":250603645,"s":"official video, 2024"},{"t":"I Just Might · Bruno Mars","g":188919522,"s":"official video, 2026"},{"t":"Fortnight · Taylor Swift ft. Post Malone","g":184616991,"s":"official video, 2024"},{"t":"LUNCH · Billie Eilish","g":105319324,"s":"official video, 2024"},{"t":"GO · Blackpink","g":103527885,"s":"official video, 2026"},{"t":"(Entre Paréntesis) · Shakira, Grupo Frontera","g":103284603,"s":"official video, 2024"},{"t":"Tears · Sabrina Carpenter","g":90455529,"s":"official video, 2025"},{"t":"Puntería · Shakira, Cardi B","g":86714171,"s":"official video, 2024"},{"t":"The Dead Dance · Lady Gaga","g":80043830,"s":"official video, 2025"},{"t":"Disease · Lady Gaga","g":58369160,"s":"official video, 2024"},{"t":"I Can Do It With A Broken Heart · Taylor Swift","g":47357456,"s":"official video, 2024"},{"t":"House Tour · Sabrina Carpenter","g":44189168,"s":"official video, 2026"},{"t":"Opalite · Taylor Swift","g":35778176,"s":"official video, 2026"},{"t":"Patient Zero · Taylor Swift","g":33700946,"s":"official video, 2026"},{"t":"RUNWAY · Lady Gaga, Doechii","g":31352179,"s":"official video, 2026"},{"t":"Dance With Me · Bruno Mars","g":23932406,"s":"official video, 2026"},{"t":"ALGO TÚ · Shakira, Beéle","g":18750343,"s":"official video, 2026"}]},"tt":{"label":"TikTok followers","unit":"followers","fmt":"millions","src":"Wikipedia, List of most-followed TikTok accounts","asof":"Oct 23, 2026","items":[{"t":"Khaby Lame","g":163000000,"s":"@khaby.lame · Italy"},{"t":"Charli D'Amelio","g":160300000,"s":"@charlidamelio · USA"},{"t":"MrBeast","g":145900000,"s":"@mrbeast · USA"},{"t":"Bella Poarch","g":91500000,"s":"@bellapoarch · USA"},{"t":"Addison Rae","g":87600000,"s":"@addisonre · USA"},{"t":"Willie Salim","g":87300000,"s":"@williesalim · Indonesia"},{"t":"Zach King","g":86800000,"s":"@zachking · USA"},{"t":"Kimberly Loaiza","g":83500000,"s":"@kimberly.loaiza · Mexico"},{"t":"BTS","g":81100000,"s":"@bts_official_bighit · South Korea"},{"t":"Dwayne Johnson","g":79700000,"s":"@therock · USA"},{"t":"Will Smith","g":77900000,"s":"@willsmith · USA"},{"t":"Domelipa","g":75300000,"s":"@domelipa · Mexico"},{"t":"Billie Eilish","g":74800000,"s":"@billieeilish · USA"},{"t":"CZN Burak","g":73300000,"s":"@cznburak · Turkey"},{"t":"Lamine Yamal","g":70500000,"s":"@lamine.yamal · Spain"},{"t":"Jason Derulo","g":66300000,"s":"@jasonderulo · USA"},{"t":"Kylie Jenner","g":59700000,"s":"@kyliejenner · USA"},{"t":"Selena Gomez","g":58600000,"s":"@selenagomez · USA"},{"t":"Younes Zarou","g":57600000,"s":"@youneszarou · Germany"},{"t":"Shakira","g":56800000,"s":"@shakira · Colombia"},{"t":"Karol G","g":56300000,"s":"@karolg · Colombia"},{"t":"Bayashi","g":54500000,"s":"@bayashi.tiktok · Japan"},{"t":"IShowSpeed","g":54300000,"s":"@ishowspeed · USA"},{"t":"Dixie D'Amelio","g":53700000,"s":"@dixiedamelio · USA"},{"t":"Spencer X","g":53500000,"s":"@spencerx · USA"},{"t":"Rosé","g":53400000,"s":"@roses_are_rosie · South Korea"},{"t":"Loren Gray","g":52700000,"s":"@lorengray · USA"},{"t":"Brent Rivera","g":50900000,"s":"@brentrivera · USA"},{"t":"Kallmekris","g":50300000,"s":"@kallmekris · Canada"},{"t":"Michael Le","g":49700000,"s":"@justmaiko · USA"},{"t":"Brooke Monk","g":48800000,"s":"@brookemonk_ · USA"},{"t":"Neymar","g":47900000,"s":"@neymarjr · Brazil"}]}};
+CATS.films = { label: "Box office", unit: "", fmt: "money", src: "Wikipedia, List of highest-grossing films. Worldwide gross, not adjusted for inflation", asof: "Nov 27, 2026", items: FILMS.map(f => ({ t: f.t, g: f.g, s: String(f.y) })) };
+const ICON = { films: "🎬", yt: "▶️", tt: "🎵", music: "🎧", india: "🎞️", leaders: "🌍" };
+const NAME = { films: "Box office", yt: "YouTube subs", tt: "TikTok followers", music: "Music videos", india: "Indian film songs", leaders: "Leaders on X" };
+// From drop SWITCH on, the categories take turns, one per drop. Earlier drops stay box office, exactly as they were played.
+const SWITCH = 31;
+const ROT = ["yt", "india", "leaders", "music", "tt", "films"];
+const catOf = n => n < SWITCH ? "films" : ROT[(n - SWITCH) % ROT.length];
+const turnOf = n => Math.floor((n - SWITCH) / ROT.length) + 1; // this category's 1st, 2nd, 3rd... turn
+// Pairs in a category: different enough to call (at least 4% apart), each pair once before any repeats.
+const CPAIRS = {};
+Object.keys(CATS).forEach(k => { if (k === "films") return; const it = CATS[k].items, out = [];
+  it.forEach((a, i) => it.forEach((b, j) => { if (i < j && Math.max(a.g, b.g) >= 1.04 * Math.min(a.g, b.g)) out.push([i, j]); })); CPAIRS[k] = out; });
 const D = PKDrops;
-function cab(f, cls, label, body) {
-  return `<section class="cab ${cls}"><span class="tag">${label}</span><h2 class="film">${esc(f.t)}</h2><span class="yr">${f.y}</span>${body}</section>`;
+function fmt(c, n) {
+  n = Math.round(n);
+  if (c.fmt === "money") return "$" + n.toLocaleString("en-US");
+  if (c.fmt === "millions") return (n / 1e6).toFixed(1) + "M";
+  return n.toLocaleString("en-US");
 }
-function countUp(el, to, done) {
-  if (reduce) { el.textContent = money(to); return done(); }
+function short(c, n) {
+  const p = c.fmt === "money" ? "$" : "";
+  return n >= 1e9 ? p + (n / 1e9).toFixed(2) + "B" : n >= 1e6 ? p + (n / 1e6).toFixed(n >= 1e8 ? 0 : 1) + "M" : p + Math.round(n / 1e3) + "K";
+}
+const knownTag = c => c.fmt === "money" ? "Made worldwide" : c.label;
+const hiddenTxt = c => c.fmt === "money" ? "$?,???,???,???" : c.fmt === "millions" ? "???.?M" : "???,???,???";
+const srcLine = c => `<p class="src">${esc(c.label)} as of ${esc(c.asof)}. Source: ${esc(c.src)}.</p>`;
+function cab(c, f, cls, label, body) {
+  return `<section class="cab ${cls}"><span class="tag">${esc(label)}</span><h2 class="film">${esc(f.t)}</h2><span class="yr">${esc(f.s)}</span>${body}</section>`;
+}
+function countUp(c, el, to, done) {
+  if (reduce) { el.textContent = fmt(c, to); return done(); }
   const t0 = performance.now(), dur = 900;
-  (function step(t) { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = money(to * e); if (p < 1) requestAnimationFrame(step); else done(); })(t0);
+  (function step(t) { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(c, to * e); if (p < 1) requestAnimationFrame(step); else done(); })(t0);
 }
 D.mount({
   stage, ns: "hol", title: "Higher or Lower", label: "Higher or Lower", boxId: "sh", max: 1, link: LINK,
-  item(n) { const [i, j] = D.pick(PAIRS, "higher-or-lower", n); return D.rngFor("higher-or-lower-ab", n)() < 0.5 ? { a: FILMS[i], b: FILMS[j] } : { a: FILMS[j], b: FILMS[i] }; },
+  item(n) {
+    const k = catOf(n), c = CATS[k];
+    let i, j;
+    if (k === "films") [i, j] = D.pick(PAIRS, "higher-or-lower", n < SWITCH ? n : SWITCH - 1 + turnOf(n));
+    else [i, j] = D.pick(CPAIRS[k], "higher-or-lower-" + k, turnOf(n));
+    const swap = D.rngFor("higher-or-lower-ab", n)() < 0.5;
+    return { k, a: c.items[swap ? i : j], b: c.items[swap ? j : i] };
+  },
   play(el, q, n, finish) {
-    const { a, b } = q;
-    el.innerHTML = `<div class="board">` + cab(a, "", "Made worldwide", `<span class="gross">${money(a.g)}</span>`) +
+    const { a, b } = q, c = CATS[q.k];
+    el.innerHTML = `<p class="cat">${ICON[q.k]} ${esc(NAME[q.k])}</p><div class="board">` + cab(c, a, "", knownTag(c), `<span class="gross">${fmt(c, a.g)}</span>`) +
       `<span class="vs" aria-hidden="true">VS</span>` +
-      cab(b, "mystery", "Made…", `<span class="gross hidden" id="bg">$?,???,???,???</span><span class="ask">Higher or lower than ${esc(a.t)}?</span>
-      <div class="calls"><button class="btn" id="hi">Higher ▲</button><button class="btn" id="lo">Lower ▼</button></div>`) + `</div>`;
+      cab(c, b, "mystery", knownTag(c) + "…", `<span class="gross hidden" id="bg">${hiddenTxt(c)}</span><span class="ask">Higher or lower than ${esc(a.t)}?</span>
+      <div class="calls"><button class="btn" id="hi">Higher ▲</button><button class="btn" id="lo">Lower ▼</button></div>`) + `</div>` + srcLine(c);
     const call = higher => {
       const ok = (b.g > a.g) === higher;
       $("hi").disabled = $("lo").disabled = true;
       const g = $("bg"); g.classList.remove("hidden");
-      countUp(g, b.g, () => { g.closest(".cab").classList.add(ok ? "right" : "wrong"); setTimeout(() => finish({ p: ok ? 1 : 0, g: ok ? "🟩" : "🟥", x: higher }), reduce ? 0 : 450); });
+      countUp(c, g, b.g, () => { g.closest(".cab").classList.add(ok ? "right" : "wrong"); setTimeout(() => finish({ p: ok ? 1 : 0, g: ok ? "🟩" : "🟥", x: higher }), reduce ? 0 : 450); });
     };
     $("hi").onclick = () => call(true);
     $("lo").onclick = () => call(false);
   },
   reveal(q, res) {
-    const { a, b } = q, ok = res.p > 0, d = Math.abs(b.g - a.g);
-    return `<div class="board">` + cab(a, "", "Made worldwide", `<span class="gross">${money(a.g)}</span>`) + `<span class="vs" aria-hidden="true">VS</span>` +
-      cab(b, ok ? "right" : "wrong", "Made worldwide", `<span class="gross">${money(b.g)}</span>`) + `</div>` +
-      `<div class="verdict ${ok ? "ok" : "no"}">${ok ? "Nailed it." : "In a pickle."} You called ${res.x ? "higher" : "lower"}. It was ${b.g > a.g ? "higher" : "lower"}, by ${short(d)}.</div>`;
+    const { a, b } = q, c = CATS[q.k], ok = res.p > 0, d = Math.abs(b.g - a.g);
+    return `<p class="cat">${ICON[q.k]} ${esc(NAME[q.k])}</p><div class="board">` + cab(c, a, "", knownTag(c), `<span class="gross">${fmt(c, a.g)}</span>`) + `<span class="vs" aria-hidden="true">VS</span>` +
+      cab(c, b, ok ? "right" : "wrong", knownTag(c), `<span class="gross">${fmt(c, b.g)}</span>`) + `</div>` +
+      `<div class="verdict ${ok ? "ok" : "no"}">${ok ? "Nailed it." : "In a pickle."} You called ${res.x ? "higher" : "lower"}. It was ${b.g > a.g ? "higher" : "lower"}, by ${short(c, d)}.</div>` + srcLine(c);
   },
+  cell(n) { return ICON[catOf(n)] + " " + (n < 16 ? (n % 2 ? "Midnight" : "Noon") : (n % 2 ? "11:30 AM" : "8:30 PM")) + " #" + n; },
   onView(n, today, streak) { $("dayno").textContent = n; $("dstreak").textContent = streak; }
 });
 </script>

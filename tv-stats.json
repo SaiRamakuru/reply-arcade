@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-03",
- "games": 16,
- "questions": 22445,
+ "updated": "2026-12-06",
+ "games": 17,
+ "questions": 24478,
  "trivia": {
   "fandom-trivia": 19467,
   "who-said-it": 94,
   "real-or-fake": 70,
-  "higher-or-lower": 1081,
+  "higher-or-lower": 3114,
   "emoji-movie-night": 1075,
   "pickle-tv": 658
  },
