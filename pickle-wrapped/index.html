@@ -584,7 +584,13 @@ function season() {
     score: res => res.p + "/5 RIGHT",
     share: (n, res) => ["🎁 " + item(n).theme + " · " + res.g + " " + res.p + "/" + MAX + " · " + D.dropName(n)],
     nextLabel: "Unwrap another drop ▸",
-    onView(n) { banner(n); strip(n); }
+    onView(n) {
+      banner(n); strip(n);
+      if (D.dropNow() >= LAST) {   // the last drop: no #83 is coming, so say when the season wraps instead
+        const nx = document.querySelector(".pkd-next");
+        if (nx) { nx.querySelector(".l").textContent = "⏱ Season wraps in"; nx.querySelector(".s").textContent = "That's the last Wrapped drop. Every drop opens for replays after."; }
+      }
+    }
   });
 }
 
