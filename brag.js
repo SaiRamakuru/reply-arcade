@@ -195,7 +195,7 @@
         if (!r) return;
         var e = PP.earn || { drop: 2, dayCap: 20 };
         ptsText.nodeValue = r.earlier ? "🥒 Earlier drops are practice, so no points. Today's drops earn " + e.drop + " each. "
-          : r.added ? "🥒 +" + e.drop + " Pickle Points for this drop. Friends who play from your link earn you 50. "
+          : r.added ? (slug === "pickle-wrapped" ? "🎄 +" + e.drop + " holiday Pickle Points for this Wrapped drop. Friends who play from your link earn you 50. " : "🥒 +" + e.drop + " Pickle Points for this drop. Friends who play from your link earn you 50. ")
           : r.today >= e.dayCap / e.drop ? "🥒 You've earned today's " + e.dayCap + " play points. Friends who play from your link still earn you 50. "
           : "🥒 This drop's points are in. Friends who play from your link earn you 50. ";
       });

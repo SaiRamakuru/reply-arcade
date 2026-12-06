@@ -68,10 +68,10 @@ button{font:inherit;color:inherit}
 .wqtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
 .wpips{display:flex;gap:4px}.wpips i{width:14px;height:14px;border:2px solid var(--line);border-radius:2px;background:var(--paper)}
 .wpips i.ok{background:var(--ok);border-color:var(--ok)}.wpips i.no{background:var(--no);border-color:var(--no)}.wpips i.cur{border-color:var(--gold)}
-.wqq{margin:0;font-family:var(--f-read);font-weight:700;font-size:clamp(17px,4.8vw,20px);line-height:1.35;min-height:2.7em}
+.wqq{margin:0;font-family:var(--f-read);font-weight:700;font-size:clamp(17px,4.8vw,20px);line-height:1.35;min-height:4.05em}
 .wopts{display:grid;grid-template-columns:1fr;gap:8px}
 .wopt{text-align:left;cursor:pointer;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:11px 12px;font-family:var(--f-read);font-weight:700;font-size:16px;line-height:1.25;box-shadow:var(--shadow,4px 4px 0 #0B0414);touch-action:manipulation}
-.wopt:hover:not([disabled]){border-color:var(--lime)}
+@media (hover:hover){.wopt:hover:not([disabled]){border-color:var(--lime)}}
 .wopt[disabled]{cursor:default}
 .wopt.right{background:var(--ok-soft);border-color:var(--ok)}
 .wopt.wrong{background:var(--no-soft);border-color:var(--no)}
@@ -399,6 +399,7 @@ if (!LIVE) {
 }
 
 const NOW = D.dropNow();
+if (NOW < FIRST || NOW > LAST) document.getElementById("dayno").parentNode.hidden = true;
 if (NOW < FIRST) teaser(); else if (NOW > LAST) replay(); else season();
 </script>
 <script src="../points.js" defer></script>
