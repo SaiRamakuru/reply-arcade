@@ -1,6 +1,7 @@
 /* Pickle Arcade: "add to your home screen" (installable app).
    Home page only, one quiet line under the pickle bell (#pa-install). It never pops up on its own.
-   Android (Chrome, Edge, Samsung): one tap opens the phone's own install sheet.
+   Android: the line shows straight away. A tap opens the phone's own install sheet when the browser offers one
+   (Chrome's beforeinstallprompt), and otherwise shows the two menu steps (Chrome holds that event back on some visits).
    iPhone/iPad: one tap shows the Share › Add to Home Screen steps (iOS has no install button for sites).
    Hidden when already opened from the home screen, after install, on desktop, and for 30 days after "Not now".
    Also registers the service worker on load so the site counts as an app and the offline page is ready.
@@ -63,6 +64,7 @@
     go.type = "button"; go.className = "go";
     go.textContent = iOS ? "📲 Play it like an app: add to Home Screen" : "📲 Install Pickle Arcade on your phone";
     go.addEventListener("click", iOS ? iosSheet : install);
+    if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(function (a) { if (a && a.length) { hide(); count("pwa-already-installed"); } }).catch(function () {});
     var no = document.createElement("button");
     no.type = "button"; no.className = "no"; no.textContent = "Not now";
     no.addEventListener("click", function () {
@@ -76,13 +78,28 @@
   function hide() { var s = document.getElementById("pa-install"); if (s) s.innerHTML = ""; }
 
   function install() {
-    if (!bip) return;
+    if (!bip) return androidSheet();
     var e = bip; bip = null;
     e.prompt();
     Promise.resolve(e.userChoice).then(function (c) {
       count("pwa-install-" + ((c && c.outcome) || "x"));
       hide();   // accepted: it's installing; dismissed: the phone won't offer again until a reload, so don't leave a dead link
     }).catch(function () {});
+  }
+
+  function androidSheet() {
+    var bg = document.createElement("div"), t = document.createElement("div");
+    bg.className = "pa-isheet-bg";
+    t.className = "pa-isheet"; t.setAttribute("role", "dialog"); t.setAttribute("aria-label", "Install Pickle Arcade");
+    t.innerHTML = "<h3>Install Pickle Arcade</h3><p>It opens like an app, with its own icon. Takes 5 seconds:</p>" +
+      "<ol><li>Tap your browser's menu <b>⋮</b> (top right in Chrome).</li>" +
+      "<li>Tap <b>Add to Home screen</b> or <b>Install app</b>, then <b>Install</b>.</li></ol>" +
+      "<button type=\"button\">Got it</button>";
+    function close() { bg.remove(); t.remove(); }
+    bg.onclick = close; t.querySelector("button").onclick = close;
+    document.body.appendChild(bg); document.body.appendChild(t);
+    t.querySelector("button").focus({ preventScroll: true });
+    count("pwa-android-tip");
   }
 
   function iosSheet() {
@@ -106,9 +123,7 @@
   addEventListener("appinstalled", function () { bip = null; hide(); count("pwa-installed"); });
 
   function ready() {
-    if (iOS || bip) {
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", line); else line();
-    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", line); else line();
   }
   ready();
 })();
