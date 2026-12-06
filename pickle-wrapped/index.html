@@ -273,11 +273,210 @@ const WRAPS = {
     { q: "That Knicks title was their first since which year?", o: ["1999", "1994", "1970", "1973"], a: 3, f: "Their last title before 2026 came in 1973." }
   ] }
 };
-/* The full season: one theme per drop. #49-#60 are the months. Questions for #55-#82 come after SK's yes. */
+/* The full season: one theme per drop. #49-#60 are the months. */
 const SEASON = { 49: "January", 50: "February", 51: "March", 52: "April", 53: "May", 54: "June", 55: "July", 56: "August", 57: "September", 58: "October", 59: "November", 60: "December so far",
   61: "Box office", 62: "Cricket", 63: "Music charts", 64: "Streaming and TV", 65: "Bollywood", 66: "Tollywood and the South", 67: "World Cup 2026", 68: "Christmas Eve special",
   69: "Christmas Day easy mix", 70: "Internet and memes", 71: "Tech and AI", 72: "Video games", 73: "Tennis and F1", 74: "Awards season", 75: "Space and science", 76: "Viral moments",
   77: "US sports", 78: "Food and trends", 79: "Best of January to June", 80: "Best of July to December", 81: "2026 in numbers", 82: "The Grand Finale" };
+
+Object.assign(WRAPS, {
+  55: { theme: "July 2026", icon: "🏆", qs: [
+    { q: "Who won the 2026 World Cup final in New Jersey?", o: ["Argentina", "France", "Spain", "Brazil"], a: 2, f: "Spain beat Argentina 1-0 after extra time on July 19." },
+    { q: "Who scored the World Cup final's only goal?", o: ["Ferran Torres", "Lamine Yamal", "Dani Olmo", "Mikel Oyarzabal"], a: 0, f: "Torres scored in extra time. Spain's first title in 16 years." },
+    { q: "Jannik Sinner won Wimbledon again. Who did he beat in the final?", o: ["Carlos Alcaraz", "Alexander Zverev", "Novak Djokovic", "Jack Draper"], a: 1, f: "Sinner beat Zverev in four sets for back-to-back titles." },
+    { q: "Who won the Wimbledon women's title in an all-Czech final?", o: ["Karolina Muchova", "Barbora Krejcikova", "Marketa Vondrousova", "Linda Noskova"], a: 3, f: "Noskova beat Muchova for her first major." },
+    { q: "Which team won the Women's T20 World Cup final at Lord's?", o: ["Australia", "England", "India", "South Africa"], a: 0, f: "Australia beat hosts England by 7 wickets for a record seventh title." }
+  ] },
+  56: { theme: "August 2026", icon: "🏅", qs: [
+    { q: "Which country topped the medal table at the Glasgow Commonwealth Games?", o: ["England", "Australia", "Canada", "India"], a: 1, f: "Australia won 171 medals, 70 of them gold." },
+    { q: "Where did India finish on the Commonwealth Games medal table?", o: ["2nd", "3rd", "4th", "6th"], a: 2, f: "India won 39 medals, 13 of them gold." },
+    { q: "Which city hosts the next Commonwealth Games in 2030?", o: ["Ahmedabad", "Mumbai", "Delhi", "Hyderabad"], a: 0, f: "The centenary Games go to Ahmedabad." },
+    { q: "Spider-Man: Brand New Day became 2026's top grosser in August. Which film did it pass?", o: ["The Odyssey", "Michael", "Avatar: Fire and Ash", "Toy Story 5"], a: 3, f: "Toy Story 5 had about $1.07B when Spidey passed it." },
+    { q: "The Odyssey set a new box office high for which director?", o: ["Denis Villeneuve", "Christopher Nolan", "Ryan Coogler", "Greta Gerwig"], a: 1, f: "Nolan's epic headed toward $1B worldwide." }
+  ] },
+  57: { theme: "September 2026", icon: "📱", qs: [
+    { q: "What did Apple call its first foldable iPhone?", o: ["iPhone Fold", "iPhone Flip", "iPhone Duo", "iPhone Air Fold"], a: 2, f: "Unveiled on Sept 9 in Cupertino." },
+    { q: "What did the foldable iPhone cost at launch?", o: ["$1,499", "$1,799", "$1,999", "$2,499"], a: 2, f: "$1,999, a new high for an iPhone." },
+    { q: "Who won the US Open men's title?", o: ["Alexander Zverev", "Ben Shelton", "Jannik Sinner", "Taylor Fritz"], a: 0, f: "Zverev beat Ben Shelton in four sets." },
+    { q: "Elena Rybakina won the US Open. Which other major did she win in 2026?", o: ["Wimbledon", "French Open", "None", "Australian Open"], a: 3, f: "Both hard-court majors in one season, and world No. 1." },
+    { q: "Which show won Outstanding Drama Series at the Emmys for the second year running?", o: ["The Pitt", "Pluribus", "Paradise", "The Diplomat"], a: 0, f: "Noah Wyle won lead actor again too." }
+  ] },
+  58: { theme: "October 2026", icon: "⚽", qs: [
+    { q: "Who won the 2026 Ballon d'Or?", o: ["Lamine Yamal", "Kylian Mbappé", "Rodri", "Harry Kane"], a: 3, f: "Kane won at the London Palladium on Oct 26." },
+    { q: "Who won the women's Ballon d'Or?", o: ["Aitana Bonmatí", "Alexia Putellas", "Alessia Russo", "Lauren James"], a: 1, f: "Putellas took the women's award." },
+    { q: "How many medals did India win at the Asian Games in Japan?", o: ["85", "70", "107", "62"], a: 0, f: "85 medals, 21 of them gold. India finished 4th." },
+    { q: "Which cricket golds did India win at the Asian Games?", o: ["Men's only", "Women's only", "Both men's and women's", "Neither"], a: 2, f: "Gold in both, plus men's and women's hockey and kabaddi." },
+    { q: "Lamine Yamal won the Kopa Trophy for best young player. How many in a row is that?", o: ["First", "Second", "Third", "Fourth"], a: 2, f: "His third straight Kopa." }
+  ] },
+  59: { theme: "November 2026", icon: "🎮", qs: [
+    { q: "Grand Theft Auto VI finally launched on which date?", o: ["Oct 30", "Nov 19", "Dec 3", "Nov 6"], a: 1, f: "Thursday, Nov 19." },
+    { q: "GTA VI's first-day retail sales were about how much?", o: ["$1.2B", "$2.1B", "$3.79B", "$5B"], a: 2, f: "A record $3.79B in 24 hours, per Rockstar." },
+    { q: "What are GTA VI's two lead characters called?", o: ["Lucia and Jason", "Maria and Tommy", "Carla and Victor", "Rosa and Danny"], a: 0, f: "Lucia Caminos and Jason Duval." },
+    { q: "Collins Dictionary's word of the year means outdoing someone. What is it?", o: ["Rizzing", "Aura", "Mogging", "Glazing"], a: 2, f: "Mogging, often used playfully." },
+    { q: "Cambridge Dictionary's word of the year was a reaction to AI. What was it?", o: ["Real", "Human", "Analog", "Soul"], a: 1, f: "Human, named on Nov 18." }
+  ] },
+  60: { theme: "December so far", icon: "🎧", qs: [
+    { q: "Who was Spotify's most streamed artist of 2026?", o: ["Taylor Swift", "The Weeknd", "Drake", "Bad Bunny"], a: 3, f: "His record fifth time on top, with over 19.5 billion streams." },
+    { q: "What was Spotify's most streamed song of 2026 worldwide?", o: ["End of Beginning by Djo", "Golden", "Luther", "Wildflower"], a: 0, f: "Djo's End of Beginning." },
+    { q: "Which podcast topped Spotify's 2026 charts?", o: ["Call Her Daddy", "The Joe Rogan Experience", "Good Hang with Amy Poehler", "The Mel Robbins Podcast"], a: 1, f: "Rogan led both global and US lists." },
+    { q: "Dictionary.com's word of the year means optimizing every part of life. What is it?", o: ["Maxxing", "Hacking", "Grinding", "Stacking"], a: 0, f: "Think sleepmaxxing and looksmaxxing." },
+    { q: "Oxford's word of the year blends AI slop with which other word?", o: ["Slogan", "Propaganda", "Slapstick", "Galaxy"], a: 1, f: "Slopaganda: AI junk made to sway opinion." }
+  ] },
+  61: { theme: "Box office", icon: "🍿", qs: [
+    { q: "Which film was 2026's biggest grosser worldwide?", o: ["Spider-Man: Brand New Day", "The Odyssey", "Toy Story 5", "The Super Mario Galaxy Movie"], a: 0, f: "It crossed $1B in just seven days." },
+    { q: "Spider-Man: Brand New Day broke the record for biggest domestic opening. Whose record did it take?", o: ["Avatar", "Avengers: Endgame", "Star Wars: The Force Awakens", "Spider-Man: No Way Home"], a: 1, f: "It passed Avengers: Endgame." },
+    { q: "Michael opened to about how much in North America, a music biopic record?", o: ["$42M", "$65M", "$97M", "$150M"], a: 2, f: "About $97M, with over $200M worldwide." },
+    { q: "Which Pixar sequel passed $1 billion in 2026?", o: ["Inside Out 3", "Incredibles 3", "Coco 2", "Toy Story 5"], a: 3, f: "Toy Story 5 had about $1.07B by early August." },
+    { q: "Which Indian film was 2026's biggest worldwide, at about ₹1,850 crore?", o: ["Dhurandhar 2", "Border 2", "Peddi", "Jana Nayagan"], a: 0, f: "Ranveer Singh's sequel, far ahead of the rest." }
+  ] },
+  62: { theme: "Cricket", icon: "🏏", qs: [
+    { q: "By how many runs did India win the T20 World Cup final?", o: ["24", "96", "55", "7"], a: 1, f: "255/5 against New Zealand's 159." },
+    { q: "Who took 4/15 to win Player of the Match in the T20 World Cup final?", o: ["Arshdeep Singh", "Kuldeep Yadav", "Jasprit Bumrah", "Varun Chakaravarthy"], a: 2, f: "Bumrah ran through New Zealand." },
+    { q: "How many Women's T20 World Cups have Australia won after 2026?", o: ["5", "6", "8", "7"], a: 3, f: "A record seventh, at Lord's." },
+    { q: "Who was Player of the Tournament at the Women's T20 World Cup?", o: ["Beth Mooney", "Ellyse Perry", "Nat Sciver-Brunt", "Smriti Mandhana"], a: 0, f: "Mooney made 64 in the final too." },
+    { q: "Which IPL team did Vaibhav Sooryavanshi play for in his record 2026 season?", o: ["Royal Challengers Bengaluru", "Rajasthan Royals", "Chennai Super Kings", "Mumbai Indians"], a: 1, f: "776 runs at 15 for Rajasthan." }
+  ] },
+  63: { theme: "Music charts", icon: "🎶", qs: [
+    { q: "Which song won Record of the Year at the Grammys?", o: ["Luther", "Wildflower", "APT.", "Die With a Smile"], a: 0, f: "Kendrick Lamar with SZA." },
+    { q: "Who won Best New Artist at the 2026 Grammys?", o: ["Sombr", "Alex Warren", "Olivia Dean", "Lola Young"], a: 2, f: "Olivia Dean took it." },
+    { q: "Who wrote and sang Song of the Year, Wildflower?", o: ["Sabrina Carpenter", "Billie Eilish", "Chappell Roan", "Olivia Rodrigo"], a: 1, f: "Billie Eilish, written with her brother Finneas." },
+    { q: "Which KPop Demon Hunters song won an Oscar?", o: ["Soda Pop", "Your Idol", "How It's Done", "Golden"], a: 3, f: "Golden won Best Original Song." },
+    { q: "Which album was Spotify's most streamed of 2026?", o: ["GNX", "Mayhem", "Debí Tirar Más Fotos", "Man's Best Friend"], a: 2, f: "Bad Bunny again, a year after its release." }
+  ] },
+  64: { theme: "Streaming and TV", icon: "📺", qs: [
+    { q: "What was Netflix's most watched show from January to June 2026?", o: ["His & Hers", "Stranger Things", "Wednesday", "Squid Game"], a: 0, f: "The mystery series had 104 million views." },
+    { q: "What was Netflix's most watched movie from January to June 2026?", o: ["KPop Demon Hunters", "The Rip", "War Machine", "Swapped"], a: 2, f: "146.9 million views. KPop Demon Hunters was fourth." },
+    { q: "Stranger Things fans invented a secret extra finale in January. What was the theory called?", o: ["Upside Gate", "Conformity Gate", "Hawkins Gate", "Episode Nine"], a: 1, f: "Fans swamped the app looking for an episode that didn't exist." },
+    { q: "Who won Emmy for lead actor in a drama for The Pitt, for the second year in a row?", o: ["Noah Wyle", "Adam Scott", "Pedro Pascal", "Sterling K. Brown"], a: 0, f: "Wyle plays Dr. Robby." },
+    { q: "Which show won Best TV Comedy at the Golden Globes?", o: ["Hacks", "Abbott Elementary", "The Bear", "The Studio"], a: 3, f: "Seth Rogen's Hollywood comedy." }
+  ] },
+  65: { theme: "Bollywood", icon: "🎬", qs: [
+    { q: "Who leads Dhurandhar: The Revenge, India's top film of 2026?", o: ["Ranveer Singh", "Ranbir Kapoor", "Vicky Kaushal", "Shahid Kapoor"], a: 0, f: "It made about ₹1,850 crore worldwide." },
+    { q: "Which star led Border 2, the year's No. 2 Indian grosser?", o: ["Ajay Devgn", "Sunny Deol", "Akshay Kumar", "Salman Khan"], a: 1, f: "Sunny Deol, back to the war epic." },
+    { q: "Who led the horror comedy Bhooth Bangla?", o: ["Kartik Aaryan", "Rajkummar Rao", "Akshay Kumar", "Varun Dhawan"], a: 2, f: "It made 2026's Indian top 10." },
+    { q: "Which comedy sequel brought Ajay Devgn back in 2026?", o: ["Golmaal 5", "Housefull 6", "Welcome 3", "Dhamaal 4"], a: 3, f: "Dhamaal 4 made 2026's top 10." },
+    { q: "Dhurandhar: The Revenge released in which month?", o: ["January", "March", "May", "August"], a: 1, f: "March 19, with the biggest global opening for a Hindi film." }
+  ] },
+  66: { theme: "Tollywood and the South", icon: "🌶️", qs: [
+    { q: "Peddi, one of 2026's biggest Telugu hits, starred which actor?", o: ["Ram Charan", "Allu Arjun", "Jr NTR", "Prabhas"], a: 0, f: "Peddi made about ₹341 crore worldwide." },
+    { q: "Which actor led Jana Nayagan, one of 2026's top Tamil hits?", o: ["Ajith Kumar", "Rajinikanth", "Vijay", "Dhanush"], a: 2, f: "Thalapathy Vijay." },
+    { q: "Who led the Tamil hit Karuppu?", o: ["Karthi", "Suriya", "Vikram", "Sivakarthikeyan"], a: 1, f: "About ₹315 crore worldwide." },
+    { q: "Mana Shankara Vara Prasad Garu was a hit for which Telugu megastar?", o: ["Nagarjuna", "Venkatesh", "Balakrishna", "Chiranjeevi"], a: 3, f: "It crossed ₹300 crore." },
+    { q: "Drishyam 3 brought back which Malayalam superstar as Georgekutty?", o: ["Mohanlal", "Mammootty", "Prithviraj", "Fahadh Faasil"], a: 0, f: "It made 2026's Indian top 10." }
+  ] },
+  67: { theme: "World Cup 2026", icon: "🌎", qs: [
+    { q: "Who won the Golden Ball as the World Cup's best player?", o: ["Lionel Messi", "Rodri", "Lamine Yamal", "Kylian Mbappé"], a: 1, f: "Rodri edged out Messi." },
+    { q: "Mbappé won the Golden Boot again. How many goals did he score?", o: ["6", "8", "10", "12"], a: 2, f: "10, the first player to win it twice." },
+    { q: "Who won the Golden Glove?", o: ["Emiliano Martínez", "Mike Maignan", "Thibaut Courtois", "Unai Simón"], a: 3, f: "All the big awards went to Spain except the Boot." },
+    { q: "Which Spain defender won Best Young Player?", o: ["Pau Cubarsí", "Dean Huijsen", "Marc Cucurella", "Pedro Porro"], a: 0, f: "Cubarsí, 21 or under at the time." },
+    { q: "Which team opened the World Cup with a 2-0 win at the Azteca?", o: ["USA", "Canada", "Mexico", "South Africa"], a: 2, f: "Mexico beat South Africa on June 11." }
+  ] },
+  68: { theme: "Christmas Eve special", icon: "🎄", qs: [
+    { q: "Which of these astronauts flew around the Moon in 2026?", o: ["Christina Koch", "Sunita Williams", "Peggy Whitson", "Jessica Meir"], a: 0, f: "Koch flew on Artemis II with Wiseman, Glover and Hansen." },
+    { q: "Which pop star had a gift of a year: Grammys, Super Bowl and Spotify's top spot?", o: ["Taylor Swift", "Bad Bunny", "Sabrina Carpenter", "Doja Cat"], a: 1, f: "Album of the Year, halftime show, top streamed artist." },
+    { q: "Which game would be the hardest to wrap, at a record $3.79B on day one?", o: ["Minecraft 2", "Mario Kart World", "Grand Theft Auto VI", "Call of Duty"], a: 2, f: "GTA VI landed Nov 19." },
+    { q: "Which team got the best gift in July, ending a 16-year World Cup wait?", o: ["Argentina", "Portugal", "England", "Spain"], a: 3, f: "1-0 over Argentina in extra time." },
+    { q: "Which cricket team's fans opened a third T20 World Cup trophy in 2026?", o: ["India", "Australia", "England", "West Indies"], a: 0, f: "India, by 96 runs over New Zealand." }
+  ] },
+  69: { theme: "Christmas Day easy mix", icon: "🎁", qs: [
+    { q: "Which Nintendo hero's movie opened with about $372M worldwide?", o: ["Link", "Kirby", "Mario", "Donkey Kong"], a: 2, f: "The Super Mario Galaxy Movie." },
+    { q: "Which superhero had 2026's biggest film?", o: ["Batman", "Spider-Man", "Superman", "Iron Man"], a: 1, f: "Spider-Man: Brand New Day." },
+    { q: "Which animated film won the Oscar for Best Animated Feature?", o: ["KPop Demon Hunters", "Zootopia 2", "Elio", "Toy Story 5"], a: 0, f: "Its song Golden won an Oscar too." },
+    { q: "Where did Artemis II's astronauts travel?", o: ["Mars", "The International Space Station", "The Sun", "Around the Moon"], a: 3, f: "Farther from Earth than any humans before." },
+    { q: "Which IPL team kept its title in 2026?", o: ["Mumbai Indians", "Royal Challengers Bengaluru", "Chennai Super Kings", "Kolkata Knight Riders"], a: 1, f: "RCB, with Kohli's 75 not out in the final." }
+  ] },
+  70: { theme: "Internet and memes", icon: "🤳", qs: [
+    { q: "Which zoo animal went viral hugging an IKEA plush toy?", o: ["Punch the Monkey", "Moo Deng the Hippo", "Pesto the Penguin", "Fiona the Hippo"], a: 0, f: "A young macaque at a Japanese zoo, in January." },
+    { q: "Which star performed at Coachella sitting at a laptop, playing his old YouTube videos?", o: ["Drake", "Ed Sheeran", "Justin Bieber", "Harry Styles"], a: 2, f: "Fans called it Bieberchella." },
+    { q: "Which movie's theme, 'the saxophones getting louder', became a meme for trouble on the way?", o: ["Jaws", "Boyz n the Hood", "Psycho", "Rocky"], a: 1, f: "It started late in 2025 and peaked in 2026." },
+    { q: "Which actor's Cannes berets became a running joke?", o: ["Tom Cruise", "Brad Pitt", "Nicolas Cage", "John Travolta"], a: 3, f: "A nod to old-school directors, he said." },
+    { q: "Oxford's shortlist had a word for tiny vertical soap operas. What was it?", o: ["Microdrama", "Snackflix", "Reelsoap", "Shortcom"], a: 0, f: "Slopaganda won, but microdrama made the list." }
+  ] },
+  71: { theme: "Tech and AI", icon: "🤖", qs: [
+    { q: "How big is the foldable iPhone's inner screen?", o: ["6.9 inches", "7.6 inches", "8.3 inches", "10.2 inches"], a: 1, f: "It opens like a passport." },
+    { q: "When did the foldable iPhone go on sale?", o: ["Sept 19", "Oct 2", "Oct 23", "Nov 14"], a: 2, f: "Six weeks after the Sept 9 reveal." },
+    { q: "Oxford's word of the year is AI content made to sway opinion. What is it?", o: ["Botspeak", "Fakeflow", "Deepslop", "Slopaganda"], a: 3, f: "Use of the word rose 1,300% in a year, says Oxford." },
+    { q: "Which dictionary named 'human' its word of the year, citing AI fears?", o: ["Cambridge", "Collins", "Merriam-Webster", "Dictionary.com"], a: 0, f: "Cambridge, on Nov 18." },
+    { q: "Which word on Oxford's shortlist means believing a catastrophe can't be stopped?", o: ["Bleakcore", "Doomerism", "Gloomposting", "Endtiming"], a: 1, f: "The others were microdrama and post-literate." }
+  ] },
+  72: { theme: "Video games", icon: "🕹️", qs: [
+    { q: "GTA VI is set in which fictional state?", o: ["San Andreas", "Liberty", "Leonida", "Vicestate"], a: 2, f: "With a return to Vice City." },
+    { q: "How many GTA VI copies sold before launch day?", o: ["32.5 million", "10 million", "5 million", "60 million"], a: 0, f: "Per Rockstar, before the Nov 19 launch." },
+    { q: "About how many Switch 2 consoles had sold by November 2026?", o: ["9 million", "15 million", "40 million", "26 million"], a: 3, f: "26.35 million, per Nintendo." },
+    { q: "Which game character's movie was 2026's biggest video game film?", o: ["Sonic", "Mario", "Pikachu", "Master Chief"], a: 1, f: "The Super Mario Galaxy Movie opened April 1." },
+    { q: "GTA VI's Vice City is inspired by which real city?", o: ["Los Angeles", "Las Vegas", "Miami", "New Orleans"], a: 2, f: "Same as the 2002 classic." }
+  ] },
+  73: { theme: "Tennis and F1", icon: "🏎️", qs: [
+    { q: "Who became F1's youngest ever world champion in 2026?", o: ["Oscar Piastri", "Kimi Antonelli", "Oliver Bearman", "Isack Hadjar"], a: 1, f: "Antonelli, 20, for Mercedes." },
+    { q: "Whose youngest-champion record did he break?", o: ["Sebastian Vettel", "Lewis Hamilton", "Max Verstappen", "Fernando Alonso"], a: 0, f: "Vettel was 23 in 2010." },
+    { q: "Who won the French Open women's title as a teenager?", o: ["Coco Gauff", "Iga Świątek", "Mirra Andreeva", "Emma Raducanu"], a: 2, f: "Andreeva beat Maja Chwalinska for her first major." },
+    { q: "Who won two majors in 2026: the French Open and the US Open?", o: ["Jannik Sinner", "Carlos Alcaraz", "Ben Shelton", "Alexander Zverev"], a: 3, f: "Zverev's first two Slams." },
+    { q: "Which tennis star completed a career Grand Slam at the Australian Open?", o: ["Carlos Alcaraz", "Jannik Sinner", "Daniil Medvedev", "Aryna Sabalenka"], a: 0, f: "Alcaraz, over Djokovic." }
+  ] },
+  74: { theme: "Awards season", icon: "🏅", qs: [
+    { q: "Who hosted the 2026 Oscars?", o: ["Jimmy Kimmel", "Conan O'Brien", "Nikki Glaser", "John Mulaney"], a: 1, f: "Conan returned to host." },
+    { q: "Who won Best Actress at the Oscars for Hamnet?", o: ["Emma Stone", "Rose Byrne", "Jessie Buckley", "Renate Reinsve"], a: 2, f: "Jessie Buckley." },
+    { q: "Who won Best Supporting Actor for One Battle After Another?", o: ["Benicio del Toro", "Sean Penn", "Stellan Skarsgård", "Jacob Elordi"], a: 1, f: "Sean Penn." },
+    { q: "Which country won Best International Feature with Sentimental Value?", o: ["Denmark", "Sweden", "France", "Norway"], a: 3, f: "Joachim Trier's family drama." },
+    { q: "Who won the Emmy for lead actress in a drama for Pluribus?", o: ["Rhea Seehorn", "Kathy Bates", "Britt Lower", "Keri Russell"], a: 0, f: "Rhea Seehorn, from Vince Gilligan's new show." }
+  ] },
+  75: { theme: "Space and science", icon: "🌕", qs: [
+    { q: "Who commanded Artemis II?", o: ["Victor Glover", "Jeremy Hansen", "Reid Wiseman", "Christina Koch"], a: 2, f: "Wiseman commanded, Glover piloted." },
+    { q: "Where did Artemis II splash down?", o: ["Atlantic, off Florida", "Pacific, off San Diego", "Gulf of Mexico", "Indian Ocean"], a: 1, f: "April 10, 8:07 PM Eastern." },
+    { q: "Which rocket launched Artemis II?", o: ["Starship", "Falcon Heavy", "New Glenn", "Space Launch System"], a: 3, f: "NASA's SLS, from pad 39B at Kennedy." },
+    { q: "About how far did Artemis II travel round trip?", o: ["700,000 miles", "240,000 miles", "1.5 million miles", "50,000 miles"], a: 0, f: "About 694,481 miles in 10 days." },
+    { q: "What record did the Artemis II crew set?", o: ["Longest spacewalk", "Fastest launch", "Farthest humans from Earth", "First Moon landing since 1972"], a: 2, f: "They flew around the Moon, not onto it." }
+  ] },
+  76: { theme: "Viral moments", icon: "✨", qs: [
+    { q: "Which snack went viral after fans dyed it with Kool-Aid?", o: ["Pickles", "Pineapple spears", "Watermelon", "Popcorn"], a: 1, f: "Kool-Aid pineapples, in June. Pickles did it first, we're just saying." },
+    { q: "Which watch drop caused crowds big enough to shut stores?", o: ["Swatch x Audemars Piguet", "Casio x Rolex", "Apple Watch Duo", "Timex x Omega"], a: 0, f: "The cheap Royal Pop pocket watch." },
+    { q: "'You the birthday' came from a song by which artist?", o: ["Drake", "Future", "Lil Baby", "Hunxho"], a: 3, f: "From his track Birthday Girl." },
+    { q: "Michael B. Jordan celebrated his Oscar run with a fan meetup at which restaurant?", o: ["McDonald's", "Waffle House", "In-N-Out", "Taco Bell"], a: 2, f: "Sinners had 16 nominations." },
+    { q: "Which 2025 film led the Oscars with 16 nominations?", o: ["Sinners", "One Battle After Another", "Hamnet", "Frankenstein"], a: 0, f: "Michael B. Jordan won Best Actor for it." }
+  ] },
+  77: { theme: "US sports", icon: "🏟️", qs: [
+    { q: "Which team won its first ever World Series?", o: ["Seattle Mariners", "San Diego Padres", "Milwaukee Brewers", "Tampa Bay Rays"], a: 2, f: "Milwaukee beat Tampa Bay in five games." },
+    { q: "Who was World Series MVP?", o: ["Christian Yelich", "William Contreras", "Jackson Chourio", "Freddy Peralta"], a: 1, f: "Contreras capped a dream year." },
+    { q: "Which team won the Stanley Cup?", o: ["Vegas Golden Knights", "Florida Panthers", "Edmonton Oilers", "Carolina Hurricanes"], a: 3, f: "Carolina beat Vegas in six." },
+    { q: "Jordan Staal won the Conn Smythe as playoff MVP. What record did he set?", o: ["Oldest winner", "Youngest winner", "Most goals", "First defenseman"], a: 0, f: "He was 37." },
+    { q: "The Knicks' NBA title was their first since 1973. Who did they beat?", o: ["Oklahoma City Thunder", "San Antonio Spurs", "Denver Nuggets", "Minnesota Timberwolves"], a: 1, f: "4-1 in the Finals, with Brunson as MVP." }
+  ] },
+  78: { theme: "Food and trends", icon: "🍍", qs: [
+    { q: "What did people soak pineapple in for 2026's sweetest food trend?", o: ["Pickle juice", "Kool-Aid", "Hot sauce", "Cola"], a: 1, f: "Bright colors, big crunch." },
+    { q: "Dictionary.com's word of the year, as in sleepmaxxing. What is it?", o: ["Maxxing", "Mogging", "Glazing", "Clocking"], a: 0, f: "Going all out on one part of life." },
+    { q: "Which word means outdoing someone, Collins' pick for 2026?", o: ["Aura farming", "Rizzing", "Cooking", "Mogging"], a: 3, f: "Usually used with a wink." },
+    { q: "Fans of which show crashed an app hunting for a secret episode?", o: ["Wednesday", "Squid Game", "Stranger Things", "The Last of Us"], a: 2, f: "Conformity Gate, in January." },
+    { q: "What was a Swatch x Audemars Piguet 'Royal Pop'?", o: ["A pocket watch", "A sneaker", "A soda", "A phone case"], a: 0, f: "Cheap, rare and swarmed on release day." }
+  ] },
+  79: { theme: "Best of January to June", icon: "⏪", qs: [
+    { q: "Which halftime star also won Album of the Year a week earlier?", o: ["Kendrick Lamar", "Bad Bunny", "Lady Gaga", "Doechii"], a: 1, f: "Grammys Feb 1, Super Bowl Feb 8." },
+    { q: "Which film swept Best Picture and Best Director?", o: ["Hamnet", "Sinners", "One Battle After Another", "Marty Supreme"], a: 2, f: "Paul Thomas Anderson's film." },
+    { q: "Which country's astronaut flew around the Moon on Artemis II?", o: ["Canada", "Japan", "Germany", "Italy"], a: 0, f: "Jeremy Hansen." },
+    { q: "Who won the Champions League for the second year running?", o: ["Real Madrid", "Arsenal", "Bayern Munich", "PSG"], a: 3, f: "On penalties over Arsenal in Budapest." },
+    { q: "Who was the 15-year-old star of IPL 2026?", o: ["Vaibhav Sooryavanshi", "Ayush Mhatre", "Musheer Khan", "Priyansh Arya"], a: 0, f: "Orange Cap, MVP and Emerging Player." }
+  ] },
+  80: { theme: "Best of July to December", icon: "⏩", qs: [
+    { q: "Who won the 2026 World Cup?", o: ["Argentina", "France", "Spain", "Germany"], a: 2, f: "1-0 in extra time." },
+    { q: "Who became F1's youngest champion?", o: ["Kimi Antonelli", "Lando Norris", "Max Verstappen", "George Russell"], a: 0, f: "At 20, for Mercedes." },
+    { q: "Who won the 2026 Ballon d'Or?", o: ["Rodri", "Harry Kane", "Mbappé", "Yamal"], a: 1, f: "Harry Kane." },
+    { q: "What was Apple's foldable phone called?", o: ["iPhone Flip", "iPhone Open", "iPhone Fold", "iPhone Duo"], a: 3, f: "$1,999 at launch." },
+    { q: "Which game set a $3.79B first-day record?", o: ["Grand Theft Auto VI", "Call of Duty", "Mario Kart World", "Minecraft"], a: 0, f: "Launched Nov 19." }
+  ] },
+  81: { theme: "2026 in numbers", icon: "🔢", qs: [
+    { q: "How many golds did Norway win at the Winter Olympics?", o: ["12", "15", "18", "24"], a: 2, f: "18 golds, 41 medals." },
+    { q: "How many runs did Vaibhav Sooryavanshi score in IPL 2026?", o: ["541", "776", "902", "655"], a: 1, f: "Enough for the Orange Cap at 15." },
+    { q: "How many Spotify streams did Bad Bunny get in 2026?", o: ["19.5 billion", "8 billion", "12 billion", "30 billion"], a: 0, f: "His fifth year as global No. 1." },
+    { q: "How many gold medals did India win at the Asian Games?", o: ["13", "28", "9", "21"], a: 3, f: "21 gold in 85 medals." },
+    { q: "How old was Kimi Antonelli when he won the F1 title?", o: ["19", "20", "21", "22"], a: 1, f: "Vettel's old record was 23." }
+  ] },
+  82: { theme: "The Grand Finale", icon: "🎆", qs: [
+    { q: "Who scored the World Cup final's winning goal?", o: ["Ferran Torres", "Nico Williams", "Álvaro Morata", "Pedri"], a: 0, f: "In extra time against Argentina." },
+    { q: "Who did Ben Shelton lose to in the US Open final?", o: ["Jannik Sinner", "Carlos Alcaraz", "Alexander Zverev", "Taylor Fritz"], a: 2, f: "Shelton was the first Black American man in a US Open final since Arthur Ashe in 1972." },
+    { q: "What did 'Bieberchella' refer to?", o: ["A clothing line", "A tour cancellation", "A new album", "A Coachella set at a laptop"], a: 3, f: "He played his old YouTube clips." },
+    { q: "Which Spain player won the Golden Ball?", o: ["Lamine Yamal", "Rodri", "Pedri", "Unai Simón"], a: 1, f: "Simón took the Golden Glove." },
+    { q: "Which word did Cambridge pick for 2026?", o: ["Human", "Real", "Vibe", "Slop"], a: 0, f: "Happy new year from Pickle Arcade. See you in 2027." }
+  ] }
+});
 
 const D = PKDrops, LINK = "https://pickle-arcade.com/pickle-wrapped/", MAX = 5, FIRST = 49, LAST = 82;
 const LIVE = /(^|\.)pickle-arcade\.com$/.test(location.hostname);
@@ -391,7 +590,9 @@ function season() {
 
 /* Preview bar: jump around the season. Shown off the live site only. */
 if (!LIVE) {
-  const pv = document.getElementById("pv"), opts = [[47, "Before the season"], [49, "Dec 15 AM"], [50, "Dec 15 PM"], [51, "Dec 16 AM"], [52, "Dec 16 PM"], [53, "Dec 17 AM"], [54, "Dec 17 PM"], [83, "After Dec 31"]];
+  const pv = document.getElementById("pv"), opts = [[47, "Before the season"]];
+  for (let n = FIRST; n <= LAST; n++) opts.push([n, D.dropDate(n) + (n % 2 ? " AM" : " PM")]);
+  opts.push([83, "After Dec 31"]);
   pv.hidden = false;
   pv.innerHTML = "<span><b>Preview.</b> Pretend it's:</span><span class=\"modes\">" + opts.map(([n, l]) => '<a href="?at=' + n + '" aria-current="' + (AT === n) + '">' + l + "</a>").join("") +
     '</span><span>Points here are pretend and stay in this browser. <a href="#" id="pvreset">Clear my plays</a></span>';
