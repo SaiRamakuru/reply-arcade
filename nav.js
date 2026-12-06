@@ -39,6 +39,8 @@
   ];
 
   var base = new URL(".", me.src);
+  // Holiday look (Dec 1 to Jan 6): festive.js adds lights, snow, bows and a Santa hat. Delete these two lines to switch it off.
+  if (!window.__paFest) { var fest = document.createElement("script"); fest.src = new URL("festive.js", base).href; document.head.appendChild(fest); }
   var IDX = me.dataset.index ? "index.html" : "";   // preview hosts need explicit index.html
   function href(path) { return new URL(path ? path + "/" + IDX : IDX, base).href; }
   function pathOf(u) { return new URL(u).pathname.replace(/index\.html$/, ""); }
