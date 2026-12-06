@@ -263,26 +263,64 @@ function pts(st) {
   const sealed = st.s.length;
   return sealed === 4 ? Math.max(1, MAX - st.m - st.h) : Math.max(0, sealed - st.h);
 }
-function langHTML(cur, locked) {
+function langHTML(cur) {
   return '<div class="modes pjlang" role="group" aria-label="Pick a cinema">' +
-    CINEMAS.map(c => '<button type="button" class="filter" data-l="' + c.k + '" aria-pressed="' + (c.k === cur) + '"' + (locked && c.k !== cur ? " disabled" : "") + ">" + c.name + "</button>").join("") + "</div>";
+    CINEMAS.map(c => '<button type="button" class="filter" data-l="' + c.k + '" aria-pressed="' + (c.k === cur) + '">' + c.name + "</button>").join("") + "</div>";
 }
 function jarHTML(g, cls) {
   return '<div class="pjjar j' + g.j + (cls ? " " + cls : "") + '"><p class="pjl">' + JAR[g.j] + " " + esc(g.label) + '</p><p class="pjf">' + g.films.map(esc).join(" · ") + "</p></div>";
 }
-function dayTotal() {
+function dayTotal(l) {
   const a = D.firstOfDay(D.dropNow()), b = a + 1;
   if (b > D.dropNow()) return null;
-  try { const x = JSON.parse(localStorage.getItem("pj:drop:" + a)), y = JSON.parse(localStorage.getItem("pj:drop:" + b)); return x && y ? x.p + y.p : null; } catch (e) { return null; }
+  try { const x = JSON.parse(localStorage.getItem("pj-" + l + ":drop:" + a)), y = JSON.parse(localStorage.getItem("pj-" + l + ":drop:" + b)); return x && y ? x.p + y.p : null; } catch (e) { return null; }
 }
-const playedItem = (n, res) => itemFor(n, res.x && res.x.l);
+const playedItem = (n, res, l) => itemFor(n, (res.x && res.x.l) || l);
+// Drops played before each cinema got its own drops (Dec 5) move to that cinema, so nothing is lost.
+(function migrate() {
+  try {
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i), m = /^pj:drop:(\d+)$/.exec(k || ""); if (!m) continue;
+      const v = JSON.parse(localStorage.getItem(k)), l = v && v.x && v.x.l;
+      if (l && PUZ[l] && !localStorage.getItem("pj-" + l + ":drop:" + m[1])) localStorage.setItem("pj-" + l + ":drop:" + m[1], JSON.stringify(v));
+      localStorage.removeItem(k);
+    }
+  } catch (e) {}
+})();
 
-const DROPS = D.mount({
-  stage: $("stage"), ns: "pj", title: "Pickle Jars 🥒", label: "Pickle Jars", boxId: "sb", max: MAX, link: LINK,
-  item: n => itemFor(n),
-  cell(n, res) { return "🫙 " + cinemaName((res && res.x && res.x.l) || lang()) + " #" + n; },
+/* Each cinema has its own drops, like Emoji Movie Night: switch cinemas any time, even after a drop, and play that cinema's jars too.
+   The big banner and the cinema row sit above the drop, so they show while you play and on the result. */
+const topBar = document.createElement("div");
+topBar.className = "pjtop";
+$("stage").before(topBar);
+let DROPS = null;
+function drawTop(l) {
+  topBar.innerHTML = '<p class="pjcat">🫙 ' + esc(cinemaName(l)) + " jars</p>" + langHTML(l);
+  topBar.querySelectorAll(".pjlang .filter").forEach(b => b.onclick = () => { if (b.dataset.l !== l) useCinema(b.dataset.l); });
+}
+function useCinema(l) {
+  setLang(l); drawTop(l);
+  if (DROPS) DROPS.stop();
+  $("stage").innerHTML = "";
+  DROPS = mountFor(l);
+}
+
+function mountFor(l) {
+  return D.mount({
+  stage: $("stage"), ns: "pj-" + l, title: "Pickle Jars 🥒 " + cinemaName(l), label: cinemaName(l) + " jars", boxId: "sb", max: MAX, link: LINK,
+  item: n => itemFor(n, l),
+  cell(n) { return "🫙 " + cinemaName(l) + " #" + n; },
+  // after a drop, the next cinema whose latest drop you haven't played is one tap away (same as Emoji Movie Night)
+  nextMove() {
+    const i = CINEMAS.findIndex(c => c.k === l), now = D.dropNow();
+    for (let k = 1; k < CINEMAS.length; k++) {
+      const c = CINEMAS[(i + k) % CINEMAS.length];
+      let played = false; try { played = !!localStorage.getItem("pj-" + c.k + ":drop:" + now); } catch (e) {}
+      if (!played) return { label: "Next cinema ▸", sub: c.name + " jars · latest drop", go: () => useCinema(c.k) };
+    }
+    return null;
+  },
   play(el, it, n, finish) {
-    const l = it.l;
     // s: sealed jar numbers in order, g: every guess as its 4 tiles' jar numbers, m: mistakes, h: hints, o: tile order
     const st = prog.get(n, l) || { s: [], g: [], m: 0, h: 0, hj: [], o: it.tiles.map((_, i) => i) };
     st.hj = st.hj || [];
@@ -294,11 +332,9 @@ const DROPS = D.mount({
     }
     if (st.s.length === 4 || st.m >= LIVES) return done();
     function draw() {
-      const started = st.g.length > 0 || st.h > 0;
       const open = st.o.filter(i => !st.s.includes(it.tiles[i].j));
       const hinted = st.hj.filter(j => !st.s.includes(j)).map(j => it.jars[j]);
-      el.innerHTML = '<p class="pjcat">🫙 ' + esc(cinemaName(l)) + " jars</p>" + langHTML(l, started) +
-        '<div class="theme"><span class="pjtag">Find 4 jars of 4 films</span><span class="pjleft">Brine left <b>' + "🥒".repeat(LIVES - st.m) + "</b></span></div>" +
+      el.innerHTML = '<div class="theme"><span class="pjtag">Find 4 jars of 4 films</span><span class="pjleft">Brine left <b>' + "🥒".repeat(LIVES - st.m) + "</b></span></div>" +
         '<div class="pjjars">' + st.s.map(j => jarHTML(it.jars[j])).join("") + "</div>" +
         (hinted.length ? '<div class="pjhints">' + hinted.map(g => '<p class="pjhint">💡 One jar: ' + esc(g.label) + "</p>").join("") + "</div>" : "") +
         '<div class="pjgrid">' + open.map(i => '<button type="button" class="pjt' + (pick.includes(i) ? " on" : "") + '" data-i="' + i + '" aria-pressed="' + pick.includes(i) + '">' + esc(it.tiles[i].t) + "</button>").join("") + "</div>" +
@@ -315,10 +351,6 @@ const DROPS = D.mount({
       el.querySelector('[data-a="shuffle"]').onclick = () => { const r = D.rng(Date.now() | 0); st.o = D.shuffle(st.o, r); save(); note = ""; draw(); };
       el.querySelector('[data-a="clear"]').onclick = () => { pick = []; note = ""; draw(); };
       const hb = el.querySelector(".hint"); if (hb) hb.onclick = () => { const j = [0, 1, 2, 3].find(x => !st.s.includes(x) && !st.hj.includes(x)); if (j == null) return; st.h++; st.hj.push(j); save(); note = ""; draw(); };
-      el.querySelectorAll(".pjlang .filter").forEach(b => b.onclick = () => {
-        if (b.dataset.l === l || started) return;
-        setLang(b.dataset.l); DROPS.show(n);   // same drop, the new cinema's puzzle, swapped in place
-      });
     }
     function seal() {
       if (pick.length !== 4) return;
@@ -338,7 +370,7 @@ const DROPS = D.mount({
     draw();
   },
   reveal(_, res, n) {
-    const it = playedItem(n, res), x = res.x || {}, won = (x.s || []).length === 4, m = x.m || 0, h = x.h || 0;
+    const it = playedItem(n, res, l), x = res.x || {}, won = (x.s || []).length === 4, m = x.m || 0, h = x.h || 0;
     const order = (x.s || []).concat([0, 1, 2, 3].filter(j => !(x.s || []).includes(j)));
     return '<div class="reveal"><span class="verdict ' + (won ? "ok" : "no") + '">' + (won ? (m === 0 ? "Clean sort. Pickle genius." : m === 1 ? "Briny but brilliant." : "Sealed them all.") : "The brine spilled.") + "</span>" +
       '<div class="pjjars done">' + order.map(j => jarHTML(it.jars[j], (x.s || []).includes(j) ? "" : "missed")).join("") + "</div>" +
@@ -347,7 +379,7 @@ const DROPS = D.mount({
   score(res) { return res.p + "/" + MAX + " PTS"; },
   badge(res) { const x = res.x || {}; return ((x.s || []).length === 4 ? "🟩 " : "🟥 ") + res.p + "/" + MAX; },
   share(n, res, today) {
-    const it = playedItem(n, res), x = res.x || {}, m = x.m || 0, h = x.h || 0, tot = today ? dayTotal() : null;
+    const it = playedItem(n, res, l), x = res.x || {}, m = x.m || 0, h = x.h || 0, tot = today ? dayTotal(l) : null;
     const out = ["🫙 " + cinemaName(it.l) + " jars · " + (m === 1 ? "1 mistake" : m + " mistakes") + (h ? " · 💡" + h : "")];
     (x.g || []).forEach(js => out.push(js.map(j => JAR[j]).join("")));
     out.push(res.g + " " + res.p + "/" + MAX + " · " + D.dropName(n));
@@ -356,6 +388,8 @@ const DROPS = D.mount({
   },
   onView(n, today, streak) { $("dayno").textContent = n; $("dstreak").textContent = streak; }
 });
+}
+useCinema(lang());
 </script>
 
 <script src="../points.js" defer></script>
