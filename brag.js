@@ -56,6 +56,14 @@
         return m[2] === "0" ? "I sorted today's " + m[1] + " jars with no mistakes on Pickle Jars 🥒 Beat that."
           : "I sorted today's " + m[1] + " jars with " + m[2] + (m[2] === "1" ? " mistake" : " mistakes") + " on Pickle Jars 🥒 Can you do better?";
       } },
+    // Pickle Wrapped 2026: the share's second line is "🎁 <theme> · 🟩🟥… n/5 · <drop time>".
+    "pickle-wrapped": { box: "#sb", name: function () { return "Pickle Wrapped 2026"; }, score: drop,
+      brag: function (t) {
+        var m = /^🎁 (.+?) · [🟩🟥]+ (\d)\/5 · /m.exec(t);
+        if (!m) return "I'm unwrapping 2026 on Pickle Wrapped 🎁🥒 How much of this year do you remember?";
+        return m[2] === "5" ? "I remembered all of " + m[1] + " on Pickle Wrapped 2026 🎁🥒 5/5. Your turn."
+          : "I got " + m[2] + "/5 on " + m[1] + " in Pickle Wrapped 2026 🎁🥒 How much of this year do you remember?";
+      } },
     "pickle-airport": { box: "#pasb", name: function () { return "Pickle Airport"; }, score: drop },
     // Pickle Dilemma has no right answer: the brag is your pick and how many agree.
     "pickle-dilemma": { box: "#pdsb", name: function () { return "Pickle Dilemma"; }, score: function () { return null; },

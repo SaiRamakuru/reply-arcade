@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Pickle Wrapped 2026 · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="2026 in 34 bite-size drops. Five quick questions on a slice of the year, twice a day from Dec 15 to Dec 31. Earn holiday Pickle Points on Pickle Arcade.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Pickle Wrapped 2026 · Pickle Arcade"><meta property="og:description" content="2026 in 34 bite-size drops. Five quick questions on a slice of the year, twice a day from Dec 15 to Dec 31. Earn holiday Pickle Points on Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/pickle-wrapped/"><meta property="og:image" content="https://pickle-arcade.com/og/pickle-wrapped.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Wrapped 2026 on Pickle Arcade: 2026 in 34 drops."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pickle Wrapped 2026 · Pickle Arcade"><meta name="twitter:description" content="2026 in 34 bite-size drops. Five quick questions on a slice of the year, twice a day from Dec 15 to Dec 31. Earn holiday Pickle Points on Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og/pickle-wrapped.png"><link rel="canonical" href="https://pickle-arcade.com/pickle-wrapped/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pickle Wrapped 2026", "url": "https://pickle-arcade.com/pickle-wrapped/", "description": "2026 in 34 bite-size drops. Five quick questions on a slice of the year, twice a day from Dec 15 to Dec 31. Earn holiday Pickle Points on Pickle Arcade.", "image": "https://pickle-arcade.com/og/pickle-wrapped.png", "genre": ["Trivia", "Quiz"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, season strip, the drop's theme banner, then five questions one at a time; a gold Wrapped card ends the drop. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+/* Pickle Wrapped: gift-wrap gold frames on the arcade purple. One phone column. Nothing animates. */
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.season{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin:0;padding:10px 12px;border:3px dashed var(--gold);border-radius:10px;background:var(--panel-2)}
+.season .l{font-family:var(--f-display);font-weight:700;font-size:16px;color:var(--ink)}
+.season .l b{color:var(--gold)}
+.season .r{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.season .bar{flex-basis:100%;display:grid;grid-template-columns:repeat(34,1fr);gap:2px;height:10px}
+.season .bar i{display:block;background:var(--paper);border:1px solid var(--line);border-radius:1px}
+.season .bar i.on{background:var(--lime);border-color:var(--lime-deep)}
+.season .bar i.now{border-color:var(--gold)}
+.wbanner{margin:0 0 10px;text-align:center;font-family:var(--f-pixel);font-size:clamp(15px,4.8vw,21px);line-height:1.4;text-transform:uppercase;color:var(--lime);text-shadow:3px 3px 0 var(--hard);
+  background:repeating-linear-gradient(45deg,var(--panel-2) 0 14px,#2A1648 14px 28px);border:3px solid var(--gold);border-radius:10px;box-shadow:4px 4px 0 var(--hard);padding:12px 10px}
+.wbanner small{display:block;margin-top:4px;font-family:var(--f-body);font-size:13px;text-transform:none;color:var(--gold);text-shadow:none}
+.wq{display:flex;flex-direction:column;gap:10px}
+.wqtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.wpips{display:flex;gap:4px}.wpips i{width:14px;height:14px;border:2px solid var(--line);border-radius:2px;background:var(--paper)}
+.wpips i.ok{background:var(--ok);border-color:var(--ok)}.wpips i.no{background:var(--no);border-color:var(--no)}.wpips i.cur{border-color:var(--gold)}
+.wqq{margin:0;font-family:var(--f-read);font-weight:700;font-size:clamp(17px,4.8vw,20px);line-height:1.35;min-height:2.7em}
+.wopts{display:grid;grid-template-columns:1fr;gap:8px}
+.wopt{text-align:left;cursor:pointer;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:11px 12px;font-family:var(--f-read);font-weight:700;font-size:16px;line-height:1.25;box-shadow:var(--shadow,4px 4px 0 #0B0414);touch-action:manipulation}
+.wopt:hover:not([disabled]){border-color:var(--lime)}
+.wopt[disabled]{cursor:default}
+.wopt.right{background:var(--ok-soft);border-color:var(--ok)}
+.wopt.wrong{background:var(--no-soft);border-color:var(--no)}
+.wfact{margin:0;min-height:3em;font-size:15px;line-height:1.4;color:var(--gold)}
+.wnext{align-self:stretch;cursor:pointer;border-radius:10px;border:2px solid var(--hard);background:var(--lime);color:var(--hi-ink);font-family:var(--f-display);font-weight:700;font-size:18px;padding:11px;box-shadow:inset 0 -4px 0 var(--lime-deep)}
+.wnext[disabled]{visibility:hidden}
+/* result card */
+.wcard{display:flex;flex-direction:column;gap:6px}
+.wcard .k{margin:0;font-family:var(--f-pixel);font-size:11px;line-height:1.5;text-transform:uppercase;color:var(--gold)}
+.wcard .t{margin:0;font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.2;color:var(--lime)}
+.wcard .g{margin:0;font-size:22px;letter-spacing:2px}
+.wcard details{font-size:14px;color:var(--muted)}
+.wcard summary{cursor:pointer;color:var(--ink);font-weight:700}
+.wcard ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.wcard ol b{color:var(--ink)}
+/* teaser and replay */
+.wsoon{display:flex;flex-direction:column;gap:12px}
+.wsoon ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wsoon li{border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:7px 10px;font-size:14px}
+.wsoon li b{color:var(--gold);font-family:var(--f-mono);font-size:12px;margin-right:6px}
+.wrep{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wrep button{text-align:left;cursor:pointer;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:8px 10px;font:inherit;font-size:14px}
+.wrep button:hover{border-color:var(--lime)}
+.wrep button .r{float:right;color:var(--muted);font-family:var(--f-mono);font-size:12px}
+.prev{border:2px dashed #7CC4F0;border-radius:10px;padding:10px 12px;background:#0E2B40;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.prev b{color:#7CC4F0}
+.prev .modes{display:flex;flex-wrap:wrap;gap:6px}
+.prev a{font-family:var(--f-mono);font-size:12px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--paper)}
+.prev a[aria-current=true]{border-color:#7CC4F0;color:#7CC4F0}
+.foot{color:var(--muted);font-size:13.5px;border-top:2px solid var(--line);padding-top:12px;margin-top:12px}
+.foot p{margin:0 0 6px}
+.result{background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);padding:18px;display:flex;flex-direction:column;gap:12px}
+.wcdbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:0;background:var(--hard);border:3px solid var(--gold);border-radius:10px;padding:9px 12px;box-shadow:4px 4px 0 var(--hard)}
+.wcdbox .l{font-family:var(--f-pixel);font-size:10px;line-height:1.5;text-transform:uppercase;color:var(--gold)}
+.wcdbox .t{font-family:var(--f-pixel);font-size:clamp(14px,4.4vw,18px);line-height:1.2;color:var(--lime);font-variant-numeric:tabular-nums}
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<link rel="stylesheet" href="../acts.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+
+  <header class="mast">
+    <h1 class="logo">PICKLE <span class="mark">WRAPPED</span></h1>
+    <div class="chips">
+      <span class="chip" title="Latest drop">🎄 drop #<b id="dayno">49</b></span>
+      <span class="chip" title="Wrapped drops you've played">🎁 <b id="wcount">0</b>/34</span>
+    </div>
+  </header>
+  <p class="howto">2026 in 34 bite-size drops. Each one is five quick questions on a slice of the year. Two drops a day, at 11:30 AM and 8:30 PM ET, from Dec 15 to Dec 31. Finish a Wrapped drop on its day for +2 holiday Pickle Points, part of your usual 20 a day.</p>
+  <div class="prev" id="pv" hidden></div>
+  <p class="season" id="season"></p>
+  <main id="stage" aria-live="polite"></main>
+
+  <footer class="foot">
+    <p>Every answer was checked against news reports before the drop went out. If you spot a mistake, tell us from the Suggest page.</p>
+    <p>An unofficial fan game. Not affiliated with, endorsed by or connected to any league, team, studio, artist, awards show or broadcaster.</p>
+    <p>Your answers stay in this browser. Holiday points are Pickle Points: spend them in the Shop.</p>
+  </footer>
+</div>
+
+<script src="../drops.js?v=qt1"></script>
+<script>
+/* Pickle Wrapped 2026: the season's drops. Each drop is one slice of 2026 with 5 questions.
+   a = index of the right answer in o. f = the one-line fact shown after. Facts checked Dec 6, 2026. */
+const WRAPS = {
+  49: { theme: "January 2026", icon: "❄️", qs: [
+    { q: "Who hosted the 2026 Golden Globes, for the second year running?", o: ["Nikki Glaser", "Conan O'Brien", "Jimmy Kimmel", "Ali Wong"], a: 0, f: "Nikki Glaser hosted again on Jan 11." },
+    { q: "Which film won Best Motion Picture, Drama at the Globes?", o: ["Sinners", "Hamnet", "Frankenstein", "Sentimental Value"], a: 1, f: "Hamnet took the top drama prize." },
+    { q: "The Globes handed out their first ever podcast award. Who won it?", o: ["Call Her Daddy", "SmartLess", "Good Hang with Amy Poehler", "The Joe Rogan Experience"], a: 2, f: "Good Hang with Amy Poehler won the new category." },
+    { q: "Carlos Alcaraz won the Australian Open to complete his career Grand Slam. Who did he beat in the final?", o: ["Jannik Sinner", "Alexander Zverev", "Taylor Fritz", "Novak Djokovic"], a: 3, f: "Alcaraz beat Djokovic in four sets." },
+    { q: "Who won the Australian Open women's title?", o: ["Elena Rybakina", "Aryna Sabalenka", "Coco Gauff", "Iga Świątek"], a: 0, f: "Rybakina beat Sabalenka in three sets for her first AO title." }
+  ] },
+  50: { theme: "February 2026", icon: "🏈", qs: [
+    { q: "Who won Super Bowl LX?", o: ["New England Patriots", "Seattle Seahawks", "Kansas City Chiefs", "Philadelphia Eagles"], a: 1, f: "Seattle beat New England 29-13 at Levi's Stadium." },
+    { q: "Who was Super Bowl LX MVP?", o: ["Sam Darnold", "Drake Maye", "Kenneth Walker III", "Jaxon Smith-Njigba"], a: 2, f: "Walker ran for 135 yards on 27 carries." },
+    { q: "Who headlined the Super Bowl LX halftime show?", o: ["Bad Bunny", "Kendrick Lamar", "Taylor Swift", "Beyoncé"], a: 0, f: "Bad Bunny had the halftime stage." },
+    { q: "Which album won Album of the Year at the 2026 Grammys?", o: ["GNX", "Mayhem", "Man's Best Friend", "Debí Tirar Más Fotos"], a: 3, f: "Bad Bunny's Debí Tirar Más Fotos won. A big week for him." },
+    { q: "Which country topped the Milan Cortina Winter Olympics medal table?", o: ["USA", "Italy", "Norway", "Germany"], a: 2, f: "Norway won 18 golds and 41 medals in all." }
+  ] },
+  51: { theme: "March 2026", icon: "🏏", qs: [
+    { q: "India won the T20 World Cup final in Ahmedabad. Who did they beat?", o: ["New Zealand", "South Africa", "Australia", "England"], a: 0, f: "India won by 96 runs for their third T20 title." },
+    { q: "Who was Player of the Tournament at the T20 World Cup?", o: ["Jasprit Bumrah", "Suryakumar Yadav", "Sanju Samson", "Abhishek Sharma"], a: 2, f: "Samson made 321 runs in 5 games. Bumrah took 4/15 in the final." },
+    { q: "Which film won Best Picture at the Oscars?", o: ["Sinners", "One Battle After Another", "Hamnet", "Marty Supreme"], a: 1, f: "Paul Thomas Anderson also won Best Director." },
+    { q: "Which song won the Oscar for Best Original Song?", o: ["Golden", "Wildflower", "Luther", "Soda Pop"], a: 0, f: "Golden from KPop Demon Hunters, which also won Animated Feature." },
+    { q: "Dhurandhar: The Revenge set the biggest global opening ever for a Hindi film. Who leads it?", o: ["Ranbir Kapoor", "Shah Rukh Khan", "Hrithik Roshan", "Ranveer Singh"], a: 3, f: "It opened March 19 and beat Jawan's global opening." }
+  ] },
+  52: { theme: "April 2026", icon: "🚀", qs: [
+    { q: "Artemis II flew four astronauts around the Moon. Which country's astronaut flew with three from NASA?", o: ["Japan", "Canada", "India", "UK"], a: 1, f: "Jeremy Hansen of Canada flew with Wiseman, Glover and Koch." },
+    { q: "Artemis II was the first crewed trip to the Moon's neighborhood since which year?", o: ["1969", "1986", "1972", "2001"], a: 2, f: "It launched April 1 and splashed down April 10." },
+    { q: "Which film had Hollywood's biggest opening of the year so far in April, about $372M worldwide?", o: ["The Super Mario Galaxy Movie", "Michael", "Project Hail Mary", "The Devil Wears Prada 2"], a: 0, f: "Mario opened April 1." },
+    { q: "Michael set a record opening for a music biopic. Who plays Michael Jackson?", o: ["Bruno Mars", "Prince Jackson", "Jaafar Jackson", "Harry Styles"], a: 2, f: "Jaafar Jackson, his nephew. It opened to about $97M in North America." },
+    { q: "Who won the Masters for the second year in a row?", o: ["Scottie Scheffler", "Rory McIlroy", "Jon Rahm", "Ludvig Åberg"], a: 1, f: "Rory joined Nicklaus, Faldo and Tiger as back-to-back winners." }
+  ] },
+  53: { theme: "May 2026", icon: "🏆", qs: [
+    { q: "Who won IPL 2026?", o: ["Gujarat Titans", "Mumbai Indians", "Royal Challengers Bengaluru", "Chennai Super Kings"], a: 2, f: "RCB beat Gujarat by 5 wickets in Ahmedabad to keep their title." },
+    { q: "Who was Player of the Match in the IPL final?", o: ["Virat Kohli", "Rajat Patidar", "Phil Salt", "Shubman Gill"], a: 0, f: "Kohli made 75 not out off 42 balls." },
+    { q: "Which 15-year-old won the Orange Cap, MVP and Emerging Player?", o: ["Ayush Mhatre", "Priyansh Arya", "Abhishek Sharma", "Vaibhav Sooryavanshi"], a: 3, f: "776 runs for Rajasthan Royals." },
+    { q: "Which country won Eurovision 2026 in Vienna?", o: ["Bulgaria", "Sweden", "Finland", "Austria"], a: 0, f: "DARA won with Bangaranga." },
+    { q: "PSG won the Champions League on penalties for the second year running. Who did they beat?", o: ["Inter", "Arsenal", "Barcelona", "Bayern Munich"], a: 1, f: "1-1 after extra time in Budapest, 4-3 on penalties." }
+  ] },
+  54: { theme: "June 2026", icon: "⚽", qs: [
+    { q: "How did the 2026 World Cup opener at the Azteca end?", o: ["1-1 draw", "South Africa 1-0", "Mexico 2-0", "Mexico 3-1"], a: 2, f: "Mexico beat South Africa 2-0, with three red cards." },
+    { q: "Who scored the first goal of the 2026 World Cup?", o: ["Raúl Jiménez", "Julián Quiñones", "Santiago Giménez", "Hirving Lozano"], a: 1, f: "Quiñones scored inside nine minutes." },
+    { q: "Who won the 2026 NBA title?", o: ["San Antonio Spurs", "Oklahoma City Thunder", "Boston Celtics", "New York Knicks"], a: 3, f: "The Knicks beat the Spurs 4-1." },
+    { q: "Who was NBA Finals MVP?", o: ["Jalen Brunson", "Victor Wembanyama", "Karl-Anthony Towns", "OG Anunoby"], a: 0, f: "Brunson closed it out with 45 in Game 5." },
+    { q: "That Knicks title was their first since which year?", o: ["1999", "1994", "1970", "1973"], a: 3, f: "Their last title before 2026 came in 1973." }
+  ] }
+};
+/* The full season: one theme per drop. #49-#60 are the months. Questions for #55-#82 come after SK's yes. */
+const SEASON = { 49: "January", 50: "February", 51: "March", 52: "April", 53: "May", 54: "June", 55: "July", 56: "August", 57: "September", 58: "October", 59: "November", 60: "December so far",
+  61: "Box office", 62: "Cricket", 63: "Music charts", 64: "Streaming and TV", 65: "Bollywood", 66: "Tollywood and the South", 67: "World Cup 2026", 68: "Christmas Eve special",
+  69: "Christmas Day easy mix", 70: "Internet and memes", 71: "Tech and AI", 72: "Video games", 73: "Tennis and F1", 74: "Awards season", 75: "Space and science", 76: "Viral moments",
+  77: "US sports", 78: "Food and trends", 79: "Best of January to June", 80: "Best of July to December", 81: "2026 in numbers", 82: "The Grand Finale" };
+
+const D = PKDrops, LINK = "https://pickle-arcade.com/pickle-wrapped/", MAX = 5, FIRST = 49, LAST = 82;
+const LIVE = /(^|\.)pickle-arcade\.com$/.test(location.hostname);
+/* Preview only (never on pickle-arcade.com): ?at=N pretends drop #N just landed, so the season can be tried before Dec 15. */
+const AT = LIVE ? 0 : +(new URLSearchParams(location.search).get("at") || FIRST);
+if (AT > 0) { const t0 = D.dropAt(AT) + 60000, real = Date.now.bind(Date), s0 = real(); Date.now = () => t0 + (real() - s0); }
+
+const S = {
+  get(k, d) { try { const v = localStorage.getItem("wr:" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("wr:" + k, JSON.stringify(v)); } catch (e) {} }
+};
+const esc = D.esc, stage = document.getElementById("stage");
+const TITLES = ["Fresh out of the jar", "Still living in 2025", "Fashionably late", "Casual scroller", "Certified trend spotter", "Main character of 2026"];
+const played = n => !!S.get("drop:" + n, null);
+const holiday = () => S.get("holiday", []);
+function item(n) { return WRAPS[n] || { theme: SEASON[n] || "2026", icon: "🎁", qs: null }; }
+
+/* The season strip: one cell per Wrapped drop, lime once you've played it. */
+function strip(cur) {
+  const h = holiday().length; let cells = "", done = 0;
+  for (let n = FIRST; n <= LAST; n++) { const on = played(n); if (on) done++; cells += '<i class="' + (on ? "on" : "") + (n === cur ? " now" : "") + '"></i>'; }
+  document.getElementById("season").innerHTML =
+    '<span class="l">🎁 Wrapped <b>' + done + "</b> of 34</span>" +
+    '<span class="r">🎄 +' + (2 * h) + " holiday points</span>" +
+    '<span class="bar" aria-hidden="true">' + cells + "</span>";
+  document.getElementById("wcount").textContent = done;
+}
+function banner(n) {
+  const q = item(n);
+  document.getElementById("wban").innerHTML = esc(q.icon + " " + q.theme + " " + q.icon) + "<small>Drop " + (n - FIRST + 1) + " of 34 in the 2026 Wrapped season</small>";
+  document.getElementById("dayno").textContent = n;
+}
+
+/* Five questions, one at a time. Tap an answer: it locks, the fact shows, Next appears in a spot that was already held for it. */
+function quiz(el, q, done) {
+  let i = 0; const picks = [];
+  function draw() {
+    const x = q.qs[i];
+    el.innerHTML = '<div class="wq"><div class="wqtop"><span>Question ' + (i + 1) + " of " + q.qs.length + '</span><span class="wpips">' +
+      q.qs.map((_, k) => '<i class="' + (k < i ? (picks[k] === q.qs[k].a ? "ok" : "no") : k === i ? "cur" : "") + '"></i>').join("") + "</span></div>" +
+      '<p class="wqq">' + esc(x.q) + '</p><div class="wopts">' +
+      x.o.map((t, k) => '<button type="button" class="wopt" data-k="' + k + '">' + esc(t) + "</button>").join("") +
+      '</div><p class="wfact" aria-live="polite"></p><button type="button" class="wnext" disabled>' + (i + 1 < q.qs.length ? "Next question ▸" : "See my Wrapped ▸") + "</button></div>";
+    el.querySelectorAll(".wopt").forEach(b => b.onclick = () => pick(+b.dataset.k));
+    el.querySelector(".wnext").onclick = () => { i++; if (i < q.qs.length) draw(); else end(); };
+  }
+  function pick(k) {
+    if (picks.length > i) return;
+    const x = q.qs[i]; picks.push(k);
+    el.querySelectorAll(".wopt").forEach(b => { const j = +b.dataset.k; b.disabled = true; if (j === x.a) b.classList.add("right"); else if (j === k) b.classList.add("wrong"); });
+    el.querySelector(".wfact").textContent = (k === x.a ? "✓ Right. " : "✗ Not quite. ") + x.f;
+    const nx = el.querySelector(".wnext"); nx.disabled = false; nx.focus({ preventScroll: true });
+  }
+  function end() {
+    const p = picks.filter((k, j) => k === q.qs[j].a).length;
+    done({ p, g: picks.map((k, j) => k === q.qs[j].a ? "🟩" : "🟥").join(""), x: picks });
+  }
+  draw();
+}
+function card(q, res) {
+  return '<div class="wcard"><p class="k">Your 2026 Wrapped · ' + esc(q.theme) + '</p><h2 class="t">' + esc(TITLES[res.p] || TITLES[0]) + '</h2><p class="g">' + res.g + "</p>" +
+    "<details><summary>See the answers</summary><ol>" + q.qs.map((x, j) => "<li>" + (res.x && res.x[j] === x.a ? "✓ " : "✗ ") + esc(x.q) + " <b>" + esc(x.o[x.a]) + "</b></li>").join("") + "</ol></details></div>";
+}
+
+/* Before Dec 15: what's coming and when. */
+function teaser() {
+  const ms = () => D.dropAt(FIRST) - Date.now();
+  let list = ""; for (let n = FIRST; n < FIRST + 12; n++) list += "<li><b>" + D.dropDate(n) + "</b>" + esc(SEASON[n]) + "</li>";
+  stage.innerHTML = '<section class="wsoon"><p class="wbanner">🎁 Season opens soon 🎁<small>Mon Dec 15 at 11:30 AM ET</small></p>' +
+    '<p class="wcdbox"><span class="l">⏱ First Wrapped drop in</span><b class="t" id="wcd"></b></p>' +
+    "<p>Two Wrapped drops a day, each one a slice of 2026. The first week walks the year month by month.</p><ul>" + list + "</ul>" +
+    "<p>Then box office, cricket, music, memes, the World Cup and a New Year's Eve finale.</p></section>";
+  const tick = () => { const el = document.getElementById("wcd"); if (!el) return; const s = Math.max(0, Math.floor(ms() / 1000)), p = x => String(x).padStart(2, "0");
+    el.textContent = Math.floor(s / 86400) + "d " + p(Math.floor(s % 86400 / 3600)) + ":" + p(Math.floor(s % 3600 / 60)) + ":" + p(s % 60); if (s <= 0) location.reload(); else setTimeout(tick, 1000); };
+  tick(); strip(0);
+}
+
+/* After Dec 31: every Wrapped drop stays open for replays. Replays earn nothing. */
+function replay(open) {
+  let btns = ""; for (let n = FIRST; n <= LAST; n++) { const r = S.get("drop:" + n, null); btns += '<button type="button" data-n="' + n + '">' + esc(SEASON[n]) + '<span class="r">' + (r ? r.p + "/5" : "play") + "</span></button>"; }
+  stage.innerHTML = '<p class="wbanner">🎁 2026 is wrapped 🎁<small>The season is over. Replay any drop for fun.</small></p><div id="wr1"></div><div class="wrep">' + btns + "</div>";
+  stage.querySelectorAll(".wrep button").forEach(b => b.onclick = () => one(+b.dataset.n));
+  function one(n) {
+    const q = item(n), box = document.getElementById("wr1"); if (!q.qs) return;
+    quiz(box, q, res => { box.innerHTML = '<section class="result">' + card(q, res) + '<p class="howto">Replays are just for fun, so no points.</p></section>'; });
+  }
+  strip(0);
+}
+
+function season() {
+  stage.innerHTML = '<p class="wbanner" id="wban"></p><div id="wdrops"></div>';
+  D.mount({
+    stage: document.getElementById("wdrops"), ns: "wr", title: "Pickle Wrapped 2026", label: "Wrapped drop", link: LINK,
+    boxId: "sb", max: MAX, first: FIRST, noDay: true,
+    item,
+    cell: n => SEASON[n],
+    play(el, q, n, finish) {
+      if (!q.qs) { el.innerHTML = '<p class="howto">This drop is still being wrapped.</p>'; return; }
+      quiz(el, q, res => {
+        if (n >= D.firstOfDay(D.dropNow())) { const h = holiday(); if (h.indexOf(n) < 0) { h.push(n); S.set("holiday", h); } }
+        finish(res);
+      });
+    },
+    reveal: (q, res) => card(q, res),
+    score: res => res.p + "/5 RIGHT",
+    share: (n, res) => ["🎁 " + item(n).theme + " · " + res.g + " " + res.p + "/" + MAX + " · " + D.dropName(n)],
+    nextLabel: "Unwrap another drop ▸",
+    onView(n) { banner(n); strip(n); }
+  });
+}
+
+/* Preview bar: jump around the season. Shown off the live site only. */
+if (!LIVE) {
+  const pv = document.getElementById("pv"), opts = [[47, "Before the season"], [49, "Dec 15 AM"], [50, "Dec 15 PM"], [51, "Dec 16 AM"], [52, "Dec 16 PM"], [53, "Dec 17 AM"], [54, "Dec 17 PM"], [83, "After Dec 31"]];
+  pv.hidden = false;
+  pv.innerHTML = "<span><b>Preview.</b> Pretend it's:</span><span class=\"modes\">" + opts.map(([n, l]) => '<a href="?at=' + n + '" aria-current="' + (AT === n) + '">' + l + "</a>").join("") +
+    '</span><span>Points here are pretend and stay in this browser. <a href="#" id="pvreset">Clear my plays</a></span>';
+  document.getElementById("pvreset").onclick = e => { e.preventDefault(); Object.keys(localStorage).filter(k => /^wr:/.test(k)).forEach(k => localStorage.removeItem(k)); location.reload(); };
+}
+
+const NOW = D.dropNow();
+if (NOW < FIRST) teaser(); else if (NOW > LAST) replay(); else season();
+</script>
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../brag.js" data-game="pickle-wrapped" defer></script>
+</body>
+</html>
