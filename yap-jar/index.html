@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="../arcade-kit.css">
 <style>
+.stack{display:flex;flex-direction:column;gap:14px}
 .progress{display:flex;gap:4px}
 .progress span{flex:1;height:5px;border-radius:3px;background:var(--line)}
 .progress span.on{background:var(--lime)}
@@ -52,7 +53,7 @@
     <div class="chips"><span class="chip">🔒 stays on <b>your phone</b></span></div>
   </header>
 
-  <section id="intro">
+  <section id="intro" class="stack">
     <p class="howto">Your WhatsApp chat, wrapped and pickled. Who yaps the most, who replies fastest, who's up at 2 AM, and which emoji runs the group.</p>
     <div class="card">
       <h2>Drop in a chat</h2>
@@ -73,7 +74,7 @@
     </div>
   </section>
 
-  <section id="story" hidden>
+  <section id="story" class="stack" hidden>
     <div class="progress" id="bars"></div>
     <div class="slide card" id="slide" aria-live="polite"></div>
     <div class="row" style="justify-content:space-between">

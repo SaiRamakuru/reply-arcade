@@ -67,7 +67,7 @@
       else {
         var ws = m.text.toLowerCase().replace(/https?:\/\/\S+/g, " ").split(/[^\p{L}\p{N}']+/u).filter(Boolean);
         p.words += ws.length;
-        ws.forEach(function (w) { w = w.replace(/'/g, ""); if (w.length >= 4 && !STOPSET[w] && !/^\d+$/.test(w)) S.words[w] = (S.words[w] || 0) + 1; });
+        ws.forEach(function (w) { w = w.replace(/'/g, ""); if (w.length >= 4 && !STOPSET[w] && !/^\d+$/.test(w) && !/^(a?ha(ha)+h?|hehe+|lo+l+|lmao+|rofl)$/.test(w)) S.words[w] = (S.words[w] || 0) + 1; });
         var em = m.text.match(EMOJI) || [];
         em.forEach(function (e) { S.emojis[e] = (S.emojis[e] || 0) + 1; }); p.emojis += em.length;
         var lg = (m.text.match(LAUGH) || []).length; p.laughs += lg; S.laughs += lg;
@@ -96,7 +96,7 @@
   var TITLES = [
     { key: "msgs", name: "The Brine Machine", why: function (p) { return p.msgs + " messages. Never stops."; } },
     { key: "night", name: "Midnight Gherkin", why: function (p) { return p.night + " messages between midnight and 5 AM."; } },
-    { key: "fast", name: "Quick Dill", why: function (p) { return "Replies in about " + fmtMin(p.replyMin) + "."; } },
+    { key: "fast", name: "Quick Dill", why: function (p) { return "Usually replies in " + fmtMin(p.replyMin) + "."; } },
     { key: "starts", name: "The Starter Pickle", why: function (p) { return "Kicked off " + p.starts + " conversations."; } },
     { key: "emoji", name: "Emoji Relish", why: function (p) { return p.emojis + " emojis sprinkled in."; } },
     { key: "laugh", name: "Giggle Jar", why: function (p) { return p.laughs + " laughs typed out."; } },
@@ -113,9 +113,22 @@
     if (key === "wordy") return (p.words / Math.max(1, p.msgs)) / tot(function (q) { return q.words / Math.max(1, q.msgs); });
     return 0;
   }
+  // One pickle title per person, each title used once. The big three (most messages, night owl,
+  // fastest reply) go to the same people the story screens name, then the rest by best fit.
+  var RAW = {
+    msgs: function (p) { return p.msgs; },
+    night: function (p) { return p.night >= 3 ? p.night : -1; },
+    fast: function (p) { return p.replyMin != null && p.replies.length >= 5 ? -p.replyMin : -Infinity; },
+  };
   function titles(people) {
-    var ppl = people.slice(0, 8), pairs = [], out = {}, used = {};
-    ppl.forEach(function (p) { TITLES.forEach(function (t) { pairs.push({ p: p, t: t, s: scoreFor(t.key, p, ppl) }); }); });
+    var ppl = people.slice(0, 8), out = {}, used = {};
+    ["msgs", "night", "fast"].forEach(function (key) {
+      var best = null;
+      ppl.forEach(function (p) { var v = RAW[key](p); if (v !== -Infinity && v >= (key === "fast" ? -Infinity : 0) && (!best || v > RAW[key](best))) best = p; });
+      if (best && !out[best.name] && (key !== "night" || best.night >= 3)) { var t = TITLES.filter(function (x) { return x.key === key; })[0]; out[best.name] = { name: t.name, why: t.why(best) }; used[key] = 1; }
+    });
+    var pairs = [];
+    ppl.forEach(function (p) { if (!out[p.name]) TITLES.forEach(function (t) { if (!used[t.key]) pairs.push({ p: p, t: t, s: scoreFor(t.key, p, ppl) }); }); });
     pairs.sort(function (a, b) { return b.s - a.s; });
     pairs.forEach(function (x) { if (x.s > 0 && !out[x.p.name] && !used[x.t.key]) { out[x.p.name] = { name: x.t.name, why: x.t.why(x.p) }; used[x.t.key] = 1; } });
     ppl.forEach(function (p) { if (!out[p.name]) out[p.name] = { name: "Pickle in Waiting", why: p.msgs + " messages, quietly crunchy." }; });
