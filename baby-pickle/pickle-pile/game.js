@@ -32,16 +32,17 @@
         '<div class="sim"><canvas id="jar" aria-label="A jar full of pickle slices"></canvas></div>' +
         '<div class="controls" id="ctl" hidden><label class="ctl"><span>Lid weight</span><input id="load" type="range" min="0" max="80" step="5" value="' + R.lid + '"></label>' +
         '<p class="note">Slide it and watch the push lines change. Thick lines carry the most.</p></div>' +
-        '<div class="result" id="result"></div>';
+        '<div class="result" id="result"></div>' +
+        '<div class="row" id="skiprow"><button class="big-btn ghost" id="show" type="button">Show me</button></div>';
       BP.say("Round " + (round + 1) + ". " + R.ask);
 
       var cv = document.getElementById("jar"), ctx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
-      var PAD = 10, CW = P.W + PAD * 2, CH = P.H + PAD * 2 + 20;
+      var TOP = 96, PAD = 0, CW = P.W, CH = P.H - TOP;
       cv.width = CW * dpr; cv.height = CH * dpr; cv.style.aspectRatio = CW + " / " + CH;
       function draw() {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, CW, CH);
-        ctx.save(); ctx.translate(PAD, PAD + 20);
-        ctx.fillStyle = "#EEF5FA"; ctx.fillRect(0, -20, P.W, P.H + 20);
+        ctx.save(); ctx.translate(0, -TOP);
+        ctx.fillStyle = "#EEF5FA"; ctx.fillRect(0, TOP, P.W, P.H);
         var cs = S.contacts, mx = 1;
         cs.forEach(function (c) { if (c.f > mx) mx = c.f; });
         S.discs.forEach(function (d) { slice(d, glasses); });
@@ -64,7 +65,6 @@
         if (picked) ring(picked, glasses && picked !== best ? "#E39E83" : NAVY, 3);
         if (done) { ring(best, "#E7C766", 4); ctx.font = "16px sans-serif"; ctx.textAlign = "center"; ctx.fillText("⭐", best.x, best.y - best.r - 4); }
         ctx.restore();
-        ctx.strokeStyle = NAVY; ctx.lineWidth = 4; ctx.strokeRect(PAD - 2, PAD + 18 - 20, P.W + 4, P.H + 24);
       }
       function slice(d, faded) {
         ctx.globalAlpha = faded ? 0.55 : 1;
@@ -80,19 +80,21 @@
 
       cv.addEventListener("pointerdown", function (e) {
         if (done) return;
-        var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * CW / r.width - PAD, y = (e.clientY - r.top) * CH / r.height - PAD - 20;
+        var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * CW / r.width - PAD, y = (e.clientY - r.top) * CH / r.height + TOP;
         var hit = null, bd = 1e9;
         S.discs.forEach(function (d) { var q = (d.x - x) * (d.x - x) + (d.y - y) * (d.y - y); if (q < bd) { bd = q; hit = d; } });
         if (!hit || bd > (hit.r + 8) * (hit.r + 8)) return;
         if (R.kind === "floor" && !(hit.floor > 0)) { document.getElementById("msg").textContent = "Pick a slice that touches the bottom of the jar."; BP.say("Pick a slice that touches the bottom of the jar."); return; }
         picked = hit; reveal();
       });
+      document.getElementById("show").addEventListener("click", function () { if (!done) { picked = null; reveal(); } });
 
       function reveal() {
         done = true; glasses = true;
-        var got = score(picked) >= 0.82 * score(best);
-        document.getElementById("msg").textContent = got ? "Stress glasses on! You found it." : "Stress glasses on! The biggest push was the starred slice.";
-        document.getElementById("result").innerHTML = (got ? '<span class="star-pop" aria-hidden="true">⭐</span><p>Nice pick!</p>' : '<p>Pushes travel in chains, not evenly. Tricky!</p>') +
+        var got = !!picked && score(picked) >= 0.82 * score(best);
+        document.getElementById("skiprow").hidden = true;
+        document.getElementById("msg").textContent = got ? "Stress glasses on! You found it." : "Stress glasses on! The biggest push is the starred slice.";
+        document.getElementById("result").innerHTML = (got ? '<span class="star-pop" aria-hidden="true">⭐</span><p>Nice pick!</p>' : (picked ? '<p>Pushes travel in chains, not evenly. Tricky!</p>' : '<p>The thick lines are force chains. The starred slice gets the biggest push.</p>')) +
           '<button class="big-btn sage" id="next" type="button">' + (round + 1 < PER ? "Next ▶" : "Finish ▶") + '</button>';
         BP.say(got ? "Nice pick! See the thick lines? That's a force chain." : "Good guess! The push travels in chains, so the biggest one is the starred slice.");
         document.getElementById("ctl").hidden = false;
