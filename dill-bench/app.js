@@ -89,7 +89,7 @@
   function grid(run) {
     var ms = run.models.filter(function (m) { return m.total != null; });
     var h = '<div class="grid"><table><thead><tr><th>Check</th>';
-    ms.forEach(function (m) { h += '<th>' + esc(m.label.replace("Nemotron 3.5 ", "Nemo ").replace("Claude Opus 5.5", "Claude")) + '</th>'; });
+    ms.forEach(function (m) { h += '<th>' + esc(m.label.replace("Nemotron 3.5 ", "Nemo ")) + '</th>'; });
     h += '</tr></thead><tbody>';
     run.checks.forEach(function (c) {
       h += '<tr><td class="k"><button class="ck" type="button" data-c="' + c.id + '">#' + c.id + ' ' + esc(KIND[c.kind] || c.kind) + '</button></td>';

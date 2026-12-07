@@ -33,7 +33,7 @@
         '<div class="controls" id="ctl" hidden><label class="ctl"><span>Lid weight</span><input id="load" type="range" min="0" max="80" step="5" value="' + R.lid + '"></label>' +
         '<p class="note">Slide it and watch the push lines change. Thick lines carry the most.</p></div>' +
         '<div class="result" id="result"></div>' +
-        '<div class="row" id="skiprow"><button class="big-btn ghost" id="show" type="button">Show me</button></div>';
+        '<div class="row" id="skiprow" style="display:flex;justify-content:center"><button class="big-btn ghost" id="show" type="button">Show me</button></div>';
       BP.say("Round " + (round + 1) + ". " + R.ask);
 
       var cv = document.getElementById("jar"), ctx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);

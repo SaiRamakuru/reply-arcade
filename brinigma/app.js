@@ -15,7 +15,7 @@
   var secret = SECRETS[(day - 1) % SECRETS.length], plain = secret.replace(/ /g, "");
   var enc = new B.Machine(); enc.setPos(keyPos); enc.setPlugs(plugs); var cipher = enc.run(plain);
 
-  var M = new B.Machine(), tin = "", tout = "", pairs = [["", ""], ["", ""], ["", ""]], busy = false;
+  var M = new B.Machine(), tin = "", tout = "", pairs = [["", ""], ["", ""], ["", ""]], busy = false, auto = false;
   $("c-day").textContent = "#" + day;
   try { $("c-streak").textContent = (localStorage.getItem("brinigma.cracked") || "").split(",").filter(Boolean).length; } catch (e) {}
   $("key-pos").textContent = keyPos.split("").join("-");
@@ -86,8 +86,8 @@
 
   function check() {
     if (tout === plain) {
-      $("mission-msg").innerHTML = '<div class="win-banner">🥒 Cracked! The secret: "' + secret + '"</div>';
-      try { var got = (localStorage.getItem("brinigma.cracked") || "").split(",").filter(Boolean); if (got.indexOf(String(day)) < 0) got.push(day); localStorage.setItem("brinigma.cracked", got.join(",")); $("c-streak").textContent = got.length; } catch (e) {}
+      $("mission-msg").innerHTML = '<div class="win-banner">🥒 ' + (auto ? "Decoded" : "Cracked") + '! The secret: "' + secret + '"</div>' + (auto ? '<p class="small muted">Crack it yourself to add it to your count: tap Set it up for me, then type the secret.</p>' : "");
+      if (!auto) try { var got = (localStorage.getItem("brinigma.cracked") || "").split(",").filter(Boolean); if (got.indexOf(String(day)) < 0) got.push(day); localStorage.setItem("brinigma.cracked", got.join(",")); $("c-streak").textContent = got.length; } catch (e) {}
     } else if (tin.length && tin === cipher.slice(0, tin.length) && plain.indexOf(tout) !== 0) {
       $("mission-msg").textContent = "Hmm, the lamps spell nonsense. Check the rotors and pickle pairs, then clear the tape and try again.";
     } else if (tin.length && tin === cipher.slice(0, tin.length)) {
@@ -100,8 +100,8 @@
   $("setkey").addEventListener("click", setKey);
   $("clear").addEventListener("click", function () { clearTape(); $("mission-msg").textContent = ""; });
   $("auto").addEventListener("click", function () {
-    if (busy) return; setKey(); busy = true; var k = 0, btn = this; btn.disabled = true;
-    (function next() { if (k >= cipher.length) { busy = false; btn.disabled = false; return; } press(cipher[k++]); setTimeout(next, 320); })();
+    if (busy) return; setKey(); busy = true; auto = true; var k = 0, btn = this; btn.disabled = true;
+    (function next() { if (k >= cipher.length) { busy = false; auto = false; btn.disabled = false; return; } press(cipher[k++]); if (k >= cipher.length) check(); setTimeout(next, 320); })();
   });
 
   M.setPos("AAA"); drawRotors(); drawPlugs(); drawCipher();

@@ -6,7 +6,7 @@
 const fs = require("fs"), path = require("path");
 const { score, makeChecks } = require("./bench.js");
 const MODELS = {
-  "claude": { id: "claude-opus-5-5", label: "Claude Opus 5.5", kind: "claude" },
+  "claude": { id: "claude", label: "Claude", kind: "claude" },
   "super-vl": { id: "nvidia/nemotron-3.5-super-vl:free", label: "Nemotron 3.5 Super", kind: "free" },
   "lightning": { id: "nvidia/nemotron-3.5-lightning:free", label: "Nemotron 3.5 Lightning", kind: "free" },
   "gemma31": { id: "google/gemma-4-31b-it:free", label: "Gemma 4 31B", kind: "free" },
