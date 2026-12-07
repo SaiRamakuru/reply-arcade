@@ -3,9 +3,9 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var HW = 300, HH = 210, SEG = 100, GAP = 420, EYE = 300;
+  var HW = 300, HH = 290, SEG = 100, GAP = 420, EYE = 300;
   var world = $("world"), hall = $("hall");
-  var cam = { z: 380, yaw: 0, vz: 0, vy: 0 }, L = 0, segs = [], frames = [], items = [], urls = [], raf = 0, hold = null;
+  var cam = { z: -20, yaw: 0, vz: 0, vy: 0 }, L = 0, segs = [], frames = [], items = [], urls = [], raf = 0, hold = null;
 
   /* ---------- pickle art ---------- */
   var TITLES = ["Portrait of a Gherkin", "Starry Brine", "Jar at Dusk", "Still Life with Dill", "The Great Crunch", "Self-Portrait in Sunglasses", "Cornichon No. 5", "Vinegar Sunset"];
@@ -75,7 +75,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   /* ---------- camera ---------- */
-  var START = 380, STOP = 300;
+  var START = -20, STOP = 300;
   function clamp() { cam.z = Math.max(-L + STOP, Math.min(START, cam.z)); cam.yaw = Math.max(-75, Math.min(75, cam.yaw)); }
   function fit() { EYE = Math.round(Math.max(220, Math.min(460, hall.clientWidth * 0.55))); hall.style.perspective = EYE + "px"; }
   /* The eye sits at (0, 0, cam.z). A plane is hidden once any corner reaches the eye's plane, so nothing is drawn from behind. */
