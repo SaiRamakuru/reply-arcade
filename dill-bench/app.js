@@ -55,7 +55,7 @@
       var p = pct(m); if (p != null) rank++;
       h += '<div class="lb-row' + (m.kind === "claude" ? " claude" : "") + '">' +
         '<span class="lb-rank">' + (p == null ? "–" : "#" + rank) + '</span>' +
-        '<span class="lb-name">' + esc(m.label) + '<span class="tag">' + (m.kind === "claude" ? "Claude" : "free") + '</span></span>' +
+        '<span class="lb-name">' + esc(m.label) + (m.kind === "claude" ? '' : '<span class="tag">free</span>') + '</span>' +
         '<span class="lb-score">' + (p == null ? "no-show" : m.total + "/" + m.max) + '</span>' +
         '<span class="lb-bar"><span style="width:' + (p || 0) + '%"></span></span>' +
         (m.note ? '<span class="lb-note">' + esc(m.note) + '</span>' : '') +
