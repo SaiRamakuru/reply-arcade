@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Dill Bench · Pickle Arcade</title>
+<meta name="description" content="Free AI models play dungeon master in a pickle dungeon next to Claude. Fresh dice every run, scored by rules, tracked over time.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Dill Bench · Pickle Arcade"><meta property="og:description" content="Free AI models play dungeon master in a pickle dungeon next to Claude. Fresh dice every run, scored by rules, tracked over time."><meta property="og:url" content="https://pickle-arcade.com/dill-bench/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Dill Bench · Pickle Arcade"><meta name="twitter:description" content="Free AI models play dungeon master in a pickle dungeon next to Claude. Fresh dice every run, scored by rules, tracked over time."><link rel="canonical" href="https://pickle-arcade.com/dill-bench/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Dill Bench", "url": "https://pickle-arcade.com/dill-bench/", "description": "Free AI models play dungeon master in a pickle dungeon next to Claude. Fresh dice every run, scored by rules, tracked over time.", "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../arcade-kit.css">
+<style>
+.gap-top{display:flex;align-items:stretch;gap:10px}
+.gap-side{flex:1;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--panel-2);text-align:center}
+.gap-side .who{font-family:var(--f-display);font-size:15px;color:var(--muted)}
+.gap-side .num{font-family:var(--f-pixel);font-size:22px;color:var(--lime);margin:6px 0}
+.gap-side.claude .num{color:var(--gold)}
+.gap-vs{align-self:center;font-family:var(--f-pixel);font-size:12px;color:var(--muted)}
+.gap-line{margin:12px 0 0;font-size:17px;font-weight:700}
+.lb{display:flex;flex-direction:column;gap:8px}
+.lb-row{display:grid;grid-template-columns:28px 1fr auto;gap:4px 10px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel-2)}
+.lb-row.claude{border-color:var(--gold)}
+.lb-rank{font-family:var(--f-pixel);font-size:12px;color:var(--muted)}
+.lb-name{font-weight:700}
+.lb-score{font-family:var(--f-mono);font-weight:700;color:var(--lime)}
+.lb-bar{grid-column:2/4;height:10px;border-radius:6px;background:var(--hard);overflow:hidden}
+.lb-bar span{display:block;height:100%;background:var(--lime)}
+.lb-row.claude .lb-bar span{background:var(--gold)}
+.lb-note{grid-column:2/4;font-size:13px;color:var(--muted)}
+.tag{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-left:6px;color:var(--muted)}
+.trend svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.grid{overflow-x:auto}
+.grid table{border-collapse:collapse;font-size:13px;min-width:100%}
+.grid th,.grid td{border:1px solid var(--line);padding:6px 6px;text-align:center}
+.grid th{font-family:var(--f-display);font-weight:600;color:var(--muted);background:var(--panel-2)}
+.grid td.k{text-align:left;white-space:nowrap}
+.grid button.ck{border:0;background:none;color:var(--lime);cursor:pointer;font-weight:700;text-decoration:underline;min-height:32px}
+.grid .s10{background:var(--ok-soft);color:var(--ok)}
+.grid .s0{background:var(--no-soft);color:var(--no)}
+.grid .na{color:var(--muted)}
+.detail{margin-top:12px;border-top:2px dashed var(--line);padding-top:12px}
+.detail .q{font-size:15px}
+.dm{border:2px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;background:var(--panel-2)}
+.dm b{color:var(--gold)}
+.dm .call{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.quiz-q{border:2px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;background:var(--panel-2)}
+.quiz-q p{margin:0 0 8px;font-size:15px}
+.quiz-q label{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.quiz-q input[type=number]{width:84px;min-height:40px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:4px 8px}
+.quiz-q .res{margin-top:6px;font-size:14px}
+.quiz-q.right{border-color:var(--ok)}
+.quiz-q.wrong{border-color:var(--no)}
+</style>
+
+</head>
+<body>
+<div class="wrap wide">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+  <header class="mast">
+    <h1 class="logo">DILL <span class="mark">BENCH</span></h1>
+    <div class="chips">
+      <span class="chip">🎲 runs <b id="c-runs">0</b></span>
+      <span class="chip">🗓 last <b id="c-last">-</b></span>
+      <span class="chip">💸 cost <b>$0.00</b></span>
+    </div>
+  </header>
+  <p class="howto">Free AI models play dungeon master in a pickle dungeon, next to Claude. Every run rolls 8 fresh checks: attacks, crits, saves, advantage, healing and one cheeky rules dodge. A script scores the math, so no robot grades another robot.</p>
+
+  <section class="card" id="gap" aria-live="polite"></section>
+
+  <section class="card plain">
+    <h2>Latest run</h2>
+    <div id="board"></div>
+  </section>
+
+  <section class="card plain">
+    <h2>Over time</h2>
+    <p class="muted small" id="trend-note"></p>
+    <div id="trend"></div>
+  </section>
+
+  <section class="card plain">
+    <h2>Check by check</h2>
+    <p class="muted small">Tap a check to see the right answer and every DM's call.</p>
+    <div id="grid"></div>
+    <div id="detail"></div>
+  </section>
+
+  <section class="card" id="you">
+    <h2>You vs the bots</h2>
+    <p class="muted">Be the DM for the same 8 checks. Pick the outcome and the hit points left. Your score stays on this device.</p>
+    <div id="quiz"></div>
+  </section>
+
+  <section class="card plain">
+    <h2>How it works</h2>
+    <ul class="small muted" style="margin:0;padding-left:18px">
+      <li>Each check is worth 10: 3 for the right call, 2 for damage, 2 for hit points left, 1 for answering in the format, 1 for narration under 40 words that doesn't play the player's turn, 1 for ending on a question to the player.</li>
+      <li>Free models run on OpenRouter's free tier, one try each. Busy models are marked "no-show". Models that think so long they run out of room score only the checks they finished.</li>
+      <li>Claude's answers come from a Claude session on the same prompt, not from the paid Claude API, so the bench stays at $0.</li>
+      <li>New runs land on a schedule, so the chart shows who keeps up over time.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p>An unofficial pickle benchmark for fun. Scores are from small samples of 8 checks per run.</p>
+    <p>Your "You vs the bots" score stays in this browser.</p>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+<script src="../nav.js" defer></script>
+</body>
+</html>

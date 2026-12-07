@@ -1,0 +1,1 @@
+[{"id":5,"outcome":"hit","damage":19,"hp_after":0,"narration":"Mira's brine-coated blade strikes with advantage, the salty blow landing true and dealing 19 damage to the Cucumber Knight!","question":"Does the Cucumber Knight press the advantage?"}]

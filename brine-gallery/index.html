@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Brine Gallery · Pickle Arcade</title>
+<meta name="description" content="Walk a tiny 3D pickle museum, then hang your own photos in it. Your photos stay on your phone.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Brine Gallery · Pickle Arcade"><meta property="og:description" content="Walk a tiny 3D pickle museum, then hang your own photos in it. Your photos stay on your phone."><meta property="og:url" content="https://pickle-arcade.com/brine-gallery/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Brine Gallery · Pickle Arcade"><meta name="twitter:description" content="Walk a tiny 3D pickle museum, then hang your own photos in it. Your photos stay on your phone."><link rel="canonical" href="https://pickle-arcade.com/brine-gallery/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Brine Gallery", "url": "https://pickle-arcade.com/brine-gallery/", "description": "Walk a tiny 3D pickle museum, then hang your own photos in it. Your photos stay on your phone.", "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../arcade-kit.css">
+<style>
+.hall{position:relative;height:min(64vh,520px);border:3px solid var(--gold);border-radius:12px;overflow:hidden;background:#0B0414;perspective:520px;perspective-origin:50% 50%;touch-action:none;box-shadow:5px 5px 0 var(--hard);cursor:grab}
+.world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.plane{position:absolute;transform-style:preserve-3d;backface-visibility:hidden}
+.floor{background:conic-gradient(#2C1650 25%,#1B0B2E 0 50%,#2C1650 0 75%,#1B0B2E 0) 0 0/100px 100px}
+.ceil{background:linear-gradient(#120720,#1F0D38)}
+.wall{background:repeating-linear-gradient(90deg,#3A1F66 0 50px,#34195C 50px 100px);box-shadow:inset 0 -40px 0 #22103F,inset 0 -44px 0 #FFC83D}
+.endwall{background:radial-gradient(circle at 50% 40%,#4B2585,#2C1650 70%)}
+.lamp{position:absolute;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#FFF4C8 0 18%,rgba(255,200,61,.35) 40%,transparent 70%)}
+.frame{position:absolute;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;backface-visibility:hidden}
+.frame .art{background:#0B0414;border:14px solid #C9971F;outline:4px solid #FFC83D;box-shadow:0 0 0 2px #6B4A0A,0 18px 30px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.frame .art img{display:block;width:100%;height:100%;object-fit:cover}
+.frame .plaque{background:#F6F1FF;color:#1B0B2E;font-family:var(--f-display);font-weight:600;font-size:15px;padding:4px 10px;border-radius:4px;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.sign{position:absolute;font-family:var(--f-pixel);color:var(--lime);text-shadow:0 0 12px var(--lime),3px 3px 0 var(--lime-deep);text-align:center;white-space:nowrap}
+.hud{position:absolute;left:10px;top:10px;pointer-events:none}
+.where{background:rgba(11,4,20,.7);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:12px}
+.pad{display:grid;grid-template-columns:1fr 2fr 1fr 1fr;gap:8px}
+.pad .btn{min-height:52px;font-size:18px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(11,4,20,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
+.lightbox figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%}
+.lightbox img{max-width:min(92vw,560px);max-height:68vh;border:10px solid #C9971F;outline:3px solid var(--gold)}
+.lightbox figcaption{font-family:var(--f-display);font-size:20px;color:var(--gold);text-align:center}
+@media (prefers-reduced-motion:reduce){.world{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+  <header class="mast">
+    <h1 class="logo">BRINE <span class="mark">GALLERY</span></h1>
+    <div class="chips"><span class="chip">🖼 <b id="c-n">8</b> pieces</span><span class="chip">🔒 photos stay <b>here</b></span></div>
+  </header>
+  <p class="howto">A tiny 3D museum. Walk the hall, tap a frame to look closer. Hang your own photos and it becomes your show.</p>
+
+  <section class="hall" id="hall" aria-label="3D gallery hall. Use the arrow buttons to walk.">
+    <div class="world" id="world"></div>
+    <div class="hud">
+      <span class="where mono" id="where">Hall · 0%</span>
+    </div>
+  </section>
+  <div class="pad" role="group" aria-label="Walk controls">
+    <button class="btn" id="left" type="button" aria-label="Turn left">◀</button>
+    <button class="btn go" id="fwd" type="button" aria-label="Walk forward">▲ Walk</button>
+    <button class="btn" id="back" type="button" aria-label="Walk back">▼</button>
+    <button class="btn" id="right" type="button" aria-label="Turn right">▶</button>
+  </div>
+  <p class="small muted" style="margin:-6px 0 0;text-align:center">Or swipe up to walk, sideways to look around.</p>
+
+  <section class="card">
+    <h2>Hang your own show</h2>
+    <p>Pick up to 24 photos. They hang in the hall in the order you pick them.</p>
+    <div class="row">
+      <label class="btn go" for="pics">📷 Pick photos</label>
+      <input id="pics" type="file" accept="image/*" multiple hidden>
+      <button class="btn" id="reset" type="button">🥒 Pickle art again</button>
+    </div>
+    <label class="row small" style="margin-top:10px"><span>Show name</span><input id="showname" maxlength="28" placeholder="Brine Gallery" style="flex:1;min-height:40px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:4px 10px"></label>
+    <p class="small muted" style="margin:10px 0 0">Your photos never leave this phone. Nothing is uploaded, and they disappear when you close the tab.</p>
+  </section>
+
+  <div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Artwork">
+    <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <button class="btn gold" id="lb-close" type="button">Back to the hall</button>
+  </div>
+
+  <footer class="foot">
+    <p>The pickle art is made fresh by this page. Your own photos are shown only on this device.</p>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+<script src="../nav.js" defer></script>
+</body>
+</html>
