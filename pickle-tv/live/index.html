@@ -115,6 +115,12 @@ dialog::backdrop{background:rgba(11,4,20,.7)}
 .mb{padding:4px 18px 18px}.mb p{margin:8px 0}
 .mb .story{font-size:16px}
 .x{position:absolute;top:10px;right:10px;min-height:40px;padding:0 12px;font-size:14px}
+.gp{transform-box:fill-box;transform-origin:center;animation:goo1 1.3s ease-in-out infinite}
+.gp.g2{animation:goo2 1.05s ease-in-out infinite}
+.host.talk .gp,.pk:hover .gp{animation-duration:.35s}
+@keyframes goo1{0%,100%{transform:translate(0,0)}25%{transform:translate(-1.6px,1px)}50%{transform:translate(1.2px,-.6px)}75%{transform:translate(-.6px,1.4px)}}
+@keyframes goo2{0%,100%{transform:translate(0,0)}30%{transform:translate(1.5px,.8px)}60%{transform:translate(-1.3px,-.8px)}85%{transform:translate(.8px,1.2px)}}
+@media(prefers-reduced-motion:reduce){.gp{animation:none}}
 @media(prefers-reduced-motion:reduce){.pk svg,.mh svg,.pk:hover svg{animation:none}}
 details{margin-top:24px;border:3px solid var(--line);border-radius:12px;background:var(--panel2);padding:12px 14px}
 summary{cursor:pointer;font:700 15px "Pixelify Sans",sans-serif;color:var(--gold)}
@@ -175,15 +181,15 @@ function pickle(id,o={}){
  const rr=rng(id.length*97+h);for(let i=0;i<Math.round(h/9);i++){s+=`<circle cx="${x+8+rr()*22}" cy="${y+16+rr()*(h-24)}" r="${1.6+rr()*1.4}" fill="${dk}"/>`}
  if(id==='cuke')for(let i=0;i<3;i++)s+=`<rect x="${x+9+i*8}" y="${y+8}" width="2.5" height="${h-16}" rx="1" fill="${dark(sk,1.3)}" opacity=".5"/>`;
  const ey=y+Math.min(20,h*.3);
- s+=`<circle cx="26.5" cy="${ey}" r="6.2" fill="#fff" stroke="#0B0414" stroke-width="2"/><circle cx="41.5" cy="${ey}" r="6.2" fill="#fff" stroke="#0B0414" stroke-width="2"/><circle cx="27.5" cy="${ey+1}" r="3.4" fill="#121016"/><circle cx="42.5" cy="${ey+1}" r="3.4" fill="#121016"/><circle cx="28.8" cy="${ey-0.6}" r="1.2" fill="#fff"/><circle cx="43.8" cy="${ey-0.6}" r="1.2" fill="#fff"/><ellipse cx="21" cy="${ey+8}" rx="3.6" ry="2.2" fill="#FF7096" opacity=".55"/><ellipse cx="47" cy="${ey+8}" rx="3.6" ry="2.2" fill="#FF7096" opacity=".55"/>`;
- const my=ey+10;
+ s+=`<circle cx="25" cy="${ey}" r="8.2" fill="#fff" stroke="#0B0414" stroke-width="2"/><circle cx="43.5" cy="${ey-1}" r="7.2" fill="#fff" stroke="#0B0414" stroke-width="2"/><g class="gp g1"><circle cx="26" cy="${ey+3}" r="4" fill="#121016"/><circle cx="27.4" cy="${ey+1.6}" r="1.3" fill="#fff"/></g><g class="gp g2"><circle cx="42.5" cy="${ey+2}" r="3.5" fill="#121016"/><circle cx="43.8" cy="${ey+0.8}" r="1.1" fill="#fff"/></g><ellipse cx="19" cy="${ey+10}" rx="3.6" ry="2.2" fill="#FF7096" opacity=".55"/><ellipse cx="49" cy="${ey+10}" rx="3.6" ry="2.2" fill="#FF7096" opacity=".55"/>`;
+ const my=ey+12;
  s+=`<path class="mc" d="M28 ${my} q6 5 12 0" fill="none" stroke="#3A0D1A" stroke-width="2.4" stroke-linecap="round"/><g class="mo"><ellipse cx="34" cy="${my+1}" rx="5" ry="4" fill="#3A0D1A"/><ellipse cx="34" cy="${my+3}" rx="3" ry="1.6" fill="#FF7096"/></g>`;
  const a=c.acc;
  if(a==='bowtie')s+=`<path d="M26 ${y+h*.55} l8 4 l8 -4 v9 l-8 -4 l-8 4z" fill="#FF5A5A" stroke="#0B0414" stroke-width="2"/>`;
  if(a==='cap')s+=`<path d="M17 ${y+8} q17 -16 34 0z" fill="#FFC83D" stroke="#0B0414" stroke-width="2"/><rect x="40" y="${y+4}" width="20" height="5" rx="2" fill="#FFC83D" stroke="#0B0414" stroke-width="2"/>`;
- if(a==='shades')s+=`<rect x="20" y="${ey-5}" width="13" height="9" rx="3" fill="#121016"/><rect x="35" y="${ey-5}" width="13" height="9" rx="3" fill="#121016"/><rect x="32" y="${ey-3}" width="4" height="2" fill="#121016"/><rect x="22" y="${ey-4}" width="4" height="2" fill="#fff" opacity=".6"/>`;
+ if(a==='shades')s+=`<rect x="19" y="${ey-17}" width="13" height="8" rx="3" fill="#121016"/><rect x="36" y="${ey-17}" width="13" height="8" rx="3" fill="#121016"/><rect x="31" y="${ey-15}" width="6" height="2" fill="#121016"/><rect x="21" y="${ey-16}" width="4" height="2" fill="#fff" opacity=".6"/>`;
  if(a==='beanie')s+=`<path d="M17 ${y+10} q17 -20 34 0z" fill="#B8336A" stroke="#0B0414" stroke-width="2"/><rect x="16" y="${y+7}" width="36" height="6" rx="3" fill="#FF7096" stroke="#0B0414" stroke-width="2"/><circle cx="34" cy="${y-6}" r="4" fill="#FF7096" stroke="#0B0414" stroke-width="2"/>`;
- if(a==='glasses')s+=`<circle cx="27" cy="${ey}" r="7" fill="none" stroke="#7A4528" stroke-width="2.4"/><circle cx="41" cy="${ey}" r="7" fill="none" stroke="#7A4528" stroke-width="2.4"/><path d="M34 ${ey} h0" stroke="#7A4528" stroke-width="2"/><path d="M22 ${y+4} q12 -10 24 0" fill="#F6F1FF" opacity=".75"/>`;
+ if(a==='glasses')s+=`<circle cx="25" cy="${ey}" r="10" fill="none" stroke="#7A4528" stroke-width="2.4"/><circle cx="43.5" cy="${ey-1}" r="9" fill="none" stroke="#7A4528" stroke-width="2.4"/><path d="M34 ${ey} h0" stroke="#7A4528" stroke-width="2"/><path d="M22 ${y+4} q12 -10 24 0" fill="#F6F1FF" opacity=".75"/>`;
  if(a==='flatcap')s+=`<path d="M15 ${y+9} q14 -14 32 -4 l10 4z" fill="#7A4528" stroke="#0B0414" stroke-width="2"/><path d="M30 ${my+6} h8" stroke="#F6F1FF" stroke-width="3"/>`;
  if(a==='headset')s+=`<path d="M15 ${ey+2} q19 -34 38 0" fill="none" stroke="#2A2A33" stroke-width="3"/><rect x="11" y="${ey-2}" width="7" height="11" rx="3" fill="#7E62AE" stroke="#0B0414" stroke-width="2"/><path d="M14 ${ey+9} q4 9 14 8" fill="none" stroke="#2A2A33" stroke-width="2"/>`;
  if(a==='stripes')s+=`<path d="M26 ${y+h*.45} l8 10 l8 -10" fill="none" stroke="#7E62AE" stroke-width="2"/><rect x="29" y="${y+h*.45+10}" width="10" height="12" rx="2" fill="#F6F1FF" stroke="#0B0414" stroke-width="2"/><rect x="31" y="${y+h*.45+13}" width="6" height="2" fill="#7E62AE"/>`;
