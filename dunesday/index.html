@@ -312,7 +312,7 @@ function home() {
       '<span class="s">' + (open(e) ? "12 questions · out now" : "Drops " + esc(when(e))) + "</span>" + right + "</button>";
   }).join("");
   const nxt = EPS.find(e => !open(e));
-  stage.innerHTML = '<p class="wbanner">🥒 Release week trivia 🥒<small>Two episodes, twelve questions each. Swipe-free, spoiler-free.</small></p>' +
+  stage.innerHTML = '<p class="wbanner">🥒 Release week trivia 🥒<small>Two episodes, twelve questions each. Spoiler-free.</small></p>' +
     (nxt ? '<p class="wcdbox"><span class="l">⏱ Episode ' + nxt.n + " drops in</span><b class=\"t\" id=\"ddcd\"></b></p>" : "") +
     '<div class="deps">' + cards + "</div>" +
     '<p class="howto">Finish an episode for +2 Pickle Points, once per episode, inside your 20 a day. Replays are just for fun.</p>';
