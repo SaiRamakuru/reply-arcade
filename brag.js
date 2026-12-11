@@ -64,6 +64,14 @@
         return m[2] === "5" ? "I remembered all of " + m[1] + " on Pickle Wrapped 2026 🎁🥒 5/5. Your turn."
           : "I got " + m[2] + "/5 on " + m[1] + " in Pickle Wrapped 2026 🎁🥒 How much of this year do you remember?";
       } },
+    // Dunesday Brine-Off: the share's second line is "<icon> <episode> · 🟩🟥… n/12 · <film>".
+    "dunesday": { box: "#sb", name: function () { return "Dunesday Brine-Off"; }, score: drop,
+      brag: function (t) {
+        var m = /^\S+ (.+?) · [🟩🟥]+ (\d+)\/12 · (.+)$/m.exec(t);
+        if (!m) return "I'm warming up for Dunesday on Pickle Arcade 🥒 Dune or Doom, which do you know better?";
+        return m[2] === "12" ? "12/12 on the " + m[3] + " trivia episode of Dunesday Brine-Off 🥒 Beat that."
+          : "I got " + m[2] + "/12 on the " + m[3] + " trivia episode of Dunesday Brine-Off 🥒 Can you beat me?";
+      } },
     "pickle-airport": { box: "#pasb", name: function () { return "Pickle Airport"; }, score: drop },
     // Pickle Dilemma has no right answer: the brag is your pick and how many agree.
     "pickle-dilemma": { box: "#pdsb", name: function () { return "Pickle Dilemma"; }, score: function () { return null; },

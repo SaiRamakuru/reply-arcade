@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Dunesday Brine-Off · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Release week trivia for Dune: Part Three and Avengers: Doomsday. Two spoiler-free episodes, twelve questions each. An unofficial fan game on Pickle Arcade.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Dunesday Brine-Off · Pickle Arcade"><meta property="og:description" content="Release week trivia for Dune: Part Three and Avengers: Doomsday. Two spoiler-free episodes, twelve questions each. An unofficial fan game on Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/dunesday/"><meta property="og:image" content="https://pickle-arcade.com/og/dunesday.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dunesday Brine-Off on Pickle Arcade: Dune and Avengers release week trivia."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Dunesday Brine-Off · Pickle Arcade"><meta name="twitter:description" content="Release week trivia for Dune: Part Three and Avengers: Doomsday. Two spoiler-free episodes, twelve questions each. An unofficial fan game on Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og/dunesday.png"><link rel="canonical" href="https://pickle-arcade.com/dunesday/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Dunesday Brine-Off", "url": "https://pickle-arcade.com/dunesday/", "description": "Release week trivia for Dune: Part Three and Avengers: Doomsday. Two spoiler-free episodes, twelve questions each. An unofficial fan game on Pickle Arcade.", "image": "https://pickle-arcade.com/og/dunesday.png", "genre": ["Trivia", "Quiz"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, season strip, the drop's theme banner, then five questions one at a time; a gold Wrapped card ends the drop. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+/* Pickle Wrapped: gift-wrap gold frames on the arcade purple. One phone column. Nothing animates. */
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.season{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin:0;padding:10px 12px;border:3px dashed var(--gold);border-radius:10px;background:var(--panel-2)}
+.season .l{font-family:var(--f-display);font-weight:700;font-size:16px;color:var(--ink)}
+.season .l b{color:var(--gold)}
+.season .r{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.season .bar{flex-basis:100%;display:grid;grid-template-columns:repeat(34,1fr);gap:2px;height:10px}
+.season .bar i{display:block;background:var(--paper);border:1px solid var(--line);border-radius:1px}
+.season .bar i.on{background:var(--lime);border-color:var(--lime-deep)}
+.season .bar i.now{border-color:var(--gold)}
+.wbanner{margin:0 0 10px;text-align:center;font-family:var(--f-pixel);font-size:clamp(15px,4.8vw,21px);line-height:1.4;text-transform:uppercase;color:var(--lime);text-shadow:3px 3px 0 var(--hard);
+  background:repeating-linear-gradient(45deg,var(--panel-2) 0 14px,#2A1648 14px 28px);border:3px solid var(--gold);border-radius:10px;box-shadow:4px 4px 0 var(--hard);padding:12px 10px}
+.wbanner small{display:block;margin-top:4px;font-family:var(--f-body);font-size:13px;text-transform:none;color:var(--gold);text-shadow:none}
+.wq{display:flex;flex-direction:column;gap:10px}
+.wqtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.wpips{display:flex;gap:4px}.wpips i{width:14px;height:14px;border:2px solid var(--line);border-radius:2px;background:var(--paper)}
+.wpips i.ok{background:var(--ok);border-color:var(--ok)}.wpips i.no{background:var(--no);border-color:var(--no)}.wpips i.cur{border-color:var(--gold)}
+.wqq{margin:0;font-family:var(--f-read);font-weight:700;font-size:clamp(17px,4.8vw,20px);line-height:1.35;min-height:4.05em}
+.wopts{display:grid;grid-template-columns:1fr;gap:8px}
+.wopt{text-align:left;cursor:pointer;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:11px 12px;font-family:var(--f-read);font-weight:700;font-size:16px;line-height:1.25;box-shadow:var(--shadow,4px 4px 0 #0B0414);touch-action:manipulation}
+@media (hover:hover){.wopt:hover:not([disabled]){border-color:var(--lime)}}
+.wopt[disabled]{cursor:default}
+.wopt.right{background:var(--ok-soft);border-color:var(--ok)}
+.wopt.wrong{background:var(--no-soft);border-color:var(--no)}
+.wfact{margin:0;min-height:3em;font-size:15px;line-height:1.4;color:var(--gold)}
+.wnext{align-self:stretch;cursor:pointer;border-radius:10px;border:2px solid var(--hard);background:var(--lime);color:var(--hi-ink);font-family:var(--f-display);font-weight:700;font-size:18px;padding:11px;box-shadow:inset 0 -4px 0 var(--lime-deep)}
+.wnext[disabled]{visibility:hidden}
+/* result card */
+.wcard{display:flex;flex-direction:column;gap:6px}
+.wcard .k{margin:0;font-family:var(--f-pixel);font-size:11px;line-height:1.5;text-transform:uppercase;color:var(--gold)}
+.wcard .t{margin:0;font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.2;color:var(--lime)}
+.wcard .g{margin:0;font-size:22px;letter-spacing:2px}
+.wcard details{font-size:14px;color:var(--muted)}
+.wcard summary{cursor:pointer;color:var(--ink);font-weight:700}
+.wcard ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.wcard ol b{color:var(--ink)}
+/* teaser and replay */
+.wsoon{display:flex;flex-direction:column;gap:12px}
+.wsoon ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wsoon li{border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:7px 10px;font-size:14px}
+.wsoon li b{color:var(--gold);font-family:var(--f-mono);font-size:12px;margin-right:6px}
+.wrep{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wrep button{text-align:left;cursor:pointer;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:8px 10px;font:inherit;font-size:14px}
+.wrep button:hover{border-color:var(--lime)}
+.wrep button .r{float:right;color:var(--muted);font-family:var(--f-mono);font-size:12px}
+.prev{border:2px dashed #7CC4F0;border-radius:10px;padding:10px 12px;background:#0E2B40;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.prev b{color:#7CC4F0}
+.prev .modes{display:flex;flex-wrap:wrap;gap:6px}
+.prev a{font-family:var(--f-mono);font-size:12px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--paper)}
+.prev a[aria-current=true]{border-color:#7CC4F0;color:#7CC4F0}
+.foot{color:var(--muted);font-size:13.5px;border-top:2px solid var(--line);padding-top:12px;margin-top:12px}
+.foot p{margin:0 0 6px}
+.result{background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);padding:18px;display:flex;flex-direction:column;gap:12px}
+.wcdbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:0;background:var(--hard);border:3px solid var(--gold);border-radius:10px;padding:9px 12px;box-shadow:4px 4px 0 var(--hard)}
+.wcdbox .l{font-family:var(--f-pixel);font-size:10px;line-height:1.5;text-transform:uppercase;color:var(--gold)}
+.wcdbox .t{font-family:var(--f-pixel);font-size:clamp(14px,4.4vw,18px);line-height:1.2;color:var(--lime);font-variant-numeric:tabular-nums}
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<style>
+/* Dunesday Brine-Off: the episode list and result bits. Everything else reuses the Wrapped quiz styles. */
+.deps{display:flex;flex-direction:column;gap:12px;margin:0 0 12px}
+.dep{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:14px 16px;text-align:left;cursor:pointer;
+  background:var(--paper);color:var(--ink);border:3px solid var(--gold);box-shadow:var(--shadow);font:inherit}
+.dep .k{font-family:var(--f-pixel);font-size:10px;line-height:1.5;text-transform:uppercase;color:var(--gold)}
+.dep .t{font-family:var(--f-display);font-weight:700;font-size:22px;line-height:1.2;color:var(--lime)}
+.dep .s{font-size:14px;color:var(--muted)}
+.dep .r{position:absolute;top:12px;right:12px;font-family:var(--f-pixel);font-size:10px;color:var(--ink)}
+.dep .r.new{color:var(--lime)}
+.dep.locked{cursor:default;border-color:var(--line);opacity:.85}
+.dep.locked .t{color:var(--ink)}
+.ddpts{margin:0;font-family:var(--f-pixel);font-size:13px;color:var(--gold)}
+.ddnext{margin:10px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.ddnext a{color:var(--muted);text-decoration:underline}
+.result .pk-acts{margin-top:12px}
+</style>
+<link rel="stylesheet" href="../acts.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+
+
+  <header class="mast">
+    <h1 class="logo">DUNESDAY <span class="mark">BRINE-OFF</span></h1>
+  </header>
+  <p class="howto">Dune: Part Three and Avengers: Doomsday open the same week. We made one trivia episode for each. No spoilers: only the books, comics, earlier films and announced casting. Episode 1 drops Tue Dec 15 at 8:30 PM ET, Episode 2 on Wed Dec 16 at 8:30 PM ET.</p>
+  <div class="prev" id="pv" hidden></div>
+  <main id="stage" aria-live="polite"></main>
+
+  <footer class="foot">
+    <p>Every answer was checked against published sources before the drop went out. If you spot a mistake, tell us from the Suggest page.</p>
+    <p>An unofficial fan game. Not affiliated with, endorsed by or connected to Legendary, Warner Bros., Marvel Studios, Disney or any studio or publisher. No official art or logos.</p>
+    <p>Your answers stay in this browser. Points are Pickle Points: spend them in the Shop.</p>
+  </footer>
+</div>
+
+<script src="../drops.js?v=qt1"></script>
+<script>
+/* Dunesday Brine-Off: two trivia episodes for the week Dune: Part Three and Avengers: Doomsday open (US Dec 18, 2026).
+   a = index of the right answer in o. f = the one-line fact shown after.
+   No plot from the new films: only the books, comics, earlier films and announced casting. Facts checked Dec 11, 2026. */
+const EPS = [
+  { id: "dune", n: 1, drop: 50, title: "Spice Must Brine", film: "Dune: Part Three", icon: "🏜️",
+    ranks: ["Lost in the sand", "Lost in the sand", "Lost in the sand", "Lost in the sand", "Fresh off the sandworm", "Fresh off the sandworm", "Fresh off the sandworm",
+            "Fremen in training", "Fremen in training", "Fremen in training", "Kwisatz Pickle-rach", "Kwisatz Pickle-rach", "The Pickle Who Was Promised"],
+    qs: [
+    { q: "Who wrote the Dune novels?", o: ["Frank Herbert", "Isaac Asimov", "Arthur C. Clarke", "Ursula K. Le Guin"], a: 0, f: "Dune came out as a novel in 1965 and won the first Nebula Award for Best Novel." },
+    { q: "Dune: Part Three is adapted from which Frank Herbert novel?", o: ["Children of Dune", "Dune Messiah", "God Emperor of Dune", "Heretics of Dune"], a: 1, f: "Dune Messiah (1969) is the second of Herbert's six Dune novels." },
+    { q: "Who directs Dune: Part Three?", o: ["Christopher Nolan", "Ridley Scott", "Denis Villeneuve", "David Lynch"], a: 2, f: "Villeneuve has said it's his last film in Paul Atreides' story." },
+    { q: "What is the desert planet at the heart of Dune called?", o: ["Caladan", "Giedi Prime", "Kaitain", "Arrakis"], a: 3, f: "Caladan is the Atreides family's ocean home. Giedi Prime belongs to the Harkonnens." },
+    { q: "What is the spice of Arrakis properly called?", o: ["Melange", "Sapho", "Semuta", "Elacca"], a: 0, f: "Everyone just calls it the spice." },
+    { q: "What is one name for the giant sandworms of Arrakis?", o: ["Kwisatz Haderach", "Shai-Hulud", "Usul", "Lisan al-Gaib"], a: 1, f: "The name is often read as \"old man of eternity\"." },
+    { q: "Paul's Fremen name, Muad'Dib, is also the name of which desert animal?", o: ["A sand lizard", "A desert hawk", "A kangaroo mouse", "A fennec fox"], a: 2, f: "Stilgar praises the little mouse for knowing the desert and moving at night." },
+    { q: "Finish the Bene Gesserit line: \"I must not fear. Fear is the…\"", o: ["spice of life", "desert's teeth", "enemy within", "mind-killer"], a: 3, f: "It's the opening of the Litany Against Fear." },
+    { q: "How many Oscars did Dune (2021) win?", o: ["Six", "Two", "Four", "Ten"], a: 0, f: "The most of any film that night, including Best Original Score for Hans Zimmer. It had ten nominations." },
+    { q: "Who played Feyd-Rautha Harkonnen in Dune: Part Two?", o: ["Dave Bautista", "Austin Butler", "Stellan Skarsgård", "Josh Brolin"], a: 1, f: "Part Two opened in the US on March 1, 2024." },
+    { q: "Who made a secret cameo as the grown-up Alia in Dune: Part Two?", o: ["Florence Pugh", "Léa Seydoux", "Anya Taylor-Joy", "Rebecca Ferguson"], a: 2, f: "The cameo was kept quiet until the London premiere in February 2024. She plays Alia in Part Three too." },
+    { q: "Frank Herbert said he picked the title Dune partly because it echoes the sound of which word?", o: ["Moon", "June", "Tune", "Doom"], a: 3, f: "Dune and Doomsday, in cinemas the same week. Herbert called it." }
+  ] },
+  { id: "avengers", n: 2, drop: 52, title: "Doom & Dill", film: "Avengers: Doomsday", icon: "🛡️",
+    ranks: ["Snapped out", "Snapped out", "Snapped out", "Snapped out", "Sidekick in a jar", "Sidekick in a jar", "Sidekick in a jar",
+            "Assembled", "Assembled", "Assembled", "Earth's mightiest pickle", "Earth's mightiest pickle", "Doom-proof"],
+    qs: [
+    { q: "Who plays Doctor Doom in Avengers: Doomsday?", o: ["Robert Downey Jr.", "Benedict Cumberbatch", "Pedro Pascal", "Chris Evans"], a: 0, f: "Marvel revealed it at San Diego Comic-Con in July 2024." },
+    { q: "Before Doom, Robert Downey Jr. spent a decade playing which Marvel hero?", o: ["Doctor Strange", "Iron Man", "Hawkeye", "Captain America"], a: 1, f: "He first suited up as Tony Stark in Iron Man (2008)." },
+    { q: "What is Doctor Doom's first name?", o: ["Vincent", "Vladimir", "Victor", "Valentin"], a: 2, f: "In full: Victor von Doom." },
+    { q: "Doctor Doom rules which fictional country?", o: ["Wakanda", "Sokovia", "Genosha", "Latveria"], a: 3, f: "Latveria is a small European kingdom in the comics." },
+    { q: "Doom's first comic appearance came in 1962. Which comic?", o: ["The Fantastic Four #5", "Amazing Fantasy #15", "The Avengers #1", "Tales of Suspense #39"], a: 0, f: "Stan Lee and Jack Kirby created him." },
+    { q: "Who is Doom's oldest rival, from their university days?", o: ["Tony Stark", "Reed Richards", "Bruce Banner", "Peter Parker"], a: 1, f: "They met at Empire State University in the comics." },
+    { q: "Who plays Reed Richards, aka Mister Fantastic, in the MCU's Fantastic Four?", o: ["John Krasinski", "Oscar Isaac", "Pedro Pascal", "Joseph Quinn"], a: 2, f: "He debuted in The Fantastic Four: First Steps (July 2025). Joseph Quinn is his Human Torch." },
+    { q: "Who directs Avengers: Doomsday?", o: ["James Gunn", "Taika Waititi", "Sam Raimi", "Anthony and Joe Russo"], a: 3, f: "The Russos also made Avengers: Infinity War and Avengers: Endgame." },
+    { q: "Before it became Doomsday, Avengers 5 was announced in 2022 as Avengers: The ___ Dynasty.", o: ["Kang", "Thanos", "Ultron", "Doom"], a: 0, f: "Marvel dropped the Kang title in 2024 and revealed Doomsday at Comic-Con that July." },
+    { q: "Who plays Gambit, a role he first played in Deadpool & Wolverine (2024)?", o: ["Ryan Gosling", "Channing Tatum", "Ryan Reynolds", "Hugh Jackman"], a: 1, f: "Gambit charges playing cards with kinetic energy and throws them like grenades." },
+    { q: "Who composes the music for Avengers: Doomsday?", o: ["Hans Zimmer", "Michael Giacchino", "Alan Silvestri", "Ludwig Göransson"], a: 2, f: "He scored Endgame too. Hans Zimmer is on Dune duty." },
+    { q: "Dunesday crossover: which actor is in both Dune: Part Three and Avengers: Doomsday?", o: ["Zendaya", "Rebecca Ferguson", "Jason Momoa", "Florence Pugh"], a: 3, f: "Princess Irulan on Arrakis, Yelena Belova in the MCU. Same opening weekend." }
+  ] }
+];
+
+const D = PKDrops, LINK = "https://pickle-arcade.com/dunesday/", NAME = "Dunesday Brine-Off";
+const LIVE = /(^|\.)pickle-arcade\.com$/.test(location.hostname);
+/* Preview only (never on pickle-arcade.com): ?at=N pretends drop #N just landed. */
+const AT = LIVE ? 0 : +(new URLSearchParams(location.search).get("at") || EPS[0].drop);
+if (AT > 0) { const t0 = D.dropAt(AT) + 60000, real = Date.now.bind(Date), s0 = real(); Date.now = () => t0 + (real() - s0); }
+
+const S = {
+  get(k, d) { try { const v = localStorage.getItem("dd:" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("dd:" + k, JSON.stringify(v)); } catch (e) {} }
+};
+const esc = D.esc, stage = document.getElementById("stage");
+const open = e => D.dropNow() >= e.drop;
+const when = e => D.dropDate(e.drop) + ", " + D.slotAt(e.drop);
+const p2 = x => String(x).padStart(2, "0");
+function left(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 86400) + "d " + p2(Math.floor(s % 86400 / 3600)) + ":" + p2(Math.floor(s % 3600 / 60)) + ":" + p2(s % 60); }
+let timer = null;
+function countdown(id, e) {
+  clearTimeout(timer);
+  const tick = () => { const el = document.getElementById(id); if (!el) return; const ms = D.dropAt(e.drop) - Date.now(); el.textContent = left(ms); if (ms <= 0) home(); else timer = setTimeout(tick, 1000); };
+  tick();
+}
+
+/* The episode list: both episodes, each open, locked with a countdown, or played with your score. */
+function home() {
+  const cards = EPS.map(e => {
+    const r = S.get("ep:" + e.id, null);
+    const right = !open(e) ? '<span class="r lock">🔒 ' + esc(D.dropDate(e.drop)) + "</span>" : r ? '<span class="r">' + r.p + "/12</span>" : '<span class="r new">play</span>';
+    return '<button type="button" class="dep' + (open(e) ? "" : " locked") + '" data-id="' + e.id + '"' + (open(e) ? "" : " disabled") + '>' +
+      '<span class="k">Episode ' + e.n + " · " + esc(e.film) + '</span><span class="t">' + e.icon + " " + esc(e.title) + "</span>" +
+      '<span class="s">' + (open(e) ? "12 questions · out now" : "Drops " + esc(when(e))) + "</span>" + right + "</button>";
+  }).join("");
+  const nxt = EPS.find(e => !open(e));
+  stage.innerHTML = '<p class="wbanner">🥒 Release week trivia 🥒<small>Two episodes, twelve questions each. Swipe-free, spoiler-free.</small></p>' +
+    (nxt ? '<p class="wcdbox"><span class="l">⏱ Episode ' + nxt.n + " drops in</span><b class=\"t\" id=\"ddcd\"></b></p>" : "") +
+    '<div class="deps">' + cards + "</div>" +
+    '<p class="howto">Finish an episode for +2 Pickle Points, once per episode, inside your 20 a day. Replays are just for fun.</p>';
+  stage.querySelectorAll(".dep[data-id]").forEach(b => b.onclick = () => play(EPS.find(x => x.id === b.dataset.id)));
+  if (nxt) countdown("ddcd", nxt);
+}
+
+/* Twelve questions, one at a time. Tap an answer: it locks, the fact shows, Next sits in a spot already held for it. */
+function play(e) {
+  clearTimeout(timer);
+  let i = 0; const picks = [];
+  stage.innerHTML = '<p class="wbanner">' + e.icon + " " + esc(e.title) + " " + e.icon + "<small>Episode " + e.n + " · " + esc(e.film) + '</small></p><div id="ddq"></div>';
+  const el = document.getElementById("ddq");
+  function draw() {
+    const x = e.qs[i];
+    el.innerHTML = '<div class="wq"><div class="wqtop"><span>Question ' + (i + 1) + " of " + e.qs.length + '</span><span class="wpips">' +
+      e.qs.map((_, k) => '<i class="' + (k < i ? (picks[k] === e.qs[k].a ? "ok" : "no") : k === i ? "cur" : "") + '"></i>').join("") + "</span></div>" +
+      '<p class="wqq">' + esc(x.q) + '</p><div class="wopts">' +
+      x.o.map((t, k) => '<button type="button" class="wopt" data-k="' + k + '">' + esc(t) + "</button>").join("") +
+      '</div><p class="wfact" aria-live="polite"></p><button type="button" class="wnext" disabled>' + (i + 1 < e.qs.length ? "Next question ▸" : "See my score ▸") + "</button></div>";
+    el.querySelectorAll(".wopt").forEach(b => b.onclick = () => pick(+b.dataset.k));
+    el.querySelector(".wnext").onclick = () => { i++; if (i < e.qs.length) draw(); else done(); };
+  }
+  function pick(k) {
+    if (picks.length > i) return;
+    const x = e.qs[i]; picks.push(k);
+    el.querySelectorAll(".wopt").forEach(b => { const j = +b.dataset.k; b.disabled = true; if (j === x.a) b.classList.add("right"); else if (j === k) b.classList.add("wrong"); });
+    el.querySelector(".wfact").textContent = (k === x.a ? "✓ Right. " : "✗ Not quite. ") + x.f;
+    const nx = el.querySelector(".wnext"); nx.disabled = false; nx.focus({ preventScroll: true });
+  }
+  function done() {
+    const p = picks.filter((k, j) => k === e.qs[j].a).length, g = picks.map((k, j) => k === e.qs[j].a ? "🟩" : "🟥").join("");
+    const first = !S.get("ep:" + e.id, null);
+    if (first) S.set("ep:" + e.id, { p, g, x: picks });
+    result(e, { p, g, x: picks }, !first);
+  }
+  draw();
+}
+
+/* Result, Back and a quiet Next, all on one screen. Nothing animates or jumps. */
+function result(e, res, replay) {
+  const other = EPS.find(x => x.id !== e.id && open(x));
+  const head = NAME + " · Ep " + e.n + " · Drop #" + D.dropNow() + (replay ? " · earlier drop" : "");
+  const share = [head, e.icon + " " + e.title + " · " + res.g + " " + res.p + "/12 · " + e.film, LINK].join("\n");
+  stage.innerHTML = '<section class="result">' +
+    '<div class="wcard"><p class="k">Episode ' + e.n + " · " + esc(e.film) + '</p><h2 class="t">' + esc(e.ranks[res.p]) + '</h2><p class="g">' + res.g + "</p>" +
+    '<p class="ddpts">' + res.p + "/12 RIGHT</p>" +
+    "<details><summary>See the answers</summary><ol>" + e.qs.map((x, j) => "<li>" + (res.x[j] === x.a ? "✓ " : "✗ ") + esc(x.q) + " <b>" + esc(x.o[x.a]) + "</b></li>").join("") + "</ol></details></div>" +
+    '<div class="pk-acts"><button type="button" class="pk-act pri" id="ddback">← Back to episodes</button><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
+    (other ? '<p class="ddnext"><a href="#" id="ddnext">Next: Episode ' + other.n + " · " + esc(other.title) + " ▸</a></p>" : '<p class="ddnext">Episode ' + EPS.find(x => x.id !== e.id).n + " drops " + esc(when(EPS.find(x => x.id !== e.id))) + ".</p>") +
+    '<textarea id="sb" class="pk-sharebox" readonly rows="4" tabindex="-1" aria-hidden="true">' + esc(share) + "</textarea></section>";
+  document.getElementById("ddback").onclick = home;
+  const n = document.getElementById("ddnext"); if (n) n.onclick = ev => { ev.preventDefault(); play(other); };
+}
+
+/* Preview bar: jump around release week. Shown off the live site only. */
+if (!LIVE) {
+  const pv = document.getElementById("pv");
+  const opts = [[48, "Before Ep 1"], [50, "Ep 1 out (Tue Dec 15 PM)"], [52, "Both out (Wed Dec 16 PM)"], [56, "Opening weekend (Fri Dec 18)"]];
+  pv.hidden = false;
+  pv.innerHTML = "<span><b>Preview.</b> Pretend it's:</span><span class=\"modes\">" + opts.map(([n, l]) => '<a href="?at=' + n + '" aria-current="' + (AT === n) + '">' + l + "</a>").join("") +
+    '</span><span>Points here are pretend and stay in this browser. <a href="#" id="pvreset">Clear my plays</a></span>';
+  document.getElementById("pvreset").onclick = ev => { ev.preventDefault(); Object.keys(localStorage).filter(k => /^dd:/.test(k)).forEach(k => localStorage.removeItem(k)); location.reload(); };
+}
+const deep = EPS.find(x => "#" + x.id === location.hash);
+if (deep && open(deep)) play(deep); else home();
+</script>
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../brag.js" data-game="dunesday" defer></script>
+</body>
+</html>
