@@ -412,7 +412,9 @@ if (!LIVE) {
   document.getElementById("pvreset").onclick = ev => { ev.preventDefault(); Object.keys(localStorage).filter(k => /^dd:/.test(k)).forEach(k => localStorage.removeItem(k)); location.reload(); };
 }
 const deep = EPS.find(x => "#" + x.id === location.hash);
-if (deep && open(deep)) play(deep); else home();
+// No entry gate: a bare visit opens the newest drop you haven't played. The list shows once all are played.
+const fresh = EPS.filter(open).reverse().find(e => !S.get("ep:" + e.id, null));
+if (deep && open(deep)) play(deep); else if (fresh) play(fresh); else home();
 </script>
 <script src="../points.js" defer></script>
 <script src="../tv-button.js" defer></script>

@@ -440,6 +440,8 @@ document.getElementById("home").onclick = e => { e.preventDefault(); go(""); };
 document.querySelectorAll('.ra-links a[aria-current="page"]').forEach(a => a.onclick = e => { e.preventDefault(); go(""); window.scrollTo(0, 0); });
 window.addEventListener("hashchange", route);
 refreshChips();
+// No entry gate: a bare visit drops straight into the next show's question. "← All shows" opens the list.
+if (!decodeURIComponent(location.hash.slice(1))) { const first = nextShow(null) || SHOWS[0].id; try { history.replaceState(null, "", location.pathname + location.search + "#" + first); } catch (e) {} }
 route();
 </script>
 

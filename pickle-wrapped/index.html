@@ -564,6 +564,7 @@ function replay(open) {
     const q = item(n), box = document.getElementById("wr1"); if (!q.qs) return;
     quiz(box, q, res => { box.innerHTML = '<section class="result">' + card(q, res) + '<p class="howto">Replays are just for fun, so no points.</p></section>'; });
   }
+  { let n0 = FIRST; while (n0 < LAST && S.get("drop:" + n0, null)) n0++; one(n0); }   // no entry gate: first unplayed drop opens right away
   strip(0);
 }
 

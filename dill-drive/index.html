@@ -949,6 +949,9 @@ function frame(now){
 fmtBest();$('carName').textContent=car.name;SEED=(Math.random()*1e9)|0;
 {let rid=store.get('dilldrive.route','brine');try{const q=new URLSearchParams(location.search).get('route');if(q&&ALL_ROUTES.some(r=>r.id===q))rid=q;}catch(e){}setRoute(ALL_ROUTES.find(r=>r.id===rid)||null);}
 addEventListener('DOMContentLoaded',()=>{if(isLive())loadWallet();});
+/* No entry gate: the Brine run starts on arrival. Pause (II or Esc) and Change mode reach garage, routes and music. */
+startRide('run');
+['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>Music.play(),{once:true,capture:true}));   // browsers unlock audio only on a first touch
 requestAnimationFrame(frame);
 })();
 </script>

@@ -588,7 +588,10 @@ function revealDrop(m, res) {
 document.getElementById("home").onclick = e => { e.preventDefault(); picker(); };
 {
   const c = CINEMAS.find(x => x.ready && x.hash === location.hash);
-  if (c) { useCinema(c); lobby(); } else { useCinema(CINEMAS[0]); picker(); }
+  // No entry gate: open the last cinema played (or the first one) right away. "← Cinemas" switches.
+  let last = null; try { last = localStorage.getItem("emn-cinema"); } catch (e) {}
+  const d = c || CINEMAS.find(x => x.ready && x.k === last) || CINEMAS.find(x => x.ready);
+  useCinema(d); if (!c) setHash(d.hash); lobby();
 }
 </script>
 
