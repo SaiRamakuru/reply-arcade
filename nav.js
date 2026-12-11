@@ -18,7 +18,7 @@
       modes: [{ label: "Hollywood", hash: "hollywood" }, { label: "Hindi", hash: "hindi" }, { label: "Telugu", hash: "telugu" },
               { label: "Tamil", hash: "tamil" }, { label: "Kannada", hash: "kannada" }] },
     { slug: "pickle-airport", name: "Pickle Airport", icon: "🛬", blurb: "Real flights over JFK, as pickles." },
-    { slug: "dunesday", name: "Dunesday Brine-Off", icon: "🏜️", blurb: "Dune and Avengers release week trivia." },
+    { slug: "dunesday", name: "Dunesday Brine-Off", icon: "🏜️", blurb: "Daily Dune and Avengers countdown trivia." },
     { slug: "pickle-wrapped", name: "Pickle Wrapped 2026", icon: "🎁", blurb: "2026 in 34 drops. Holiday season." },
     { slug: "pickle-jars", name: "Pickle Jars", icon: "🫙", blurb: "Sort 16 films into 4 jars." },
     { slug: "pickle-dilemma", name: "Pickle Dilemma", icon: "⚖️", blurb: "Pick one. Defend it." },

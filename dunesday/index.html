@@ -8,9 +8,9 @@
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Dunesday Brine-Off · Pickle Arcade</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Release week trivia for Dune: Part Three and Avengers: Doomsday. Two spoiler-free episodes, twelve questions each. An unofficial fan game on Pickle Arcade.">
-<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Dunesday Brine-Off · Pickle Arcade"><meta property="og:description" content="Release week trivia for Dune: Part Three and Avengers: Doomsday. Two spoiler-free episodes, twelve questions each. An unofficial fan game on Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/dunesday/"><meta property="og:image" content="https://pickle-arcade.com/og/dunesday.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dunesday Brine-Off on Pickle Arcade: Dune and Avengers release week trivia."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Dunesday Brine-Off · Pickle Arcade"><meta name="twitter:description" content="Release week trivia for Dune: Part Three and Avengers: Doomsday. Two spoiler-free episodes, twelve questions each. An unofficial fan game on Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og/dunesday.png"><link rel="canonical" href="https://pickle-arcade.com/dunesday/"><!-- /pickle-og -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Dunesday Brine-Off", "url": "https://pickle-arcade.com/dunesday/", "description": "Release week trivia for Dune: Part Three and Avengers: Doomsday. Two spoiler-free episodes, twelve questions each. An unofficial fan game on Pickle Arcade.", "image": "https://pickle-arcade.com/og/dunesday.png", "genre": ["Trivia", "Quiz"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<meta name="description" content="A daily trivia countdown to Dune: Part Three and Avengers: Doomsday. One spoiler-free drop a day until Dec 18. An unofficial fan game on Pickle Arcade.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Dunesday Brine-Off · Pickle Arcade"><meta property="og:description" content="A daily trivia countdown to Dune: Part Three and Avengers: Doomsday. One spoiler-free drop a day until Dec 18. An unofficial fan game on Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/dunesday/"><meta property="og:image" content="https://pickle-arcade.com/og/dunesday.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dunesday Brine-Off on Pickle Arcade: Dune and Avengers release week trivia."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Dunesday Brine-Off · Pickle Arcade"><meta name="twitter:description" content="A daily trivia countdown to Dune: Part Three and Avengers: Doomsday. One spoiler-free drop a day until Dec 18. An unofficial fan game on Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og/dunesday.png"><link rel="canonical" href="https://pickle-arcade.com/dunesday/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Dunesday Brine-Off", "url": "https://pickle-arcade.com/dunesday/", "description": "A daily trivia countdown to Dune: Part Three and Avengers: Doomsday. One spoiler-free drop a day until Dec 18. An unofficial fan game on Pickle Arcade.", "image": "https://pickle-arcade.com/og/dunesday.png", "genre": ["Trivia", "Quiz"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -227,7 +227,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   <header class="mast">
     <h1 class="logo">DUNESDAY <span class="mark">BRINE-OFF</span></h1>
   </header>
-  <p class="howto">Dune: Part Three and Avengers: Doomsday open the same week. We made one trivia episode for each. No spoilers: only the books, comics, earlier films and announced casting. Episode 1 drops Tue Dec 15 at 8:30 PM ET, Episode 2 on Wed Dec 16 at 8:30 PM ET.</p>
+  <p class="howto">Dune: Part Three and Avengers: Doomsday open the same week. So we built a daily trivia countdown. No spoilers: only the books, comics, earlier films and announced casting. A new 5-question drop every day at 11:30 AM ET, from Fri Dec 11 to release day, Fri Dec 18.</p>
   <div class="prev" id="pv" hidden></div>
   <main id="stage" aria-live="polite"></main>
 
@@ -240,43 +240,71 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 
 <script src="../drops.js?v=qt1"></script>
 <script>
-/* Dunesday Brine-Off: two trivia episodes for the week Dune: Part Three and Avengers: Doomsday open (US Dec 18, 2026).
+/* Dunesday Brine-Off: a daily countdown to Dune: Part Three and Avengers: Doomsday (US Dec 18, 2026).
+   One 5-question drop a day at 11:30 AM ET, Fri Dec 11 (drop #41) to release day Fri Dec 18 (drop #55).
    a = index of the right answer in o. f = the one-line fact shown after.
    No plot from the new films: only the books, comics, earlier films and announced casting. Facts checked Dec 11, 2026. */
+const RANKS = {
+  dune: ["Lost in the sand", "Lost in the sand", "Fresh off the sandworm", "Fremen in training", "Kwisatz Pickle-rach", "The Pickle Who Was Promised"],
+  avengers: ["Snapped out", "Snapped out", "Sidekick in a jar", "Assembled", "Earth's mightiest pickle", "Doom-proof"],
+  both: ["Lost in the multiverse", "Lost in the multiverse", "Spice-curious", "Double feature", "Dunesday ready", "Master of both worlds"]
+};
 const EPS = [
-  { id: "dune", n: 1, drop: 50, title: "Spice Must Brine", film: "Dune: Part Three", icon: "🏜️",
-    ranks: ["Lost in the sand", "Lost in the sand", "Lost in the sand", "Lost in the sand", "Fresh off the sandworm", "Fresh off the sandworm", "Fresh off the sandworm",
-            "Fremen in training", "Fremen in training", "Fremen in training", "Kwisatz Pickle-rach", "Kwisatz Pickle-rach", "The Pickle Who Was Promised"],
-    qs: [
-    { q: "Who wrote the Dune novels?", o: ["Frank Herbert", "Isaac Asimov", "Arthur C. Clarke", "Ursula K. Le Guin"], a: 0, f: "Dune came out as a novel in 1965 and won the first Nebula Award for Best Novel." },
+  { id: "dune-books", n: 1, left: 7, drop: 41, kind: "dune", title: "The Books", film: "Dune: Part Three", icon: "🏜️", qs: [
+    { q: "Who wrote the Dune novels?", o: ["Frank Herbert", "Isaac Asimov", "Arthur C. Clarke", "Ursula K. Le Guin"], a: 0, f: "Dune came out as a novel in 1965." },
     { q: "Dune: Part Three is adapted from which Frank Herbert novel?", o: ["Children of Dune", "Dune Messiah", "God Emperor of Dune", "Heretics of Dune"], a: 1, f: "Dune Messiah (1969) is the second of Herbert's six Dune novels." },
-    { q: "Who directs Dune: Part Three?", o: ["Christopher Nolan", "Ridley Scott", "Denis Villeneuve", "David Lynch"], a: 2, f: "Villeneuve has said it's his last film in Paul Atreides' story." },
-    { q: "What is the desert planet at the heart of Dune called?", o: ["Caladan", "Giedi Prime", "Kaitain", "Arrakis"], a: 3, f: "Caladan is the Atreides family's ocean home. Giedi Prime belongs to the Harkonnens." },
-    { q: "What is the spice of Arrakis properly called?", o: ["Melange", "Sapho", "Semuta", "Elacca"], a: 0, f: "Everyone just calls it the spice." },
-    { q: "What is one name for the giant sandworms of Arrakis?", o: ["Kwisatz Haderach", "Shai-Hulud", "Usul", "Lisan al-Gaib"], a: 1, f: "The name is often read as \"old man of eternity\"." },
-    { q: "Paul's Fremen name, Muad'Dib, is also the name of which desert animal?", o: ["A sand lizard", "A desert hawk", "A kangaroo mouse", "A fennec fox"], a: 2, f: "Stilgar praises the little mouse for knowing the desert and moving at night." },
-    { q: "Finish the Bene Gesserit line: \"I must not fear. Fear is the…\"", o: ["spice of life", "desert's teeth", "enemy within", "mind-killer"], a: 3, f: "It's the opening of the Litany Against Fear." },
-    { q: "How many Oscars did Dune (2021) win?", o: ["Six", "Two", "Four", "Ten"], a: 0, f: "The most of any film that night, including Best Original Score for Hans Zimmer. It had ten nominations." },
-    { q: "Who played Feyd-Rautha Harkonnen in Dune: Part Two?", o: ["Dave Bautista", "Austin Butler", "Stellan Skarsgård", "Josh Brolin"], a: 1, f: "Part Two opened in the US on March 1, 2024." },
-    { q: "Who made a secret cameo as the grown-up Alia in Dune: Part Two?", o: ["Florence Pugh", "Léa Seydoux", "Anya Taylor-Joy", "Rebecca Ferguson"], a: 2, f: "The cameo was kept quiet until the London premiere in February 2024. She plays Alia in Part Three too." },
-    { q: "Frank Herbert said he picked the title Dune partly because it echoes the sound of which word?", o: ["Moon", "June", "Tune", "Doom"], a: 3, f: "Dune and Doomsday, in cinemas the same week. Herbert called it." }
+    { q: "What is the desert planet at the heart of Dune called?", o: ["Caladan", "Giedi Prime", "Arrakis", "Kaitain"], a: 2, f: "Caladan is the Atreides family's ocean home. Giedi Prime belongs to the Harkonnens." },
+    { q: "What is the spice of Arrakis properly called?", o: ["Sapho", "Semuta", "Elacca", "Melange"], a: 3, f: "Everyone just calls it the spice." },
+    { q: "Dune won the very first Nebula Award for Best Novel. Which other award did it share in 1966?", o: ["The Hugo Award", "The Pulitzer Prize", "The Booker Prize", "The Newbery Medal"], a: 0, f: "It tied for the Hugo with Roger Zelazny's This Immortal." }
   ] },
-  { id: "avengers", n: 2, drop: 52, title: "Doom & Dill", film: "Avengers: Doomsday", icon: "🛡️",
-    ranks: ["Snapped out", "Snapped out", "Snapped out", "Snapped out", "Sidekick in a jar", "Sidekick in a jar", "Sidekick in a jar",
-            "Assembled", "Assembled", "Assembled", "Earth's mightiest pickle", "Earth's mightiest pickle", "Doom-proof"],
-    qs: [
-    { q: "Who plays Doctor Doom in Avengers: Doomsday?", o: ["Robert Downey Jr.", "Benedict Cumberbatch", "Pedro Pascal", "Chris Evans"], a: 0, f: "Marvel revealed it at San Diego Comic-Con in July 2024." },
+  { id: "doom-101", n: 2, left: 6, drop: 43, kind: "avengers", title: "Doom 101", film: "Avengers: Doomsday", icon: "🛡️", qs: [
+    { q: "What is Doctor Doom's first name?", o: ["Vincent", "Victor", "Vladimir", "Valentin"], a: 1, f: "In full: Victor von Doom." },
+    { q: "Doctor Doom rules which fictional country?", o: ["Wakanda", "Sokovia", "Latveria", "Genosha"], a: 2, f: "Latveria is a small European kingdom in the comics." },
+    { q: "Doom's first comic appearance came in 1962. Which comic?", o: ["Amazing Fantasy #15", "The Avengers #1", "Tales of Suspense #39", "The Fantastic Four #5"], a: 3, f: "Stan Lee and Jack Kirby created him." },
+    { q: "Who is Doom's oldest rival, from their university days?", o: ["Reed Richards", "Tony Stark", "Bruce Banner", "Peter Parker"], a: 0, f: "They met at Empire State University in the comics." },
+    { q: "In the comics, what does Doom's metal mask hide?", o: ["A robot face", "His scarred face", "A second mask", "Nothing at all"], a: 1, f: "Under the mask and magic-forged armor is a scarred face." }
+  ] },
+  { id: "fremen-life", n: 3, left: 5, drop: 45, kind: "dune", title: "Fremen Life", film: "Dune: Part Three", icon: "🏜️", qs: [
+    { q: "What is one name for the giant sandworms of Arrakis?", o: ["Kwisatz Haderach", "Usul", "Shai-Hulud", "Lisan al-Gaib"], a: 2, f: "The name is often read as \"old man of eternity\"." },
+    { q: "Paul's Fremen name, Muad'Dib, is also the name of which desert animal?", o: ["A sand lizard", "A desert hawk", "A fennec fox", "A kangaroo mouse"], a: 3, f: "Stilgar praises the little mouse for knowing the desert and moving at night." },
+    { q: "Finish the Bene Gesserit line: \"I must not fear. Fear is the…\"", o: ["mind-killer", "spice of life", "desert's teeth", "enemy within"], a: 0, f: "It's the opening of the Litany Against Fear." },
+    { q: "Who plays Paul Atreides in Denis Villeneuve's films?", o: ["Austin Butler", "Timothée Chalamet", "Robert Pattinson", "Tom Holland"], a: 1, f: "He's back as Paul, now emperor, in Part Three." },
+    { q: "Which Batman star joins the cast of Dune: Part Three?", o: ["Christian Bale", "Ben Affleck", "Robert Pattinson", "George Clooney"], a: 2, f: "Robert Pattinson is cast as Scytale." }
+  ] },
+  { id: "new-faces", n: 4, left: 4, drop: 47, kind: "avengers", title: "New Faces", film: "Avengers: Doomsday", icon: "🛡️", qs: [
+    { q: "Who plays Doctor Doom in Avengers: Doomsday?", o: ["Benedict Cumberbatch", "Pedro Pascal", "Chris Evans", "Robert Downey Jr."], a: 3, f: "Marvel revealed it at San Diego Comic-Con in July 2024." },
+    { q: "Who plays Reed Richards, aka Mister Fantastic, in the MCU's Fantastic Four?", o: ["Pedro Pascal", "John Krasinski", "Oscar Isaac", "Joseph Quinn"], a: 0, f: "He debuted in The Fantastic Four: First Steps (July 2025). Joseph Quinn is his Human Torch." },
+    { q: "Who plays Gambit, a role he first played in Deadpool & Wolverine (2024)?", o: ["Ryan Gosling", "Channing Tatum", "Ryan Reynolds", "Hugh Jackman"], a: 1, f: "Gambit charges playing cards with kinetic energy and throws them." },
+    { q: "Which two X-Men actors are in the Doomsday cast as Magneto and Professor X?", o: ["Michael Fassbender and James McAvoy", "Hugh Jackman and Halle Berry", "Ian McKellen and Patrick Stewart", "Evan Peters and Nicholas Hoult"], a: 2, f: "Both played the roles in Fox's X-Men films." },
+    { q: "Who plays Sam Wilson, the current Captain America?", o: ["Sebastian Stan", "Chris Evans", "Wyatt Russell", "Anthony Mackie"], a: 3, f: "Sebastian Stan is Bucky. Wyatt Russell is U.S. Agent." }
+  ] },
+  { id: "dune-films", n: 5, left: 3, drop: 49, kind: "dune", title: "The Films", film: "Dune: Part Three", icon: "🏜️", qs: [
+    { q: "Who directs Dune: Part Three?", o: ["Denis Villeneuve", "Christopher Nolan", "Ridley Scott", "David Lynch"], a: 0, f: "Villeneuve has said it's his last film in Paul Atreides' story." },
+    { q: "How many Oscars did Dune (2021) win?", o: ["Two", "Six", "Four", "Ten"], a: 1, f: "The most of any film that night. It had ten nominations." },
+    { q: "Who played Feyd-Rautha Harkonnen in Dune: Part Two?", o: ["Dave Bautista", "Stellan Skarsgård", "Austin Butler", "Josh Brolin"], a: 2, f: "Part Two opened in the US on March 1, 2024." },
+    { q: "Who made a secret cameo as the grown-up Alia in Dune: Part Two?", o: ["Florence Pugh", "Léa Seydoux", "Rebecca Ferguson", "Anya Taylor-Joy"], a: 3, f: "The cameo was kept quiet until the London premiere in February 2024. She plays Alia in Part Three too." },
+    { q: "Who composes the music for Dune: Part Three?", o: ["Hans Zimmer", "John Williams", "Ludwig Göransson", "Michael Giacchino"], a: 0, f: "His Dune (2021) score won the Oscar for Best Original Score." }
+  ] },
+  { id: "road-to-doomsday", n: 6, left: 2, drop: 51, kind: "avengers", title: "Road to Doomsday", film: "Avengers: Doomsday", icon: "🛡️", qs: [
     { q: "Before Doom, Robert Downey Jr. spent a decade playing which Marvel hero?", o: ["Doctor Strange", "Iron Man", "Hawkeye", "Captain America"], a: 1, f: "He first suited up as Tony Stark in Iron Man (2008)." },
-    { q: "What is Doctor Doom's first name?", o: ["Vincent", "Vladimir", "Victor", "Valentin"], a: 2, f: "In full: Victor von Doom." },
-    { q: "Doctor Doom rules which fictional country?", o: ["Wakanda", "Sokovia", "Genosha", "Latveria"], a: 3, f: "Latveria is a small European kingdom in the comics." },
-    { q: "Doom's first comic appearance came in 1962. Which comic?", o: ["The Fantastic Four #5", "Amazing Fantasy #15", "The Avengers #1", "Tales of Suspense #39"], a: 0, f: "Stan Lee and Jack Kirby created him." },
-    { q: "Who is Doom's oldest rival, from their university days?", o: ["Tony Stark", "Reed Richards", "Bruce Banner", "Peter Parker"], a: 1, f: "They met at Empire State University in the comics." },
-    { q: "Who plays Reed Richards, aka Mister Fantastic, in the MCU's Fantastic Four?", o: ["John Krasinski", "Oscar Isaac", "Pedro Pascal", "Joseph Quinn"], a: 2, f: "He debuted in The Fantastic Four: First Steps (July 2025). Joseph Quinn is his Human Torch." },
-    { q: "Who directs Avengers: Doomsday?", o: ["James Gunn", "Taika Waititi", "Sam Raimi", "Anthony and Joe Russo"], a: 3, f: "The Russos also made Avengers: Infinity War and Avengers: Endgame." },
-    { q: "Before it became Doomsday, Avengers 5 was announced in 2022 as Avengers: The ___ Dynasty.", o: ["Kang", "Thanos", "Ultron", "Doom"], a: 0, f: "Marvel dropped the Kang title in 2024 and revealed Doomsday at Comic-Con that July." },
-    { q: "Who plays Gambit, a role he first played in Deadpool & Wolverine (2024)?", o: ["Ryan Gosling", "Channing Tatum", "Ryan Reynolds", "Hugh Jackman"], a: 1, f: "Gambit charges playing cards with kinetic energy and throws them like grenades." },
-    { q: "Who composes the music for Avengers: Doomsday?", o: ["Hans Zimmer", "Michael Giacchino", "Alan Silvestri", "Ludwig Göransson"], a: 2, f: "He scored Endgame too. Hans Zimmer is on Dune duty." },
-    { q: "Dunesday crossover: which actor is in both Dune: Part Three and Avengers: Doomsday?", o: ["Zendaya", "Rebecca Ferguson", "Jason Momoa", "Florence Pugh"], a: 3, f: "Princess Irulan on Arrakis, Yelena Belova in the MCU. Same opening weekend." }
+    { q: "Who directs Avengers: Doomsday?", o: ["James Gunn", "Taika Waititi", "Anthony and Joe Russo", "Sam Raimi"], a: 2, f: "The Russos also made Avengers: Infinity War and Avengers: Endgame." },
+    { q: "Before it became Doomsday, Avengers 5 was announced in 2022 as Avengers: The ___ Dynasty.", o: ["Thanos", "Ultron", "Doom", "Kang"], a: 3, f: "Marvel dropped the Kang title in 2024 and revealed Doomsday at Comic-Con that July." },
+    { q: "Who composes the music for Avengers: Doomsday?", o: ["Alan Silvestri", "Hans Zimmer", "Michael Giacchino", "Ludwig Göransson"], a: 0, f: "He scored Endgame too. Hans Zimmer is on Dune duty." },
+    { q: "Before it moved to Dec 18, 2026, Avengers: Doomsday was set to open in which month of 2026?", o: ["February", "May", "July", "October"], a: 1, f: "It moved from May 1, 2026 to December 18, 2026." }
+  ] },
+  { id: "doom-eve", n: 7, left: 1, drop: 53, kind: "avengers", title: "Doom Eve", film: "Avengers: Doomsday", icon: "🛡️", qs: [
+    { q: "Doctor Doom's MCU tease came in a mid-credits scene of which 2025 film?", o: ["Thunderbolts*", "Captain America: Brave New World", "The Fantastic Four: First Steps", "Deadpool & Wolverine"], a: 2, f: "We see a figure holding a metal mask. Robert Downey Jr. was uncredited." },
+    { q: "Which giant villain did the Fantastic Four face in First Steps?", o: ["Thanos", "Kang", "Ultron", "Galactus"], a: 3, f: "Ralph Ineson played the planet-eater." },
+    { q: "Lewis Pullman's Sentry debuted in which 2025 film?", o: ["Thunderbolts*", "Captain America: Brave New World", "The Fantastic Four: First Steps", "Blade"], a: 0, f: "Florence Pugh's Yelena is on that team too, and both are in Doomsday." },
+    { q: "Avengers: Doomsday started filming in April 2025 at which UK studio?", o: ["Leavesden", "Pinewood Studios", "Shepperton", "Ealing"], a: 1, f: "Filming wrapped in September 2025." },
+    { q: "Which Avengers film is set to follow Doomsday on Dec 17, 2027?", o: ["Avengers: Endgame II", "Avengers: The Kang Dynasty", "Avengers: Secret Wars", "Avengers: Infinity Saga"], a: 2, f: "Marvel has it set for December 17, 2027." }
+  ] },
+  { id: "dunesday", n: 8, left: 0, drop: 55, kind: "both", title: "Dunesday", film: "Dune + Avengers", icon: "🥒", qs: [
+    { q: "Josh Brolin played Thanos for Marvel. Who does he play in Dune?", o: ["Stilgar", "Baron Harkonnen", "Duncan Idaho", "Gurney Halleck"], a: 3, f: "Gurney is the Atreides weapons master and one of Paul's mentors." },
+    { q: "Dave Bautista plays Drax for Marvel. Who did he play in Dune?", o: ["Glossu Rabban", "Feyd-Rautha", "Stilgar", "Thufir Hawat"], a: 0, f: "Rabban is Baron Harkonnen's nephew." },
+    { q: "Zendaya plays Chani in Dune. Who did she play in the MCU's Spider-Man films?", o: ["Gwen Stacy", "MJ", "Liz Allan", "Felicia Hardy"], a: 1, f: "She played MJ opposite Tom Holland's Peter Parker." },
+    { q: "Which actor is in both Dune: Part Three and Avengers: Doomsday?", o: ["Zendaya", "Rebecca Ferguson", "Florence Pugh", "Jason Momoa"], a: 2, f: "Princess Irulan on Arrakis, Yelena Belova in the MCU. Same opening weekend." },
+    { q: "Frank Herbert said he picked the title Dune partly because it echoes the sound of which word?", o: ["Moon", "June", "Tune", "Doom"], a: 3, f: "Dune and Doomsday, in cinemas the same day. Herbert called it." }
   ] }
 ];
 
@@ -284,6 +312,9 @@ const D = PKDrops, LINK = "https://pickle-arcade.com/dunesday/", NAME = "Dunesda
 const LIVE = /(^|\.)pickle-arcade\.com$/.test(location.hostname);
 /* Preview only (never on pickle-arcade.com): ?at=N pretends drop #N just landed. */
 const AT = LIVE ? 0 : +(new URLSearchParams(location.search).get("at") || EPS[0].drop);
+const LEFT = e => e.left ? e.left + (e.left === 1 ? " day" : " days") + " to go" : "Release day";
+const MAXQ = e => e.qs.length;
+const rank = (e, p) => RANKS[e.kind][Math.round(p * 5 / MAXQ(e))];
 if (AT > 0) { const t0 = D.dropAt(AT) + 60000, real = Date.now.bind(Date), s0 = real(); Date.now = () => t0 + (real() - s0); }
 
 const S = {
@@ -304,27 +335,28 @@ function countdown(id, e) {
 
 /* The episode list: both episodes, each open, locked with a countdown, or played with your score. */
 function home() {
+  const live = EPS.filter(open), nxt = EPS.find(e => !open(e));
   const cards = EPS.map(e => {
-    const r = S.get("ep:" + e.id, null);
-    const right = !open(e) ? '<span class="r lock">🔒 ' + esc(D.dropDate(e.drop)) + "</span>" : r ? '<span class="r">' + r.p + "/12</span>" : '<span class="r new">play</span>';
-    return '<button type="button" class="dep' + (open(e) ? "" : " locked") + '" data-id="' + e.id + '"' + (open(e) ? "" : " disabled") + '>' +
-      '<span class="k">Episode ' + e.n + " · " + esc(e.film) + '</span><span class="t">' + e.icon + " " + esc(e.title) + "</span>" +
-      '<span class="s">' + (open(e) ? "12 questions · out now" : "Drops " + esc(when(e))) + "</span>" + right + "</button>";
-  }).join("");
-  const nxt = EPS.find(e => !open(e));
-  stage.innerHTML = '<p class="wbanner">🥒 Release week trivia 🥒<small>Two episodes, twelve questions each. Spoiler-free.</small></p>' +
-    (nxt ? '<p class="wcdbox"><span class="l">⏱ Episode ' + nxt.n + " drops in</span><b class=\"t\" id=\"ddcd\"></b></p>" : "") +
-    '<div class="deps">' + cards + "</div>" +
-    '<p class="howto">Finish an episode for +2 Pickle Points, once per episode, inside your 20 a day. Replays are just for fun.</p>';
+    const r = S.get("ep:" + e.id, null), o = open(e);
+    const right = !o ? '<span class="r lock">🔒 ' + esc(D.dropDate(e.drop)) + "</span>" : r ? '<span class="r">' + r.p + "/" + MAXQ(e) + "</span>" : '<span class="r new">play</span>';
+    return '<button type="button" class="dep' + (o ? "" : " locked") + '" data-id="' + e.id + '"' + (o ? "" : " disabled") + '>' +
+      '<span class="k">' + esc(LEFT(e)) + " · " + esc(e.film) + '</span><span class="t">' + e.icon + " " + esc(e.title) + "</span>" +
+      '<span class="s">' + (o ? MAXQ(e) + " questions · out now" : "Drops " + esc(when(e))) + "</span>" + right + "</button>";
+  });
+  const order = live.slice().reverse().map(e => cards[EPS.indexOf(e)]).concat(EPS.filter(e => !open(e)).map(e => cards[EPS.indexOf(e)]));
+  stage.innerHTML = '<p class="wbanner">🥒 The countdown is on 🥒<small>A new spoiler-free drop every day at 11:30 AM ET until Dec 18.</small></p>' +
+    (nxt ? '<p class="wcdbox"><span class="l">⏱ Next drop in</span><b class="t" id="ddcd"></b></p>' : "") +
+    '<div class="deps">' + order.join("") + "</div>" +
+    '<p class="howto">Finish a drop for +2 Pickle Points, once per drop, inside your 20 a day. Replays are just for fun.</p>';
   stage.querySelectorAll(".dep[data-id]").forEach(b => b.onclick = () => play(EPS.find(x => x.id === b.dataset.id)));
   if (nxt) countdown("ddcd", nxt);
 }
 
-/* Twelve questions, one at a time. Tap an answer: it locks, the fact shows, Next sits in a spot already held for it. */
+/* Five questions, one at a time. Tap an answer: it locks, the fact shows, Next sits in a spot already held for it. */
 function play(e) {
   clearTimeout(timer);
   let i = 0; const picks = [];
-  stage.innerHTML = '<p class="wbanner">' + e.icon + " " + esc(e.title) + " " + e.icon + "<small>Episode " + e.n + " · " + esc(e.film) + '</small></p><div id="ddq"></div>';
+  stage.innerHTML = '<p class="wbanner">' + e.icon + " " + esc(e.title) + " " + e.icon + "<small>" + esc(LEFT(e)) + " · " + esc(e.film) + '</small></p><div id="ddq"></div>';
   const el = document.getElementById("ddq");
   function draw() {
     const x = e.qs[i];
@@ -354,15 +386,16 @@ function play(e) {
 
 /* Result, Back and a quiet Next, all on one screen. Nothing animates or jumps. */
 function result(e, res, replay) {
-  const other = EPS.find(x => x.id !== e.id && open(x));
-  const head = NAME + " · Ep " + e.n + " · Drop #" + D.dropNow() + (replay ? " · earlier drop" : "");
-  const share = [head, e.icon + " " + e.title + " · " + res.g + " " + res.p + "/12 · " + e.film, LINK].join("\n");
+  const other = EPS.slice().reverse().find(x => x.id !== e.id && open(x) && !S.get("ep:" + x.id, null));
+  const nxt = EPS.find(x => !open(x));
+  const head = NAME + " · " + e.title + " · Drop #" + D.dropNow() + (replay ? " · earlier drop" : "");
+  const share = [head, e.icon + " " + e.title + " · " + res.g + " " + res.p + "/" + MAXQ(e) + " · " + e.film, LINK].join("\n");
   stage.innerHTML = '<section class="result">' +
-    '<div class="wcard"><p class="k">Episode ' + e.n + " · " + esc(e.film) + '</p><h2 class="t">' + esc(e.ranks[res.p]) + '</h2><p class="g">' + res.g + "</p>" +
-    '<p class="ddpts">' + res.p + "/12 RIGHT</p>" +
+    '<div class="wcard"><p class="k">' + esc(LEFT(e)) + " · " + esc(e.film) + '</p><h2 class="t">' + esc(rank(e, res.p)) + '</h2><p class="g">' + res.g + "</p>" +
+    '<p class="ddpts">' + res.p + "/" + MAXQ(e) + " RIGHT</p>" +
     "<details><summary>See the answers</summary><ol>" + e.qs.map((x, j) => "<li>" + (res.x[j] === x.a ? "✓ " : "✗ ") + esc(x.q) + " <b>" + esc(x.o[x.a]) + "</b></li>").join("") + "</ol></details></div>" +
-    '<div class="pk-acts"><button type="button" class="pk-act pri" id="ddback">← Back to episodes</button><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
-    (other ? '<p class="ddnext"><a href="#" id="ddnext">Next: Episode ' + other.n + " · " + esc(other.title) + " ▸</a></p>" : '<p class="ddnext">Episode ' + EPS.find(x => x.id !== e.id).n + " drops " + esc(when(EPS.find(x => x.id !== e.id))) + ".</p>") +
+    '<div class="pk-acts"><button type="button" class="pk-act pri" id="ddback">← Back to the countdown</button><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
+    (other ? '<p class="ddnext"><a href="#" id="ddnext">Next: ' + esc(other.title) + " · " + esc(LEFT(other)) + " ▸</a></p>" : nxt ? '<p class="ddnext">Next drop: ' + esc(nxt.title) + ", " + esc(when(nxt)) + ".</p>" : '<p class="ddnext">That was the last drop. Enjoy the films.</p>') +
     '<textarea id="sb" class="pk-sharebox" readonly rows="4" tabindex="-1" aria-hidden="true">' + esc(share) + "</textarea></section>";
   document.getElementById("ddback").onclick = home;
   const n = document.getElementById("ddnext"); if (n) n.onclick = ev => { ev.preventDefault(); play(other); };
@@ -371,7 +404,7 @@ function result(e, res, replay) {
 /* Preview bar: jump around release week. Shown off the live site only. */
 if (!LIVE) {
   const pv = document.getElementById("pv");
-  const opts = [[48, "Before Ep 1"], [50, "Ep 1 out (Tue Dec 15 PM)"], [52, "Both out (Wed Dec 16 PM)"], [56, "Opening weekend (Fri Dec 18)"]];
+  const opts = [[40, "Before the countdown"]].concat(EPS.map(e => [e.drop, D.dropDate(e.drop) + " · " + LEFT(e)]), [[57, "After release"]]);
   pv.hidden = false;
   pv.innerHTML = "<span><b>Preview.</b> Pretend it's:</span><span class=\"modes\">" + opts.map(([n, l]) => '<a href="?at=' + n + '" aria-current="' + (AT === n) + '">' + l + "</a>").join("") +
     '</span><span>Points here are pretend and stay in this browser. <a href="#" id="pvreset">Clear my plays</a></span>';
