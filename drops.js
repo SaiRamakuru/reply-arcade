@@ -119,7 +119,7 @@
      nextLabel                optional: the label of the first after-drop move (default "Play earlier drops ▸")
      first                    optional: the game's first drop number; nothing older shows (default 1)
      cell(n, saved)           optional: the Earlier drops button's label for drop n (default "8:30 PM #n"), e.g. its theme
-     nextMove(n)              optional: the first after-drop move instead of the next unplayed drop here, e.g. the next show or cinema.
+     nextMove(n)              optional: the move to another pick (show, cinema) once every drop here is played. Until then Next stays here.
                               Return { label, sub, go } or null to fall back to the default. */
   function mount(o) {
     css();
@@ -210,11 +210,12 @@
     // the first of the three after-drop moves: the newest drop this player hasn't played yet, swapped in place
     var move = null;
     function nextHTML(n) {
-      move = o.nextMove ? o.nextMove(n) : null;
+      // stay inside the player's pick (cinema, show, language): its older drops come first; another pick only once this one is used up
+      move = o.nextMove && !nextUnplayed(n) ? o.nextMove(n) : null;
       if (move) return '<button type="button" class="pk-act pri" id="pkd-next" data-move="1"><span class="l">' + esc(move.label) + '</span><span class="s">' + esc(move.sub) + "</span></button>";
       var k = nextUnplayed(n);
       if (!k) return '<p class="pk-done">All caught up. The next drop lands in ' + hm(msToNext()) + ".</p>";
-      var sub = slot(k) + " #" + k + " · " + (isToday(k) ? "today, earns points" : dropDate(k) + ", just for fun");
+      var sub = (o.nextMove && o.label ? o.label + " · " : "") + slot(k) + " #" + k + " · " + (isToday(k) ? "today, earns points" : dropDate(k) + ", just for fun");
       return '<button type="button" class="pk-act pri" id="pkd-next" data-n="' + k + '"><span class="l">' + (o.nextLabel || (k === DROP ? "Play the latest drop ▸" : "Play earlier drops ▸")) + '</span><span class="s">' + sub + "</span></button>";
     }
     // result, score, then just three moves: next unplayed drop, other games, brag (brag.js wires Brag and Other games)
