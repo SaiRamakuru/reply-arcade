@@ -47,3 +47,4 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 .pkd.reel .reveal{margin-top:6px}
 .pkd.reel .board{margin-bottom:4px}
 .chips .ux-how-pill,.dateline .ux-how-pill{min-height:0;padding:5px 10px;font-size:13px}
+#stage .bar + p.howto{display:none}
