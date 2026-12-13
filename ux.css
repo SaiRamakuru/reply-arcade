@@ -97,3 +97,5 @@ html.ux-game h1 span{white-space:nowrap}
 .pk-loading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pk-muted{color:var(--muted,#C9BCE6)}
 .ux-pick .pk-pick-f+span{flex:1}
+.pk-pill{display:inline-flex;align-items:center;gap:6px}
+.pk-pill .pk-pill-f{width:22px;height:22px;border-width:1px}

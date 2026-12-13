@@ -146,6 +146,13 @@
       var k = langOf(bt.getAttribute("data-k") + " " + bt.textContent); if (!k) continue;
       bt.classList.add("pk-has-lang"); bt.insertAdjacentHTML("beforeend", pkImg(k, "pk-lang", 1, 30));
     }
+    // small pill pickers (Pickle Jars): the pickle sits inline before the name
+    var ps = (root.querySelectorAll ? root : document).querySelectorAll('[role="group"][aria-label*="cinema" i] button');
+    for (var j = 0; j < ps.length; j++) {
+      var pb = ps[j]; if (pb.dataset.pk || pb.closest(".cinemas,.cins")) continue; pb.dataset.pk = "1";
+      var pk = langOf(pb.textContent); if (!pk) continue;
+      pb.classList.add("pk-pill"); pb.insertAdjacentHTML("afterbegin", pkImg(pk, "pk-face pk-pill-f", 1, 22));
+    }
   }
   function loadingPip(root) {
     var ps = (root.querySelectorAll ? root : document).querySelectorAll("p");
