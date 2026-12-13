@@ -22,7 +22,7 @@ function msToNext() { return dropAt(dropNow() + 1) - Date.now(); }
 function slot(n) { return n < CUT ? (n % 2 ? "Midnight" : "Noon") : (n % 2 ? "11:30 AM" : "8:30 PM"); }
 function slotAt(n) { return n < CUT ? (n % 2 ? "midnight Central" : "noon Central") : (n % 2 ? "11:30 AM Eastern" : "8:30 PM Eastern"); }
 
-var SHELL = "pa-shell-v1", OFFLINE = "/offline.html";
+var SHELL = "pa-shell-v2", OFFLINE = "/offline.html";
 self.addEventListener("install", function (e) {
   self.skipWaiting();
   e.waitUntil(caches.open(SHELL).then(function (c) { return c.addAll([OFFLINE, "/icons/icon-192.png"]); }).catch(function () {}));

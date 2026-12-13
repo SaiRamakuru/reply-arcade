@@ -3,8 +3,12 @@
       It never blocks the game: you can play straight away.
    2. Pickers: the cinema / category grid folds into one line ("Cinema: Telugu · Change") until you tap it.
    3. Readability: no text smaller than 13px; titles, buttons and labels use a clean bold sans (Atkinson Hyperlegible).
-      The pixel fonts stay only on logos, section headings and big countdown digits. */
+      The pixel fonts stay only on logos, section headings and big countdown digits.
+   4. Pickle hosts (Dec 13): one of the eight pickles hosts each game group. The host gives the how-to tip on your first visit
+      (gone on your first tap), says one still line on the result, fronts the What's new banner and each language in the pickers. */
 (function () {
+  var ME = document.currentScript && document.currentScript.src;
+  var BASE = ME ? ME.replace(/ux\.js(\?.*)?$/, "") : "/";
   var parts = location.pathname.split("/").filter(function (p) { return p && p !== "index.html"; });
   var slug = parts[parts.length - 1] || "home";
 
@@ -27,7 +31,34 @@
     "cricket-cards": SPORT("cricketer"), "football-cards": SPORT("footballer"), "basketball-cards": SPORT("player"),
     "gridiron-cards": SPORT("player"), "baseball-cards": SPORT("player"), "tennis-cards": SPORT("player"), "grand-prix-cards": SPORT("driver")
   };
-  var NOFONT = { "dill-drive": 1 };   // full-screen game with its own tight HUD
+  var NOFONT = { "dill-drive": 1 };
+
+  /* ---------- 4. Pickle hosts ---------- */
+  var PK = {
+    dylan: { n: "Dylan", lines: ["Correct. Not even correct-ish.", "Correct-ish. I'll allow it.", "I've seen worse. Not many.", "Let's call that research."] },
+    gerry: { n: "Gerry", lines: ["I'm crying. Happy tears this time.", "Not bad! I have a fan theory about you.", "It's fine. I'm only crying a little.", "Saddest ending since Titanic."] },
+    ravi: { n: "Ravi", lines: ["Mass entry! Full whistles.", "Decent. The hero always wins the second half.", "Interval twist. Comeback next drop.", "Flop this time. Re-release next drop."] },
+    dilly: { n: "Dilly", lines: ["10 jars. No notes.", "Solid 6 jars. Lowkey good.", "It's giving... effort.", "0 jars. Respectfully."] },
+    vince: { n: "Vince", lines: ["Fine. Back in my day that got a medal.", "Not bad, kid.", "My knees run faster than that.", "Back in my day we got at least one."] },
+    hallie: { n: "Hallie", lines: ["That's a wrap. Perfect take.", "Good take. We'll fix the rest in the edit.", "I've seen half of that. Next take.", "Cut! Let's go again."] },
+    pip: { n: "Pip", lines: ["Wow. How did you know all that?", "That's really good. Is it? It is.", "I'd have got fewer. Probably.", "It's okay. I'm not pickled yet either."] },
+    bea: { n: "Bea", lines: ["", "", "", ""] }
+  };
+  // which pickle hosts which game (Dilly is 14, so she stays off Pickle Dilemma and the 18+ Shop)
+  var HOST = {
+    "dunesday": "gerry", "pickle-wrapped": "gerry", "pickle-dilemma": "gerry",
+    "real-or-fake": "dilly", "higher-or-lower": "dilly", "who-said-it": "dilly",
+    "reel-pickle": "ravi", "emoji-movie-night": "ravi", "pickle-jars": "dylan", "fandom-trivia": "dylan",
+    "cricket-cards": "vince", "football-cards": "vince", "basketball-cards": "vince", "gridiron-cards": "vince",
+    "baseball-cards": "vince", "tennis-cards": "vince", "grand-prix-cards": "vince", "dill-drive": "vince",
+    "pickle-airport": "pip", "pickle-tv": "hallie", "shop": "bea", "leaderboards": "hallie"
+  };
+  var LANG = { telugu: "ravi", hindi: "hallie", tamil: "vince", kannada: "gerry", malayalam: "bea", hollywood: "dylan", english: "dylan", korean: "dilly" };
+  function pkSrc(k, face) { return BASE + "pickles/" + k + (face ? "-face" : "") + ".webp?v=1"; }
+  function pkImg(k, cls, face, size) {
+    return '<img class="' + cls + '" src="' + pkSrc(k, face) + '" alt="" width="' + size + '" height="' + size + '" decoding="async" loading="lazy" onerror="this.remove()">';
+  }
+  function langOf(t) { var m = String(t || "").toLowerCase().match(/telugu|hindi|tamil|kannada|malayalam|hollywood|english|korean/); return m ? LANG[m[0]] : null; }   // full-screen game with its own tight HUD
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -45,7 +76,8 @@
       p = p.nextElementSibling;
     }
     var key = "ux-how:" + slug, seen = get(key) === "1";
-    var card = h("section", "ux-how", '<div class="ux-how-h"><b>How to play</b><button type="button" class="ux-x" aria-label="Hide how to play">✕</button></div><ol>' +
+    var hk = HOST[slug], host = hk && PK[hk];
+    var card = h("section", "ux-how", '<div class="ux-how-h">' + (host ? '<span class="pk-who">' + pkImg(hk, "pk-face", 1, 44) + "<span><b>How to play</b><small>with " + host.n + "</small></span></span>" : "<b>How to play</b>") + '<button type="button" class="ux-x" aria-label="Hide how to play">✕</button></div><ol>' +
       steps.map(function (s) { return '<li><span class="e" aria-hidden="true">' + s[0] + "</span><span>" + esc(s[1]) + "</span></li>"; }).join("") + "</ol>" +
       (document.getElementById("how-to-play") || document.querySelector("details.rules") ? '<button type="button" class="more">Full rules and FAQ</button>' : ""));
     card.setAttribute("aria-label", "How to play");
@@ -56,7 +88,8 @@
     if (row) { row.appendChild(pill); wrap = pill; } else anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
     anchor.parentNode.insertBefore(card, anchor.nextSibling);
     function open(on) { card.hidden = !on; wrap.hidden = on; pill.setAttribute("aria-expanded", String(on)); }
-    open(!seen);
+    // with a host, the first-visit tip is a speech bubble above the dock instead: nothing moves, and your first tap anywhere clears it
+    if (host && !seen) { open(false); tipBubble(hk, steps, key); } else open(!seen);
     pill.onclick = function () { open(true); };
     card.querySelector(".ux-x").onclick = function () { set(key, "1"); open(false); pill.focus({ preventScroll: true }); };
     var more = card.querySelector(".more");
@@ -68,6 +101,79 @@
     new MutationObserver(function (m, obs) {
       if (stage.querySelector(".result,.pkd-res,[aria-label=Result]")) { set(key, "1"); obs.disconnect(); }
     }).observe(stage, { childList: true, subtree: true });
+  }
+
+  function tipBubble(hk, steps, key) {
+    var b = h("aside", "pk-tip", '<span class="pk-tip-f">' + pkImg(hk, "pk-face", 1, 56) + '</span><span class="pk-tip-t"><b>' + esc(PK[hk].n) + "</b>" +
+      steps.map(function (s) { return '<span class="pk-tip-l"><span aria-hidden="true">' + s[0] + "</span> " + esc(s[1]) + "</span>"; }).join("") + "</span>");
+    b.setAttribute("aria-label", "How to play, from " + PK[hk].n);
+    b.setAttribute("role", "note");
+    document.body.appendChild(b);
+    function gone(e) {
+      // a tap on the bubble itself only clears it; any other tap clears it and still does what it does
+      if (e && b.contains(e.target)) { e.preventDefault(); e.stopPropagation(); }
+      set(key, "1"); b.remove();
+      document.removeEventListener("pointerdown", gone, true); document.removeEventListener("keydown", gone, true);
+    }
+    document.addEventListener("pointerdown", gone, true); document.addEventListener("keydown", gone, true);
+  }
+
+  /* ---------- 4b. Hosts on results, home rows, What's new, language pickers, loading lines ---------- */
+  function band(sec) {
+    var t = sec.querySelector(".pkd-pts"), txt = (t ? t.textContent : sec.textContent) || "";
+    var m = txt.match(/(\d+)\s*\/\s*(\d+)/);
+    if (!m || +m[2] === 0) return -1;
+    var r = +m[1] / +m[2];
+    return r >= 0.9 ? 0 : r >= 0.5 ? 1 : r > 0 ? 2 : 3;
+  }
+  function resultLine(sec) {
+    var hk = HOST[slug]; if (!hk || hk === "bea" || sec.dataset.pk) return;
+    sec.dataset.pk = "1";
+    var b = band(sec), line = b < 0 ? "Nice one. See you at the next drop." : PK[hk].lines[b];
+    var row = h("p", "pk-say", pkImg(hk, "pk-face", 1, 40) + "<span><b>" + esc(PK[hk].n) + "</b> " + esc(line) + "</span>");
+    var pts = sec.querySelector(".pkd-pts");
+    if (pts) pts.parentNode.insertBefore(row, pts.nextSibling); else sec.appendChild(row);
+  }
+  function results(root) {
+    var list = root.querySelectorAll ? root.querySelectorAll(".pkd-res,section.result,[aria-label=Result]") : [];
+    for (var i = 0; i < list.length; i++) resultLine(list[i]);
+    if (root.matches && root.matches(".pkd-res,section.result,[aria-label=Result]")) resultLine(root);
+  }
+  function langBadges(root) {
+    var bs = (root.querySelectorAll ? root : document).querySelectorAll(".cinemas .cin, .cins .cin");
+    for (var i = 0; i < bs.length; i++) {
+      var bt = bs[i]; if (bt.dataset.pk) continue; bt.dataset.pk = "1";
+      var k = langOf(bt.getAttribute("data-k") + " " + bt.textContent); if (!k) continue;
+      bt.classList.add("pk-has-lang"); bt.insertAdjacentHTML("beforeend", pkImg(k, "pk-lang", 1, 30));
+    }
+  }
+  function loadingPip(root) {
+    var ps = (root.querySelectorAll ? root : document).querySelectorAll("p");
+    for (var i = 0; i < ps.length; i++) {
+      var p = ps[i];
+      if (p.dataset.pk || p.children.length || !/^Loading\b/.test(p.textContent.trim())) continue;
+      p.dataset.pk = "1"; p.classList.add("pk-loading");
+      p.insertAdjacentHTML("afterbegin", pkImg("pip", "pk-face", 1, 36));
+      p.insertAdjacentHTML("beforeend", ' <span class="pk-muted">Pip is fetching it.</span>');
+    }
+  }
+  var ROWS = { "cat-pop": "gerry", "cat-quick": "dilly", "cat-movies": "dylan", "cat-sports": "vince", "cat-racing": "vince", "cat-soon": "pip" };
+  var SLIDE = { "fandom-trivia": "dylan", "dunesday": "gerry", "pickle-wrapped": "gerry", "pickle-tv": "hallie", "dill-drive": "vince", "#cat-quick": "dilly" };
+  function home() {
+    Object.keys(ROWS).forEach(function (id) {
+      var sec = document.getElementById(id), k = ROWS[id]; if (!sec || sec.dataset.pk) return; sec.dataset.pk = "1";
+      var sub = sec.querySelector(".cat-sub");
+      if (sub) { sub.classList.add("pk-host"); sub.insertAdjacentHTML("afterbegin", pkImg(k, "pk-face", 1, 40) + "<b>" + PK[k].n + "</b> "); }
+    });
+    var wh = document.querySelector(".whatsnew .wn-h");
+    if (wh && !wh.dataset.pk) { wh.dataset.pk = "1"; wh.insertAdjacentHTML("beforeend", '<span class="pk-wn-by">' + pkImg("hallie", "pk-face", 1, 36) + "<span><b>Hallie</b> picks what's new</span></span>"); }
+    document.querySelectorAll(".wn-slide").forEach(function (a) {
+      if (a.dataset.pk) return; a.dataset.pk = "1";
+      var href = a.getAttribute("href") || "", k = null;
+      Object.keys(SLIDE).forEach(function (m) { if (!k && href.indexOf(m) === 0) k = SLIDE[m]; });
+      var t = a.querySelector(".wn-txt"); if (!k || !t) return;
+      t.classList.add("pk-wn-has"); t.insertAdjacentHTML("beforeend", pkImg(k, "pk-wn-body", 0, 112));
+    });
   }
 
   /* ---------- 2. Folded pickers ---------- */
@@ -85,8 +191,8 @@
       return (first ? first.textContent : on.textContent).trim();
     }
     function draw() {
-      var c = current();
-      btn.innerHTML = '<span><span class="k">' + esc(noun) + '</span><span class="v">' + esc(c || "Choose") + '</span></span><span class="c">' + (btn.getAttribute("aria-expanded") === "true" ? "Close ▴" : "Change ▾") + "</span>";
+      var c = current(), lk = langOf(c);
+      btn.innerHTML = (lk ? pkImg(lk, "pk-face pk-pick-f", 1, 34) : "") + '<span><span class="k">' + esc(noun) + '</span><span class="v">' + esc(c || "Choose") + '</span></span><span class="c">' + (btn.getAttribute("aria-expanded") === "true" ? "Close ▴" : "Change ▾") + "</span>";
     }
     function open(on) {
       btn.setAttribute("aria-expanded", String(on));
@@ -136,8 +242,14 @@
   function start() {
     if (slug !== "home" && !NOFONT[slug]) document.documentElement.classList.add("ux-game");
     howTo(); pickers(); fixFonts(document.body);
+    if (slug === "home") home();
+    results(document.body); langBadges(document); loadingPip(document);
     new MutationObserver(function (ms) {
-      ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1 && !n.closest(".ux-how,.ux-pick")) later(n); }); });
+      ms.forEach(function (m) { m.addedNodes.forEach(function (n) {
+        if (n.nodeType !== 1 || n.closest(".ux-how,.ux-pick,.pk-tip,.pk-say")) return;
+        // hosts go in before the browser paints, so nothing shifts after it shows
+        results(n); langBadges(n); loadingPip(n); later(n);
+      }); });
     }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
