@@ -85,7 +85,7 @@
     ".pkd-archtog:hover{border-color:var(--lime,#A3E635)}.pkd-archtog b{font-family:var(--f-display,system-ui);font-size:17px}.pkd-archtog .c{font-size:14px;color:var(--muted,#C9BCE6)}.pkd-archtog .ch{font-size:15px;color:var(--lime,#A3E635);transition:transform .15s}" +
     ".pkd-archtog[aria-expanded=true] .ch{transform:rotate(90deg)}" +
     ".pkd.reel{gap:10px}.pkd.reel .pkd-head{border-bottom:0;padding-bottom:0}" +
-    ".pkd-card{position:relative;touch-action:pan-y;will-change:transform}" +
+    ".pkd-card{position:relative;will-change:transform}.pkd-card.swipe{touch-action:pan-x pinch-zoom}" +
     ".pkd-card.out{transition:transform .18s ease-in,opacity .18s ease-in;transform:translateY(-36px);opacity:0}" +
     ".pkd-card.in{animation:pkdIn .2s ease-out}@keyframes pkdIn{from{transform:translateY(36px);opacity:0}to{transform:none;opacity:1}}" +
     ".pkd-card.back{animation:pkdBack .2s ease-out}@keyframes pkdBack{from{transform:translateY(-36px);opacity:0}to{transform:none;opacity:1}}" +
@@ -258,17 +258,22 @@
     function wireReel() {
       if (!o.reel || o.stage.dataset.reel) return;
       o.stage.dataset.reel = "1";
-      var x0 = 0, y0 = 0, t0 = 0, on = false;
+      // On an answered card a quick flick up is Next and a flick down goes back; a slow drag still scrolls the page.
+      var x0 = 0, y0 = 0, yl = 0, t0 = 0, on = false;
       o.stage.addEventListener("touchstart", function (e) {
-        if (!e.target.closest("#pkd-play")) return;
-        on = true; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+        var c = e.target.closest("#pkd-play");
+        if (!c || !c.classList.contains("swipe") || e.target.closest("a,button,input,textarea")) return;
+        on = true; x0 = e.touches[0].clientX; y0 = yl = e.touches[0].clientY; t0 = Date.now();
+      }, { passive: true });
+      o.stage.addEventListener("touchmove", function (e) {
+        if (!on) return; var y = e.touches[0].clientY; window.scrollBy(0, yl - y); yl = y;
       }, { passive: true });
       o.stage.addEventListener("touchend", function (e) {
         if (!on) return; on = false;
         var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
-        if (Math.abs(dy) < 60 || Math.abs(dx) > Math.abs(dy) * .8 || Date.now() - t0 > 900) return;
+        if (Math.abs(dy) < 50 || Math.abs(dx) > Math.abs(dy) * .8 || Date.now() - t0 > 380) return;
         if (dy < 0) { var b = document.getElementById("pkd-next"); if (b && b.dataset.n && saved(view)) go(+b.dataset.n, 1); }
-        else if (hist.length && saved(view) && window.pageYOffset < 400) go(hist.pop(), -1);
+        else if (hist.length && saved(view)) go(hist.pop(), -1);
       }, { passive: true });
       document.addEventListener("keydown", function (e) {
         if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
@@ -290,13 +295,14 @@
         o.stage.innerHTML = '<div class="pkd' + (o.reel ? " reel" : "") + '">' + head(n) + '<div id="pkd-play" class="pkd-card"></div>' + cdHTML() + archHTML() + "</div>";
         el = document.getElementById("pkd-play"); wireArch(); wireReel();
       }
+      el.classList.toggle("swipe", !!(o.reel && res));
       if (res) { el.innerHTML = resultHTML(n, q, res); wireResult(n); }
       else o.play(el, q, n, function (r) {
         if (saved(n)) return;
         store.set("drop:" + n, r);
         bump(n, r.p > 0);
         if (o.onView) o.onView(n, today, streak());
-        el.innerHTML = resultHTML(n, q, r); wireResult(n);
+        el.innerHTML = resultHTML(n, q, r); wireResult(n); if (o.reel) el.classList.add("swipe");
         refreshArch();
         var b = document.getElementById("pkd-next"); if (b) b.focus({ preventScroll: true });
       });
