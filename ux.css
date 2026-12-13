@@ -3,7 +3,10 @@
    2. How to play: a short 3-step card at the top of each game (ux.js builds it).
    3. Pickers: cinema and category choices fold into one line until you want to change them. */
 
-/* 1. Readability */
+/* 1. Readability. Titles, buttons and labels use a clean bold sans; pixel fonts stay on logos and section headings. */
+@font-face{font-family:"PA Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-400-latin.woff2) format("woff2")}
+@font-face{font-family:"PA Sans";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-700-latin.woff2) format("woff2")}
+:root{--f-display:"PA Sans","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif!important}
 body::after{opacity:.22!important}
 body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 .foot p,footer.foot p{font-size:14.5px!important;line-height:1.6!important}

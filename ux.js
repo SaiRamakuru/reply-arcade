@@ -2,7 +2,8 @@
    1. How to play: a 3-step card at the top of each game. Open on your first visit, then a small "How to play" pill.
       It never blocks the game: you can play straight away.
    2. Pickers: the cinema / category grid folds into one line ("Cinema: Telugu · Change") until you tap it.
-   3. Readability: no text smaller than 13px, and the blocky pixel font swaps for the rounder one when it's tiny. */
+   3. Readability: no text smaller than 13px; titles, buttons and labels use a clean bold sans (Atkinson Hyperlegible).
+      The pixel fonts stay only on logos, section headings and big countdown digits. */
 (function () {
   var parts = location.pathname.split("/").filter(function (p) { return p && p !== "index.html"; });
   var slug = parts[parts.length - 1] || "home";
@@ -104,6 +105,8 @@
 
   /* ---------- 3. Readability floor ---------- */
   var queue = [], qt = null;
+  var SANS = '"PA Sans","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif';
+  var KEEP_PIXEL = "h1,.logo,.ra-home,.sec h2,.pa-social-label,footer b";
   function fixFonts(root) {
     if (NOFONT[slug]) return;
     var els = root.querySelectorAll ? root.querySelectorAll("*") : [];
@@ -113,10 +116,14 @@
       var txt = false;
       for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) { txt = true; break; }
       if (!txt) continue;
-      var cs = getComputedStyle(el), fs = parseFloat(cs.fontSize);
+      var cs = getComputedStyle(el), fs = parseFloat(cs.fontSize), ff = cs.fontFamily;
       if (!fs) continue;
-      if (/Press Start/i.test(cs.fontFamily)) {
-        if (fs < 12) { el.style.fontFamily = 'var(--f-display,"Pixelify Sans"),system-ui,sans-serif'; el.style.fontWeight = "700"; el.style.fontSize = Math.max(14, Math.round(fs * 1.4)) + "px"; el.style.letterSpacing = ".02em"; }
+      if (/Press Start/i.test(ff)) {
+        // the blocky pixel font stays only on logos, section headings and big countdown digits
+        if (fs < 22 && !el.closest(KEEP_PIXEL)) { el.style.fontFamily = SANS; el.style.fontWeight = "700"; el.style.letterSpacing = ".02em"; el.style.fontSize = Math.max(14, Math.round(fs * 1.15)) + "px"; }
+      } else if (/Pixelify/i.test(ff)) {
+        el.style.fontFamily = SANS; el.style.fontWeight = "700"; el.style.letterSpacing = ".01em";
+        if (fs < 14) el.style.fontSize = "14px";
       } else if (fs < 13) el.style.fontSize = "13px";
     }
   }
