@@ -51,8 +51,9 @@
     var wrap = h("div", "ux-howwrap"), pill = h("button", "ux-how-pill", '<span aria-hidden="true">❓</span> How to play');
     pill.type = "button"; pill.setAttribute("aria-expanded", "false"); wrap.appendChild(pill);
     var anchor = mast.nextElementSibling && mast.nextElementSibling.classList.contains("ux-intro-hidden") ? mast.nextElementSibling : mast;
-    anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
-    wrap.parentNode.insertBefore(card, wrap.nextSibling);
+    var row = mast.querySelector(".chips,.dateline");
+    if (row) { row.appendChild(pill); wrap = pill; } else anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+    anchor.parentNode.insertBefore(card, anchor.nextSibling);
     function open(on) { card.hidden = !on; wrap.hidden = on; pill.setAttribute("aria-expanded", String(on)); }
     open(!seen);
     pill.onclick = function () { open(true); };

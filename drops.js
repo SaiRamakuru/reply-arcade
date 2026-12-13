@@ -89,10 +89,10 @@
     ".pkd-card.out{transition:transform .18s ease-in,opacity .18s ease-in;transform:translateY(-36px);opacity:0}" +
     ".pkd-card.in{animation:pkdIn .2s ease-out}@keyframes pkdIn{from{transform:translateY(36px);opacity:0}to{transform:none;opacity:1}}" +
     ".pkd-card.back{animation:pkdBack .2s ease-out}@keyframes pkdBack{from{transform:translateY(-36px);opacity:0}to{transform:none;opacity:1}}" +
-    ".pkd-reelbar{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:4px}" +
+    ".pkd-reelbar{position:sticky;z-index:5;bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 82px);display:flex;flex-direction:column;align-items:stretch;gap:4px;margin-top:2px;padding:6px 0 4px;background:linear-gradient(to bottom,transparent,var(--bg,#1B0B2E) 35%)}" +
     ".pkd-reelnext{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;cursor:pointer;border:0;border-radius:12px;padding:14px 16px;background:var(--lime,#A3E635);color:var(--hi-ink,#1B0B2E);font:inherit;text-align:left;box-shadow:inset 0 -4px 0 var(--lime-deep,#4F8A12),0 3px 0 var(--hard,#0B0414)}" +
     ".pkd-reelnext .l{font-family:var(--f-display,system-ui);font-weight:700;font-size:19px;line-height:1.1}.pkd-reelnext .s{display:block;font-size:13.5px;font-weight:700;opacity:.8;margin-top:2px}.pkd-reelnext .ar{font-size:24px;line-height:1}" +
-    ".pkd-hint{margin:0;text-align:center;font-size:13.5px;color:var(--muted,#C9BCE6)}" +
+    ".pkd-hint{margin:0;text-align:center;font-size:13.5px;color:var(--muted,#C9BCE6)}.pkd-reelbar .pk-done{margin:0;text-align:center}" +
     ".pkd-quiet{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}.pkd-quiet .pk-act{background:none!important;border:0!important;box-shadow:none!important;padding:6px 4px!important;font-size:15px!important;color:var(--muted,#C9BCE6)!important;text-decoration:underline;text-underline-offset:3px;min-height:0!important;width:auto!important}" +
     ".pkd.reel .pkd-res .pkd-pts{font-size:15px;text-align:center}" +
     ".pkd.reel .pk-lb{margin-top:4px}" +
@@ -232,9 +232,11 @@
       move = null;
       if (k) nx = '<button type="button" class="pkd-reelnext" id="pkd-next" data-n="' + k + '"><span><span class="l">' + (isToday(k) ? "Next: today's other drop" : "Next drop") + '</span><span class="s">#' + k + " · " + (isToday(k) ? "earns points" : dropDate(k) + " · practice") + '</span></span><span class="ar" aria-hidden="true">↑</span></button><p class="pkd-hint">or swipe up</p>';
       else nx = '<p class="pk-done">All caught up. The next drop lands in ' + hm(msToNext()) + ".</p>";
+      var tot = isToday(n) && !o.noDay ? dayTotal() : null;
       return '<section class="pkd-res result" aria-label="Result">' + o.reveal(q, res, n) +
-        '<p class="pkd-pts">' + (o.score ? o.score(res) : res.p + "/" + o.max + " PTS") + "</p>" + dayLine(n) +
-        '<div class="pkd-reelbar">' + nx + '<div class="pk-acts pkd-quiet"><button type="button" class="pk-act" data-act="brag">📲 Brag</button><a class="pk-act" href="../" data-act="games">Other games</a></div></div>' +
+        '<div class="pkd-reelbar">' + nx + "</div>" +
+        '<p class="pkd-pts">' + (o.score ? o.score(res) : res.p + "/" + o.max + " PTS") + (tot != null ? " · today " + tot + "/" + (2 * o.max) : "") + "</p>" +
+        '<div class="pk-acts pkd-quiet"><button type="button" class="pk-act" data-act="brag">📲 Brag</button><a class="pk-act" href="../" data-act="games">Other games</a></div>' +
         '<textarea id="' + o.boxId + '" class="pk-sharebox" readonly rows="4" tabindex="-1" aria-hidden="true">' + esc(shareText(n, res)) + "</textarea></section>";
     }
     // move to drop n; dir 1 = forward (slides up), -1 = back (slides down), 0 = jump. Remembers where you came from so a swipe down goes back.
