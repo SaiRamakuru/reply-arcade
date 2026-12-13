@@ -242,7 +242,7 @@
   function start() {
     if (slug !== "home" && !NOFONT[slug]) document.documentElement.classList.add("ux-game");
     howTo(); pickers(); fixFonts(document.body);
-    if (slug === "home") home();
+    if (slug === "home" || document.querySelector(".whatsnew")) home();
     results(document.body); langBadges(document); loadingPip(document);
     new MutationObserver(function (ms) {
       ms.forEach(function (m) { m.addedNodes.forEach(function (n) {
