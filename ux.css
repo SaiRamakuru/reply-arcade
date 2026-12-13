@@ -1,0 +1,41 @@
+/* Pickle Arcade UX pass (Dec 13). Loaded last on every page, so it can calm things down site-wide.
+   1. Readability: lighter scanlines, bigger small print, roomier lines.
+   2. How to play: a short 3-step card at the top of each game (ux.js builds it).
+   3. Pickers: cinema and category choices fold into one line until you want to change them. */
+
+/* 1. Readability */
+body::after{opacity:.22!important}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.foot p,footer.foot p{font-size:14.5px!important;line-height:1.6!important}
+.pa-about{font-size:15px!important;line-height:1.6!important}
+.pa-about summary{opacity:1!important;font-weight:700;color:var(--ink,#F6F1FF)}
+.pa-about h2{font-size:16px!important}.pa-about h3{font-size:15px!important}
+.chip{font-size:13px!important}
+.pk-pts,.pkd-day{font-size:15px!important;line-height:1.5}
+.pk-done{font-size:15px}
+
+/* 2. How to play card */
+.ux-how{margin:10px 0 14px;border:2px solid var(--gold,#FFC83D);border-radius:12px;background:var(--paper,var(--panel,#2C1650));padding:12px 14px 10px;color:var(--ink,#F6F1FF)}
+.ux-how-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.ux-how-h b{font-family:var(--f-display,"Pixelify Sans",system-ui,sans-serif);font-size:18px;line-height:1.2;color:var(--gold,#FFC83D)}
+.ux-x{flex:none;min-width:40px;min-height:40px;display:grid;place-items:center;font:inherit;font-size:18px;line-height:1;color:var(--muted,#C9BCE6);background:none;border:2px solid transparent;border-radius:8px;cursor:pointer}
+.ux-x:hover,.ux-x:focus-visible{color:var(--ink,#F6F1FF);border-color:var(--line,#7E62AE)}
+.ux-how ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ux-how li{display:grid;grid-template-columns:30px 1fr;align-items:start;gap:10px;font-family:var(--f-body,"Atkinson Hyperlegible",system-ui,sans-serif);font-size:16px;line-height:1.4}
+.ux-how li .e{font-size:20px;line-height:1.1;text-align:center}
+.ux-how .more{display:block;margin-top:10px;font-size:14px;color:var(--muted,#C9BCE6);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:inherit}
+.ux-how-pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-display,"Pixelify Sans",system-ui,sans-serif);font-weight:700;font-size:14px;line-height:1;padding:8px 12px;border-radius:999px;border:2px solid var(--line,#7E62AE);background:var(--paper,var(--panel,#2C1650));color:var(--ink,#F6F1FF);cursor:pointer;min-height:36px}
+.ux-how-pill:hover{border-color:var(--gold,#FFC83D)}
+.ux-howwrap{display:flex;justify-content:flex-start;margin:6px 0 10px}
+.ux-intro-hidden{display:none!important}
+
+/* 3. Folded pickers (cinema, category) */
+.ux-pick{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:4px 0 10px;padding:10px 14px;border-radius:12px;border:2px solid var(--line,#7E62AE);background:var(--paper,var(--panel,#2C1650));color:var(--ink,#F6F1FF);font:inherit;text-align:left;cursor:pointer;min-height:48px}
+.ux-pick:hover,.ux-pick[aria-expanded=true]{border-color:var(--lime,#A3E635)}
+.ux-pick .k{font-size:14px;color:var(--muted,#C9BCE6);display:block;line-height:1.2}
+.ux-pick .v{font-family:var(--f-display,"Pixelify Sans",system-ui,sans-serif);font-weight:700;font-size:18px;line-height:1.25;color:var(--lime,#A3E635)}
+.ux-pick .c{font-family:var(--f-display,"Pixelify Sans",system-ui,sans-serif);font-weight:700;font-size:15px;color:var(--ink,#F6F1FF);white-space:nowrap}
+.ux-folded{display:none!important}
+.ux-lbl-hidden{display:none!important}
+
+@media (prefers-reduced-motion:reduce){.ux-how,.ux-pick{transition:none}}

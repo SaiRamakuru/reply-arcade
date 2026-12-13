@@ -77,7 +77,26 @@
     ".pkd-a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pkd-a .r{font-size:12.5px;color:var(--muted,#C9BCE6);font-variant-numeric:tabular-nums}" +
     ".pkd-a.won{border-color:var(--ok,#6EE7A0)}.pkd-a.won .r{color:var(--ink,#F6F1FF)}.pkd-a.blank{visibility:hidden}" +
     ".pkd-qt{display:inline-flex;align-items:baseline;gap:4px;font-family:var(--f-mono,monospace);font-size:13px;font-weight:700;color:var(--muted,#C9BCE6);font-variant-numeric:tabular-nums}.pkd-qt b{color:var(--gold,#FFC83D);font-size:15px}.pkd-qt.low b{color:var(--no,#FF8A8A)}" +
-    "@media (max-width:420px){.pkd-aday{grid-template-columns:1fr 1fr}.pkd-aday .d{grid-column:1/-1}}";
+    "@media (max-width:420px){.pkd-aday{grid-template-columns:1fr 1fr}.pkd-aday .d{grid-column:1/-1}}" +
+    /* UX pass Dec 13: the countdown is one quiet line, Earlier drops fold into one button, and reel games swipe to the next drop */
+    ".pkd-next{padding:7px 12px;border-width:2px;box-shadow:none;gap:2px 10px}.pkd-next .l{font-family:var(--f-display,system-ui);font-size:14px;font-weight:700;letter-spacing:0;text-transform:none}" +
+    ".pkd-next .t{font-size:15px}.pkd-next .s{font-size:13.5px}" +
+    ".pkd-archtog{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;cursor:pointer;border:2px solid var(--line,#7E62AE);background:var(--paper,#2C1650);border-radius:10px;padding:11px 14px;font:inherit;color:var(--ink,#F6F1FF);text-align:left}" +
+    ".pkd-archtog:hover{border-color:var(--lime,#A3E635)}.pkd-archtog b{font-family:var(--f-display,system-ui);font-size:17px}.pkd-archtog .c{font-size:14px;color:var(--muted,#C9BCE6)}.pkd-archtog .ch{font-size:15px;color:var(--lime,#A3E635);transition:transform .15s}" +
+    ".pkd-archtog[aria-expanded=true] .ch{transform:rotate(90deg)}" +
+    ".pkd.reel{gap:10px}.pkd.reel .pkd-head{border-bottom:0;padding-bottom:0}" +
+    ".pkd-card{position:relative;touch-action:pan-y;will-change:transform}" +
+    ".pkd-card.out{transition:transform .18s ease-in,opacity .18s ease-in;transform:translateY(-36px);opacity:0}" +
+    ".pkd-card.in{animation:pkdIn .2s ease-out}@keyframes pkdIn{from{transform:translateY(36px);opacity:0}to{transform:none;opacity:1}}" +
+    ".pkd-card.back{animation:pkdBack .2s ease-out}@keyframes pkdBack{from{transform:translateY(-36px);opacity:0}to{transform:none;opacity:1}}" +
+    ".pkd-reelbar{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:4px}" +
+    ".pkd-reelnext{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;cursor:pointer;border:0;border-radius:12px;padding:14px 16px;background:var(--lime,#A3E635);color:var(--hi-ink,#1B0B2E);font:inherit;text-align:left;box-shadow:inset 0 -4px 0 var(--lime-deep,#4F8A12),0 3px 0 var(--hard,#0B0414)}" +
+    ".pkd-reelnext .l{font-family:var(--f-display,system-ui);font-weight:700;font-size:19px;line-height:1.1}.pkd-reelnext .s{display:block;font-size:13.5px;font-weight:700;opacity:.8;margin-top:2px}.pkd-reelnext .ar{font-size:24px;line-height:1}" +
+    ".pkd-hint{margin:0;text-align:center;font-size:13.5px;color:var(--muted,#C9BCE6)}" +
+    ".pkd-quiet{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}.pkd-quiet .pk-act{background:none!important;border:0!important;box-shadow:none!important;padding:6px 4px!important;font-size:15px!important;color:var(--muted,#C9BCE6)!important;text-decoration:underline;text-underline-offset:3px;min-height:0!important;width:auto!important}" +
+    ".pkd.reel .pkd-res .pkd-pts{font-size:15px;text-align:center}" +
+    ".pkd.reel .pk-lb{margin-top:4px}" +
+    "@media (prefers-reduced-motion:reduce){.pkd-card.out,.pkd-card.in,.pkd-card.back{transition:none;animation:none;transform:none;opacity:1}}";
   function css() { if (document.getElementById("pkd-css")) return; var s = document.createElement("style"); s.id = "pkd-css"; s.textContent = CSS; document.head.appendChild(s); }
 
   /* opts:
@@ -104,7 +123,7 @@
                               Return { label, sub, go } or null to fall back to the default. */
   function mount(o) {
     css();
-    var FIRST = o.first || 1, DROP = dropNow(), view = DROP, archAll = false, timer = null, stop = false;
+    var FIRST = o.first || 1, DROP = dropNow(), view = DROP, archAll = false, archOpen = false, timer = null, stop = false, hist = [];
     var store = {
       get: function (k, d) { try { var v = localStorage.getItem(o.ns + ":" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
       set: function (k, v) { try { localStorage.setItem(o.ns + ":" + k, JSON.stringify(v)); } catch (e) {} }
@@ -155,15 +174,18 @@
       if (top < FIRST) return '<section class="pkd-arch"><h3>Earlier drops</h3><p class="n">Earlier drops show up here for practice.</p></section>';
       var rows = [], last = firstOfDay(top);
       for (var a = last; a >= FIRST - 1 && a >= 1; a -= 2) rows.push(a);
-      var shown = archAll ? rows : rows.slice(0, 14);
+      var shown = archAll ? rows : rows.slice(0, 7);
       var cell = function (n) {
         if (n > top || n < FIRST) return '<span class="pkd-a blank" aria-hidden="true"></span>';
         var x = saved(n);
         return '<button type="button" class="pkd-a' + (x && x.p > 0 ? " won" : "") + '" data-n="' + n + '" aria-current="' + (n === view) + '"><span>' + (o.cell ? esc(o.cell(n, x)) : slot(n) + " #" + n) + '</span><span class="r">' + badge(n) + "</span></button>";
       };
-      return '<section class="pkd-arch" id="pkd-arch" aria-label="Earlier drops"><h3>Earlier drops</h3><p class="n">' + (o.noDay ? "Newest first. Earlier drops are just for fun." : "Newest first. Earlier drops are practice and don\'t go on the leaderboard, except today\'s other drop, which counts toward your day score.") + '</p>' +
+      var left = 0; for (var k = top; k >= FIRST; k--) if (!saved(k)) left++;
+      var tog = '<button type="button" class="pkd-archtog" id="pkd-archtog" aria-expanded="' + archOpen + '" aria-controls="pkd-archlist"><span><b>Earlier drops</b><br><span class="c">' + (left ? left + " to play for practice" : "All played") + '</span></span><span class="ch" aria-hidden="true">▸</span></button>';
+      if (!archOpen) return '<section class="pkd-arch" id="pkd-arch" aria-label="Earlier drops">' + tog + "</section>";
+      return '<section class="pkd-arch" id="pkd-arch" aria-label="Earlier drops">' + tog + '<div id="pkd-archlist" class="pkd-arch"><p class="n">' + (o.noDay ? "Newest first. Just for fun." : "Newest first. Practice only, except today\'s other drop, which counts toward your day score.") + '</p>' +
         shown.map(function (a) { return '<div class="pkd-aday"><span class="d">' + dropDate(a) + "</span>" + cell(a) + cell(a + 1) + "</div>"; }).join("") +
-        (!archAll && rows.length > shown.length ? '<button type="button" class="pkd-btn alt" id="pkd-more">Show older drops</button>' : "") + "</section>";
+        (!archAll && rows.length > shown.length ? '<button type="button" class="pkd-btn alt" id="pkd-more">Show older drops</button>' : "") + "</div></section>";
     }
     // only for taps far down in Earlier drops: bring the new question into view, no animation
     function toPlay() {
@@ -172,8 +194,9 @@
       if (t < 0 || t > window.innerHeight - 160) window.scrollTo({ top: Math.max(0, t + window.pageYOffset - 76), behavior: "instant" });
     }
     function wireArch() {
-      o.stage.querySelectorAll(".pkd-a[data-n]").forEach(function (b) { b.onclick = function () { show(+b.dataset.n); toPlay(); }; });
-      var m = document.getElementById("pkd-more"); if (m) m.onclick = function () { archAll = true; show(view); };
+      o.stage.querySelectorAll(".pkd-a[data-n]").forEach(function (b) { b.onclick = function () { archOpen = false; go(+b.dataset.n, 0); toPlay(); }; });
+      var m = document.getElementById("pkd-more"); if (m) m.onclick = function () { archAll = true; refreshArch(); };
+      var tg = document.getElementById("pkd-archtog"); if (tg) tg.onclick = function () { archOpen = !archOpen; refreshArch(); };
     }
     function dayLine(n) {
       if (!isToday(n) || o.noDay) return "";
@@ -196,11 +219,62 @@
     }
     // result, score, then just three moves: next unplayed drop, other games, brag (brag.js wires Brag and Other games)
     function resultHTML(n, q, res) {
+      if (o.reel) return reelResultHTML(n, q, res);
       return '<section class="pkd-res result" aria-label="Result">' + o.reveal(q, res, n) +
         '<div class="pkd-go"><p class="pkd-pts">' + (o.score ? o.score(res) : res.p + "/" + o.max + " PTS") + "</p>" +
         '<div class="pk-acts">' + nextHTML(n) + '<a class="pk-act" href="../" data-act="games">Play other games</a><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div></div>' +
         dayLine(n) +
         '<textarea id="' + o.boxId + '" class="pk-sharebox" readonly rows="4" tabindex="-1" aria-hidden="true">' + esc(shareText(n, res)) + "</textarea></section>";
+    }
+    // Reel games (Real or Fake, Higher or Lower): the answer, then one big Next and a swipe up, like a feed. Brag and other games stay, quietly.
+    function reelResultHTML(n, q, res) {
+      var k = nextUnplayed(n), nx;
+      move = null;
+      if (k) nx = '<button type="button" class="pkd-reelnext" id="pkd-next" data-n="' + k + '"><span><span class="l">' + (isToday(k) ? "Next: today's other drop" : "Next drop") + '</span><span class="s">#' + k + " · " + (isToday(k) ? "earns points" : dropDate(k) + " · practice") + '</span></span><span class="ar" aria-hidden="true">↑</span></button><p class="pkd-hint">or swipe up</p>';
+      else nx = '<p class="pk-done">All caught up. The next drop lands in ' + hm(msToNext()) + ".</p>";
+      return '<section class="pkd-res result" aria-label="Result">' + o.reveal(q, res, n) +
+        '<p class="pkd-pts">' + (o.score ? o.score(res) : res.p + "/" + o.max + " PTS") + "</p>" + dayLine(n) +
+        '<div class="pkd-reelbar">' + nx + '<div class="pk-acts pkd-quiet"><button type="button" class="pk-act" data-act="brag">📲 Brag</button><a class="pk-act" href="../" data-act="games">Other games</a></div></div>' +
+        '<textarea id="' + o.boxId + '" class="pk-sharebox" readonly rows="4" tabindex="-1" aria-hidden="true">' + esc(shareText(n, res)) + "</textarea></section>";
+    }
+    // move to drop n; dir 1 = forward (slides up), -1 = back (slides down), 0 = jump. Remembers where you came from so a swipe down goes back.
+    var busy = false, reduceMo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function go(n, dir) {
+      if (busy) return;
+      if (dir >= 0 && n !== view) hist.push(view);
+      var card = document.getElementById("pkd-play");
+      if (!o.reel || !dir || !card || reduceMo) return show(n);
+      busy = true; card.classList.add("out");
+      setTimeout(function () {
+        show(n); busy = false;
+        var c = document.getElementById("pkd-play"); if (!c) return;
+        c.classList.remove("out", "in", "back"); void c.offsetWidth; c.classList.add(dir > 0 ? "in" : "back");
+        var top = c.closest(".pkd").getBoundingClientRect().top;
+        if (top < 0) window.scrollTo({ top: Math.max(0, top + window.pageYOffset - 76), behavior: "instant" });
+      }, 170);
+    }
+    function wireReel() {
+      if (!o.reel || o.stage.dataset.reel) return;
+      o.stage.dataset.reel = "1";
+      var x0 = 0, y0 = 0, t0 = 0, on = false;
+      o.stage.addEventListener("touchstart", function (e) {
+        if (!e.target.closest("#pkd-play")) return;
+        on = true; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+      }, { passive: true });
+      o.stage.addEventListener("touchend", function (e) {
+        if (!on) return; on = false;
+        var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+        if (Math.abs(dy) < 60 || Math.abs(dx) > Math.abs(dy) * .8 || Date.now() - t0 > 900) return;
+        if (dy < 0) { var b = document.getElementById("pkd-next"); if (b && b.dataset.n && saved(view)) go(+b.dataset.n, 1); }
+        else if (hist.length && saved(view) && window.pageYOffset < 400) go(hist.pop(), -1);
+      }, { passive: true });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+        if (e.target.matches && e.target.matches("input,textarea,select")) return;
+        if (!saved(view)) return;
+        if (e.key === "ArrowDown") { var b = document.getElementById("pkd-next"); if (b && b.dataset.n) { e.preventDefault(); go(+b.dataset.n, 1); } }
+        else if (hist.length) { e.preventDefault(); go(hist.pop(), -1); }
+      });
     }
     function show(n) {
       DROP = dropNow(); view = n = Math.max(FIRST, Math.min(n, DROP));
@@ -211,8 +285,8 @@
         root.querySelector(".pkd-head").replaceWith(t.firstChild); root.querySelector(".pkd-next").replaceWith(t.firstChild);
         el.innerHTML = ""; refreshArch();
       } else {
-        o.stage.innerHTML = '<div class="pkd">' + head(n) + cdHTML() + '<div id="pkd-play"></div>' + archHTML() + "</div>";
-        el = document.getElementById("pkd-play"); wireArch();
+        o.stage.innerHTML = '<div class="pkd' + (o.reel ? " reel" : "") + '">' + head(n) + '<div id="pkd-play" class="pkd-card"></div>' + cdHTML() + archHTML() + "</div>";
+        el = document.getElementById("pkd-play"); wireArch(); wireReel();
       }
       if (res) { el.innerHTML = resultHTML(n, q, res); wireResult(n); }
       else o.play(el, q, n, function (r) {
@@ -234,12 +308,12 @@
     function wireResult(n) {
       var x = document.getElementById("pkd-next"); if (!x) return;
       if (x.dataset.move) { var m = move; x.onclick = function () { if (m) m.go(); }; }
-      else x.onclick = function () { show(+x.dataset.n); };   // swaps in place, nothing scrolls
+      else x.onclick = function () { go(+x.dataset.n, o.reel ? 1 : 0); };   // swaps in place, nothing scrolls
     }
     var iv = setInterval(function () { if (stop) return clearInterval(iv); var d = dropNow(); if (d !== DROP) { var wasLatest = view === DROP; DROP = d; if (wasLatest && !o.stage.querySelector("input:focus")) show(d); else refreshArch(); } }, 30000);
     // open the latest drop; if it's done and today's other one isn't, that one comes next only when the player taps it
     show(DROP);
-    return { show: show, stop: function () { stop = true; clearTimeout(timer); clearInterval(iv); }, streak: streak, store: store };
+    return { show: show, go: go, stop: function () { stop = true; clearTimeout(timer); clearInterval(iv); }, streak: streak, store: store };
   }
 
   /* A per-question countdown. t = PKDrops.qtimer(45, onUp); put t.html() in the question; it ticks on its own,
