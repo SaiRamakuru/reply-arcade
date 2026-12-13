@@ -68,3 +68,7 @@ body:has(.pkd.reel) .backrow{display:none}
 .pa-snow{z-index:0!important}
 body::after{z-index:0!important}
 body>main,body>.wrap{position:relative;z-index:1}
+
+/* Game page titles: clean bold sans (pixel font stays on the arcade logo and home hero) */
+html.ux-game h1,html.ux-game h1 *{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:.005em!important;text-transform:uppercase}
+html.ux-game h1{line-height:1.04!important;font-size:clamp(34px,9.4vw,60px)!important}

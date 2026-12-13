@@ -2,7 +2,7 @@
 """Add the shared UX layer (ux.css + ux.js) to every page, and bump drops.js so phones fetch the new one.
 Run from the repo root: python3 tools/ux-inject.py   (safe to run again: it updates the version in place)."""
 import pathlib, re
-V = "ux2"
+V = "ux3"
 root = pathlib.Path(".")
 pages = [root / "index.html"] + sorted(root.glob("*/index.html"))
 for p in pages:

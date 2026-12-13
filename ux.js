@@ -134,6 +134,7 @@
   }
 
   function start() {
+    if (slug !== "home" && !NOFONT[slug]) document.documentElement.classList.add("ux-game");
     howTo(); pickers(); fixFonts(document.body);
     new MutationObserver(function (ms) {
       ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1 && !n.closest(".ux-how,.ux-pick")) later(n); }); });
