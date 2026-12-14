@@ -197,7 +197,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
   <header class="mast">
     <h1 class="logo">JAR <span class="mark">PET</span></h1>
-    <div class="chips"><span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span><span class="chip" title="Days you&#x27;ve checked in">🎂 day <b id="bestchip">–</b></span></div>
+    <div class="chips"><span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span><span class="chip" title="Check-ins so far">🎂 check-ins <b id="bestchip">–</b></span></div>
   </header>
   <p class="howto">Hatch a pickle. Keep its Food, Fun and Clean bars full. It grows every time you check in.</p>
   <main id="stage" class="jp">
@@ -244,8 +244,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   var KEY = "jpet:state";
   var RATE = { food: 3, fun: 4, clean: 5 };          // hours per point lost
   var NAMES = ["Dilly", "Gherkin Jr", "Picklesworth", "Brinestein", "Cukey", "Sir Crunch", "Pickleboo", "Dillon"];
-  var STAGES = [{ at: 0, name: "Baby", w: 7, h: 9 }, { at: 2, name: "Gherkin", w: 8, h: 12 }, { at: 5, name: "Dill", w: 9, h: 15 }, { at: 9, name: "Big Dill", w: 10, h: 17, shades: true }];
-  var COLS = 32, ROWS = 22, C = 10, INK = "#1E3A12", BG = "#B5D38A", MID = "#8FAE62";
+  var STAGES = [{ at: 0, name: "Baby", w: 7, h: 10 }, { at: 2, name: "Gherkin", w: 8, h: 12 }, { at: 5, name: "Dill", w: 9, h: 13 }, { at: 9, name: "Big Dill", w: 10, h: 14, shades: true }];
+  var COLS = 24, ROWS = 17, C = 13, GROUND = 16, INK = "#1E3A12", BG = "#B5D38A", MID = "#8FAE62";
   var cv = $("lcd"), g = cv.getContext("2d");
   cv.width = COLS * C; cv.height = ROWS * C;
 
@@ -278,15 +278,14 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   function pickle(cx, top, st, face, squish) {
     var w = st.w, h = st.h - (squish ? 1 : 0), a = w / 2, b = h / 2, cells = {};
     for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) if (inside(x - a + 0.5, y - b + 0.5, a, b)) cells[x + "," + y] = 1;
-    g.fillStyle = INK;
     Object.keys(cells).forEach(function (k) {
       var p = k.split(","), x = +p[0], y = +p[1];
       var edge = !cells[(x - 1) + "," + y] || !cells[(x + 1) + "," + y] || !cells[x + "," + (y - 1)] || !cells[x + "," + (y + 1)];
-      if (edge) px(cx - Math.floor(a) + x, top + y);
+      g.fillStyle = edge ? INK : MID; px(cx - Math.floor(a) + x, top + y);
     });
     // bumps
-    g.fillStyle = MID;
-    [[0.3, 0.62], [0.7, 0.75], [0.62, 0.5], [0.35, 0.85]].forEach(function (q) { var x = Math.floor(q[0] * w), y = Math.floor(q[1] * h); if (cells[x + "," + y]) px(cx - Math.floor(a) + x, top + y); });
+    g.fillStyle = INK;
+    [[0.3, 0.66], [0.7, 0.78], [0.66, 0.56], [0.38, 0.86]].forEach(function (q) { var x = Math.floor(q[0] * w), y = Math.floor(q[1] * h); if (cells[x + "," + y]) px(cx - Math.floor(a) + x, top + y); });
     g.fillStyle = INK;
     var ey = top + Math.max(2, Math.floor(h * 0.3)), l = cx - Math.floor(a) + Math.floor(w * 0.3), r = cx - Math.floor(a) + Math.ceil(w * 0.7) - 1;
     if (st.shades && face !== "sleep") { for (var sx = l - 1; sx <= r + 1; sx++) px(sx, ey); px(l, ey + 1); px(l - 1, ey + 1); px(r, ey + 1); px(r + 1, ey + 1); }
@@ -305,17 +304,19 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   }
   function puddle(x, y) { g.fillStyle = INK; px(x, y); px(x + 1, y); px(x + 2, y); px(x + 1, y - 1); g.fillStyle = MID; px(x + 3, y); }
   function egg(t) {
-    var wob = Math.floor(t / 500) % 4 === 1 ? 1 : Math.floor(t / 500) % 4 === 3 ? -1 : 0, cx = 16 + wob, top = 5, w = 9, h = 12, a = 4.5, b = 6;
-    var cells = {};
-    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) { var dy = y - b + 0.5; if (inside(x - a + 0.5, dy, a * (dy < 0 ? 0.85 : 1), b)) cells[x + "," + y] = 1; }
-    g.fillStyle = INK;
+    var ph = Math.floor(t / 500) % 4, wob = ph === 1 ? 1 : ph === 3 ? -1 : 0, w = 10, h = 13, a = 5, b = 6.5, cx = 12 + wob, top = GROUND - h, cells = {};
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+      var dy = y - b + 0.5, sq = dy < 0 ? 1 - 0.28 * (-dy / b) : 1, dx = (x - a + 0.5) / (a * sq), v = dy / b;
+      if (dx * dx + v * v <= 1) cells[x + "," + y] = 1;
+    }
     Object.keys(cells).forEach(function (k) {
       var p = k.split(","), x = +p[0], y = +p[1];
-      if (!cells[(x - 1) + "," + y] || !cells[(x + 1) + "," + y] || !cells[x + "," + (y - 1)] || !cells[x + "," + (y + 1)]) px(cx - 4 + x, top + y);
+      var edge = !cells[(x - 1) + "," + y] || !cells[(x + 1) + "," + y] || !cells[x + "," + (y - 1)] || !cells[x + "," + (y + 1)];
+      g.fillStyle = edge ? INK : BG; px(cx - a + x, top + y);
     });
-    g.fillStyle = MID; [[2, 5], [6, 4], [4, 8], [3, 9], [6, 9]].forEach(function (q) { px(cx - 4 + q[0], top + q[1]); });
-    g.fillStyle = INK; px(cx - 1, top + 6); px(cx, top + 7); px(cx + 1, top + 6); px(cx + 2, top + 7);
-    for (var gx = 4; gx < 28; gx++) px(gx, 19);
+    g.fillStyle = MID; [[3, 4], [6, 3], [4, 8], [7, 7], [5, 10]].forEach(function (q) { px(cx - a + q[0], top + q[1]); });
+    g.fillStyle = INK; px(cx - 3, top + 6); px(cx - 2, top + 5); px(cx - 1, top + 6); px(cx, top + 5); px(cx + 1, top + 6); px(cx + 2, top + 5);
+    for (var gx = 2; gx < COLS - 2; gx++) px(gx, GROUND);
   }
 
   var mode = "idle", anim = { until: 0, kind: "" }, game = null, walkX = 16, walkDir = 1, lastStep = 0;
@@ -323,32 +324,31 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
     clear();
     if (!P.hatched) { egg(t); return; }
     var st = stage();
-    for (var gx = 2; gx < 30; gx++) px(gx, 20);
+    for (var gx = 1; gx < COLS - 1; gx++) px(gx, GROUND);
     var pud = 4 - lvl("clean");
-    var PX = [2, 25, 6, 21]; for (var i = 0; i < pud; i++) puddle(PX[i], 19);
+    var PX = [1, 19, 5, 15]; for (var i = 0; i < pud; i++) puddle(PX[i], GROUND - 1);
     if (mode === "play" && game) return renderPlay(t);
-    if (t - lastStep > 900 && anim.until < t) { lastStep = t; walkX += walkDir; if (walkX > 21 || walkX < 11) walkDir = -walkDir; }
-    var cx = walkX, top = 19 - st.h, bob = Math.floor(t / 450) % 2 === 0, face = sour() ? "sad" : "happy";
+    if (t - lastStep > 900 && anim.until < t) { lastStep = t; walkX += walkDir; if (walkX > 16 || walkX < 8) walkDir = -walkDir; }
+    var cx = walkX, top = GROUND - st.h, bob = Math.floor(t / 450) % 2 === 0, face = sour() ? "sad" : "happy";
     if (anim.until > t) {
-      if (anim.kind === "eat") { face = Math.floor(t / 200) % 2 ? "chomp" : "plain"; jarIcon(cx + Math.ceil(st.w / 2) + 2, 13, false); }
+      if (anim.kind === "eat") { face = Math.floor(t / 200) % 2 ? "chomp" : "plain"; jarIcon(Math.min(COLS - 5, cx + Math.ceil(st.w / 2) + 2), GROUND - 6, false); }
       if (anim.kind === "full") face = "plain";
-      if (anim.kind === "clean") { g.fillStyle = INK; var sx = Math.floor(((anim.until - t) / 900) * 28); for (var y = 2; y < 20; y++) px(sx + 2, y); }
+      if (anim.kind === "clean") { g.fillStyle = INK; var sx = Math.floor(((anim.until - t) / 900) * (COLS - 2)); for (var y = 1; y < GROUND; y++) px(sx + 1, y); }
       if (anim.kind === "joy") face = "happy";
     }
     pickle(cx, top + (bob ? 0 : 0), st, face, !bob);
-    if (sour()) { g.fillStyle = INK; px(cx - 2, top - 3); px(cx - 1, top - 4); px(cx, top - 3); px(cx + 1, top - 4); px(cx + 2, top - 3); }
+    if (sour()) { g.fillStyle = INK; var sy = Math.max(1, top - 2); px(cx - 2, sy); px(cx - 1, sy - 1); px(cx, sy); px(cx + 1, sy - 1); px(cx + 2, sy); }
     if (full() && anim.until < t) { g.fillStyle = INK; var hx = cx + Math.ceil(st.w / 2) + 1, hy = top - 2; px(hx, hy); px(hx + 2, hy); px(hx, hy + 1); px(hx + 1, hy + 1); px(hx + 2, hy + 1); px(hx + 1, hy + 2); }
   }
   function renderPlay(t) {
     var st = stage(), showing = game.reveal && game.reveal > t;
-    jarIcon(8, 12, !showing); jarIcon(22, 12, !showing);
+    jarIcon(4, GROUND - 6, !showing); jarIcon(16, GROUND - 6, !showing);
     g.fillStyle = INK;
     if (showing) {
-      var jx = game.hide === 0 ? 9 : 23;
-      px(jx, 9); px(jx + 1, 9); px(jx, 10); px(jx + 1, 10);   // a little pickle peeking out of the right jar
-      px(jx, 8); px(jx + 1, 8);
-    } else { var arrow = Math.floor(t / 400) % 2; px(15, 9 + arrow); px(16, 9 + arrow); }
-    for (var r = 0; r < 3; r++) { var x = 12 + r * 3; if (r < game.results.length) { if (game.results[r]) { px(x, 3); px(x + 1, 3); px(x, 4); px(x + 1, 4); } else { px(x, 3); px(x + 1, 4); } } else { px(x, 4); } }
+      var jx = game.hide === 0 ? 5 : 17;
+      px(jx, GROUND - 8); px(jx + 1, GROUND - 8); px(jx, GROUND - 9); px(jx + 1, GROUND - 9); px(jx, GROUND - 7); px(jx + 1, GROUND - 7);   // a little pickle peeking out of the right jar
+    } else { var arrow = Math.floor(t / 400) % 2; px(11, GROUND - 7 + arrow); px(12, GROUND - 7 + arrow); }
+    for (var r = 0; r < 3; r++) { var x = 8 + r * 3; if (r < game.results.length) { if (game.results[r]) { px(x, 1); px(x + 1, 1); px(x, 2); px(x + 1, 2); } else { px(x, 1); px(x + 1, 2); } } else { px(x, 2); } }
   }
   function loop(t) { render(t || 0); requestAnimationFrame(loop); }
 

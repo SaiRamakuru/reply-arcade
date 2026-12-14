@@ -271,10 +271,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
     $("need").textContent = Math.max(0, TARGET - st.runs);
     var row = "", legal = 0;
     st.log.forEach(function (d) {
+      if (d !== 8 && legal === 6) row += '<i class="sep" aria-hidden="true">|</i>';
       if (d === 0) row += '<i class="w">W</i>';
       else if (d === 8) row += '<i class="nb">nb</i>';
       else row += '<i class="r' + d + '">' + d + "</i>";
-      if (d !== 8) { legal++; if (legal === 6 && st.log.length > legal) row += '<i class="sep" aria-hidden="true">|</i>'; }
+      if (d !== 8) legal++;
     });
     $("ballrow").innerHTML = row;
   }
