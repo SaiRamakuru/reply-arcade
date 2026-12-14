@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Brine Check · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Read the label like a pro. Bite-size health trivia on sugar, salt, fat and food labels, every answer backed by WHO, FSSAI or ICMR-NIN. Free on Pickle Arcade.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Brine Check · Pickle Arcade"><meta property="og:description" content="Read the label like a pro. Bite-size health trivia on sugar, salt, fat and food labels, every answer backed by WHO, FSSAI or ICMR-NIN. Free on Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/brine-check/"><meta property="og:image" content="https://pickle-arcade.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Brine Check on Pickle Arcade: food label and health trivia."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Brine Check · Pickle Arcade"><meta name="twitter:description" content="Read the label like a pro. Bite-size health trivia on sugar, salt, fat and food labels, every answer backed by WHO, FSSAI or ICMR-NIN. Free on Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og.png"><link rel="canonical" href="https://pickle-arcade.com/brine-check/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Brine Check", "url": "https://pickle-arcade.com/brine-check/", "description": "Read the label like a pro. Bite-size health trivia on sugar, salt, fat and food labels, every answer backed by WHO, FSSAI or ICMR-NIN. Free on Pickle Arcade.", "image": "https://pickle-arcade.com/og.png", "genre": ["Trivia", "Quiz"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, season strip, the drop's theme banner, then five questions one at a time; a gold Wrapped card ends the drop. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+/* Pickle Wrapped: gift-wrap gold frames on the arcade purple. One phone column. Nothing animates. */
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.season{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin:0;padding:10px 12px;border:3px dashed var(--gold);border-radius:10px;background:var(--panel-2)}
+.season .l{font-family:var(--f-display);font-weight:700;font-size:16px;color:var(--ink)}
+.season .l b{color:var(--gold)}
+.season .r{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.season .bar{flex-basis:100%;display:grid;grid-template-columns:repeat(34,1fr);gap:2px;height:10px}
+.season .bar i{display:block;background:var(--paper);border:1px solid var(--line);border-radius:1px}
+.season .bar i.on{background:var(--lime);border-color:var(--lime-deep)}
+.season .bar i.now{border-color:var(--gold)}
+.wbanner{margin:0 0 10px;text-align:center;font-family:var(--f-pixel);font-size:clamp(15px,4.8vw,21px);line-height:1.4;text-transform:uppercase;color:var(--lime);text-shadow:3px 3px 0 var(--hard);
+  background:repeating-linear-gradient(45deg,var(--panel-2) 0 14px,#2A1648 14px 28px);border:3px solid var(--gold);border-radius:10px;box-shadow:4px 4px 0 var(--hard);padding:12px 10px}
+.wbanner small{display:block;margin-top:4px;font-family:var(--f-body);font-size:13px;text-transform:none;color:var(--gold);text-shadow:none}
+.wq{display:flex;flex-direction:column;gap:10px}
+.wqtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.wpips{display:flex;gap:4px}.wpips i{width:14px;height:14px;border:2px solid var(--line);border-radius:2px;background:var(--paper)}
+.wpips i.ok{background:var(--ok);border-color:var(--ok)}.wpips i.no{background:var(--no);border-color:var(--no)}.wpips i.cur{border-color:var(--gold)}
+.wqq{margin:0;font-family:var(--f-read);font-weight:700;font-size:clamp(17px,4.8vw,20px);line-height:1.35;min-height:4.05em}
+.wopts{display:grid;grid-template-columns:1fr;gap:8px}
+.wopt{text-align:left;cursor:pointer;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:11px 12px;font-family:var(--f-read);font-weight:700;font-size:16px;line-height:1.25;box-shadow:var(--shadow,4px 4px 0 #0B0414);touch-action:manipulation}
+@media (hover:hover){.wopt:hover:not([disabled]){border-color:var(--lime)}}
+.wopt[disabled]{cursor:default}
+.wopt.right{background:var(--ok-soft);border-color:var(--ok)}
+.wopt.wrong{background:var(--no-soft);border-color:var(--no)}
+.wfact{margin:0;min-height:3em;font-size:15px;line-height:1.4;color:var(--gold)}
+.wnext{align-self:stretch;cursor:pointer;border-radius:10px;border:2px solid var(--hard);background:var(--lime);color:var(--hi-ink);font-family:var(--f-display);font-weight:700;font-size:18px;padding:11px;box-shadow:inset 0 -4px 0 var(--lime-deep)}
+.wnext[disabled]{visibility:hidden}
+/* result card */
+.wcard{display:flex;flex-direction:column;gap:6px}
+.wcard .k{margin:0;font-family:var(--f-pixel);font-size:11px;line-height:1.5;text-transform:uppercase;color:var(--gold)}
+.wcard .t{margin:0;font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.2;color:var(--lime)}
+.wcard .g{margin:0;font-size:22px;letter-spacing:2px}
+.wcard details{font-size:14px;color:var(--muted)}
+.wcard summary{cursor:pointer;color:var(--ink);font-weight:700}
+.wcard ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.wcard ol b{color:var(--ink)}
+/* teaser and replay */
+.wsoon{display:flex;flex-direction:column;gap:12px}
+.wsoon ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wsoon li{border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:7px 10px;font-size:14px}
+.wsoon li b{color:var(--gold);font-family:var(--f-mono);font-size:12px;margin-right:6px}
+.wrep{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wrep button{text-align:left;cursor:pointer;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:8px 10px;font:inherit;font-size:14px}
+.wrep button:hover{border-color:var(--lime)}
+.wrep button .r{float:right;color:var(--muted);font-family:var(--f-mono);font-size:12px}
+.prev{border:2px dashed #7CC4F0;border-radius:10px;padding:10px 12px;background:#0E2B40;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.prev b{color:#7CC4F0}
+.prev .modes{display:flex;flex-wrap:wrap;gap:6px}
+.prev a{font-family:var(--f-mono);font-size:12px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--paper)}
+.prev a[aria-current=true]{border-color:#7CC4F0;color:#7CC4F0}
+.foot{color:var(--muted);font-size:13.5px;border-top:2px solid var(--line);padding-top:12px;margin-top:12px}
+.foot p{margin:0 0 6px}
+.result{background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);padding:18px;display:flex;flex-direction:column;gap:12px}
+.wcdbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:0;background:var(--hard);border:3px solid var(--gold);border-radius:10px;padding:9px 12px;box-shadow:4px 4px 0 var(--hard)}
+.wcdbox .l{font-family:var(--f-pixel);font-size:10px;line-height:1.5;text-transform:uppercase;color:var(--gold)}
+.wcdbox .t{font-family:var(--f-pixel);font-size:clamp(14px,4.4vw,18px);line-height:1.2;color:var(--lime);font-variant-numeric:tabular-nums}
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<style>
+/* Brine Check: the round list and result bits. Everything else reuses the Wrapped quiz styles. */
+.deps{display:flex;flex-direction:column;gap:12px;margin:0 0 12px}
+.dep{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:14px 16px;text-align:left;cursor:pointer;
+  background:var(--paper);color:var(--ink);border:3px solid var(--gold);box-shadow:var(--shadow);font:inherit}
+.dep .k{font-family:var(--f-pixel);font-size:10px;line-height:1.5;text-transform:uppercase;color:var(--gold)}
+.dep .t{font-family:var(--f-display);font-weight:700;font-size:22px;line-height:1.2;color:var(--lime)}
+.dep .s{font-size:14px;color:var(--muted)}
+.dep .r{position:absolute;top:12px;right:12px;font-family:var(--f-pixel);font-size:10px;color:var(--ink)}
+.dep .r.new{color:var(--lime)}
+.dep.locked{cursor:default;border-color:var(--line);opacity:.85}
+.dep.locked .t{color:var(--ink)}
+.ddpts{margin:0;font-family:var(--f-pixel);font-size:13px;color:var(--gold)}
+.ddnext{margin:10px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.ddnext a{color:var(--muted);text-decoration:underline}
+.result .pk-acts{margin-top:12px}
+.wsrc{margin:4px 0 0;font-size:12.5px;color:var(--muted)}.wsrc a{color:var(--muted);text-decoration:underline}
+.bcnote{margin:8px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.result ol{padding-left:20px}.result li{margin:0 0 8px}.result li small{display:block;color:var(--muted)}
+</style>
+<link rel="stylesheet" href="../acts.css">
+<link rel="stylesheet" href="../ux.css?v=ux5">
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+
+
+  <header class="mast">
+    <h1 class="logo">BRINE <span class="mark">CHECK</span></h1>
+  </header>
+  <p class="howto">Flip the pack over. Five questions a round on sugar, salt, fat and the fine print on Indian food labels. Every answer comes with its source.</p>
+  <div class="prev" id="pv" hidden></div>
+  <main id="stage" aria-live="polite"></main>
+
+  <details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}.pa-about a{color:inherit}</style><summary>How to play &amp; FAQ</summary><h2>How to play Brine Check</h2><p>Each round is five questions about what's really on a food label. Tap an answer, read the fact and its source, then go to the next one. Eight rounds: sugar, hidden sugar, salt, fat, label symbols, fine print, desi foods and myth or fact.</p><h2>FAQ</h2><h3>Where do the answers come from?</h3><p>Only from published sources: the WHO, FSSAI's own regulations, ICMR-NIN's Dietary Guidelines for Indians and the Indian Food Composition Tables. Each fact links to its source.</p><h3>Is this medical advice?</h3><p>No. It's trivia for fun and label reading. For your own diet or health, talk to a doctor or a registered dietitian.</p><h3>Do you name brands?</h3><p>No. Questions are about label rules and food groups, not about any company's product.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h2>Sources</h2><ul id="srclist"></ul></details>
+  <footer class="foot">
+    <p>Trivia for fun, not medical advice. Every answer was checked against the source linked under it. Spot a mistake? Tell us from the Suggest page.</p>
+    <p>Not affiliated with WHO, FSSAI, ICMR-NIN or any food brand or label-scanning app.</p>
+    <p>Your answers stay in this browser.</p>
+  </footer>
+</div>
+
+<script src="../drops.js?v=ux5"></script>
+<script>
+/* Brine Check question bank. a = index of the right answer in o. f = the fact shown after. s = source key (see SRC).
+   Every answer checked against the source named. Facts checked Dec 14, 2026. No brands named. Not medical advice. */
+const SRC = {
+  who_diet: ["WHO: Healthy diet fact sheet", "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"],
+  who_salt: ["WHO: Salt reduction fact sheet", "https://www.who.int/news-room/fact-sheets/detail/salt-reduction"],
+  fssai_claims: ["FSSAI: Advertising and Claims Regulations (compendium)", "https://fssai.gov.in/upload/uploadfiles/files/Compendium_Advertising_Claims_Regulations_16_11_2021.pdf"],
+  fssai_label: ["FSSAI: Labelling and Display Regulations (compendium)", "https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf"],
+  fssai_faq: ["FSSAI: Labelling and Display FAQs", "https://fssai.gov.in/upload/uploadfiles/files/FAQ_Labelling_Display_23_06_2022.pdf"],
+  fssai_trans: ["FSSAI: trans fat limits (news note)", "https://www.fssai.gov.in/upload/media/FSSAI_News_TransFat_FNB_18_02_2021.pdf"],
+  icmr_labels: ["ICMR-NIN Dietary Guidelines 2024, via Down To Earth", "https://www.downtoearth.org.in/news/food/food-labels-misleading-india-s-new-dietary-guidelines-warn-96069"],
+  icmr_dte2: ["ICMR-NIN Dietary Guidelines 2024, via Drishti IAS", "https://www.drishtiias.com/daily-updates/daily-news-analysis/packaged-food-and-health-concerns/print_manually"],
+  icmr_dh: ["ICMR-NIN Dietary Guidelines 2024, via Deccan Herald", "https://www.deccanherald.com/health/limit-salt-sugar-avoid-ultra-processed-foods-protein-supplements-what-icmrs-new-nutrition-guidelines-prescribe-3017186"],
+  sc_fop: ["Supreme Court front-of-pack order, via Drishti IAS (Dec 1, 2026)", "https://www.drishtiias.com/daily-updates/daily-news-analysis/sc-mandates-front-of-pack-warning-labels-for-packaged-foods/print_manually"],
+  ifct: ["Indian Food Composition Tables 2017 (ICMR-NIN), table in J Family Med Prim Care", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10041015/table/jfmpc_51_22-t043"],
+  pib_millets: ["PIB: Global Millets (Shree Anna) Conference", "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/mar/doc2023318173501.pdf"],
+  salt_study: ["Johnson et al., Nutrients 2019: sources of salt in Indian diets", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6412427"]
+};
+const RANKS = ["Unlabelled jar", "Unlabelled jar", "Label skimmer", "Label reader", "Brine detective", "Label legend"];
+const ROUNDS = [
+  { id: "sugar-1", title: "Sugar Sleuth", icon: "🍬", qs: [
+    { q: "WHO says free sugars should stay under what share of your daily energy?", o: ["2%", "10%", "25%", "50%"], a: 1, f: "Under 10%, and WHO says going under 5% may bring extra benefits.", s: "who_diet" },
+    { q: "On a 2,000-calorie day, WHO's 10% free sugar limit is about how many level teaspoons?", o: ["About 12", "About 3", "About 25", "About 40"], a: 0, f: "That's about 50 g, and it counts the sugar in drinks and snacks too.", s: "who_diet" },
+    { q: "Which of these does WHO count as a free sugar?", o: ["Sugar inside a whole apple", "Natural sugar in plain milk", "Honey", "Starch in rice"], a: 2, f: "Honey, syrups and fruit juices all count. Sugar locked inside whole fruit and milk doesn't.", s: "who_diet" },
+    { q: "A fruit juice says \"no added sugar\". Does WHO still count its sugar as free sugar?", o: ["No, natural sugar never counts", "Only if it's from concentrate", "Yes, sugar in juice counts", "Only above 500 ml"], a: 2, f: "WHO lists the sugar naturally present in fruit juice as free sugar, added or not.", s: "who_diet" },
+    { q: "A drink label says 10 g sugar per 100 ml. How much sugar is in a 300 ml bottle?", o: ["10 g", "13 g", "3 g", "30 g"], a: 3, f: "Labels give values per 100 ml, so multiply by 3. That's about 7 teaspoons.", s: "fssai_label" }
+  ] },
+  { id: "sugar-2", title: "Sugar in Disguise", icon: "🕵️", qs: [
+    { q: "Which of these is a sugar in disguise on an ingredient list?", o: ["Corn syrup", "Citric acid", "Ascorbic acid", "Sodium bicarbonate"], a: 0, f: "ICMR-NIN's guidelines warn that even \"sugar-free\" foods can carry corn syrup, fructose or molasses.", s: "icmr_labels" },
+    { q: "Under FSSAI rules, a \"sugar free\" food can have at most how much sugar per 100 g?", o: ["Exactly 0 g", "0.5 g", "5 g", "10 g"], a: 1, f: "Up to 0.5 g per 100 g (or 100 ml) still counts as sugar free.", s: "fssai_claims" },
+    { q: "A pack says \"No added sugar\" but its fruit has natural sugar. What must the label also say?", o: ["\"Diabetic friendly\"", "\"Sugar free\"", "Nothing extra", "\"Contains naturally occurring sugars\""], a: 3, f: "FSSAI makes the label say so, so the sugar isn't hidden behind the claim.", s: "fssai_claims" },
+    { q: "Which line must an Indian nutrition panel show alongside total sugars?", o: ["Sweetness score", "Added sugars", "Sugar per spoon", "Sugar colour"], a: 1, f: "Panels list carbohydrate, total sugars and added sugars, all in grams.", s: "fssai_label" },
+    { q: "What daily amount does FSSAI use as 100% for added sugars on labels?", o: ["50 g", "5 g", "150 g", "500 g"], a: 0, f: "So a snack with 10 g of added sugar shows 20% of that reference.", s: "fssai_faq" }
+  ] },
+  { id: "salt", title: "The Salt Files", icon: "🧂", qs: [
+    { q: "WHO's salt limit for adults is under how much a day?", o: ["15 g", "5 g", "25 g", "1 g"], a: 1, f: "About one teaspoon, from every source, for the whole day.", s: "who_salt" },
+    { q: "Adults worldwide eat about how much salt a day on average?", o: ["About 2 g", "About 5 g", "About 11 g", "About 30 g"], a: 2, f: "WHO puts the 2021 average at about 11 g, more than double its limit.", s: "who_salt" },
+    { q: "1 g of salt contains how much sodium?", o: ["400 mg", "40 mg", "1,000 mg", "2,500 mg"], a: 0, f: "So WHO's 5 g of salt works out to 2,000 mg of sodium.", s: "who_salt" },
+    { q: "A snack pack lists 800 mg of sodium. About how much salt is that?", o: ["About 0.3 g", "About 2 g", "About 8 g", "About 20 g"], a: 1, f: "Divide sodium by 400 to get grams of salt: 800 ÷ 400 = 2 g.", s: "who_salt" },
+    { q: "In a 2019 study of Indian homes, where did most of the day's salt come from?", o: ["Packaged snacks", "Bread and bakery", "Salt added while cooking or at the table", "Restaurant food"], a: 2, f: "About 84% in the North and 88% in the South came from the salt shaker and the kitchen.", s: "salt_study" }
+  ] },
+  { id: "fat", title: "Fat Facts", icon: "🫒", qs: [
+    { q: "Since January 2022, FSSAI caps trans fat in oils and fats at what share?", o: ["20%", "10%", "2%", "0.2%"], a: 2, f: "It was 3% in 2021 and came down to 2% in 2022.", s: "fssai_trans" },
+    { q: "\"Trans fat free\" on an Indian label means less than how much trans fat per 100 g?", o: ["0.2 g", "2 g", "5 g", "Exactly zero"], a: 0, f: "Under 0.2 g per 100 g (or 100 ml) can use the claim.", s: "fssai_claims" },
+    { q: "WHO says saturated fat should be no more than what share of daily energy?", o: ["50%", "30%", "10%", "1%"], a: 2, f: "The 1% figure is WHO's limit for trans fat, which is much stricter.", s: "who_diet" },
+    { q: "A cooking oil says \"no cholesterol\". What do ICMR-NIN's guidelines point out?", o: ["It has no fat", "All oils are 100% fat", "It counts as a vegetable", "It's calorie free"], a: 1, f: "Every oil is pure fat, so the guidelines say use any oil in moderation.", s: "icmr_labels" },
+    { q: "For a drink, FSSAI's \"low fat\" claim allows at most how much fat per 100 ml?", o: ["15 g", "1.5 g", "5 g", "0 g"], a: 1, f: "For solid food the cap is 3 g per 100 g.", s: "fssai_claims" }
+  ] },
+  { id: "label-1", title: "Label Detective", icon: "🔍", qs: [
+    { q: "What does the vegetarian symbol on Indian packs look like?", o: ["A green leaf", "A green filled circle in a green square", "A green triangle", "A green tick"], a: 1, f: "Green circle in a green square. Check the shape as well as the colour.", s: "fssai_label" },
+    { q: "What does the non-vegetarian symbol look like?", o: ["A brown filled circle", "A red square", "A brown filled triangle in a brown square", "A red cross"], a: 2, f: "It's a triangle, not a circle. Shape tells you as much as colour.", s: "fssai_label" },
+    { q: "In what order are ingredients listed on a pack?", o: ["Alphabetical", "Healthiest first", "Most to least by weight", "Random"], a: 2, f: "Descending order by weight or volume, so the first ingredient is the biggest.", s: "fssai_label" },
+    { q: "Sugar is the first ingredient on a biscuit pack. What does that tell you?", o: ["It's the biggest ingredient by weight", "It's the smallest", "It was added last", "It's optional"], a: 0, f: "First on the list means most in the pack.", s: "fssai_label" },
+    { q: "Nutrition values on Indian packs must be given per what?", o: ["Per kilo", "Per spoon", "Per rupee", "Per 100 g or 100 ml"], a: 3, f: "That makes packs easy to compare side by side. Per-serve numbers sit next to them.", s: "fssai_label" }
+  ] },
+  { id: "label-2", title: "Fine Print", icon: "🧾", qs: [
+    { q: "A product with added caffeine must say \"CONTAINS CAFFEINE\". How?", o: ["In a rectangular box", "Inside a red hexagon", "As a QR code", "It doesn't have to"], a: 0, f: "In a box on the label, with the amount added listed in the ingredients too.", s: "fssai_label" },
+    { q: "Sweeteners called polyols, at 10% or more, need which warning?", o: ["\"Not for adults\"", "\"May have laxative effect\"", "\"Causes cavities\"", "\"Contains caffeine\""], a: 1, f: "Polyols are sugar alcohols, often used in sugar-free sweets.", s: "fssai_label" },
+    { q: "ICMR-NIN's 2024 guidelines flag that a drink with how little fruit can still claim real fruit pulp or juice?", o: ["10%", "50%", "90%", "100%"], a: 0, f: "As little as 10% fruit, often with added sugar, can carry the claim.", s: "icmr_dte2" },
+    { q: "Which logo marks a \"100% organic\" food in India?", o: ["ISI", "Hallmark", "Jaivik Bharat", "Energy Star"], a: 2, f: "Without it, \"organic\" may only mean no artificial preservatives, flavours or colours.", s: "icmr_labels" },
+    { q: "In Dec 2026, the Supreme Court told FSSAI to bring in front-of-pack warnings. What shape will each one be?", o: ["Green circle", "Red hexagon", "Yellow star", "Blue square"], a: 1, f: "One red hexagon each for high fat, sugar or salt. One nutrient over the limit is enough to trigger it.", s: "sc_fop" }
+  ] },
+  { id: "desi", title: "Desi Plate", icon: "🍛", qs: [
+    { q: "Per 100 g, about how much calcium does ragi (finger millet) have?", o: ["About 36 mg", "About 360 mg", "About 3,600 mg", "About 3 mg"], a: 1, f: "About 360 mg, three times a 100 ml glass of cow's milk (about 120 mg).", s: "ifct" },
+    { q: "2023 was the UN's International Year of Millets. Which country proposed it?", o: ["Brazil", "Japan", "India", "Kenya"], a: 2, f: "The UN declared it in March 2021, with 72 countries backing India's proposal.", s: "pib_millets" },
+    { q: "Which name does the Indian government use for millets?", o: ["Shree Anna", "Kala Namak", "Sona Masuri", "Navratan"], a: 0, f: "You'll see it on millet campaigns and conferences.", s: "pib_millets" },
+    { q: "Per 100 g, which of these greens has the most calcium?", o: ["Spinach", "Cabbage", "Methi (fenugreek) leaves", "Lady finger"], a: 2, f: "Methi has about 270 mg, more than three times spinach's 83 mg.", s: "ifct" },
+    { q: "ICMR-NIN says a balanced diet draws from at least how many food groups?", o: ["2", "4", "8", "20"], a: 2, f: "Variety across groups is how you cover the nutrients you need.", s: "icmr_dte2" }
+  ] },
+  { id: "myths", title: "Myth or Fact", icon: "🥒", qs: [
+    { q: "ICMR-NIN's guidelines say a processed food labelled \"natural\" may still contain what?", o: ["Preservatives and added colours", "Only fresh fruit", "Nothing but water", "Gold leaf"], a: 0, f: "\"Natural\" often just spotlights one or two natural ingredients.", s: "icmr_dte2" },
+    { q: "What do ICMR-NIN's guidelines say protein supplements add to muscle strength and size?", o: ["They double it", "Only a small increase", "Nothing at all", "They replace exercise"], a: 1, f: "Only a small increase, and the guidelines advise against long-term heavy use.", s: "icmr_dte2" },
+    { q: "ICMR-NIN estimates what share of India's disease burden is linked to unhealthy diets?", o: ["About 5%", "About 15%", "About 56%", "About 95%"], a: 2, f: "56.4%, which is why the guidelines push reading labels.", s: "icmr_dh" },
+    { q: "WHO says everyone over 10 should eat at least how much fruit and veg a day?", o: ["400 g", "40 g", "100 g", "4 kg"], a: 0, f: "400 g is WHO's daily minimum.", s: "who_diet" },
+    { q: "WHO says the salt we eat should be fortified with what?", o: ["Iron only", "Iodine", "Calcium", "Vitamin C"], a: 1, f: "Iodine supports healthy brain development in babies and young children.", s: "who_salt" }
+  ] }
+];
+
+const D = PKDrops, LINK = "https://pickle-arcade.com/brine-check/", NAME = "Brine Check";
+const LIVE = /(^|\.)pickle-arcade\.com$/.test(location.hostname);
+const MAXQ = r => r.qs.length;
+const S = {
+  get(k, d) { try { const v = localStorage.getItem("bc:" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("bc:" + k, JSON.stringify(v)); } catch (e) {} }
+};
+const esc = D.esc, stage = document.getElementById("stage");
+/* Number answers keep their order. Word answers get a fixed shuffle so the right one isn't always in the same spot. */
+function opts(x) {
+  const idx = x.o.map((_, k) => k);
+  if (x.o.some(t => /^(about )?[\d"£$₹]/i.test(t))) return idx;
+  const h = D.hash(x.q);
+  for (let k = idx.length - 1; k > 0; k--) { const j = (h >>> k) % (k + 1); [idx[k], idx[j]] = [idx[j], idx[k]]; }
+  return idx;
+}
+const srcLink = key => { const s = SRC[key]; return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a>"; };
+
+/* The round list: shows once every round is played, or from Back. */
+function home() {
+  const cards = ROUNDS.map((r, i) => {
+    const res = S.get("r:" + r.id, null);
+    return '<button type="button" class="dep" data-id="' + r.id + '"><span class="k">Round ' + (i + 1) + " of " + ROUNDS.length + '</span><span class="t">' + r.icon + " " + esc(r.title) + "</span>" +
+      '<span class="s">' + MAXQ(r) + " questions</span>" + (res ? '<span class="r">' + res.p + "/" + MAXQ(r) + "</span>" : '<span class="r new">play</span>') + "</button>";
+  });
+  stage.innerHTML = '<p class="wbanner">🥒 Pick a round 🥒<small>Replays are just for fun.</small></p><div class="deps">' + cards.join("") + "</div>";
+  stage.querySelectorAll(".dep[data-id]").forEach(b => b.onclick = () => play(ROUNDS.find(x => x.id === b.dataset.id)));
+}
+
+/* Five questions, one at a time. Tap an answer: it locks, the fact and its source show, Next sits in a spot already held for it. */
+function play(r) {
+  let i = 0; const picks = [];
+  stage.innerHTML = '<p class="wbanner">' + r.icon + " " + esc(r.title) + " " + r.icon + "<small>Round " + (ROUNDS.indexOf(r) + 1) + " of " + ROUNDS.length + '</small></p><div id="bcq"></div>';
+  const el = document.getElementById("bcq");
+  function draw() {
+    const x = r.qs[i];
+    el.innerHTML = '<div class="wq"><div class="wqtop"><span>Question ' + (i + 1) + " of " + r.qs.length + '</span><span class="wpips">' +
+      r.qs.map((_, k) => '<i class="' + (k < i ? (picks[k] === r.qs[k].a ? "ok" : "no") : k === i ? "cur" : "") + '"></i>').join("") + "</span></div>" +
+      '<p class="wqq">' + esc(x.q) + '</p><div class="wopts">' +
+      opts(x).map(k => '<button type="button" class="wopt" data-k="' + k + '">' + esc(x.o[k]) + "</button>").join("") +
+      '</div><div aria-live="polite"><p class="wfact"></p><p class="wsrc" hidden></p></div><button type="button" class="wnext" disabled>' + (i + 1 < r.qs.length ? "Next question ▸" : "See my score ▸") + "</button></div>";
+    el.querySelectorAll(".wopt").forEach(b => b.onclick = () => pick(+b.dataset.k));
+    el.querySelector(".wnext").onclick = () => { i++; if (i < r.qs.length) draw(); else done(); };
+  }
+  function pick(k) {
+    if (picks.length > i) return;
+    const x = r.qs[i]; picks.push(k);
+    el.querySelectorAll(".wopt").forEach(b => { const j = +b.dataset.k; b.disabled = true; if (j === x.a) b.classList.add("right"); else if (j === k) b.classList.add("wrong"); });
+    el.querySelector(".wfact").textContent = (k === x.a ? "✓ Right. " : "✗ It's " + x.o[x.a] + ". ") + x.f;
+    const s = el.querySelector(".wsrc"); s.innerHTML = "Source: " + srcLink(x.s); s.hidden = false;
+    const nx = el.querySelector(".wnext"); nx.disabled = false; nx.focus({ preventScroll: true });
+  }
+  function done() {
+    const p = picks.filter((k, j) => k === r.qs[j].a).length, g = picks.map((k, j) => k === r.qs[j].a ? "🟩" : "🟥").join("");
+    const first = !S.get("r:" + r.id, null);
+    if (first) S.set("r:" + r.id, { p, g, x: picks });
+    result(r, { p, g, x: picks }, !first);
+  }
+  draw();
+}
+
+/* Result, Back and a quiet Next, all on one screen. Nothing animates or jumps. */
+function result(r, res, replay) {
+  const at = ROUNDS.indexOf(r);
+  const other = ROUNDS.slice(at + 1).concat(ROUNDS.slice(0, at)).find(x => !S.get("r:" + x.id, null));
+  const best = r.qs.find((x, j) => res.x[j] !== x.a) || r.qs[0];
+  const share = [NAME + " · " + r.icon + " " + r.title + (replay ? " · replay" : ""), res.g + " " + res.p + "/" + MAXQ(r) + " · " + RANKS[Math.round(res.p * 5 / MAXQ(r))], "Did you know? " + best.o[best.a] + ": " + best.f, LINK].join("\n");
+  stage.innerHTML = '<section class="result">' +
+    '<div class="wcard"><p class="k">Round ' + (at + 1) + " · " + esc(r.title) + '</p><h2 class="t">' + esc(RANKS[Math.round(res.p * 5 / MAXQ(r))]) + '</h2><p class="g">' + res.g + "</p>" +
+    '<p class="ddpts">' + res.p + "/" + MAXQ(r) + " RIGHT</p>" +
+    "<details><summary>See the answers and sources</summary><ol>" + r.qs.map((x, j) => "<li>" + (res.x[j] === x.a ? "✓ " : "✗ ") + esc(x.q) + " <b>" + esc(x.o[x.a]) + "</b><small>" + srcLink(x.s) + "</small></li>").join("") + "</ol></details></div>" +
+    '<div class="pk-acts"><button type="button" class="pk-act pri" id="bcback">← All rounds</button><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
+    (other ? '<p class="ddnext"><a href="#" id="bcnext">Next: ' + esc(other.icon + " " + other.title) + " ▸</a></p>" : '<p class="ddnext">That\'s every round. New ones are on the way.</p>') +
+    '<p class="bcnote">Trivia for fun, not medical advice.</p>' +
+    '<textarea id="sb" class="pk-sharebox" readonly rows="5" tabindex="-1" aria-hidden="true">' + esc(share) + "</textarea></section>";
+  document.getElementById("bcback").onclick = home;
+  const n = document.getElementById("bcnext"); if (n) n.onclick = ev => { ev.preventDefault(); play(other); };
+}
+
+document.getElementById("srclist").innerHTML = Object.values(SRC).map(s => '<li><a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a></li>").join("");
+if (!LIVE) {
+  const pv = document.getElementById("pv");
+  pv.hidden = false;
+  pv.innerHTML = '<span><b>Private preview.</b> Not linked from the arcade yet. Scores stay in this browser. <a href="#" id="pvreset">Clear my plays</a></span>';
+  document.getElementById("pvreset").onclick = ev => { ev.preventDefault(); Object.keys(localStorage).filter(k => /^bc:/.test(k)).forEach(k => localStorage.removeItem(k)); location.hash = ""; location.reload(); };
+}
+// No entry gate: a bare visit opens the first round you haven't played. The list shows once all are played.
+const deep = ROUNDS.find(x => "#" + x.id === location.hash);
+const fresh = ROUNDS.find(r => !S.get("r:" + r.id, null));
+if (deep) play(deep); else if (fresh) play(fresh); else home();
+</script>
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script src="../brag.js" data-game="brine-check" defer></script>
+<script src="../ux.js?v=ux5" defer></script>
+</body>
+</html>
