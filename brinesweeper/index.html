@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Brinesweeper · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="The old desktop mines game, pickled. Open every safe square, flag the 10 hidden brine jars. Same board for everyone, twice a day on Pickle Arcade.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Brinesweeper · Pickle Arcade"><meta property="og:description" content="The old desktop mines game, pickled. Open every safe square, flag the 10 hidden brine jars. Same board for everyone, twice a day on Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/brinesweeper/"><meta property="og:image" content="https://pickle-arcade.com/og/brinesweeper.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Brinesweeper on Pickle Arcade: Find the 10 hidden brine jars."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Brinesweeper · Pickle Arcade"><meta name="twitter:description" content="The old desktop mines game, pickled. Open every safe square, flag the 10 hidden brine jars. Same board for everyone, twice a day on Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og/brinesweeper.png"><link rel="canonical" href="https://pickle-arcade.com/brinesweeper/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Brinesweeper", "url": "https://pickle-arcade.com/brinesweeper/", "description": "The old desktop mines game, pickled. Open every safe square, flag the 10 hidden brine jars. Same board for everyone, twice a day on Pickle Arcade.", "image": "https://pickle-arcade.com/og/brinesweeper.png", "genre": ["Puzzle", "Retro"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, then the drop: a gold-framed question card and two big buttons (lime A, pickle-red B). After a vote both turn into split bars. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<link rel="stylesheet" href="../acts.css">
+<style>
+/* Nostalgia games: shared bits */
+.foot{color:var(--muted);font-size:13.5px}.foot p{margin:6px 0}
+.nres{background:var(--paper);padding:14px;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+.nres-h{margin:0;font-family:var(--f-read,var(--f-display));font-weight:700;font-size:20px;color:var(--gold)}
+.nres-sub{margin:0;color:var(--muted);font-size:15px}
+.nres .score{margin:0;line-height:1.1}
+/* Brinesweeper: an old desktop window in our purple and gold. Title bar, counter / pickle face / timer, then a 9x9 board of raised squares.
+   The result card sits under the window and the board stays in view. */
+.bw{display:flex;flex-direction:column;align-items:center;gap:12px}
+.win98{width:min(100%,430px);background:#3A1D63;border:3px solid var(--gold);border-radius:6px;box-shadow:6px 6px 0 var(--hard);padding:0 0 10px}
+.tbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;background:linear-gradient(90deg,#4F2A8A,#2C1650);border-bottom:2px solid var(--gold)}
+.tbar span:first-child{font-family:var(--f-pixel);font-size:11px;color:var(--lime);letter-spacing:1px}
+.tbtns{display:flex;gap:4px}
+.tbtns i{font-style:normal;width:20px;height:18px;display:inline-flex;align-items:center;justify-content:center;background:#5B3A8E;border:2px solid;border-color:#9A7CC8 #1B0B2E #1B0B2E #9A7CC8;font-size:12px;line-height:1;color:var(--ink)}
+.bw-head{display:flex;align-items:center;justify-content:space-between;margin:10px 10px 8px;padding:6px 8px;border:3px solid;border-color:#1B0B2E #9A7CC8 #9A7CC8 #1B0B2E;background:#2C1650}
+.seg{font-family:var(--f-mono);font-weight:700;font-size:24px;line-height:1;letter-spacing:2px;color:#FF5A4E;background:#0B0414;padding:4px 6px;border-radius:2px;min-width:3.4ch;text-align:center;font-variant-numeric:tabular-nums}
+.face{width:46px;height:46px;padding:4px;cursor:pointer;background:#5B3A8E;border:3px solid;border-color:#9A7CC8 #1B0B2E #1B0B2E #9A7CC8;border-radius:2px}
+.face:active{border-color:#1B0B2E #9A7CC8 #9A7CC8 #1B0B2E}
+.face svg{width:100%;height:100%;display:block}
+.face .m{display:none}
+.face[data-mood="ok"] .m-ok,.face[data-mood="oh"] .m-oh,.face[data-mood="win"] .m-win,.face[data-mood="lose"] .m-lose{display:inline}
+.grid9{display:grid;grid-template-columns:repeat(9,1fr);margin:0 10px;border:3px solid;border-color:#1B0B2E #9A7CC8 #9A7CC8 #1B0B2E;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cell{aspect-ratio:1/1;min-width:0;padding:0;margin:0;font-family:var(--f-read);font-weight:700;font-size:clamp(16px,5vw,22px);line-height:1;color:var(--ink);cursor:pointer;
+  background:#5B3A8E;border:3px solid;border-color:#9A7CC8 #22103F #22103F #9A7CC8;display:flex;align-items:center;justify-content:center}
+.cell.open{background:#2C1650;border:1px solid #4A2D78;cursor:default}
+.cell.boom{background:#C62E28}
+.cell .jar,.cell .flag{width:72%;height:72%;display:block}
+.cell.wrong{background:#43172C}
+.n1{color:#7CC4F0}.n2{color:#6EE7A0}.n3{color:#FF8A8A}.n4{color:#C79BFF}.n5{color:#FFC83D}.n6{color:#5EEAD4}.n7{color:#F6F1FF}.n8{color:#C9BCE6}
+.cell:focus-visible{outline:3px solid var(--gold)!important;outline-offset:-3px}
+.bw-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.bw-tools .filter{min-height:44px;padding:8px 16px;font-size:16px}
+.bw-tip{margin:0;text-align:center;color:var(--muted);font-size:14.5px}
+#act-area{width:min(100%,430px)}
+.bw .nres{box-shadow:6px 6px 0 var(--hard)}
+
+</style>
+<link rel="stylesheet" href="../ux.css?v=ux5">
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+  <header class="mast">
+    <h1 class="logo">BRINE <span class="mark">SWEEPER</span></h1>
+    <div class="chips"><span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span><span class="chip" title="Your best time this drop">⏱ best <b id="bestchip">–</b></span></div>
+  </header>
+  <p class="howto">Open every safe square. A number shows how many brine jars touch it.</p>
+  <main id="stage" class="bw">
+    <div class="win98">
+      <div class="tbar"><span>BRINESWEEPER.EXE</span><span class="tbtns" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="bw-head">
+        <span class="seg" id="left" role="status" aria-label="Jars left">010</span>
+        <button type="button" class="face" id="face" data-mood="ok" aria-label="Start this board again">
+          <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <path fill="#1C3A0B" d="M5 0h6v1h-6zM4 1h1v1h-1zM11 1h1v1h-1zM3 2h1v12h-1zM12 2h1v12h-1zM4 14h1v1h-1zM11 14h1v1h-1zM5 15h6v1h-6z"/>
+            <path fill="#7BC63A" d="M5 1h6v1h-6zM4 2h8v12h-8zM5 14h6v1h-6z"/>
+            <path fill="#B4EB5A" d="M5 3h1v2h-1zM5 9h1v3h-1z"/>
+            <g class="m m-ok"><path fill="#121016" d="M6 5h1v2h-1zM9 5h1v2h-1zM6 10h4v1h-4zM5 9h1v1h-1zM10 9h1v1h-1z"/></g>
+            <g class="m m-oh"><path fill="#121016" d="M5 4h3v3h-3zM8 4h3v3h-3zM7 9h2v1h-2zM6 10h1v2h-1zM9 10h1v2h-1zM7 12h2v1h-2z"/><path fill="#FFFFFF" d="M6 5h1v1h-1zM9 5h1v1h-1z"/></g>
+            <g class="m m-win"><path fill="#121016" d="M3 5h10v1h-10zM4 6h3v2h-3zM9 6h3v2h-3zM6 10h4v1h-4zM5 9h1v1h-1zM10 9h1v1h-1z"/><path fill="#FFFFFF" d="M5 6h1v1h-1zM10 6h1v1h-1z"/></g>
+            <g class="m m-lose"><path fill="#121016" d="M5 5h1v1h-1zM7 5h1v1h-1zM6 6h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM9 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM6 10h4v1h-4zM5 11h1v1h-1zM10 11h1v1h-1z"/></g>
+          </svg>
+        </button>
+        <span class="seg" id="time" aria-label="Seconds">000</span>
+      </div>
+      <div class="grid9" id="grid" role="grid" aria-label="Brinesweeper board, 9 by 9"></div>
+    </div>
+    <div class="bw-tools"><button type="button" class="filter" id="flagmode" aria-pressed="false">🚩 Flag mode: off</button></div>
+    <p class="bw-tip" id="tip">Tap any square to start. Long-press or right-click to flag a jar.</p>
+    <div id="act-area"></div>
+  </main>
+
+<details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Brinesweeper</h2><p>Tap a square to open it. A number tells you how many brine jars touch that square. Flag a jar with a long press, a right click, or the Flag button. Open every safe square to win. Your first tap is always safe.</p><h2>FAQ</h2><h3>Is everyone&#x27;s board the same?</h3><p>Yes, as long as you start on the same square. Every drop has its own board.</p><h3>What does tapping a number do?</h3><p>If you&#x27;ve flagged all the jars around a number, tapping it opens the rest of its neighbours in one go.</p><h3>How often is there a new one?</h3><p>Twice a day, at 11:30 AM and 8:30 PM US Eastern.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish the current drop to earn 2 Pickle Points, up to 20 a day. Practice rounds are just for fun. Spend points in the Pickle Shop.</p></details>
+  <footer class="foot">
+    <p>A new Brinesweeper drop lands at 11:30 AM and 8:30 PM US Eastern. Finish the current drop for Pickle Points.</p>
+    <p>Just for fun. An unofficial fan game inspired by games we grew up with. Not connected to any phone, computer, toy or notebook company.</p>
+  </footer>
+</div>
+<script src="../drops.js?v=ux5"></script>
+<script>
+/* Brinesweeper. 9x9, 10 brine jars. Each drop's board comes from the drop number, laid out after your first tap so that tap
+   and its neighbours are always safe (same first square = same board for everyone).
+   Win or lose, finishing the current drop's board earns Pickle Points through brag.js (share line 1 = "Brinesweeper · #N").
+   Practice boards share as "Brinesweeper · practice", so they never earn points. */
+(function () {
+  "use strict";
+  var D = window.PKDrops, N = D.dropNow(), W = 9, H = 9, JARS = 10, CELLS = W * H;
+  var $ = function (id) { return document.getElementById(id); };
+  var S = {
+    get: function (k, d) { try { var v = localStorage.getItem("bsweep:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem("bsweep:" + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  var JAR = '<svg class="jar" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FFC83D" d="M2 0h4v2h-4z"/><path fill="#C9BCE6" d="M1 2h6v6h-6z"/><path fill="#7BC63A" d="M2 4h4v3h-4z"/><path fill="#F6F1FF" d="M2 3h1v1h-1z"/></svg>';
+  var FLAG = '<svg class="flag" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#E8342C" d="M3 0h3v1h-3zM2 1h4v1h-4zM3 2h3v1h-3z"/><path fill="#F6F1FF" d="M2 0h1v6h-1z"/><path fill="#F6F1FF" d="M0 6h5v2h-5z"/></svg>';
+  var b, practice = false, cellsEl = [], focusIdx = 40, flagMode = false, timer = null;
+
+  function nbrs(i) {
+    var x = i % W, y = (i / W) | 0, out = [];
+    for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue;
+      var nx = x + dx, ny = y + dy;
+      if (nx >= 0 && nx < W && ny >= 0 && ny < H) out.push(ny * W + nx);
+    }
+    return out;
+  }
+  function fresh() {
+    b = { jar: [], open: [], flag: [], num: [], laid: false, over: false, won: false, t0: 0, secs: 0, opened: 0, boom: -1 };
+    for (var i = 0; i < CELLS; i++) { b.jar.push(false); b.open.push(false); b.flag.push(false); b.num.push(0); }
+    clearInterval(timer); timer = null;
+  }
+  function lay(first) {
+    var r = practice ? Math.random : D.rng(D.hash("brinesweeper#" + N)), keep = nbrs(first).concat([first]), spots = [];
+    for (var i = 0; i < CELLS; i++) if (keep.indexOf(i) < 0) spots.push(i);
+    D.shuffle(spots, r).slice(0, JARS).forEach(function (i) { b.jar[i] = true; });
+    for (var j = 0; j < CELLS; j++) b.num[j] = nbrs(j).filter(function (k) { return b.jar[k]; }).length;
+    b.laid = true; b.t0 = Date.now();
+    timer = setInterval(tick, 250);
+  }
+  function tick() { b.secs = Math.min(999, Math.floor((Date.now() - b.t0) / 1000)); $("time").textContent = String(b.secs).padStart(3, "0"); }
+  function flagsLeft() { return JARS - b.flag.filter(Boolean).length; }
+
+  function draw(i) {
+    var c = cellsEl[i], label;
+    c.className = "cell"; c.innerHTML = "";
+    if (b.open[i]) {
+      c.classList.add("open");
+      if (b.jar[i]) { c.innerHTML = JAR; if (i === b.boom) c.classList.add("boom"); label = "brine jar"; }
+      else if (b.num[i]) { c.textContent = b.num[i]; c.classList.add("n" + b.num[i]); label = b.num[i] + " jar" + (b.num[i] > 1 ? "s" : "") + " touching"; }
+      else label = "empty";
+    } else if (b.flag[i]) {
+      c.innerHTML = FLAG; label = "flagged";
+      if (b.over && !b.won && !b.jar[i]) c.classList.add("wrong");
+    } else if (b.over && b.jar[i]) { c.innerHTML = JAR; c.classList.add("open"); label = "brine jar"; }
+    else label = "hidden";
+    c.setAttribute("aria-label", "Row " + (((i / W) | 0) + 1) + ", column " + (i % W + 1) + ": " + label);
+  }
+  function drawAll() { for (var i = 0; i < CELLS; i++) draw(i); $("left").textContent = String(Math.max(-99, flagsLeft())).padStart(3, "0"); }
+
+  function openCell(i) {
+    if (b.over || b.flag[i]) return;
+    if (!b.laid) lay(i);
+    if (b.open[i]) return chord(i);
+    if (b.jar[i]) { b.boom = i; b.open[i] = true; return end(false); }
+    var stack = [i];
+    while (stack.length) {
+      var k = stack.pop();
+      if (b.open[k] || b.flag[k]) continue;
+      b.open[k] = true; b.opened++;
+      if (b.num[k] === 0) nbrs(k).forEach(function (n) { if (!b.open[n] && !b.jar[n]) stack.push(n); });
+    }
+    if (b.opened === CELLS - JARS) return end(true);
+    drawAll();
+  }
+  function chord(i) {
+    if (!b.num[i]) return;
+    var ns = nbrs(i), flags = ns.filter(function (n) { return b.flag[n]; }).length;
+    if (flags !== b.num[i]) return;
+    ns.forEach(function (n) { if (!b.over && !b.open[n] && !b.flag[n]) openCell(n); });
+  }
+  function toggleFlag(i) {
+    if (b.over || b.open[i]) return;
+    b.flag[i] = !b.flag[i];
+    draw(i); $("left").textContent = String(Math.max(-99, flagsLeft())).padStart(3, "0");
+  }
+
+  function end(won) {
+    b.over = true; b.won = won; clearInterval(timer); tick();
+    if (won) for (var i = 0; i < CELLS; i++) if (b.jar[i]) b.flag[i] = true;
+    drawAll();
+    $("face").dataset.mood = won ? "win" : "lose";
+    $("tip").hidden = true;
+    var key = practice ? "Brinesweeper · practice" : "Brinesweeper · #" + N;
+    if (won && !practice) { var best = S.get("best:" + N, 0); if (!best || b.secs < best) S.set("best:" + N, b.secs); showBest(); }
+    var safe = CELLS - JARS;
+    var head = won ? "Board cleared!" : "Brine spill!";
+    var big = won ? b.secs + "s" : b.opened + "/" + safe;
+    var sub = won ? "All 10 jars found" + (practice ? " on a practice board." : ". Best this drop: " + S.get("best:" + N, b.secs) + "s.")
+      : "You opened " + b.opened + " of " + safe + " safe squares before the jar cracked.";
+    var share = key + "\n" + (won ? "🫙 Cleared in " + b.secs + "s" : "💥 Spilled at " + b.opened + "/" + safe) + "\nhttps://pickle-arcade.com/brinesweeper/";
+    $("act-area").innerHTML = '<section class="nres result" aria-label="Result">' +
+      '<p class="nres-h">' + head + '</p><p class="score">' + big + '</p><p class="nres-sub">' + sub + "</p>" +
+      '<div class="pk-acts"><button type="button" class="pk-act pri" id="again"><span class="l">' + (practice || won ? "Practice board ▸" : "Try this board again ▸") + '</span><span class="s">' +
+      (practice || won ? "A new random board, just for fun" : "Drop #" + N + " · earns points once") + "</span></button>" +
+      '<a class="pk-act" href="../" data-act="games">Play other games</a><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
+      '<textarea id="bwsb" class="pk-sharebox" readonly rows="3" tabindex="-1" aria-hidden="true"></textarea></section>';
+    $("bwsb").value = share;
+    var toPractice = practice || won;
+    $("again").onclick = function () { if (toPractice) practice = true; start(); };
+  }
+
+  function showBest() { var s = S.get("best:" + N, 0); $("bestchip").textContent = s ? s + "s" : "–"; }
+
+  function start() {
+    fresh();
+    $("act-area").innerHTML = "";
+    $("face").dataset.mood = "ok";
+    $("time").textContent = "000";
+    $("tip").hidden = false;
+    if (practice) {
+      $("tip").innerHTML = 'Practice board: just for fun, no points. <button type="button" class="filter" id="today" style="padding:2px 10px;font-size:14px">Back to drop #' + N + "</button>";
+      $("today").onclick = function () { practice = false; start(); };
+    } else $("tip").textContent = "Tap any square to start. Long-press or right-click to flag a jar.";
+    drawAll();
+  }
+
+  /* board: one tab stop, arrow keys move, Enter or Space opens, F flags */
+  (function build() {
+    var g = $("grid");
+    for (var i = 0; i < CELLS; i++) {
+      var c = document.createElement("button");
+      c.type = "button"; c.className = "cell"; c.dataset.i = i; c.tabIndex = i === focusIdx ? 0 : -1; c.setAttribute("role", "gridcell");
+      g.appendChild(c); cellsEl.push(c);
+    }
+    var press = null, longDone = false;
+    g.addEventListener("pointerdown", function (e) {
+      var c = e.target.closest(".cell"); if (!c || e.button === 2) return;
+      longDone = false; if (!b.over && !b.open[+c.dataset.i]) $("face").dataset.mood = "oh";
+      press = setTimeout(function () { longDone = true; toggleFlag(+c.dataset.i); if (navigator.vibrate) navigator.vibrate(15); }, 420);
+    });
+    function cancel() { clearTimeout(press); press = null; if (!b.over) $("face").dataset.mood = "ok"; }
+    g.addEventListener("pointerup", cancel); g.addEventListener("pointerleave", cancel); g.addEventListener("pointercancel", cancel);
+    g.addEventListener("click", function (e) {
+      var c = e.target.closest(".cell"); if (!c) return;
+      if (longDone) { longDone = false; return; }
+      var i = +c.dataset.i; setFocus(i, false);
+      if (flagMode && !b.open[i]) toggleFlag(i); else openCell(i);
+    });
+    g.addEventListener("contextmenu", function (e) { var c = e.target.closest(".cell"); if (!c) return; e.preventDefault(); toggleFlag(+c.dataset.i); });
+    g.addEventListener("keydown", function (e) {
+      var x = focusIdx % W, y = (focusIdx / W) | 0, k = e.key;
+      if (k === "ArrowLeft") x = Math.max(0, x - 1); else if (k === "ArrowRight") x = Math.min(W - 1, x + 1);
+      else if (k === "ArrowUp") y = Math.max(0, y - 1); else if (k === "ArrowDown") y = Math.min(H - 1, y + 1);
+      else if (k === "f" || k === "F") { e.preventDefault(); toggleFlag(focusIdx); return; }
+      else return;
+      e.preventDefault(); setFocus(y * W + x, true);
+    });
+  })();
+  function setFocus(i, move) {
+    cellsEl[focusIdx].tabIndex = -1; focusIdx = i; cellsEl[i].tabIndex = 0; if (move) cellsEl[i].focus();
+  }
+  $("face").onclick = function () { start(); };
+  $("flagmode").onclick = function () {
+    flagMode = !flagMode; this.setAttribute("aria-pressed", String(flagMode));
+    this.textContent = flagMode ? "🚩 Flag mode: on" : "🚩 Flag mode: off";
+  };
+  $("dayno").textContent = N;
+  showBest();
+  start();
+})();
+
+</script>
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../brag.js" data-game="brinesweeper" defer></script>
+<script src="../ux.js?v=ux5" defer></script>
+</body>
+</html>

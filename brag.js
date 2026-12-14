@@ -82,6 +82,25 @@
         return p <= 30 ? "Bold pick on Pickle Dilemma: " + m[1] + ". Only " + p + "% agree 🥒 Pick yours."
           : p >= 70 ? "I picked " + m[1] + " on Pickle Dilemma, with " + p + "% of everyone 🥒 Pick yours."
           : "I picked " + m[1] + " on Pickle Dilemma. It's " + p + "% vs " + (100 - p) + "% 🥒 Pick yours.";
+      } },
+    // Nostalgia games (Dec 14). Line 2 of each share carries the result.
+    "book-cricket": { box: "#bcsb", name: function () { return "Pickle Book Cricket"; }, score: function () { return null; },
+      brag: function (t) {
+        if (/✅/.test(t)) { var m = /Chased (\d+): (\d+\/\d+)/.exec(t); return "Chased " + (m ? m[1] : "it") + " in Pickle Book Cricket, just like on the back bench 📒🏏 Can you?"; }
+        if (/🤝/.test(t)) return "Tied it on the last page in Pickle Book Cricket 📒🏏 Your turn.";
+        return "The notebook got me in Pickle Book Cricket 📒🏏 Remember flipping pages in class? Your turn.";
+      } },
+    "brinesweeper": { box: "#bwsb", name: function () { return "Brinesweeper"; }, score: function () { return null; },
+      brag: function (t) {
+        var m = /Cleared in (\d+)s/.exec(t);
+        return m ? "Cleared today's Brinesweeper board in " + m[1] + "s 🫙 The old desktop mines game, pickled. Beat my time."
+          : "A brine jar got me on Brinesweeper 🫙 The old desktop mines game, pickled. Can you clear it?";
+      } },
+    "jar-pet": { box: "#jpsb", name: function () { return "Jar Pet"; }, score: function () { return null; },
+      brag: function (t) {
+        var m = /🫙 (.+?) the (.+?) · (\d+) check-in/.exec(t);
+        return m ? "My Jar Pet " + m[1] + " is a " + m[2] + " now 🫙🥒 Remember 90s pocket pets? Hatch your own pickle."
+          : "I'm raising a pickle on Jar Pet 🫙🥒 Remember 90s pocket pets? Hatch your own.";
       } }
   };
   var G = GAMES[slug];

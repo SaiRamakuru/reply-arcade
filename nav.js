@@ -36,7 +36,10 @@
       modes: [{ label: "Hitters", hash: "hitters" }, { label: "Pitchers", hash: "pitchers" }] },
     { slug: "tennis-cards", name: "Tennis Cards", icon: "🎾", blurb: "Guess the tennis star from stat cards.",
       modes: [{ label: "Men", hash: "men" }, { label: "Women", hash: "women" }] },
-    { slug: "grand-prix-cards", name: "Grand Prix Cards", icon: "🏎️", blurb: "Guess the racing driver from stat cards." }
+    { slug: "grand-prix-cards", name: "Grand Prix Cards", icon: "🏎️", blurb: "Guess the racing driver from stat cards." },
+    { slug: "book-cricket", name: "Pickle Book Cricket", icon: "📒", blurb: "Flip the notebook. Chase the target." },
+    { slug: "brinesweeper", name: "Brinesweeper", icon: "🫙", blurb: "The old mines game, with brine jars." },
+    { slug: "jar-pet", name: "Jar Pet", icon: "🥚", blurb: "Hatch a pickle. Keep it happy." }
   ];
 
   var base = new URL(".", me.src);

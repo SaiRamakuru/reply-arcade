@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Jar Pet · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="The 90s pocket pet, pickled. Hatch a pickle, then feed it, play with it and clean its jar. It grows a little every time you check in. On Pickle Arcade.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Jar Pet · Pickle Arcade"><meta property="og:description" content="The 90s pocket pet, pickled. Hatch a pickle, then feed it, play with it and clean its jar. It grows a little every time you check in. On Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/jar-pet/"><meta property="og:image" content="https://pickle-arcade.com/og/jar-pet.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Jar Pet on Pickle Arcade: Hatch it. Feed it. Don&#x27;t let it go sour."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Jar Pet · Pickle Arcade"><meta name="twitter:description" content="The 90s pocket pet, pickled. Hatch a pickle, then feed it, play with it and clean its jar. It grows a little every time you check in. On Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og/jar-pet.png"><link rel="canonical" href="https://pickle-arcade.com/jar-pet/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Jar Pet", "url": "https://pickle-arcade.com/jar-pet/", "description": "The 90s pocket pet, pickled. Hatch a pickle, then feed it, play with it and clean its jar. It grows a little every time you check in. On Pickle Arcade.", "image": "https://pickle-arcade.com/og/jar-pet.png", "genre": ["Simulation", "Retro"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, then the drop: a gold-framed question card and two big buttons (lime A, pickle-red B). After a vote both turn into split bars. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<link rel="stylesheet" href="../acts.css">
+<style>
+/* Nostalgia games: shared bits */
+.foot{color:var(--muted);font-size:13.5px}.foot p{margin:6px 0}
+.nres{background:var(--paper);padding:14px;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+.nres-h{margin:0;font-family:var(--f-read,var(--f-display));font-weight:700;font-size:20px;color:var(--gold)}
+.nres-sub{margin:0;color:var(--muted);font-size:15px}
+.nres .score{margin:0;line-height:1.1}
+/* Jar Pet: a 90s egg-shaped pocket pet in our purple and gold. Green screen in the middle, three round buttons under it.
+   Bars for Food, Fun and Clean sit under the egg. The check-in card appears under the bars, so the egg never moves. */
+.jp{display:flex;flex-direction:column;align-items:center;gap:12px}
+.egg{position:relative;width:min(100%,340px);padding:34px 30px 26px;border:4px solid var(--gold);border-radius:50% 50% 46% 46%/56% 56% 44% 44%;
+  background:radial-gradient(120% 90% at 30% 20%,#5B2F96 0%,#3A1D63 45%,#2C1650 100%);box-shadow:6px 6px 0 var(--hard)}
+.egg::before{content:"";position:absolute;top:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.egg .brand{margin:0 0 8px;text-align:center;font-family:var(--f-pixel);font-size:9px;letter-spacing:2px;color:var(--gold)}
+.lcd-wrap{background:#B5D38A;border:6px solid #12081F;border-radius:14px;padding:6px;box-shadow:inset 0 0 0 2px #8FAE62}
+.lcd-top{display:flex;justify-content:space-between;font-family:var(--f-pixel);font-size:9px;line-height:1;color:#1E3A12;padding:2px 2px 5px}
+#lcd{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:pointer;touch-action:manipulation}
+.btns3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;justify-items:center}
+.rb{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;font-family:var(--f-read);font-weight:700;font-size:14.5px;line-height:1.1;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.rb .dot{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE39A 0%,var(--gold) 45%,var(--gold-deep) 100%);border:3px solid var(--hard);box-shadow:0 4px 0 var(--hard);display:flex;align-items:center;justify-content:center;font-size:22px}
+.rb:active .dot{transform:translateY(3px);box-shadow:0 1px 0 var(--hard)}
+.rb:disabled{opacity:.45;cursor:default}
+.rb:disabled .dot{transform:none;box-shadow:0 4px 0 var(--hard)}
+.jp-say{margin:0;min-height:46px;text-align:center;font-family:var(--f-read);font-weight:700;font-size:17px;line-height:1.35}
+.bars{width:min(100%,380px);display:grid;gap:8px;background:var(--panel-2);border:3px solid var(--gold);border-radius:10px;box-shadow:4px 4px 0 var(--hard);padding:12px}
+.bar{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:8px;font-family:var(--f-read);font-weight:700;font-size:15.5px}
+.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.segs i{height:18px;border-radius:3px;border:2px solid var(--line);background:var(--paper)}
+.segs i.on{background:var(--lime);border-color:var(--lime-deep)}
+.segs.low i.on{background:var(--no);border-color:#9E1C18}
+.stage-line{margin:2px 0 0;font-size:14.5px;color:var(--muted);text-align:center}
+.stage-line b{color:var(--gold)}
+.rename{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.rename input{font:inherit;font-family:var(--f-read);font-weight:700;font-size:16px;width:12ch;padding:7px 10px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+#act-area{width:min(100%,380px)}
+.jp .nres{box-shadow:6px 6px 0 var(--hard)}
+
+</style>
+<link rel="stylesheet" href="../ux.css?v=ux5">
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+  <header class="mast">
+    <h1 class="logo">JAR <span class="mark">PET</span></h1>
+    <div class="chips"><span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span><span class="chip" title="Days you&#x27;ve checked in">🎂 day <b id="bestchip">–</b></span></div>
+  </header>
+  <p class="howto">Hatch a pickle. Keep its Food, Fun and Clean bars full. It grows every time you check in.</p>
+  <main id="stage" class="jp">
+    <div class="egg">
+      <p class="brand" aria-hidden="true">JAR·PET</p>
+      <div class="lcd-wrap">
+        <div class="lcd-top" aria-hidden="true"><span id="pname">EGG</span><span id="pclock">--:--</span></div>
+        <canvas id="lcd" role="img" aria-label="Your Jar Pet"></canvas>
+      </div>
+      <div class="btns3" id="btns">
+        <button type="button" class="rb" id="bA"><span class="dot" aria-hidden="true">🫙</span><span class="lb">Feed</span></button>
+        <button type="button" class="rb" id="bB"><span class="dot" aria-hidden="true">🎈</span><span class="lb">Play</span></button>
+        <button type="button" class="rb" id="bC"><span class="dot" aria-hidden="true">🧽</span><span class="lb">Clean</span></button>
+      </div>
+    </div>
+    <p class="jp-say" id="say" aria-live="polite">Tap the egg to hatch it.</p>
+    <section class="bars" aria-label="How your pickle is doing">
+      <div class="bar"><span>🫙 Food</span><span class="segs" id="s-food"></span></div>
+      <div class="bar"><span>🎈 Fun</span><span class="segs" id="s-fun"></span></div>
+      <div class="bar"><span>🧽 Clean</span><span class="segs" id="s-clean"></span></div>
+      <p class="stage-line" id="stageline"></p>
+      <div class="rename" id="renamebox" hidden><input id="nm" maxlength="12" aria-label="Your pickle's name" autocomplete="off"><button type="button" class="filter" id="nmsave">Save name</button></div>
+    </section>
+    <div id="act-area"></div>
+  </main>
+
+<details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Jar Pet</h2><p>Tap the egg to hatch your pickle. Three bars show how it&#x27;s doing: Food, Fun and Clean. They run down slowly while you&#x27;re away. Feed it, play Left or Right with it, and clean its jar. Fill all three bars to finish a check-in. The more drops you check in, the bigger your pickle grows.</p><h2>FAQ</h2><h3>Can my pickle die?</h3><p>No. If you forget it for a while it goes a bit sour and sulks. Fill its bars and it cheers right up.</p><h3>Where is my pickle kept?</h3><p>In this browser on this device. Clearing your browser data starts a new egg.</p><h3>How often is there a new one?</h3><p>Twice a day, at 11:30 AM and 8:30 PM US Eastern.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish the current drop to earn 2 Pickle Points, up to 20 a day. Practice rounds are just for fun. Spend points in the Pickle Shop.</p></details>
+  <footer class="foot">
+    <p>A new Jar Pet drop lands at 11:30 AM and 8:30 PM US Eastern. Finish the current drop for Pickle Points.</p>
+    <p>Just for fun. An unofficial fan game inspired by games we grew up with. Not connected to any phone, computer, toy or notebook company.</p>
+  </footer>
+</div>
+<script src="../drops.js?v=ux5"></script>
+<script>
+/* Jar Pet. One pickle per browser, kept in localStorage. Three bars (Food, Fun, Clean, 0 to 4) run down while you're away:
+   Food 1 per 3 hours, Fun 1 per 4 hours, Clean 1 per 5 hours (a brine puddle appears for each lost Clean point).
+   It never dies: low bars make it sulk ("sour"). A check-in = fill all three bars after doing at least one thing this drop.
+   The first check-in of the current drop earns Pickle Points through brag.js (share line 1 = "Jar Pet · #N").
+   Stages grow with check-ins: Baby (0-1), Gherkin (2-4), Dill (5-8), Big Dill with sunglasses (9+). */
+(function () {
+  "use strict";
+  var D = window.PKDrops, N = D.dropNow();
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = "jpet:state";
+  var RATE = { food: 3, fun: 4, clean: 5 };          // hours per point lost
+  var NAMES = ["Dilly", "Gherkin Jr", "Picklesworth", "Brinestein", "Cukey", "Sir Crunch", "Pickleboo", "Dillon"];
+  var STAGES = [{ at: 0, name: "Baby", w: 7, h: 9 }, { at: 2, name: "Gherkin", w: 8, h: 12 }, { at: 5, name: "Dill", w: 9, h: 15 }, { at: 9, name: "Big Dill", w: 10, h: 17, shades: true }];
+  var COLS = 32, ROWS = 22, C = 10, INK = "#1E3A12", BG = "#B5D38A", MID = "#8FAE62";
+  var cv = $("lcd"), g = cv.getContext("2d");
+  cv.width = COLS * C; cv.height = ROWS * C;
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+  var P = load();
+  if (!P) { P = { hatched: false, name: NAMES[Math.floor(Math.random() * NAMES.length)], food: 2, fun: 2, clean: 3, last: Date.now(), checks: [], acted: 0 }; save(); }
+
+  function decay() {
+    var now = Date.now(), hrs = Math.max(0, (now - (P.last || now)) / 36e5);
+    if (P.hatched) ["food", "fun", "clean"].forEach(function (k) { P[k] = Math.max(0, P[k] - hrs / RATE[k]); });
+    P.last = now;
+  }
+  function lvl(k) { return Math.max(0, Math.min(4, Math.ceil(P[k] - 0.001))); }
+  function stage() { var n = P.checks.length, s = STAGES[0]; STAGES.forEach(function (x) { if (n >= x.at) s = x; }); return s; }
+  function nextStage() { var n = P.checks.length; for (var i = 0; i < STAGES.length; i++) if (STAGES[i].at > n) return STAGES[i]; return null; }
+  function sour() { return P.hatched && (lvl("food") + lvl("fun") + lvl("clean")) <= 4; }
+  function full() { return lvl("food") === 4 && lvl("fun") === 4 && lvl("clean") === 4; }
+  function checkedNow() { return P.checks.indexOf(N) >= 0; }
+
+  /* ---------- the little screen ---------- */
+  function px(x, y) { g.fillRect(x * C + 1, y * C + 1, C - 2, C - 2); }
+  function clear() {
+    g.fillStyle = BG; g.fillRect(0, 0, cv.width, cv.height);
+    g.fillStyle = "rgba(30,58,18,.06)";
+    for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) g.fillRect(x * C + 1, y * C + 1, C - 2, C - 2);
+    g.fillStyle = INK;
+  }
+  function inside(dx, dy, a, b) { var u = dx / a, v = dy / b; return u * u * u * u + v * v * v * v <= 1; }
+  function pickle(cx, top, st, face, squish) {
+    var w = st.w, h = st.h - (squish ? 1 : 0), a = w / 2, b = h / 2, cells = {};
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) if (inside(x - a + 0.5, y - b + 0.5, a, b)) cells[x + "," + y] = 1;
+    g.fillStyle = INK;
+    Object.keys(cells).forEach(function (k) {
+      var p = k.split(","), x = +p[0], y = +p[1];
+      var edge = !cells[(x - 1) + "," + y] || !cells[(x + 1) + "," + y] || !cells[x + "," + (y - 1)] || !cells[x + "," + (y + 1)];
+      if (edge) px(cx - Math.floor(a) + x, top + y);
+    });
+    // bumps
+    g.fillStyle = MID;
+    [[0.3, 0.62], [0.7, 0.75], [0.62, 0.5], [0.35, 0.85]].forEach(function (q) { var x = Math.floor(q[0] * w), y = Math.floor(q[1] * h); if (cells[x + "," + y]) px(cx - Math.floor(a) + x, top + y); });
+    g.fillStyle = INK;
+    var ey = top + Math.max(2, Math.floor(h * 0.3)), l = cx - Math.floor(a) + Math.floor(w * 0.3), r = cx - Math.floor(a) + Math.ceil(w * 0.7) - 1;
+    if (st.shades && face !== "sleep") { for (var sx = l - 1; sx <= r + 1; sx++) px(sx, ey); px(l, ey + 1); px(l - 1, ey + 1); px(r, ey + 1); px(r + 1, ey + 1); }
+    else if (face === "sleep") { px(l, ey + 1); px(r, ey + 1); }
+    else { px(l, ey); px(r, ey); }
+    var my = ey + 2 + (st.h > 12 ? 1 : 0), mx = cx - 1;
+    if (face === "happy") { px(mx - 1, my); px(mx + 2, my); px(mx, my + 1); px(mx + 1, my + 1); }
+    else if (face === "sad") { px(mx, my); px(mx + 1, my); px(mx - 1, my + 1); px(mx + 2, my + 1); }
+    else if (face === "chomp") { px(mx, my); px(mx + 1, my); px(mx, my + 1); px(mx + 1, my + 1); }
+    else { px(mx, my); px(mx + 1, my); }
+  }
+  function jarIcon(x, y, q) {
+    g.fillStyle = INK; for (var i = 0; i < 4; i++) px(x + i, y);
+    for (var j = 1; j < 5; j++) { px(x - 1 + 0, y + j); px(x + 4, y + j); } for (var k = 0; k < 4; k++) px(x + k, y + 5);
+    if (q) { px(x + 1, y + 2); px(x + 2, y + 2); px(x + 2, y + 3); }
+  }
+  function puddle(x, y) { g.fillStyle = INK; px(x, y); px(x + 1, y); px(x + 2, y); px(x + 1, y - 1); g.fillStyle = MID; px(x + 3, y); }
+  function egg(t) {
+    var wob = Math.floor(t / 500) % 4 === 1 ? 1 : Math.floor(t / 500) % 4 === 3 ? -1 : 0, cx = 16 + wob, top = 5, w = 9, h = 12, a = 4.5, b = 6;
+    var cells = {};
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) { var dy = y - b + 0.5; if (inside(x - a + 0.5, dy, a * (dy < 0 ? 0.85 : 1), b)) cells[x + "," + y] = 1; }
+    g.fillStyle = INK;
+    Object.keys(cells).forEach(function (k) {
+      var p = k.split(","), x = +p[0], y = +p[1];
+      if (!cells[(x - 1) + "," + y] || !cells[(x + 1) + "," + y] || !cells[x + "," + (y - 1)] || !cells[x + "," + (y + 1)]) px(cx - 4 + x, top + y);
+    });
+    g.fillStyle = MID; [[2, 5], [6, 4], [4, 8], [3, 9], [6, 9]].forEach(function (q) { px(cx - 4 + q[0], top + q[1]); });
+    g.fillStyle = INK; px(cx - 1, top + 6); px(cx, top + 7); px(cx + 1, top + 6); px(cx + 2, top + 7);
+    for (var gx = 4; gx < 28; gx++) px(gx, 19);
+  }
+
+  var mode = "idle", anim = { until: 0, kind: "" }, game = null, walkX = 16, walkDir = 1, lastStep = 0;
+  function render(t) {
+    clear();
+    if (!P.hatched) { egg(t); return; }
+    var st = stage();
+    for (var gx = 2; gx < 30; gx++) px(gx, 20);
+    var pud = 4 - lvl("clean");
+    var PX = [2, 25, 6, 21]; for (var i = 0; i < pud; i++) puddle(PX[i], 19);
+    if (mode === "play" && game) return renderPlay(t);
+    if (t - lastStep > 900 && anim.until < t) { lastStep = t; walkX += walkDir; if (walkX > 21 || walkX < 11) walkDir = -walkDir; }
+    var cx = walkX, top = 19 - st.h, bob = Math.floor(t / 450) % 2 === 0, face = sour() ? "sad" : "happy";
+    if (anim.until > t) {
+      if (anim.kind === "eat") { face = Math.floor(t / 200) % 2 ? "chomp" : "plain"; jarIcon(cx + Math.ceil(st.w / 2) + 2, 13, false); }
+      if (anim.kind === "full") face = "plain";
+      if (anim.kind === "clean") { g.fillStyle = INK; var sx = Math.floor(((anim.until - t) / 900) * 28); for (var y = 2; y < 20; y++) px(sx + 2, y); }
+      if (anim.kind === "joy") face = "happy";
+    }
+    pickle(cx, top + (bob ? 0 : 0), st, face, !bob);
+    if (sour()) { g.fillStyle = INK; px(cx - 2, top - 3); px(cx - 1, top - 4); px(cx, top - 3); px(cx + 1, top - 4); px(cx + 2, top - 3); }
+    if (full() && anim.until < t) { g.fillStyle = INK; var hx = cx + Math.ceil(st.w / 2) + 1, hy = top - 2; px(hx, hy); px(hx + 2, hy); px(hx, hy + 1); px(hx + 1, hy + 1); px(hx + 2, hy + 1); px(hx + 1, hy + 2); }
+  }
+  function renderPlay(t) {
+    var st = stage(), showing = game.reveal && game.reveal > t;
+    jarIcon(8, 12, !showing); jarIcon(22, 12, !showing);
+    g.fillStyle = INK;
+    if (showing) {
+      var jx = game.hide === 0 ? 9 : 23;
+      px(jx, 9); px(jx + 1, 9); px(jx, 10); px(jx + 1, 10);   // a little pickle peeking out of the right jar
+      px(jx, 8); px(jx + 1, 8);
+    } else { var arrow = Math.floor(t / 400) % 2; px(15, 9 + arrow); px(16, 9 + arrow); }
+    for (var r = 0; r < 3; r++) { var x = 12 + r * 3; if (r < game.results.length) { if (game.results[r]) { px(x, 3); px(x + 1, 3); px(x, 4); px(x + 1, 4); } else { px(x, 3); px(x + 1, 4); } } else { px(x, 4); } }
+  }
+  function loop(t) { render(t || 0); requestAnimationFrame(loop); }
+
+  /* ---------- bars, words, buttons ---------- */
+  function segs(id, k) {
+    var n = lvl(k), el = $(id), h = "";
+    for (var i = 0; i < 4; i++) h += '<i class="' + (i < n ? "on" : "") + '"></i>';
+    el.innerHTML = h; el.classList.toggle("low", n <= 1);
+    el.setAttribute("aria-label", n + " of 4");
+  }
+  function clock() { var d = new Date(); $("pclock").textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  function paint() {
+    decay();
+    $("dayno").textContent = N;
+    $("bestchip").textContent = P.checks.length;
+    segs("s-food", "food"); segs("s-fun", "fun"); segs("s-clean", "clean");
+    $("pname").textContent = P.hatched ? P.name.toUpperCase().slice(0, 12) : "EGG";
+    var st = stage(), nx = nextStage();
+    $("stageline").innerHTML = P.hatched ? "<b>" + esc(P.name) + "</b> the " + st.name + " · " + P.checks.length + " check-in" + (P.checks.length === 1 ? "" : "s") +
+      (nx ? " · grows into a " + nx.name + " at " + nx.at : " · fully grown") + ' · <button type="button" class="filter" id="rn" style="padding:2px 8px;font-size:13px">✏️ Rename</button>' : "Your egg is ready.";
+    var rn = $("rn"); if (rn) rn.onclick = function () { $("renamebox").hidden = false; $("nm").value = P.name; $("nm").focus(); };
+    ["bA", "bB", "bC"].forEach(function (id) { $(id).disabled = !P.hatched; });
+    save();
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function say(s) { $("say").textContent = s; }
+  function mood() {
+    if (!P.hatched) return "Tap the egg to hatch it.";
+    var f = lvl("food"), u = lvl("fun"), c = lvl("clean");
+    if (sour()) return P.name + " has gone a bit sour. Some food, a game and a clean will cheer it up.";
+    if (f <= 1) return P.name + " is hungry.";
+    if (c <= 1) return "There's brine on the floor. Time to clean.";
+    if (u <= 1) return P.name + " is bored. Play a game?";
+    if (full()) return checkedNow() ? P.name + " is happy. Come back after the next drop." : P.name + " is perfectly happy.";
+    return P.name + " is doing fine.";
+  }
+
+  function act() { P.acted = N; }
+  function feed() {
+    if (mode !== "idle" || !P.hatched) return;
+    decay();
+    if (lvl("food") >= 4) { anim = { until: performance.now() + 900, kind: "full" }; say("Too full! " + P.name + " burps a little brine."); return; }
+    P.food = Math.min(4, lvl("food") + 1); act();
+    anim = { until: performance.now() + 1200, kind: "eat" }; say("Crunch crunch. Food +1."); after();
+  }
+  function clean() {
+    if (mode !== "idle" || !P.hatched) return;
+    decay();
+    if (lvl("clean") >= 4) { say("Already sparkling. Nothing to clean."); return; }
+    P.clean = 4; act();
+    anim = { until: performance.now() + 900, kind: "clean" }; say("Scrub scrub. The jar is spotless."); after();
+  }
+  function play() {
+    if (mode !== "idle" || !P.hatched) return;
+    mode = "play"; game = { round: 0, results: [], hide: -1, reveal: 0 };
+    nextRound();
+    setButtons([["◀", "Left", function () { guess(0); }], ["✕", "Stop", endPlay], ["▶", "Right", function () { guess(1); }]]);
+  }
+  function nextRound() { game.hide = Math.random() < 0.5 ? 0 : 1; say("Round " + (game.round + 1) + " of 3: which jar is " + P.name + " hiding in?"); }
+  function guess(side) {
+    if (!game || (game.reveal && game.reveal > performance.now())) return;
+    var ok = side === game.hide; game.results.push(ok); game.round++;
+    game.reveal = performance.now() + 900;
+    say(ok ? "Found it!" : "Nope, the other jar.");
+    setTimeout(function () {
+      if (!game) return;
+      if (game.round < 3) { nextRound(); return; }
+      var wins = game.results.filter(Boolean).length, gain = Math.max(1, wins);
+      decay(); P.fun = Math.min(4, lvl("fun") + gain); act();
+      mode = "idle"; game = null; setButtons(null);
+      anim = { until: performance.now() + 1200, kind: "joy" };
+      say(wins + " of 3! Fun +" + gain + "."); after();
+    }, 950);
+  }
+  function endPlay() { mode = "idle"; game = null; setButtons(null); say(mood()); }
+  var DEFAULT = [["🫙", "Feed", feed], ["🎈", "Play", play], ["🧽", "Clean", clean]];
+  function setButtons(list) {
+    (list || DEFAULT).forEach(function (b, i) {
+      var el = $(["bA", "bB", "bC"][i]);
+      el.querySelector(".dot").textContent = b[0]; el.querySelector(".lb").textContent = b[1]; el.onclick = b[2];
+    });
+  }
+
+  function after() {
+    paint();
+    if (full() && P.acted === N && !checkedNow()) setTimeout(checkIn, 700);
+  }
+  function checkIn() {
+    if (checkedNow() || !full()) return;
+    var before = stage();
+    P.checks.push(N); if (P.checks.length > 400) P.checks = P.checks.slice(-400);
+    save(); paint();
+    var st = stage(), grew = st !== before, nx = nextStage();
+    var mins = Math.ceil(D.msToNext() / 6e4), wait = Math.floor(mins / 60) + "h " + String(mins % 60).padStart(2, "0") + "m";
+    var share = "Jar Pet · #" + N + "\n🫙 " + P.name + " the " + st.name + " · " + P.checks.length + " check-in" + (P.checks.length === 1 ? "" : "s") + (grew ? " · just grew up!" : "") + "\nhttps://pickle-arcade.com/jar-pet/";
+    $("act-area").innerHTML = '<section class="nres result" aria-label="Check-in done">' +
+      '<p class="nres-h">' + (grew ? esc(P.name) + " grew into a " + st.name + "!" : "Check-in done!") + "</p>" +
+      '<p class="score">' + P.checks.length + "</p>" +
+      '<p class="nres-sub">' + (P.checks.length === 1 ? "check-in" : "check-ins") + ". " + (nx ? (nx.at - P.checks.length) + " more to grow into a " + nx.name + ". " : "") + "Next check-in opens in " + wait + ".</p>" +
+      '<div class="pk-acts"><button type="button" class="pk-act pri" id="again"><span class="l">Keep playing ▸</span><span class="s">' + esc(P.name) + " is all set until the next drop</span></button>" +
+      '<a class="pk-act" href="../" data-act="games">Play other games</a><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
+      '<textarea id="jpsb" class="pk-sharebox" readonly rows="3" tabindex="-1" aria-hidden="true"></textarea></section>';
+    $("jpsb").value = share;
+    $("again").onclick = function () { $("act-area").innerHTML = ""; say(mood()); };
+  }
+
+  function hatch() {
+    if (P.hatched) return;
+    P.hatched = true; P.last = Date.now(); save();
+    anim = { until: performance.now() + 1200, kind: "joy" };
+    paint(); say("Hello! Meet " + P.name + ". It's hungry and a bit bored already.");
+  }
+  cv.onclick = function () { if (!P.hatched) hatch(); };
+  $("nmsave").onclick = function () {
+    var v = $("nm").value.replace(/\s+/g, " ").trim().slice(0, 12);
+    if (v) P.name = v; $("renamebox").hidden = true; paint(); say("Say hi to " + P.name + ".");
+  };
+  $("nm").onkeydown = function (e) { if (e.key === "Enter") $("nmsave").click(); };
+  setButtons(null);
+  paint(); say(mood()); clock(); setInterval(clock, 15000); setInterval(function () { if (mode === "idle") { paint(); } }, 60000);
+  requestAnimationFrame(loop);
+})();
+
+</script>
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../brag.js" data-game="jar-pet" defer></script>
+<script src="../ux.js?v=ux5" defer></script>
+</body>
+</html>

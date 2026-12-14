@@ -24,6 +24,9 @@
     "pickle-airport": [["✈️", "Every pickle is a real flight near New York JFK."], ["👆", "Tap one to see who it is."], ["🔍", "Then answer the drop's questions about the sky."]],
     "dunesday": [["🏜️", "A new 5-question drop every day until Dec 18."], ["👆", "Tap an answer for each question."], ["🥒", "Finish a drop for +2 Pickle Points."]],
     "pickle-wrapped": [["🎁", "Five quick questions on a slice of 2026."], ["👆", "Tap an answer for each one."], ["🎄", "Finish on the day for double Pickle Points."]],
+    "book-cricket": [["📖", "Tap Flip to open the notebook."], ["🏏", "Last digit of the left page: 2, 4, 6 are runs, 0 is out, 8 is a no-ball."], ["🏆", "Reach the target before the balls or wickets run out."]],
+    "brinesweeper": [["👆", "Tap a square. Your first tap is always safe."], ["🔢", "A number shows how many brine jars touch it."], ["🚩", "Long-press, right-click or use Flag mode to mark a jar. Open every safe square."]],
+    "jar-pet": [["🥚", "Tap the egg to hatch your pickle."], ["🫙", "Feed it, play Left or Right, and clean its jar."], ["📈", "Fill all three bars to check in. It grows with every check-in."]],
     "cricket-cards": SPORT("cricketer"), "football-cards": SPORT("footballer"), "basketball-cards": SPORT("player"),
     "gridiron-cards": SPORT("player"), "baseball-cards": SPORT("player"), "tennis-cards": SPORT("player"), "grand-prix-cards": SPORT("driver")
   };
