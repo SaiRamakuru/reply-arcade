@@ -251,6 +251,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+  // Previews only (never on pickle-arcade.com): open the page with #reset to start a new egg.
+  if (!/(^|\.)pickle-arcade\.com$/.test(location.hostname) && location.hash === "#reset") { try { localStorage.removeItem(KEY); } catch (e) {} history.replaceState(null, "", location.pathname); }
   var P = load();
   if (!P) { P = { hatched: false, name: NAMES[Math.floor(Math.random() * NAMES.length)], food: 2, fun: 2, clean: 3, last: Date.now(), checks: [], acted: 0 }; save(); }
 
@@ -420,7 +422,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
       decay(); P.fun = Math.min(4, lvl("fun") + gain); act();
       mode = "idle"; game = null; setButtons(null);
       anim = { until: performance.now() + 1200, kind: "joy" };
-      say(wins + " of 3! Fun +" + gain + "."); after();
+      say((wins === 3 ? "3 of 3, a perfect game! " : wins + " of 3 found. ") + "Fun +" + gain + "."); after();
     }, 950);
   }
   function endPlay() { mode = "idle"; game = null; setButtons(null); say(mood()); }
