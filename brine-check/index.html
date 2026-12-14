@@ -370,7 +370,7 @@ function play(r) {
     if (picks.length > i) return;
     const x = r.qs[i]; picks.push(k);
     el.querySelectorAll(".wopt").forEach(b => { const j = +b.dataset.k; b.disabled = true; if (j === x.a) b.classList.add("right"); else if (j === k) b.classList.add("wrong"); });
-    el.querySelector(".wfact").textContent = (k === x.a ? "✓ Right. " : "✗ It's " + x.o[x.a] + ". ") + x.f;
+    el.querySelector(".wfact").textContent = (k === x.a ? "✓ Right. " : "✗ Answer: " + x.o[x.a] + ". ") + x.f;
     const s = el.querySelector(".wsrc"); s.innerHTML = "Source: " + srcLink(x.s); s.hidden = false;
     const nx = el.querySelector(".wnext"); nx.disabled = false; nx.focus({ preventScroll: true });
   }
