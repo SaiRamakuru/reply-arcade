@@ -99,6 +99,7 @@
     "jar-pet": { box: "#jpsb", name: function () { return "Jar Pet"; }, score: function () { return null; },
       brag: function (t) {
         var m = /🫙 (.+?) the (.+?) · (\d+) check-in/.exec(t);
+        if (m && m[2] === "Baby") return "I just hatched a pickle called " + m[1] + " on Jar Pet 🥚🥒 Remember 90s pocket pets? Hatch your own.";
         return m ? "My Jar Pet " + m[1] + " is a " + m[2] + " now 🫙🥒 Remember 90s pocket pets? Hatch your own pickle."
           : "I'm raising a pickle on Jar Pet 🫙🥒 Remember 90s pocket pets? Hatch your own.";
       } }
