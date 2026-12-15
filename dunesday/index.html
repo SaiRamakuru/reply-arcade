@@ -400,7 +400,6 @@ function result(e, res, replay) {
     '<div class="wcard"><p class="k">' + esc(LEFT(e)) + " · " + esc(e.film) + '</p><h2 class="t">' + esc(rank(e, res.p)) + '</h2><p class="g">' + res.g + "</p>" +
     '<p class="ddpts">' + res.p + "/" + MAXQ(e) + " RIGHT</p>" +
     "<details><summary>See the answers</summary><ol>" + e.qs.map((x, j) => "<li>" + (res.x[j] === x.a ? "✓ " : "✗ ") + esc(x.q) + " <b>" + esc(x.o[x.a]) + "</b></li>").join("") + "</ol></details></div>" +
-    (earlier ? '<p class="ddnext">' + (replay ? "Replays" : "Earlier drops") + " are just for fun, so no points.</p>" : "") +
     '<div class="pk-acts"><button type="button" class="pk-act pri" id="ddback">← Back to the countdown</button><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
     (other ? '<p class="ddnext"><a href="#" id="ddnext">Next: ' + esc(other.title) + " · " + esc(LEFT(other)) + " ▸</a></p>" : nxt ? '<p class="ddnext">Next drop: ' + esc(nxt.title) + ", " + esc(when(nxt)) + ".</p>" : '<p class="ddnext">That was the last drop. Enjoy the films.</p>') +
     '<textarea id="sb" class="pk-sharebox" readonly rows="4" tabindex="-1" aria-hidden="true">' + esc(share) + "</textarea></section>";

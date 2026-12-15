@@ -69,8 +69,8 @@
       brag: function (t) {
         var m = /^\S+ (.+?) · [🟩🟥]+ (\d+)\/(\d+) · (.+)$/m.exec(t);
         if (!m) return "I'm counting down to Dunesday on Pickle Arcade 🥒 Dune or Doom, which do you know better?";
-        return m[2] === m[3] ? m[2] + "/" + m[3] + " on today's Dunesday countdown drop 🥒 Beat that."
-          : "I got " + m[2] + "/" + m[3] + " on today's Dunesday countdown drop 🥒 Can you beat me?";
+        return m[2] === m[3] ? m[2] + "/" + m[3] + " on the Dunesday countdown 🥒 Beat that."
+          : "I got " + m[2] + "/" + m[3] + " on the Dunesday countdown 🥒 Can you beat me?";
       } },
     "pickle-airport": { box: "#pasb", name: function () { return "Pickle Airport"; }, score: drop },
     // Pickle Dilemma has no right answer: the brag is your pick and how many agree.
