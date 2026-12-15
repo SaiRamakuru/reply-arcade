@@ -38,6 +38,7 @@
       modes: [{ label: "Men", hash: "men" }, { label: "Women", hash: "women" }] },
     { slug: "grand-prix-cards", name: "Grand Prix Cards", icon: "🏎️", blurb: "Guess the racing driver from stat cards." },
     { slug: "book-cricket", name: "Pickle Book Cricket", icon: "📒", blurb: "Flip the notebook. Chase the target." },
+    { slug: "bcpl", name: "Book Cricket Premier League", icon: "🏆", blurb: "10 teams, one notebook. Lift the trophy." },
     { slug: "brinesweeper", name: "Brinesweeper", icon: "🫙", blurb: "The old mines game, with brine jars." },
     { slug: "jar-pet", name: "Jar Pet", icon: "🥚", blurb: "Hatch a pickle. Keep it happy." }
   ];

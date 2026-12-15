@@ -1,0 +1,52 @@
+  <header class="mast">
+    <h1 class="logo">BOOK CRICKET <span class="mark">PREMIER LEAGUE</span></h1>
+    <div class="chips"><span class="chip" title="Your Pickle Points">🥒 <b id="ptschip">–</b></span><span class="chip" title="Trophies you've won">🏆 <b id="titlechip">0</b></span></div>
+  </header>
+  <section class="sbar" aria-label="Your team">
+    <div class="cap"><span class="jers" id="myjers" aria-hidden="true"></span><span id="mytxt">Loading your team…</span><button type="button" class="lnk" id="swap">Swap team</button></div>
+    <p class="mode" id="mode"></p>
+    <div class="tabs"><button type="button" class="tab" id="tab-season" aria-pressed="true">🏆 My season</button><button type="button" class="tab" id="tab-friend" aria-pressed="false">👥 Play a friend</button></div>
+  </section>
+  <main id="stage" class="bc">
+    <section class="bc-board" aria-label="Scoreboard">
+      <p class="fx" id="fx">Loading the league…</p>
+      <div id="inns"></div>
+      <p class="need" id="need"></p>
+    </section>
+    <button type="button" class="book" id="book" aria-label="Flip the notebook">
+      <span class="pg l"><span class="hint">left page</span><span class="pgn" id="pl">–</span></span>
+      <span class="pg r"><span class="hint">right page</span><span class="pgn" id="pr">–</span></span>
+    </button>
+    <p class="bc-comm" id="comm" aria-live="polite"></p>
+    <div id="act-area"></div>
+    <section class="panel" id="tablep" aria-labelledby="tbl-h">
+      <h2 id="tbl-h">Points table</h2>
+      <div id="tbl"></div>
+      <div id="bracket"></div>
+      <details id="around"><summary>Around the league</summary><ul id="news"></ul></details>
+    </section>
+  </main>
+  <section class="lobby" id="lobby" hidden aria-label="Play a friend">
+    <div class="card" id="lob-main">
+      <h2>Play a friend</h2>
+      <p>One match, two notebooks. You both flip on your own phones. The server flips every page, so nobody can cheat.</p>
+      <button type="button" class="btn" id="lob-new">📲 Invite a friend</button>
+      <div class="joinrow"><input id="lob-code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Room code"><button type="button" class="btn" id="lob-join">Join</button></div>
+      <p class="msg" id="lob-msg" role="status"></p>
+    </div>
+    <div class="card" id="lob-wait" hidden>
+      <h2>Your room</h2>
+      <p class="code" id="lob-room">----</p>
+      <p>Send this to a friend. The match starts the moment they open it.</p>
+      <button type="button" class="btn" id="lob-share">📤 Share invite</button>
+      <p class="msg ok" id="lob-wmsg" role="status">Waiting for your friend…</p>
+    </div>
+    <div class="card">
+      <h2>On one phone</h2>
+      <p>Pass the phone back and forth. Player 1 is your team.</p>
+      <button type="button" class="btn alt" id="lob-local">🤝 Pass and play</button>
+    </div>
+  </section>
+  <div class="pick" id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pick-h">
+    <div class="in"><h2 id="pick-h">PICK YOUR TEAM</h2><ul id="pick-list"></ul><button type="button" class="btn alt close" id="pick-close">Keep my team</button></div>
+  </div>

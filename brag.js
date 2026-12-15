@@ -90,6 +90,13 @@
         if (/🤝/.test(t)) return "Tied it on the last page in Pickle Book Cricket 📒🏏 Your turn.";
         return "The notebook got me in Pickle Book Cricket 📒🏏 Remember flipping pages in class? Your turn.";
       } },
+    "bcpl": { box: "#bpsb", name: function () { return "Book Cricket Premier League"; }, score: function () { return null; },
+      brag: function (t) {
+        var m = /Champions with (.+)/.exec(t); if (m) return "🏆 Won the Book Cricket Premier League with " + m[1].trim() + " 📒🏏 Your turn to lift it.";
+        m = /Runners-up with (.+)/.exec(t); if (m) return "Lost the final by a page in Book Cricket Premier League 📒🏏 Can you lift the trophy?";
+        m = /Made the playoffs with (.+)/.exec(t); if (m) return "Made the playoffs in Book Cricket Premier League with " + m[1].trim() + " 📒🏏 Can you go all the way?";
+        return "My notebook let me down in Book Cricket Premier League 📒🏏 Pick a team and try your luck.";
+      } },
     "brinesweeper": { box: "#bwsb", name: function () { return "Brinesweeper"; }, score: function () { return null; },
       brag: function (t) {
         var m = /Cleared in (\d+)s/.exec(t);

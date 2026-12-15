@@ -269,7 +269,36 @@
     Object.keys(plays).forEach(function (d) { play += Math.min(10, plays[d].length) * EARN.drop; });
     var board = S.get("mock-board", 0) * 10, earned = f * EARN.friend + play + board, spent = 0, c = S.get("mock-claim", null);
     ((c && c.items) || []).forEach(function (x) { spent += price(x.item); });
-    return { code: mine(), friends: f, today: S.get("mock-today", 0), play: play, board: board, earned: earned, spent: spent, points: earned - spent, play_today: today, mock: true };
+    var bc = S.get("mock-bcpl", []), bcpl = 0;
+    bc.forEach(function (x) { spent += BCPL.fee; bcpl += x.payout || 0; });
+    earned += bcpl;
+    return { code: mine(), friends: f, today: S.get("mock-today", 0), play: play, board: board, bcpl: bcpl, earned: earned, spent: spent, points: earned - spent, play_today: today, mock: true };
+  }
+
+  /* ---- Book Cricket Premier League: a Premier season costs 2 points to enter (2 a day at most).
+     Making the playoffs gives the 2 back, and winning the trophy adds 5 more. The database checks the balance, the daily limit
+     and that a season took at least 90 seconds, and pays each season once. Off the live site it keeps a stand-in list here. ---- */
+  var BCPL = { fee: 2, playoffs: 2, title: 5, perDay: 2 };
+  function bcplEnter(team) {
+    if (!LIVE) {
+      var bc = S.get("mock-bcpl", []), d = dayKey();
+      if (bc.filter(function (x) { return x.day === d; }).length >= BCPL.perDay) return Promise.reject({ message: "Two Premier seasons a day" });
+      if (mockStats().points < BCPL.fee) return Promise.reject({ message: "Needs 2 points" });
+      var id = Date.now(); bc.push({ id: id, day: d, at: Date.now(), team: team, payout: 0 }); S.set("mock-bcpl", bc);
+      return Promise.resolve({ id: id, points: mockStats().points, today: bc.filter(function (x) { return x.day === d; }).length });
+    }
+    return asPlayer("pp_bcpl_enter", { p_team: team });
+  }
+  function bcplFinish(id, stage) {
+    var pay = stage === "champion" ? BCPL.playoffs + BCPL.title : stage === "playoffs" ? BCPL.playoffs : 0;
+    if (!LIVE) {
+      var bc = S.get("mock-bcpl", []), row = bc.filter(function (x) { return x.id === id; })[0];
+      if (!row) return Promise.reject({ message: "Unknown season" });
+      if (row.stage) return Promise.resolve({ payout: row.payout, points: mockStats().points, again: true });
+      row.stage = stage; row.payout = pay; S.set("mock-bcpl", bc);
+      return Promise.resolve({ payout: pay, points: mockStats().points });
+    }
+    return asPlayer("pp_bcpl_finish", { p_id: id, p_stage: stage });
   }
   function dayKey() { return new Date().toISOString().slice(0, 10); }
   function price(item) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].key === item) return ITEMS[i].price; return 0; }
@@ -501,11 +530,12 @@
     play: play, boardLink: boardLink, lifetime: lifetime, strip: strip, boardList: boardList, levelOf: levelOf, nextLevel: nextLevel, site: SITE, base: BASE,
     account: account, accountNick: accountNick, setNickname: setNickname, authToken: token, sendLogin: sendLogin, news: news, confirmAdult: confirmAdult, signOut: signOut, loginForm: loginForm, loginNote: function () { return authNote; },
     askSave: askSave, skipSave: skipSave,
+    bcpl: { rules: BCPL, enter: bcplEnter, finish: bcplFinish },
     mock: {   // preview controls only
       add: function () { S.set("mock", S.get("mock", 0) + 1); S.set("mock-today", Math.min(10, S.get("mock-today", 0) + 1)); },
       play: function () { return play("real-or-fake", "Mock drop " + Date.now()); },
       board: function () { S.set("mock-board", S.get("mock-board", 0) + 1); },
-      reset: function () { ["mock", "mock-today", "mock-plays", "mock-day", "mock-board", "via", "credited", "mock-claim", "mock-auth", "mock-news", "done", "save-skip"].forEach(S.del); }
+      reset: function () { ["mock", "mock-today", "mock-plays", "mock-day", "mock-board", "via", "credited", "mock-claim", "mock-bcpl", "mock-auth", "mock-news", "done", "save-skip"].forEach(S.del); }
     }
   };
 })();
