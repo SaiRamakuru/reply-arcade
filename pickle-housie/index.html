@@ -677,9 +677,9 @@ var PKCast = (function () {
     var n = V.n, h = hostNick();
     $("rcount").textContent = n + "/50 players";
     $("rplsum").textContent = "Players (" + n + ")" + (V.house && V.status !== "lobby" ? " + 8 house pickles" : "");
-    $("rplist").innerHTML = players.map(function (p) {
+    setHtml($("rplist"), players.map(function (p) {
       return '<span class="ph-pl' + (p.here ? "" : " away") + (V.me && p.seat === V.me.seat ? " me" : "") + '">' + esc(p.nick) + (p.seat === V.host ? " 👑" : "") + "</span>";
-    }).join("") + (V.house && V.status !== "lobby" ? PKCast.ALL.map(function (x) { return PKCast.tag(x, 18); }).join("") : "");
+    }).join("") + (V.house && V.status !== "lobby" ? PKCast.ALL.map(function (x) { return PKCast.tag(x, 18); }).join("") : ""));
     // host controls between games
     var hc = $("rhost");
     if (V.status === "live") hc.innerHTML = "";
@@ -709,12 +709,13 @@ var PKCast = (function () {
     }
     $("ticket").innerHTML = h;
   }
+  function setHtml(el, h) { if (el.__h !== h) { el.__h = h; el.innerHTML = h; } }   // redraw only on change, so a tap never lands on a replaced button
   function drawClaims() {
-    $("claims").innerHTML = ORDER.map(function (k) {
+    setHtml($("claims"), ORDER.map(function (k) {
       var p = V.game ? prizeOf(k) : null, mine = p && V.me && p.seat === V.me.seat;
       return '<button type="button" data-p="' + k + '" class="' + (k === "full" ? "full " : "") + (mine ? "won" : p ? "lost" : "") + '"' + (p || V.status !== "live" ? ' aria-disabled="true"' : "") + ">" +
         (mine ? "✓ " + NAMES[k] : p ? NAMES[k] + ": " + (p.house ? PKCast.face(p.who, 18) + esc(p.who) : esc(p.who)) : NAMES[k]) + "</button>";
-    }).join("");
+    }).join(""));
   }
   function drawBoard(cnt) {
     var c = {}, h = "", i; for (i = 0; i < cnt; i++) c[V.calls[i]] = 1;   // cnt is 0 before the room loads
@@ -765,6 +766,7 @@ var PKCast = (function () {
       else if (r.result === "taken") { p = prizeOf(k); $("tip").innerHTML = (p ? who(p) : "Someone") + " got " + NAMES[k] + " first." + (p && p.house ? " <q>" + esc(PKCast.line(p.who)) + "</q>" : ""); }
       else if (r.result === "notyet") $("tip").textContent = "The caller hasn't reached that yet. Check your daubs.";
       else $("tip").textContent = "This game is over.";
+      b.disabled = false;
     }, function (e2) { b.disabled = false; $("tip").textContent = errText(e2); });
   });
   function start() {
