@@ -29,7 +29,7 @@
     "jar-pet": [["🥚", "Tap the egg to hatch your pickle."], ["🫙", "Feed it, play Left or Right, and clean its jar."], ["📈", "Fill all three bars to check in. It grows with every check-in."]],
     "desk-pickle": [["👆", "Tap numbers in the sheet. The status bar adds them up."], ["🎯", "Hit the formula-bar target exactly to balance them."], ["🙈", "Esc or Boss key hides it all and pauses the clock."]],
     "jar-scrub": [["👆", "Drag over the jar to scrub."], ["🧽", "Thick crust takes a few passes."], ["⏱", "60 seconds. Get it 100% clean to finish early."]],
-    "pickle-housie": [["🎟", "Tap a called number on your ticket to daub it."], ["🏆", "Claim Early Five, a line or Full House the moment you have it."], ["🫙", "House pickles claim one call later, so be quick."]],
+    "pickle-housie": [["🎟", "Tap a called number on your ticket to daub it."], ["🏆", "Claim Early Five, a line or Full House the moment you have it."], ["🫙", "House pickles claim one call late in solo rounds. In a room they wait 2 calls, and play only when you are alone."]],
     "quick-dill": [["👀", "Watch the jar."], ["⚡", "Tap the instant the lid pops."], ["🏁", "Five pops make your average. Share it to dare a friend."]],
     "super-over": [["🏏", "The bowler runs in on their own."], ["👆", "Tap when the ball reaches the gold line."], ["🎯", "Reach the target in 6 balls, with 2 wickets."]],
     "pickle-stall": [["🫙", "A customer buys a jar and hands you money."], ["🪙", "Tap notes and coins to make their change."], ["🤝", "Tap Hand over. 8 customers a round."]],
