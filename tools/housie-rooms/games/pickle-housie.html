@@ -1,0 +1,23 @@
+  <p class="howto">Tap called numbers on your ticket. Claim a prize as soon as you have it.</p>
+  <main id="stage" class="ph">
+    <div class="ph-langs" role="group" aria-label="Caller language"><button type="button" class="filter" data-lang="en">English</button><button type="button" class="filter" data-lang="hi">हिन्दी</button><button type="button" class="filter" data-lang="te">తెలుగు</button></div>
+    <section class="ph-caller" aria-live="polite">
+      <div class="ph-ball" id="ball">–</div>
+      <div class="ph-call"><p class="ph-line" id="line">Eyes down…</p><p class="ph-meta" id="meta">Round starting</p><p class="ph-last" id="lastfew"></p></div>
+    </section>
+    <div class="ph-ticket" id="ticket" role="grid" aria-label="Your Housie ticket"></div>
+    <div class="ph-claims" id="claims"></div>
+    <p class="ph-house" id="house">Playing against <span id="houseTags"></span> from Pickle TV, our house pickles. They claim one call after they get a prize, so be quick.</p>
+    <small class="pk-hp-note" id="pkc-tip" hidden>House pickles are the Pickle TV cast playing as pretend players. They never earn points, and real players always list above them.</small>
+    <div class="ph-tools"><button type="button" class="filter" id="auto" aria-pressed="false">Auto-daub: off</button></div>
+    <details class="ph-board"><summary>All numbers called this round</summary><div class="ph-grid" id="board"></div></details>
+    <p class="bw-tip" id="tip">Your ticket is ready. Tap numbers as they're called.</p>
+    <div id="act-area"></div>
+    <section class="ph-friends" id="friends" aria-label="Play with friends">
+      <h2>Play with friends</h2>
+      <p>Make a room, share the link, and up to 50 friends play one game together.</p>
+      <div class="ph-frow"><button type="button" class="pk-act pri" id="mkroom">Make a room</button>
+      <form id="joinf" class="ph-join"><input id="joincode" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE" aria-label="4-letter room code"><button type="submit" class="pk-act">Join</button></form></div>
+      <p class="ph-ferr" id="ferr" role="status"></p>
+    </section>
+  </main>
