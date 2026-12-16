@@ -27,6 +27,9 @@
     "book-cricket": [["📖", "Tap Flip to open the notebook."], ["🏏", "Last digit of the left page: 2, 4, 6 are runs, 0 is out, 8 is a no-ball."], ["🏆", "Reach the target before the balls or wickets run out."]],
     "brinesweeper": [["👆", "Tap a square. Your first tap is always safe."], ["🔢", "A number shows how many brine jars touch it."], ["🚩", "Long-press, right-click or use Flag mode to mark a jar. Open every safe square."]],
     "jar-pet": [["🥚", "Tap the egg to hatch your pickle."], ["🫙", "Feed it, play Left or Right, and clean its jar."], ["📈", "Fill all three bars to check in. It grows with every check-in."]],
+    "desk-pickle": [["👆", "Tap numbers in the sheet. The status bar adds them up."], ["🎯", "Hit the formula-bar target exactly to balance them."], ["🙈", "Esc or Boss key hides it all and pauses the clock."]],
+    "jar-scrub": [["👆", "Drag over the jar to scrub."], ["🧽", "Thick crust takes a few passes."], ["⏱", "60 seconds. Get it 100% clean to finish early."]],
+    "pickle-housie": [["🎟", "Tap a called number on your ticket to daub it."], ["🏆", "Claim Early Five, a line or Full House the moment you have it."], ["🫙", "House pickles claim one call later, so be quick."]],
     "cricket-cards": SPORT("cricketer"), "football-cards": SPORT("footballer"), "basketball-cards": SPORT("player"),
     "gridiron-cards": SPORT("player"), "baseball-cards": SPORT("player"), "tennis-cards": SPORT("player"), "grand-prix-cards": SPORT("driver")
   };

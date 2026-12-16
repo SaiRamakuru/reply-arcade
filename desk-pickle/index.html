@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Desk Pickle · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="It looks like a boring spreadsheet. It&#x27;s a 60-second pickle puzzle. Tap cells that add up to the target, and hit Esc if the boss walks by. On Pickle Arcade.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Desk Pickle · Pickle Arcade"><meta property="og:description" content="It looks like a boring spreadsheet. It&#x27;s a 60-second pickle puzzle. Tap cells that add up to the target, and hit Esc if the boss walks by. On Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/desk-pickle/"><meta property="og:image" content="https://pickle-arcade.com/og/desk-pickle.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Desk Pickle on Pickle Arcade: Looks like work. Isn&#x27;t."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Desk Pickle · Pickle Arcade"><meta name="twitter:description" content="It looks like a boring spreadsheet. It&#x27;s a 60-second pickle puzzle. Tap cells that add up to the target, and hit Esc if the boss walks by. On Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og/desk-pickle.png"><link rel="canonical" href="https://pickle-arcade.com/desk-pickle/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Desk Pickle", "url": "https://pickle-arcade.com/desk-pickle/", "description": "It looks like a boring spreadsheet. It's a 60-second pickle puzzle. Tap cells that add up to the target, and hit Esc if the boss walks by. On Pickle Arcade.", "image": "https://pickle-arcade.com/og/desk-pickle.png", "genre": ["Puzzle", "Casual"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, then the drop: a gold-framed question card and two big buttons (lime A, pickle-red B). After a vote both turn into split bars. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<link rel="stylesheet" href="../acts.css">
+<style>
+/* Pickle picks: shared bits */
+.foot{color:var(--muted);font-size:13.5px}.foot p{margin:6px 0}
+.nres{background:var(--paper);padding:14px;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+.nres-h{margin:0;font-family:var(--f-read,var(--f-display));font-weight:700;font-size:20px;color:var(--gold)}
+.nres-sub{margin:0;color:var(--muted);font-size:15px}
+.nres .score{margin:0;line-height:1.1}
+/* Desk Pickle: a plain office spreadsheet (white, grey, a green title bar) that is secretly a sum puzzle. The result card sits under it. */
+.dp{display:flex;flex-direction:column;align-items:center;gap:12px}
+.xl{width:100%;max-width:560px;background:#FFFFFF;color:#202124;border:3px solid var(--gold);border-radius:6px;box-shadow:6px 6px 0 var(--hard);overflow:hidden;font-family:"Segoe UI",Calibri,Arial,sans-serif}
+.xl-top{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1E6B3A;color:#fff;padding:6px 8px;font-size:13px}
+.xl-file{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.xl-boss{flex:none;font:600 12.5px "Segoe UI",Arial,sans-serif;color:#1E6B3A;background:#fff;border:1px solid #d0d7d2;border-radius:4px;padding:5px 10px;min-height:32px;cursor:pointer}
+.xl-menu{display:flex;gap:14px;padding:5px 10px;background:#F3F3F3;border-bottom:1px solid #D9D9D9;font-size:12.5px;color:#444;overflow:hidden;white-space:nowrap}
+.xl-menu .on{color:#1E6B3A;font-weight:700;border-bottom:2px solid #1E6B3A}
+.xl-fx{display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:1px solid #D9D9D9;font-size:13px;background:#fff}
+.xl-ref{min-width:44px;border:1px solid #D9D9D9;padding:1px 6px;color:#444}
+.xl-fxi{font-style:italic;color:#888}
+.xl-fxv{font-family:Consolas,"JetBrains Mono",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xl-fxv b{color:#1E6B3A}
+.xl-wrap{overflow-x:auto}
+.xl-grid{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.xl-grid th,.xl-grid td{border:1px solid #E1E1E1;height:34px;padding:0 4px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xl-grid thead th{background:#F3F3F3;color:#555;font-weight:400;text-align:center;height:22px;font-size:12px}
+.xl-grid th.rn{width:26px;background:#F3F3F3;color:#555;font-weight:400;text-align:center;font-size:12px}
+.xl-grid td.lab{text-align:left;color:#333;width:22%}
+.xl-grid tr.hdr td{font-weight:700;text-align:center;background:#FAFAFA;color:#333}
+.xl-grid td.n{cursor:pointer;font-variant-numeric:tabular-nums}
+.xl-grid td.n:hover{background:#F1F8F3}
+.xl-grid td.sel{background:#CFE3F7;outline:2px solid #2F7ED8;outline-offset:-2px}
+.xl-grid td.ok{background:#D6F5C8;color:#2E6B12}
+.xl-grid td.bust{background:#FBE0DE}
+.xl-grid td:focus-visible{outline:3px solid #2F7ED8!important;outline-offset:-3px}
+.xl-boring td{text-align:right;color:#333}
+.xl-status{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;background:#F3F3F3;border-top:1px solid #D9D9D9;font-size:12.5px;color:#444}
+.xl-status b{color:#202124}
+.xl-tabs{display:flex;gap:2px;padding:0 8px 4px;background:#F3F3F3;font-size:12px;color:#555}
+.xl-tabs span{padding:3px 10px;border:1px solid #D9D9D9;border-top:0;background:#EAEAEA}
+.xl-tabs .on{background:#fff;color:#1E6B3A;font-weight:700}
+.bw-tip{margin:0;text-align:center;color:var(--muted);font-size:14.5px}
+#act-area{width:100%;max-width:560px}
+.dp .nres{box-shadow:6px 6px 0 var(--hard)}
+@media (max-width:420px){.xl-grid{font-size:12px}.xl-grid th,.xl-grid td{padding:0 3px}.xl-menu span:nth-child(n+5){display:none}}
+
+</style>
+<link rel="stylesheet" href="../ux.css?v=ux5">
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+  <header class="mast">
+    <h1 class="logo">DESK <span class="mark">PICKLE</span></h1>
+    <div class="chips"><span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span><span class="chip" title="Your best this drop">📊 best <b id="bestchip">–</b></span></div>
+  </header>
+  <p class="howto">Tap cells that add up to the target. Esc hides it from the boss.</p>
+  <main id="stage" class="dp">
+    <div class="xl" id="xl">
+      <div class="xl-top"><span class="xl-file">📗 Q4_Brine_Forecast_FINAL_v7.xlsx</span><button type="button" class="xl-boss" id="boss" aria-pressed="false">Boss key</button></div>
+      <div class="xl-menu" aria-hidden="true"><span>File</span><span class="on">Home</span><span>Insert</span><span>Data</span><span>Review</span><span>View</span></div>
+      <div class="xl-fx"><span class="xl-ref" id="ref">B2</span><span class="xl-fxi">fx</span><span class="xl-fxv">=BALANCE(<b id="target">0</b>)</span></div>
+      <div class="xl-wrap"><table class="xl-grid" id="grid" aria-label="Pickle sales sheet"></table></div>
+      <div class="xl-status"><span>Sum: <b id="sum">0</b></span><span>⏱ <b id="clock">60</b>s</span><span>Balanced: <b id="made">0</b></span></div>
+      <div class="xl-tabs" aria-hidden="true"><span class="on">Forecast</span><span>Actuals</span><span>Sheet3</span></div>
+    </div>
+    <div class="xl xl-real" id="real" hidden>
+      <div class="xl-top"><span class="xl-file">📗 Q4_Brine_Forecast_FINAL_v7.xlsx</span><button type="button" class="xl-boss" id="boss2" aria-pressed="true">Back to work</button></div>
+      <div class="xl-menu" aria-hidden="true"><span>File</span><span class="on">Home</span><span>Insert</span><span>Data</span><span>Review</span><span>View</span></div>
+      <div class="xl-fx"><span class="xl-ref">H14</span><span class="xl-fxi">fx</span><span class="xl-fxv">=SUMIFS(Actuals!D:D,Actuals!B:B,"Q4")</span></div>
+      <div class="xl-wrap"><table class="xl-grid xl-boring" id="boring" aria-label="Quarterly budget"></table></div>
+      <div class="xl-status"><span>Ready</span><span>Average: 41,208.33</span><span>Count: 42</span></div>
+      <div class="xl-tabs" aria-hidden="true"><span class="on">Forecast</span><span>Actuals</span><span>Sheet3</span></div>
+    </div>
+    <p class="bw-tip" id="tip">Tap any number to start the 60-second clock.</p>
+    <div id="act-area"></div>
+  </main>
+
+<details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Desk Pickle</h2><p>Tap cells in the sheet to select them. The status bar adds them up. When your cells add up to exactly the target in the formula bar, they balance and you score. Go over and the selection clears. You get 60 seconds from your first tap. Press Esc, or the Boss key button, to swap to a dull real-looking sheet and pause the clock.</p><h2>FAQ</h2><h3>What does the Boss key do?</h3><p>It swaps the puzzle for a plain budget sheet and pauses your clock. Press it again to carry on.</p><h3>Is the sheet the same for everyone?</h3><p>Yes. Every drop has its own numbers and targets, the same for every player.</p><h3>How often is there a new one?</h3><p>Every drop, twice a day at 11:30 AM and 8:30 PM US Eastern, brings a fresh round and fresh points.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish a round during the current drop to earn 2 Pickle Points, once per drop and up to 20 a day across the arcade. Extra rounds are just for fun. Spend points in the Pickle Shop.</p></details>
+  <footer class="foot">
+    <p>A fresh Desk Pickle round comes with every drop at 11:30 AM and 8:30 PM US Eastern. Finish one per drop for Pickle Points.</p>
+    <p>Just for fun. An unofficial fan game made by Pickle Arcade. Not connected to any spreadsheet or office software company.</p>
+  </footer>
+</div>
+<script src="../drops.js?v=ux5"></script>
+<script>
+/* Shared helpers for the Pickle picks games (Dec 16). Every finished round's share box starts "<Game> · #N" (today's drop),
+   so brag.js gives +2 Pickle Points once per drop. Repeat rounds in the same drop are free play. */
+var PK = (function () {
+  "use strict";
+  var D = window.PKDrops, N = D.dropNow();
+  function $(id) { return document.getElementById(id); }
+  function store(pre) {
+    return {
+      get: function (k, d) { try { var v = localStorage.getItem(pre + ":" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set: function (k, v) { try { localStorage.setItem(pre + ":" + k, JSON.stringify(v)); } catch (e) {} }
+    };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function seeded(slug, extra) { return D.rng(D.hash(slug + "#" + N + (extra ? ":" + extra : ""))); }
+  // One flat result card: headline, big number, one line, then Again (primary) / Play other games / Brag. Share text sits in a hidden box.
+  function result(o) {
+    var a = $("act-area");
+    a.innerHTML = '<section class="nres result" aria-label="Result">' +
+      '<p class="nres-h">' + esc(o.head) + '</p><p class="score">' + esc(o.big) + '</p><p class="nres-sub">' + esc(o.sub) + "</p>" +
+      '<div class="pk-acts"><button type="button" class="pk-act pri" id="again"><span class="l">' + esc(o.again || "Play again ▸") + '</span><span class="s">' +
+      esc(o.againSub || "This drop's points count once") + "</span></button>" +
+      '<a class="pk-act" href="../" data-act="games">Play other games</a><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
+      '<textarea id="' + o.box + '" class="pk-sharebox" readonly rows="3" tabindex="-1" aria-hidden="true"></textarea></section>';
+    $(o.box).value = o.name + " · #" + N + "\n" + o.line + "\n" + (o.url || ("https://pickle-arcade.com/" + o.slug + "/"));
+    $("again").onclick = function () { a.innerHTML = ""; if (o.onAgain) o.onAgain(); };
+  }
+  function chip(v) { var c = $("bestchip"); if (c) c.textContent = v; }
+  var dn = $("dayno"); if (dn) dn.textContent = N;
+  return { D: D, N: N, $: $, store: store, esc: esc, seeded: seeded, result: result, chip: chip };
+})();
+
+/* Desk Pickle. A 7x6 block of numbers dressed as a pickle sales sheet. Pick cells that add up to the formula-bar target to "balance" them:
+   they refill and you score. Over the target and the pick clears. 60 seconds from the first tap. Esc / Boss key swaps to a dull sheet and pauses.
+   Numbers and targets come from the drop, so every player gets the same sheet. Finishing the clock shares "Desk Pickle · #N". */
+(function () {
+  "use strict";
+  var $ = PK.$, S = PK.store("deskpk"), N = PK.N;
+  var COLS = ["Dill", "Spicy", "Sweet", "Sour", "Garlic", "Mango"], ROWS = ["North", "South", "East", "West", "Online", "Export", "Retail"];
+  var r, vals, target, picked, made, left, started, over, timer, boss, tLast;
+
+  function fresh() {
+    r = PK.seeded("desk-pickle");
+    vals = []; for (var i = 0; i < ROWS.length * COLS.length; i++) vals.push(1 + Math.floor(r() * 9));
+    picked = []; made = 0; left = 60; started = false; over = false; boss = false; clearInterval(timer); timer = null;
+    nextTarget(); draw();
+    $("clock").textContent = "60"; $("made").textContent = "0"; $("sum").textContent = "0";
+    $("tip").hidden = false; $("tip").textContent = "Tap any number to start the 60-second clock.";
+  }
+  function nextTarget() { target = 10 + Math.floor(r() * 15); $("target").textContent = target; }
+  function sum() { var s = 0; picked.forEach(function (i) { s += vals[i]; }); return s; }
+  function cellId(i) { return String.fromCharCode(66 + (i % COLS.length)) + (3 + Math.floor(i / COLS.length)); }
+
+  function draw() {
+    var h = '<thead><tr><th class="rn"></th>' + "ABCDEFG".split("").map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr></thead><tbody>";
+    h += '<tr class="hdr"><th class="rn">2</th><td class="lab">Region</td>' + COLS.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>";
+    ROWS.forEach(function (name, ri) {
+      h += '<tr><th class="rn">' + (ri + 3) + '</th><td class="lab">' + name + "</td>";
+      COLS.forEach(function (c, ci) {
+        var i = ri * COLS.length + ci;
+        h += '<td class="n" tabindex="0" data-i="' + i + '" aria-label="' + name + " " + c + ": " + vals[i] + '">' + vals[i] + "</td>";
+      });
+      h += "</tr>";
+    });
+    $("grid").innerHTML = h + "</tbody>";
+  }
+  function cell(i) { return $("grid").querySelector('td[data-i="' + i + '"]'); }
+  function paint() {
+    var cells = $("grid").querySelectorAll("td.n");
+    for (var k = 0; k < cells.length; k++) cells[k].classList.toggle("sel", picked.indexOf(+cells[k].getAttribute("data-i")) >= 0);
+    $("sum").textContent = sum();
+  }
+  function tick() {
+    if (boss || over) return;
+    var now = Date.now(); left -= (now - tLast) / 1000; tLast = now;
+    if (left <= 0) { left = 0; $("clock").textContent = "0"; end(); return; }
+    $("clock").textContent = Math.ceil(left);
+  }
+  function tap(i) {
+    if (over || boss) return;
+    if (!started) { started = true; tLast = Date.now(); timer = setInterval(tick, 200); $("tip").textContent = "Hit the target exactly. Esc hides it from the boss."; }
+    var at = picked.indexOf(i);
+    if (at >= 0) picked.splice(at, 1); else picked.push(i);
+    $("ref").textContent = cellId(i);
+    var s = sum();
+    if (s === target) {
+      var done = picked.slice(); picked = []; made++; $("made").textContent = made;
+      done.forEach(function (j) { vals[j] = 1 + Math.floor(r() * 9); var c = cell(j); c.textContent = vals[j]; c.classList.add("ok"); });
+      setTimeout(function () { done.forEach(function (j) { var c = cell(j); if (c) c.classList.remove("ok"); }); }, 450);
+      nextTarget();
+    } else if (s > target) {
+      var bust = picked.slice(); picked = [];
+      bust.forEach(function (j) { cell(j).classList.add("bust"); });
+      setTimeout(function () { bust.forEach(function (j) { var c = cell(j); if (c) c.classList.remove("bust"); }); }, 350);
+    }
+    paint();
+  }
+  function setBoss(on) {
+    if (over) on = false;
+    boss = on; $("xl").hidden = on; $("real").hidden = !on;
+    $("boss").setAttribute("aria-pressed", on ? "true" : "false");
+    if (!on && started) tLast = Date.now();
+    (on ? $("boss2") : $("boss")).focus();
+  }
+  function end() {
+    over = true; clearInterval(timer); picked = []; paint();
+    var best = S.get("best:" + N, 0); if (made > best) S.set("best:" + N, made); showBest();
+    $("tip").hidden = true;
+    PK.result({ box: "dpsb", name: "Desk Pickle", slug: "desk-pickle",
+      head: made ? "Books balanced!" : "The boss is none the wiser.", big: made + " balanced",
+      sub: made ? "Best this drop: " + S.get("best:" + N, made) + ". Nobody suspects a thing." : "Tap cells that add up to the target. Try again?",
+      line: "📊 Balanced " + made + " in 60s", again: "New sheet ▸", againSub: "Same drop, fresh clock", onAgain: fresh });
+  }
+  function showBest() { var b = S.get("best:" + N, 0); PK.chip(b ? b : "–"); }
+
+  $("grid").addEventListener("click", function (e) { var t = e.target.closest("td.n"); if (t) tap(+t.getAttribute("data-i")); });
+  $("grid").addEventListener("keydown", function (e) {
+    var t = e.target.closest && e.target.closest("td.n"); if (!t) return;
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tap(+t.getAttribute("data-i")); }
+  });
+  $("boss").onclick = function () { setBoss(true); };
+  $("boss2").onclick = function () { setBoss(false); };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); setBoss(!boss); } });
+
+  (function boring() {
+    var h = '<thead><tr><th class="rn"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody>';
+    h += '<tr class="hdr"><th class="rn">1</th><td class="lab">Line item</td><td>Q1</td><td>Q2</td><td>Q3</td><td>Q4</td></tr>';
+    var items = ["Salaries", "Rent", "Travel", "Software", "Training", "Consulting", "Misc."], br = PK.D.rng(7);
+    items.forEach(function (it, k) {
+      h += '<tr><th class="rn">' + (k + 2) + '</th><td class="lab">' + it + "</td>";
+      for (var q = 0; q < 4; q++) h += "<td>" + (Math.floor(br() * 90000) + 4000).toLocaleString("en-US") + "</td>";
+      h += "</tr>";
+    });
+    $("boring").innerHTML = h + "</tbody>";
+  })();
+  fresh(); showBest();
+})();
+
+</script>
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../brag.js" data-game="desk-pickle" defer></script>
+<script src="../ux.js?v=ux5" defer></script>
+</body>
+</html>

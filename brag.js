@@ -102,7 +102,28 @@
         if (m && m[2] === "Baby") return "I just hatched a pickle called " + m[1] + " on Jar Pet 🥚🥒 Remember 90s pocket pets? Hatch your own.";
         return m ? "My Jar Pet " + m[1] + " is a " + m[2] + " now 🫙🥒 Remember 90s pocket pets? Hatch your own pickle."
           : "I'm raising a pickle on Jar Pet 🫙🥒 Remember 90s pocket pets? Hatch your own.";
-      } }
+      } },
+    // Pickle picks (Dec 16). Line 2 of each share carries the result.
+    "desk-pickle": { box: "#dpsb", name: function () { return "Desk Pickle"; }, score: function () { return null; },
+      brag: function (t) { var m = /Balanced (\d+)/.exec(t); return m ? "I balanced " + m[1] + " sheets on Desk Pickle and my boss thinks I was working 📊🥒 Your turn." : "My spreadsheet is secretly a pickle puzzle 📊🥒 Try Desk Pickle."; } },
+    "jar-scrub": { box: "#jssb", name: function () { return "Jar Scrub"; }, score: function () { return null; },
+      brag: function (t) { var m = /Spotless in (\d+)s/.exec(t), p = /(\d+)% clean/.exec(t); return m ? "Scrubbed today's crusty pickle jar spotless in " + m[1] + "s ✨🫙 Can you beat it?" : "Got today's pickle jar " + (p ? p[1] : "mostly") + "% clean on Jar Scrub 🧽🫙 Weirdly satisfying. Your turn."; } },
+    "pickle-housie": { box: "#phsb", name: function () { return "Pickle Housie"; }, score: function () { return null; },
+      brag: function (t) { if (/Full House/.test(t)) return "FULL HOUSE on Pickle Housie 🏠🥒 Live calls in English, Hindi and Telugu. Join the next round."; var m = /(\d)\/5 prizes/.exec(t); return m && +m[1] ? "Won " + m[1] + " prize" + (m[1] === "1" ? "" : "s") + " on Pickle Housie 🎟🥒 A new live round every 5 minutes. Eyes down!" : "Playing live Pickle Housie 🎟🥒 New round every 5 minutes, calls in English, Hindi and Telugu. Join me."; } },
+    "gherkin-fishin": { box: "#gfsb", name: function () { return "Gherkin Gone Fishin'"; }, score: function () { return null; },
+      brag: function (t) { var m = /best: (.+?) \((\w+)\)/.exec(t); return m ? "Reeled in a " + m[1] + " (" + m[2] + ") on Gherkin Gone Fishin' 🎣🥒 What's in your net?" : "Went fishing in the pickle sea 🎣🥒 Try Gherkin Gone Fishin'."; } },
+    "quick-dill": { box: "#qdsb", name: function () { return "Quick Dill"; }, score: function () { return null; },
+      brag: function (t) { var m = /Average (\d+) ms/.exec(t); return m ? "My Quick Dill average is " + m[1] + " ms ⚡🥒 Tap the instant the jar pops. Beat me." : "How fast are you? ⚡🥒 Try Quick Dill."; } },
+    "super-over": { box: "#sosb", name: function () { return "Super Over"; }, score: function () { return null; },
+      brag: function (t) { if (/✅/.test(t)) { var m = /Chased (\d+)/.exec(t); return "Chased " + (m ? m[1] : "it") + " in the Super Over 🏏🥒 Six balls, all timing. Can you?"; } return "The Super Over got me today 🏏🥒 Six balls, two wickets. Your turn."; } },
+    "pickle-stall": { box: "#pssb", name: function () { return "Pickle Stall"; }, score: function () { return null; },
+      brag: function (t) { var m = /(\d+)\/8 happy/.exec(t); return m ? m[1] + " of 8 customers left my Pickle Stall happy 🪙🥒 Can you give better change?" : "Ran a roadside pickle stall today 🪙🥒 Try Pickle Stall."; } },
+    "brine-lab": { box: "#blsb", name: function () { return "Brine Lab"; }, score: function () { return null; },
+      brag: function (t) { var m = /Made (.+?) \+/.exec(t) || /Made (.+)$/m.exec(t); return m ? "Just mixed up " + m[1] + " in Brine Lab 🧪🥒 40 pickles to find. Who will you make?" : "Mixing pickles in Brine Lab 🧪🥒 Who will you make?"; } },
+    "jar-stack": { box: "#jksb", name: function () { return "Jar Stack"; }, score: function () { return null; },
+      brag: function (t) { var m = /Score (\d+)/.exec(t); return m ? "Scored " + m[1] + " on today's Jar Stack shelf 🫙🥒 Same pieces for everyone. Beat me." : "Stacking pickle jars on Jar Stack 🫙🥒 Beat my shelf."; } },
+    "brine-wars": { box: "#bwrsb", name: function () { return "Brine Wars"; }, score: function () { return null; },
+      brag: function (t) { var m = /pumped (\d+) ml for (.+)$/m.exec(t); return m ? "Pumped " + m[1] + " ml of brine for " + m[2] + " in Brine Wars 🫙🥒 Pick your side." : "US vs India in Brine Wars 🫙🥒 Pick your side and pump."; } }
   };
   var G = GAMES[slug];
   if (!G) return;

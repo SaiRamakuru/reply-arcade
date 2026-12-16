@@ -39,7 +39,10 @@
     { slug: "grand-prix-cards", name: "Grand Prix Cards", icon: "🏎️", blurb: "Guess the racing driver from stat cards." },
     { slug: "book-cricket", name: "Pickle Book Cricket", icon: "📒", blurb: "Flip the notebook. Chase the target." },
     { slug: "brinesweeper", name: "Brinesweeper", icon: "🫙", blurb: "The old mines game, with brine jars." },
-    { slug: "jar-pet", name: "Jar Pet", icon: "🥚", blurb: "Hatch a pickle. Keep it happy." }
+    { slug: "jar-pet", name: "Jar Pet", icon: "🥚", blurb: "Hatch a pickle. Keep it happy." },
+    { slug: "desk-pickle", name: "Desk Pickle", icon: "📊", blurb: "A spreadsheet hiding a pickle puzzle." },
+    { slug: "jar-scrub", name: "Jar Scrub", icon: "🧽", blurb: "Scrub a crusty jar till it sparkles." },
+    { slug: "pickle-housie", name: "Pickle Housie", icon: "🎟️", blurb: "Live Housie every 5 minutes." }
   ];
 
   var base = new URL(".", me.src);
