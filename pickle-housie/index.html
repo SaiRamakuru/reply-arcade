@@ -228,6 +228,14 @@ button.ph-cell{cursor:pointer}
 .ph-winners li{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:15px}
 .ph-winners small{color:var(--muted);margin-left:auto}
 .ph-gone{text-align:center;color:var(--muted)}
+.ph-rpk{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-size:13.5px;text-align:center}
+.ph-rpk:empty{display:none}
+.ph-rpk .pkc-tag{margin:0 3px}
+.ph-rpkh{font-weight:700;color:var(--ink)}
+.ph-pkrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ph-pkb{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:54px;min-height:44px;padding:4px 6px;background:#22103F;border:2px dashed var(--line);border-radius:10px;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+.ph-pkb[aria-pressed="true"]{border:2px solid var(--lime);color:var(--ink);background:#2E1A55}
+.ph-pkb[aria-pressed="false"] .pkc{opacity:.55}
 
 </style>
 <link rel="stylesheet" href="../ux.css?v=ux5">
@@ -267,7 +275,7 @@ button.ph-cell{cursor:pointer}
     </section>
   </main>
 
-<details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Pickle Housie</h2><p>You get a ticket of 15 numbers. The caller reads a new number every 3 seconds. Tap a called number on your ticket to daub it. Claim Early Five once any 5 are daubed, a line once a full row is daubed, and Full House once all 15 are. Three house pickles from Pickle TV (Dilly, Ravi and Hallie) play too and claim a prize one call after they get it, so claim fast. A new round starts every 5 minutes.</p><h2>FAQ</h2><h3>Can I play with friends?</h3><p>Yes. Tap Make a room, share the link or the 4-letter code, and up to 50 players join one game. Everyone gets their own ticket, the calls are the same for all, and the first good claim takes each prize. Playing alone in a room? The 8 house pickles from Pickle TV join you.</p><h3>Is it really live?</h3><p>Yes. Rounds run on the clock, so everyone playing right now hears the same numbers in the same order.</p><h3>Can I change the caller&#x27;s language?</h3><p>Yes. Pick English, Hindi or Telugu above the ticket. The numbers stay the same.</p><h3>Who are Dilly, Ravi and Hallie?</h3><p>House pickles: pretend players run by Pickle Arcade, so there&#x27;s always someone to race. They&#x27;re named on the page so you always know.</p><h3>What if I join halfway?</h3><p>You get a ticket for the round in progress. Numbers called before you joined are on the board, and the house pickles wait as many calls as you missed, so you can catch up.</p><h3>How often is there a new one?</h3><p>Every drop, twice a day at 11:30 AM and 8:30 PM US Eastern, brings a fresh round and fresh points.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish a round during the current drop to earn 2 Pickle Points, once per drop and up to 20 a day across the arcade. Extra rounds are just for fun. Spend points in the Pickle Shop.</p></details>
+<details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Pickle Housie</h2><p>You get a ticket of 15 numbers. The caller reads a new number every 3 seconds. Tap a called number on your ticket to daub it. Claim Early Five once any 5 are daubed, a line once a full row is daubed, and Full House once all 15 are. Three house pickles from Pickle TV (Dilly, Ravi and Hallie) play too and claim a prize one call after they get it, so claim fast. A new round starts every 5 minutes.</p><h2>FAQ</h2><h3>Can I play with friends?</h3><p>Yes. Tap Make a room, share the link or the 4-letter code, and up to 50 players join one game. Everyone gets their own ticket, the calls are the same for all, and the first good claim takes each prize. The host can also invite house pickles from Pickle TV into the game, and if you play alone with none invited, all 8 join you.</p><h3>Is it really live?</h3><p>Yes. Rounds run on the clock, so everyone playing right now hears the same numbers in the same order.</p><h3>Can I change the caller&#x27;s language?</h3><p>Yes. Pick English, Hindi or Telugu above the ticket. The numbers stay the same.</p><h3>Who are Dilly, Ravi and Hallie?</h3><p>House pickles: pretend players run by Pickle Arcade, so there&#x27;s always someone to race. They&#x27;re named on the page so you always know.</p><h3>What if I join halfway?</h3><p>You get a ticket for the round in progress. Numbers called before you joined are on the board, and the house pickles wait as many calls as you missed, so you can catch up.</p><h3>How often is there a new one?</h3><p>Every drop, twice a day at 11:30 AM and 8:30 PM US Eastern, brings a fresh round and fresh points.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish a round during the current drop to earn 2 Pickle Points, once per drop and up to 20 a day across the arcade. Extra rounds are just for fun. Spend points in the Pickle Shop.</p></details>
   <footer class="foot">
     <p>A new Pickle Housie round starts every 5 minutes. Finish one per drop for Pickle Points.</p>
     <p>Just for fun. An unofficial fan game made by Pickle Arcade. Not connected to any company or brand.</p>
@@ -556,7 +564,7 @@ var PKCast = (function () {
    (no extra tap); your nickname is the only thing you share. The server (housie_room_* in Supabase) holds the call order,
    every ticket and every prize: calls run on the server clock, and the first valid claim wins each prize.
    The page polls about every 2 seconds and shows each call at its time using the server clock.
-   If you're the only real player when a game starts, the 8 house pickles from Pickle TV play with you.
+   The host can invite house pickles from Pickle TV into any game. If you're the only real player and invited none, all 8 play with you.
    Points: finishing a room game counts like a solo round (2 Pickle Points once per drop, via the Brag box). Prizes are bragging rights. */
 (function () {
   "use strict";
@@ -605,7 +613,7 @@ var PKCast = (function () {
   var bar = document.createElement("section"); bar.className = "ph-room"; bar.id = "roombar";
   bar.innerHTML = '<div class="ph-rtop"><b>Room <span class="ph-code">' + CODE + '</span></b> <span id="rcount">joining…</span>' +
     '<button type="button" class="filter" id="rshare">Invite</button><button type="button" class="filter" id="rleave">Leave</button></div>' +
-    '<div class="ph-rhost" id="rhost"></div><p class="ph-rnote" id="rnote" role="status"></p>' +
+    '<div class="ph-rhost" id="rhost"></div><div class="ph-rpk" id="rpk"></div><p class="ph-rnote" id="rnote" role="status"></p>' +
     '<details class="ph-rplayers" id="rpl"><summary id="rplsum">Players</summary><div id="rplist" class="ph-plist"></div>' +
     '<form id="nickf" class="ph-join"><input id="nick" maxlength="16" autocomplete="off" aria-label="Your nickname" placeholder="Your nickname"><button type="submit" class="pk-act">Save name</button></form></details>';
   $("stage").insertBefore(bar, $("stage").querySelector(".ph-caller"));
@@ -673,20 +681,34 @@ var PKCast = (function () {
   function isHost() { return V && V.me && V.host === V.me.seat; }
   function hostNick() { for (var i = 0; i < players.length; i++) if (players[i].seat === V.host) return players[i]; return null; }
 
+  function pks() { return V.status === "live" ? V.playing || [] : V.pickles || []; }   // pickles in this game, or invited for the next
+  function pkWord(k) { return k + " house pickle" + (k === 1 ? "" : "s"); }
+  function drawPickles() {
+    var el = $("rpk"), inv = V.pickles || [];
+    if (V.status === "live") { setHtml(el, ""); return; }
+    if (!isHost()) { setHtml(el, inv.length ? "<span>House pickles in the next game:</span> " + inv.map(function (x) { return PKCast.tag(x, 18); }).join("") : ""); return; }
+    setHtml(el, '<span class="ph-rpkh">Invite house pickles from Pickle TV</span><div class="ph-pkrow">' + PKCast.ALL.map(function (x) {
+      var on = inv.indexOf(x) >= 0;
+      return '<button type="button" class="ph-pkb" data-pk="' + x + '" aria-pressed="' + on + '" title="' + (on ? "Remove " : "Invite ") + x + '">' + PKCast.face(x, 30) + "<span>" + x + "</span></button>";
+    }).join("") + '</div><div class="ph-pkrow"><button type="button" class="filter" data-pk="*all">All 8</button><button type="button" class="filter" data-pk="*none">None</button></div>');
+  }
   function draw() {
-    var n = V.n, h = hostNick();
-    $("rcount").textContent = n + "/50 players";
-    $("rplsum").textContent = "Players (" + n + ")" + (V.house && V.status !== "lobby" ? " + 8 house pickles" : "");
+    var n = V.n, h = hostNick(), pk = pks();
+    $("rcount").textContent = n + "/50 players" + (pk.length ? " + " + pk.length + (pk.length === 1 ? " pickle" : " pickles") : "");
+    $("rplsum").textContent = "Players (" + n + ")" + (pk.length ? " + " + pkWord(pk.length) : "");
     setHtml($("rplist"), players.map(function (p) {
       return '<span class="ph-pl' + (p.here ? "" : " away") + (V.me && p.seat === V.me.seat ? " me" : "") + '">' + esc(p.nick) + (p.seat === V.host ? " 👑" : "") + "</span>";
-    }).join("") + (V.house && V.status !== "lobby" ? PKCast.ALL.map(function (x) { return PKCast.tag(x, 18); }).join("") : ""));
+    }).join("") + pk.map(function (x) { return PKCast.tag(x, 18); }).join(""));
+    drawPickles();
     // host controls between games
     var hc = $("rhost");
     if (V.status === "live") hc.innerHTML = "";
     else if (isHost()) {
       if (!$("rstart")) hc.innerHTML = '<label>Call every <select id="rspeed"><option value="3000">3 s</option><option value="4000" selected>4 s</option><option value="5000">5 s</option><option value="6000">6 s</option></select></label>' +
         '<button type="button" class="pk-act pri" id="rstart">' + (V.game ? "Start next game" : "Start the game") + "</button>";
-      $("rnote").textContent = n < 2 ? "Share the link. If nobody joins, the 8 house pickles from Pickle TV play with you." : n + " players in. Start when you're ready.";
+      var inv = (V.pickles || []).length;
+      $("rnote").textContent = n < 2 && !inv ? "Share the link, or invite house pickles. If nobody joins, all 8 house pickles from Pickle TV play with you." :
+        (n < 2 ? "You" : n + " players") + (inv ? " and " + pkWord(inv) : "") + " in. Start when you're ready.";
     } else {
       var away = h && !h.here;
       hc.innerHTML = away ? '<button type="button" class="pk-act" id="rstart">Host is away. Start it</button>' : "";
@@ -774,6 +796,16 @@ var PKCast = (function () {
     call("housie_room_start", { p_room: CODE, p_token: TOK, p_ms: +(($("rspeed") || {}).value || 4000) }).then(function (v) { ver = -1; take(v); $("tip").textContent = ""; poll(); },
       function (e) { if (b) b.disabled = false; $("tip").textContent = errText(e); });
   }
+  $("rpk").addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button[data-pk]"); if (!b || !isHost() || V.status === "live") return;
+    var k = b.getAttribute("data-pk"), cur = (V.pickles || []).slice(), want;
+    if (k === "*all") want = PKCast.ALL.slice(); else if (k === "*none") want = [];
+    else want = cur.indexOf(k) >= 0 ? cur.filter(function (x) { return x !== k; }) : cur.concat([k]);
+    want = PKCast.ALL.filter(function (x) { return want.indexOf(x) >= 0; });
+    V.pickles = want; draw();                                // show the change at once, then save it
+    call("housie_room_pickles", { p_room: CODE, p_token: TOK, p_names: want }).then(function (v) { take(v); },
+      function (e2) { $("tip").textContent = errText(e2); ver = -1; poll(); });
+  });
   /* The flat results: who won what (real players first, then house pickles), your prizes, then the usual result card. */
   function finish() {
     finishedGame = V.game;

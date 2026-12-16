@@ -1,8 +1,8 @@
 -- Pickle Housie rooms: a host makes a room, shares a link or 4-letter code, up to 50 players join.
 -- Everyone gets their own ticket. Calls run on the server clock (one every few seconds), so every phone hears the same number.
 -- Claims are checked here against the server's calls: the first valid claim for each prize wins it, one winner per prize.
--- If only one real player is in the room when a game starts, the 8 house pickles from Pickle TV (Dilly, Gerry, Bea, Dylan,
--- Ravi, Hallie, Vince, Pip) play too. They claim 2 calls after their ticket completes a prize, so a quick player beats them.
+-- The host can invite any of the 8 house pickles from Pickle TV (Dilly, Gerry, Bea, Dylan, Ravi, Hallie, Vince, Pip) into a game,
+-- with friends or alone. If only one real player is in the room and the host invited none, all 8 play. They claim 2 calls after their ticket completes a prize, so a quick player beats them.
 -- A seat is held by a random token the browser keeps (stored here only as a sha256 hash). Players give a nickname, nothing else.
 -- Tables have RLS on and no policies: the page only talks to the housie_room_* functions. Old rooms are deleted after 12 hours.
 
@@ -18,7 +18,9 @@ create table if not exists public.housie_rooms (
   seq int[],
   start_at timestamptz,
   call_ms int not null default 4000,
-  house jsonb
+  house jsonb,
+  pickles text[],   -- house pickles the host invited (null or empty: none)
+  hplay text[]      -- house pickles playing the current game
 );
 create table if not exists public.housie_seats (
   room text not null references public.housie_rooms(room) on delete cascade,
@@ -147,6 +149,7 @@ begin
     'status', r.status, 'game', r.game, 'start', floor(extract(epoch from r.start_at) * 1000)::bigint, 'ms', r.call_ms, 'count', cnt,
     'calls', case when r.status = 'lobby' or r.seq is null then '{}'::int[] else r.seq[1:least(90, cnt + 1)] end,
     'house', r.house is not null, 'host', r.host,
+    'pickles', coalesce(r.pickles, '{}'::text[]), 'playing', case when r.house is null then '{}'::text[] else coalesce(r.hplay, '{}'::text[]) end,
     'me', case when s.seat is null then null else json_build_object('seat', s.seat, 'nick', s.nick,
       'ticket', case when s.tgame = r.game and r.game > 0 then s.ticket end) end,
     'n', (select count(*) from public.housie_seats where room = p_room),
@@ -229,7 +232,7 @@ end $$;
 -- p_ms: seconds between calls, 3 to 6 (default 4).
 create or replace function public.housie_room_start(p_room text, p_token text, p_ms int) returns json language plpgsql volatile security definer set search_path to '' as $$
 declare code text := upper(btrim(coalesce(p_room, ''))); me int := public.housie_seat_of(code, p_token); r record; hseen timestamptz;
-  ms int := case when p_ms in (3000, 4000, 5000, 6000) then p_ms else 4000 end; sq int[]; hs jsonb := null; real_n int;
+  ms int := case when p_ms in (3000, 4000, 5000, 6000) then p_ms else 4000 end; sq int[]; hs jsonb := null; real_n int; play text[];
   names text[] := array['Dilly', 'Gerry', 'Bea', 'Dylan', 'Ravi', 'Hallie', 'Vince', 'Pip']; nm text; tk int[]; pz text; d int; cur jsonb;
 begin
   if me is null then raise exception 'Not in this room' using errcode = 'P0001'; end if;
@@ -245,9 +248,11 @@ begin
   delete from public.housie_seats where room = code and seen_at < now() - interval '10 minutes' and seat <> r.host;
   select array_agg(x order by random()) into sq from generate_series(1, 90) x;
   select count(*) into real_n from public.housie_seats where room = code and seen_at > now() - interval '2 minutes';
-  if real_n < 2 then   -- playing alone: the 8 house pickles join in
+  -- the house pickles the host invited play; playing alone with none invited, all 8 join in
+  play := case when cardinality(r.pickles) > 0 then r.pickles when real_n < 2 then names else '{}'::text[] end;
+  if cardinality(play) > 0 then
     hs := '{}'::jsonb;
-    foreach nm in array (select array_agg(x order by random()) from unnest(names) x) loop
+    foreach nm in array (select array_agg(x order by random()) from unnest(play) x) loop
       tk := public.housie_ticket();
       foreach pz in array array['five', 'top', 'mid', 'bot', 'full'] loop
         d := public.housie_done_at(tk, sq, pz) + 2; cur := hs->pz;
@@ -255,9 +260,25 @@ begin
       end loop;
     end loop;
   end if;
-  update public.housie_rooms set game = game + 1, status = 'live', seq = sq, start_at = now() + interval '6 seconds', call_ms = ms, house = hs,
+  update public.housie_rooms set game = game + 1, status = 'live', seq = sq, start_at = now() + interval '6 seconds', call_ms = ms, house = hs, hplay = play,
     ver = ver + 1, updated_at = now() where room = code;
   update public.housie_seats set ticket = public.housie_ticket(), tgame = r.game + 1 where room = code;
+  return public.housie_view(code, me, -1);
+end $$;
+
+-- Host invites house pickles (any of the 8 Pickle TV pickles) for the next game. Not while a game is on.
+create or replace function public.housie_room_pickles(p_room text, p_token text, p_names text[]) returns json language plpgsql volatile security definer set search_path to '' as $$
+declare code text := upper(btrim(coalesce(p_room, ''))); me int := public.housie_seat_of(code, p_token); r record;
+  names text[] := array['Dilly', 'Gerry', 'Bea', 'Dylan', 'Ravi', 'Hallie', 'Vince', 'Pip'];
+begin
+  if me is null then raise exception 'Not in this room' using errcode = 'P0001'; end if;
+  perform public.housie_settle(code);
+  select * into r from public.housie_rooms where room = code for update;
+  if me <> r.host then raise exception 'Only the host can invite house pickles' using errcode = 'P0001'; end if;
+  if r.status = 'live' then raise exception 'Invite house pickles between games' using errcode = 'P0001'; end if;
+  update public.housie_rooms set pickles = array(select x from unnest(names) with ordinality u(x, i) where x = any(coalesce(p_names, '{}'::text[])) order by i),
+    ver = ver + 1, updated_at = now() where room = code;
+  update public.housie_seats set seen_at = now() where room = code and seat = me;
   return public.housie_view(code, me, -1);
 end $$;
 
@@ -305,6 +326,7 @@ revoke all on function public.housie_hash(text), public.housie_ticket(), public.
   public.housie_count(text, timestamptz, int), public.housie_seat_of(text, text), public.housie_nick(text), public.housie_settle(text),
   public.housie_view(text, int, int), public.housie_room_create(text, text), public.housie_room_join(text, text, text),
   public.housie_room_state(text, text, int), public.housie_room_start(text, text, int), public.housie_room_claim(text, text, text),
-  public.housie_room_leave(text, text) from public, anon, authenticated;
+  public.housie_room_leave(text, text), public.housie_room_pickles(text, text, text[]) from public, anon, authenticated;
 grant execute on function public.housie_room_create(text, text), public.housie_room_join(text, text, text), public.housie_room_state(text, text, int),
-  public.housie_room_start(text, text, int), public.housie_room_claim(text, text, text), public.housie_room_leave(text, text) to anon, authenticated;
+  public.housie_room_start(text, text, int), public.housie_room_claim(text, text, text), public.housie_room_leave(text, text),
+  public.housie_room_pickles(text, text, text[]) to anon, authenticated;

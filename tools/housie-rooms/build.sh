@@ -10,7 +10,7 @@ cd /tmp/housie-kit && python3 - <<'PY'
 p = "games_meta.py"; s = open(p, encoding="utf-8").read()
 old = '"faq": [("Is it really live?"'
 assert old in s
-s = s.replace(old, '"faq": [("Can I play with friends?", "Yes. Tap Make a room, share the link or the 4-letter code, and up to 50 players join one game. Everyone gets their own ticket, the calls are the same for all, and the first good claim takes each prize. Playing alone in a room? The 8 house pickles from Pickle TV join you."), ("Is it really live?"', 1)
+s = s.replace(old, '"faq": [("Can I play with friends?", "Yes. Tap Make a room, share the link or the 4-letter code, and up to 50 players join one game. Everyone gets their own ticket, the calls are the same for all, and the first good claim takes each prize. The host can also invite house pickles from Pickle TV into the game, and if you play alone with none invited, all 8 join you."), ("Is it really live?"', 1)
 s = s.replace("Three house pickles play too", "Three house pickles from Pickle TV (Dilly, Ravi and Hallie) play too", 1)
 open(p, "w", encoding="utf-8").write(s)
 PY

@@ -1,5 +1,5 @@
 /* Stand-in for the housie_room_* database functions, for the private preview and tests. Same rules as rooms.sql:
-   server clock calls, tickets made here, first valid claim wins, 8 house pickles when one real player starts a game.
+   server clock calls, tickets made here, first valid claim wins, house pickles the host invited (all 8 when one real player starts with none invited).
    Test players (bots) can fill a room: each claims a prize 1 to 4 calls after their ticket completes it. Keeps everything in memory. */
 function makeHousieMock(opts) {
   "use strict";
@@ -45,6 +45,7 @@ function makeHousieMock(opts) {
     var c = cnt(R), s = R.seats[me];
     return JSON.parse(JSON.stringify({ room: R.room, v: R.ver, now: now(), status: R.status, game: R.game, start: R.start, ms: R.ms, count: c,
       calls: R.status === "lobby" || !R.seq ? [] : R.seq.slice(0, Math.min(90, c + 1)), house: !!R.house, host: R.host,
+      pickles: R.pickles || [], playing: R.house ? R.hplay || [] : [],
       me: s ? { seat: me, nick: s.nick, ticket: s.tgame === R.game && R.game > 0 ? s.ticket : null } : null,
       n: Object.keys(R.seats).length,
       players: v !== R.ver ? Object.keys(R.seats).map(Number).sort(function (a, b) { return a - b; }).map(function (k) { var x = R.seats[k]; return { seat: k, nick: x.nick, here: x.bot || now() - x.seen < 30000 }; }) : null,
@@ -87,9 +88,19 @@ function makeHousieMock(opts) {
       R.seq = shuffle(range(1, 90)); R.ms = [3000, 4000, 5000, 6000].indexOf(+b.p_ms) >= 0 ? +b.p_ms : 4000;
       var real = Object.keys(R.seats).filter(function (k) { return R.seats[k].bot || now() - R.seats[k].seen < 120000; }).length;
       R.house = null;
-      if (real < 2) { R.house = {}; shuffle(NAMES.slice()).forEach(function (nm) { var t = ticket(); PZ.forEach(function (p) { var d = doneAt(t, R.seq, p) + 2; if (d <= 90 && (!R.house[p] || d < R.house[p].call)) R.house[p] = { call: d, who: nm }; }); }); }
+      var play = (R.pickles || []).length ? R.pickles.slice() : real < 2 ? NAMES.slice() : []; R.hplay = play;
+      if (play.length) { R.house = {}; shuffle(play.slice()).forEach(function (nm) { var t = ticket(); PZ.forEach(function (p) { var d = doneAt(t, R.seq, p) + 2; if (d <= 90 && (!R.house[p] || d < R.house[p].call)) R.house[p] = { call: d, who: nm }; }); }); }
       R.game++; R.status = "live"; R.start = now() + 6000; R.prizes = {}; R.ver++;
       Object.keys(R.seats).forEach(function (k) { R.seats[k].ticket = ticket(); R.seats[k].tgame = R.game; });
+      return view(R, me, -1);
+    },
+    housie_room_pickles: function (b) {
+      var R = rooms[String(b.p_room || "").toUpperCase()]; if (!R) return err("No such room");
+      var me = seatOf(R, b.p_token); if (me == null) return err("Not in this room");
+      settle(R);
+      if (me !== R.host) return err("Only the host can invite house pickles");
+      if (R.status === "live") return err("Invite house pickles between games");
+      var want = b.p_names || []; R.pickles = NAMES.filter(function (n) { return want.indexOf(n) >= 0; }); R.ver++; R.seats[me].seen = now();
       return view(R, me, -1);
     },
     housie_room_claim: function (b) {

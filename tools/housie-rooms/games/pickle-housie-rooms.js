@@ -2,7 +2,7 @@
    (no extra tap); your nickname is the only thing you share. The server (housie_room_* in Supabase) holds the call order,
    every ticket and every prize: calls run on the server clock, and the first valid claim wins each prize.
    The page polls about every 2 seconds and shows each call at its time using the server clock.
-   If you're the only real player when a game starts, the 8 house pickles from Pickle TV play with you.
+   The host can invite house pickles from Pickle TV into any game. If you're the only real player and invited none, all 8 play with you.
    Points: finishing a room game counts like a solo round (2 Pickle Points once per drop, via the Brag box). Prizes are bragging rights. */
 (function () {
   "use strict";
@@ -51,7 +51,7 @@
   var bar = document.createElement("section"); bar.className = "ph-room"; bar.id = "roombar";
   bar.innerHTML = '<div class="ph-rtop"><b>Room <span class="ph-code">' + CODE + '</span></b> <span id="rcount">joining…</span>' +
     '<button type="button" class="filter" id="rshare">Invite</button><button type="button" class="filter" id="rleave">Leave</button></div>' +
-    '<div class="ph-rhost" id="rhost"></div><p class="ph-rnote" id="rnote" role="status"></p>' +
+    '<div class="ph-rhost" id="rhost"></div><div class="ph-rpk" id="rpk"></div><p class="ph-rnote" id="rnote" role="status"></p>' +
     '<details class="ph-rplayers" id="rpl"><summary id="rplsum">Players</summary><div id="rplist" class="ph-plist"></div>' +
     '<form id="nickf" class="ph-join"><input id="nick" maxlength="16" autocomplete="off" aria-label="Your nickname" placeholder="Your nickname"><button type="submit" class="pk-act">Save name</button></form></details>';
   $("stage").insertBefore(bar, $("stage").querySelector(".ph-caller"));
@@ -119,20 +119,34 @@
   function isHost() { return V && V.me && V.host === V.me.seat; }
   function hostNick() { for (var i = 0; i < players.length; i++) if (players[i].seat === V.host) return players[i]; return null; }
 
+  function pks() { return V.status === "live" ? V.playing || [] : V.pickles || []; }   // pickles in this game, or invited for the next
+  function pkWord(k) { return k + " house pickle" + (k === 1 ? "" : "s"); }
+  function drawPickles() {
+    var el = $("rpk"), inv = V.pickles || [];
+    if (V.status === "live") { setHtml(el, ""); return; }
+    if (!isHost()) { setHtml(el, inv.length ? "<span>House pickles in the next game:</span> " + inv.map(function (x) { return PKCast.tag(x, 18); }).join("") : ""); return; }
+    setHtml(el, '<span class="ph-rpkh">Invite house pickles from Pickle TV</span><div class="ph-pkrow">' + PKCast.ALL.map(function (x) {
+      var on = inv.indexOf(x) >= 0;
+      return '<button type="button" class="ph-pkb" data-pk="' + x + '" aria-pressed="' + on + '" title="' + (on ? "Remove " : "Invite ") + x + '">' + PKCast.face(x, 30) + "<span>" + x + "</span></button>";
+    }).join("") + '</div><div class="ph-pkrow"><button type="button" class="filter" data-pk="*all">All 8</button><button type="button" class="filter" data-pk="*none">None</button></div>');
+  }
   function draw() {
-    var n = V.n, h = hostNick();
-    $("rcount").textContent = n + "/50 players";
-    $("rplsum").textContent = "Players (" + n + ")" + (V.house && V.status !== "lobby" ? " + 8 house pickles" : "");
+    var n = V.n, h = hostNick(), pk = pks();
+    $("rcount").textContent = n + "/50 players" + (pk.length ? " + " + pk.length + (pk.length === 1 ? " pickle" : " pickles") : "");
+    $("rplsum").textContent = "Players (" + n + ")" + (pk.length ? " + " + pkWord(pk.length) : "");
     setHtml($("rplist"), players.map(function (p) {
       return '<span class="ph-pl' + (p.here ? "" : " away") + (V.me && p.seat === V.me.seat ? " me" : "") + '">' + esc(p.nick) + (p.seat === V.host ? " 👑" : "") + "</span>";
-    }).join("") + (V.house && V.status !== "lobby" ? PKCast.ALL.map(function (x) { return PKCast.tag(x, 18); }).join("") : ""));
+    }).join("") + pk.map(function (x) { return PKCast.tag(x, 18); }).join(""));
+    drawPickles();
     // host controls between games
     var hc = $("rhost");
     if (V.status === "live") hc.innerHTML = "";
     else if (isHost()) {
       if (!$("rstart")) hc.innerHTML = '<label>Call every <select id="rspeed"><option value="3000">3 s</option><option value="4000" selected>4 s</option><option value="5000">5 s</option><option value="6000">6 s</option></select></label>' +
         '<button type="button" class="pk-act pri" id="rstart">' + (V.game ? "Start next game" : "Start the game") + "</button>";
-      $("rnote").textContent = n < 2 ? "Share the link. If nobody joins, the 8 house pickles from Pickle TV play with you." : n + " players in. Start when you're ready.";
+      var inv = (V.pickles || []).length;
+      $("rnote").textContent = n < 2 && !inv ? "Share the link, or invite house pickles. If nobody joins, all 8 house pickles from Pickle TV play with you." :
+        (n < 2 ? "You" : n + " players") + (inv ? " and " + pkWord(inv) : "") + " in. Start when you're ready.";
     } else {
       var away = h && !h.here;
       hc.innerHTML = away ? '<button type="button" class="pk-act" id="rstart">Host is away. Start it</button>' : "";
@@ -220,6 +234,16 @@
     call("housie_room_start", { p_room: CODE, p_token: TOK, p_ms: +(($("rspeed") || {}).value || 4000) }).then(function (v) { ver = -1; take(v); $("tip").textContent = ""; poll(); },
       function (e) { if (b) b.disabled = false; $("tip").textContent = errText(e); });
   }
+  $("rpk").addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button[data-pk]"); if (!b || !isHost() || V.status === "live") return;
+    var k = b.getAttribute("data-pk"), cur = (V.pickles || []).slice(), want;
+    if (k === "*all") want = PKCast.ALL.slice(); else if (k === "*none") want = [];
+    else want = cur.indexOf(k) >= 0 ? cur.filter(function (x) { return x !== k; }) : cur.concat([k]);
+    want = PKCast.ALL.filter(function (x) { return want.indexOf(x) >= 0; });
+    V.pickles = want; draw();                                // show the change at once, then save it
+    call("housie_room_pickles", { p_room: CODE, p_token: TOK, p_names: want }).then(function (v) { take(v); },
+      function (e2) { $("tip").textContent = errText(e2); ver = -1; poll(); });
+  });
   /* The flat results: who won what (real players first, then house pickles), your prizes, then the usual result card. */
   function finish() {
     finishedGame = V.game;
