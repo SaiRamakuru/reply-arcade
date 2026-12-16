@@ -220,7 +220,7 @@ button.ph-cell{cursor:pointer}
     <div id="act-area"></div>
   </main>
 
-<details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Pickle Housie</h2><p>You get a ticket of 15 numbers. The caller reads a new number every 3 seconds. Tap a called number on your ticket to daub it. Claim Early Five once any 5 are daubed, a line once a full row is daubed, and Full House once all 15 are. Three house pickles play too and claim a prize one call after they get it, so claim fast. A new round starts every 5 minutes.</p><h2>FAQ</h2><h3>Is it really live?</h3><p>Yes. Rounds run on the clock, so everyone playing right now hears the same numbers in the same order.</p><h3>Can I change the caller&#x27;s language?</h3><p>Yes. Pick English, Hindi or Telugu above the ticket. The numbers stay the same.</p><h3>Who are Dilly, Ravi and Hallie?</h3><p>House pickles: pretend players run by Pickle Arcade, so there&#x27;s always someone to race. They&#x27;re named on the page so you always know.</p><h3>What if I join halfway?</h3><p>You get a ticket for the round in progress. Numbers called before you joined are still on the board, so you can catch up.</p><h3>How often is there a new one?</h3><p>Every drop, twice a day at 11:30 AM and 8:30 PM US Eastern, brings a fresh round and fresh points.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish a round during the current drop to earn 2 Pickle Points, once per drop and up to 20 a day across the arcade. Extra rounds are just for fun. Spend points in the Pickle Shop.</p></details>
+<details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Pickle Housie</h2><p>You get a ticket of 15 numbers. The caller reads a new number every 3 seconds. Tap a called number on your ticket to daub it. Claim Early Five once any 5 are daubed, a line once a full row is daubed, and Full House once all 15 are. Three house pickles play too and claim a prize one call after they get it, so claim fast. A new round starts every 5 minutes.</p><h2>FAQ</h2><h3>Is it really live?</h3><p>Yes. Rounds run on the clock, so everyone playing right now hears the same numbers in the same order.</p><h3>Can I change the caller&#x27;s language?</h3><p>Yes. Pick English, Hindi or Telugu above the ticket. The numbers stay the same.</p><h3>Who are Dilly, Ravi and Hallie?</h3><p>House pickles: pretend players run by Pickle Arcade, so there&#x27;s always someone to race. They&#x27;re named on the page so you always know.</p><h3>What if I join halfway?</h3><p>You get a ticket for the round in progress. Numbers called before you joined are on the board, and the house pickles wait as many calls as you missed, so you can catch up.</p><h3>How often is there a new one?</h3><p>Every drop, twice a day at 11:30 AM and 8:30 PM US Eastern, brings a fresh round and fresh points.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish a round during the current drop to earn 2 Pickle Points, once per drop and up to 20 a day across the arcade. Extra rounds are just for fun. Spend points in the Pickle Shop.</p></details>
   <footer class="foot">
     <p>A new Pickle Housie round starts every 5 minutes. Finish one per drop for Pickle Points.</p>
     <p>Just for fun. An unofficial fan game made by Pickle Arcade. Not connected to any company or brand.</p>
@@ -263,7 +263,8 @@ var PK = (function () {
    The call order comes from the round number, so everyone playing at the same moment hears the same calls.
    Each player gets their own random ticket per round (kept in this browser). Prizes: Early Five, the three lines, Full House.
    Three house pickles (pretend players, named as such on the page) play tickets from the round number too. Each claims a prize one call
-   after their ticket completes it, so a sharp player who gets there first wins it. A round ends for you once all 5 prizes are taken. Finishing shares "Pickle Housie · #N" (today's drop) for points.
+   after their ticket completes it, so a sharp player who gets there first wins it. Join mid-round and the house pickles
+   wait as many calls as you missed, so late joiners can catch up from the called-numbers board. A round ends for you once all 5 prizes are taken. Finishing shares "Pickle Housie · #N" (today's drop) for points.
    Hindi and Telugu call lines need a native speaker's read before we rely on them. */
 (function () {
   "use strict";
@@ -332,7 +333,7 @@ var PK = (function () {
   function load(idx) {
     var saved = S.get("round", null);
     if (saved && saved.idx === idx) cur = saved;
-    else { cur = { idx: idx, ticket: makeTicket(), daub: {}, won: {}, done: false }; save(); }
+    else { var ph0 = phase(now()); cur = { idx: idx, ticket: makeTicket(), daub: {}, won: {}, done: false, join: ph0.idx === idx && ph0.calling ? ph0.count - 1 : 0 }; save(); }
     cur.seq = seqFor(idx); cur.house = houseFor(idx, cur.seq); cur.lost = cur.lost || {};
     drawTicket(); drawClaims();
   }
@@ -372,7 +373,7 @@ var PK = (function () {
   function checkDone() { if (PRIZES.every(function (p) { return cur.won[p[0]] || cur.lost[p[0]]; })) finish(); }
   function houseMoves(count) {                  // house pickles take any prize they reach first
     var changed = false;
-    PRIZES.forEach(function (p) { var h = cur.house[p[0]]; if (h && !cur.won[p[0]] && !cur.lost[p[0]] && count >= h.call) { cur.lost[p[0]] = h.who; changed = true;
+    PRIZES.forEach(function (p) { var h = cur.house[p[0]]; if (h && !cur.won[p[0]] && !cur.lost[p[0]] && count >= h.call + (cur.join || 0)) { cur.lost[p[0]] = h.who; changed = true;
       $("tip").textContent = h.who + " the house pickle claimed " + p[1].replace(" 🏠", "") + "."; } });
     if (changed) { save(); drawClaims(); checkDone(); }
   }

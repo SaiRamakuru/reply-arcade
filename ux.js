@@ -30,6 +30,12 @@
     "desk-pickle": [["👆", "Tap numbers in the sheet. The status bar adds them up."], ["🎯", "Hit the formula-bar target exactly to balance them."], ["🙈", "Esc or Boss key hides it all and pauses the clock."]],
     "jar-scrub": [["👆", "Drag over the jar to scrub."], ["🧽", "Thick crust takes a few passes."], ["⏱", "60 seconds. Get it 100% clean to finish early."]],
     "pickle-housie": [["🎟", "Tap a called number on your ticket to daub it."], ["🏆", "Claim Early Five, a line or Full House the moment you have it."], ["🫙", "House pickles claim one call later, so be quick."]],
+    "quick-dill": [["👀", "Watch the jar."], ["⚡", "Tap the instant the lid pops."], ["🏁", "Five pops make your average. Share it to dare a friend."]],
+    "super-over": [["🏏", "The bowler runs in on their own."], ["👆", "Tap when the ball reaches the gold line."], ["🎯", "Reach the target in 6 balls, with 2 wickets."]],
+    "pickle-stall": [["🫙", "A customer buys a jar and hands you money."], ["🪙", "Tap notes and coins to make their change."], ["🤝", "Tap Hand over. 8 customers a round."]],
+    "gherkin-fishin": [["👆", "Tap the water to cast."], ["✊", "When it bites, press and hold to reel."], ["🐟", "Keep the fish in the green net to land it."]],
+    "brine-lab": [["🧪", "Pick a brine and a spice."], ["🌀", "Tap Mix, then squish the jar."], ["📖", "40 pickles to find. Make 3 to finish a round."]],
+    "jar-stack": [["👆", "Tap a piece, then a spot on the shelf. Or drag it."], ["🧹", "Full rows and columns clear."], ["🏁", "It ends when no piece fits."]],
     "cricket-cards": SPORT("cricketer"), "football-cards": SPORT("footballer"), "basketball-cards": SPORT("player"),
     "gridiron-cards": SPORT("player"), "baseball-cards": SPORT("player"), "tennis-cards": SPORT("player"), "grand-prix-cards": SPORT("driver")
   };
