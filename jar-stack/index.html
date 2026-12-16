@@ -235,9 +235,15 @@ var PK = (function () {
     $(o.box).value = o.name + " · #" + N + "\n" + o.line + "\n" + (o.url || ("https://pickle-arcade.com/" + o.slug + "/"));
     $("again").onclick = function () { a.innerHTML = ""; if (o.onAgain) o.onAgain(); };
   }
+  // Is enough of el on screen to play? need = px from its top that must show above the fixed bottom menu (about 100px).
+  function inView(el, need) {
+    var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+    if (!r.height && !r.width) return true;            // not laid out (tests): treat as visible
+    return r.top >= -10 && r.top + (need || r.height) <= vh - 100;
+  }
   function chip(v) { var c = $("bestchip"); if (c) c.textContent = v; }
   var dn = $("dayno"); if (dn) dn.textContent = N;
-  return { D: D, N: N, $: $, store: store, esc: esc, seeded: seeded, result: result, chip: chip };
+  return { D: D, N: N, $: $, store: store, esc: esc, seeded: seeded, result: result, chip: chip, inView: inView };
 })();
 
 /* Jar Stack. 8x8 shelf. The drop sets one order of pieces for everyone; the tray holds 3 and refills when all 3 are placed.

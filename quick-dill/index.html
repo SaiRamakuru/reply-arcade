@@ -158,7 +158,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 /* Quick Dill: one big reaction pad in a gold frame. Waiting = dim purple, popped = lime. Five result pills under it. */
 .qd{display:flex;flex-direction:column;align-items:center;gap:12px}
 .qd-vs{margin:0;text-align:center;font-family:var(--f-display);font-weight:600;font-size:17px;color:var(--gold)}
-.qd-arena{width:min(100%,430px);min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;border:4px solid var(--gold);border-radius:12px;box-shadow:6px 6px 0 var(--hard);background:#2C1650;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.qd-arena{width:min(100%,430px);min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;border:4px solid var(--gold);border-radius:12px;box-shadow:6px 6px 0 var(--hard);background:#2C1650;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .qd-arena[data-s="pop"]{background:#A3E635}
 .qd-arena[data-s="pop"] .qd-big,.qd-arena[data-s="pop"] .qd-sub{color:#1B0B2E}
 .qd-arena[data-s="early"]{background:#43172C}
@@ -239,9 +239,15 @@ var PK = (function () {
     $(o.box).value = o.name + " · #" + N + "\n" + o.line + "\n" + (o.url || ("https://pickle-arcade.com/" + o.slug + "/"));
     $("again").onclick = function () { a.innerHTML = ""; if (o.onAgain) o.onAgain(); };
   }
+  // Is enough of el on screen to play? need = px from its top that must show above the fixed bottom menu (about 100px).
+  function inView(el, need) {
+    var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+    if (!r.height && !r.width) return true;            // not laid out (tests): treat as visible
+    return r.top >= -10 && r.top + (need || r.height) <= vh - 100;
+  }
   function chip(v) { var c = $("bestchip"); if (c) c.textContent = v; }
   var dn = $("dayno"); if (dn) dn.textContent = N;
-  return { D: D, N: N, $: $, store: store, esc: esc, seeded: seeded, result: result, chip: chip };
+  return { D: D, N: N, $: $, store: store, esc: esc, seeded: seeded, result: result, chip: chip, inView: inView };
 })();
 
 /* Quick Dill. Five pops. The pad arms by itself: the lid pops after a pause from the drop's numbers (same pauses for everyone),
@@ -265,9 +271,10 @@ var PK = (function () {
     var h = ""; for (var i = 0; i < 5; i++) h += '<li class="' + (times[i] ? "done" : "") + '">' + (times[i] ? times[i] + " ms" : "pop " + (i + 1)) + "</li>";
     $("dots").innerHTML = h;
   }
-  function set(s, big, sub) { state = s; ar.setAttribute("data-s", s === "armed" ? "wait" : s); $("big").textContent = big; $("sub").textContent = sub; }
+  function set(s, big, sub) { state = s; ar.setAttribute("data-s", s === "armed" || s === "far" ? "wait" : s); $("big").textContent = big; $("sub").textContent = sub; }
   function arm(extra) {
     clearTimeout(armT); clearTimeout(missT);
+    if (!PK.inView(ar, 220)) { set("far", "Scroll down", "The jar pops once it's on screen."); armT = setTimeout(function () { arm(extra); }, 400); return; }
     set("armed", "Wait for it…", "Pop " + (times.length + 1) + " of 5. Don't tap yet.");
     var wait = (extra || 0) + (fouls ? 1200 + Math.floor(Math.random() * 2400) : pauses[times.length]);
     armT = setTimeout(pop, wait);

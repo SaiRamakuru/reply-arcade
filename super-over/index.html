@@ -167,16 +167,16 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 .so-balls li.r4{background:var(--lime);color:var(--hi-ink);border-color:var(--hard)}
 .so-balls li.rW{background:#C62E28;color:#fff;border-color:var(--hard)}
 .so-balls li.r1,.so-balls li.r2,.so-balls li.r0{background:var(--paper);color:var(--ink)}
-.so-pitch{position:relative;width:min(100%,300px);height:380px;border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+.so-pitch{position:relative;width:min(100%,300px);height:290px;border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
   background:linear-gradient(90deg,#3E7A16 0 18%,#C9A227 18% 82%,#3E7A16 82%)}
-.so-bowler{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:28px}
-.so-line{position:absolute;left:18%;right:18%;top:300px;height:4px;background:var(--gold);box-shadow:0 0 0 2px var(--hard)}
+.so-bowler{position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:28px}
+.so-line{position:absolute;left:18%;right:18%;top:214px;height:4px;background:var(--gold);box-shadow:0 0 0 2px var(--hard)}
 .so-ball{position:absolute;left:50%;top:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#E8342C;border:2px solid #7A1410;display:none}
-.so-stumps{position:absolute;left:50%;top:336px;transform:translateX(-50%);display:flex;gap:5px}
+.so-stumps{position:absolute;left:50%;top:246px;transform:translateX(-50%);display:flex;gap:5px}
 .so-stumps i{display:block;width:4px;height:30px;background:#F6F1FF;border:1px solid #1B0B2E}
-.so-bat{position:absolute;left:calc(50% + 14px);top:290px;width:10px;height:44px;background:#C98A12;border:2px solid #5C3216;border-radius:3px;transform-origin:5px 40px;transform:rotate(25deg)}
+.so-bat{position:absolute;left:calc(50% + 14px);top:204px;width:10px;height:44px;background:#C98A12;border:2px solid #5C3216;border-radius:3px;transform-origin:5px 40px;transform:rotate(25deg)}
 .so-bat.swing{transform:rotate(-70deg)}
-.so-call{position:absolute;left:0;right:0;top:120px;margin:0;text-align:center;font-family:var(--f-pixel);font-size:clamp(16px,5vw,22px);line-height:1.3;color:#FFFDF3;text-shadow:3px 3px 0 #1B0B2E;padding:0 10px}
+.so-call{position:absolute;left:0;right:0;top:84px;margin:0;text-align:center;font-family:var(--f-pixel);font-size:clamp(16px,5vw,22px);line-height:1.3;color:#FFFDF3;text-shadow:3px 3px 0 #1B0B2E;padding:0 10px}
 #act-area{width:min(100%,430px)}
 .so .nres{box-shadow:6px 6px 0 var(--hard)}
 
@@ -243,9 +243,15 @@ var PK = (function () {
     $(o.box).value = o.name + " · #" + N + "\n" + o.line + "\n" + (o.url || ("https://pickle-arcade.com/" + o.slug + "/"));
     $("again").onclick = function () { a.innerHTML = ""; if (o.onAgain) o.onAgain(); };
   }
+  // Is enough of el on screen to play? need = px from its top that must show above the fixed bottom menu (about 100px).
+  function inView(el, need) {
+    var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+    if (!r.height && !r.width) return true;            // not laid out (tests): treat as visible
+    return r.top >= -10 && r.top + (need || r.height) <= vh - 100;
+  }
   function chip(v) { var c = $("bestchip"); if (c) c.textContent = v; }
   var dn = $("dayno"); if (dn) dn.textContent = N;
-  return { D: D, N: N, $: $, store: store, esc: esc, seeded: seeded, result: result, chip: chip };
+  return { D: D, N: N, $: $, store: store, esc: esc, seeded: seeded, result: result, chip: chip, inView: inView };
 })();
 
 /* Super Over. Six balls, two wickets, one target, all from the drop (same for every player).
@@ -255,7 +261,7 @@ var PK = (function () {
 (function () {
   "use strict";
   var $ = PK.$, S = PK.store("superover"), N = PK.N;
-  var LINE = 300, STUMP = 336, TOP = 30;
+  var LINE = 214, STUMP = 246, TOP = 26;
   var plan, target, runs, wkts, ball, res, cur, raf, nextT;
 
   function fresh() {
@@ -274,6 +280,7 @@ var PK = (function () {
   function call(t) { $("call").textContent = t; }
   function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
   function bowl() {
+    if (!PK.inView($("pitch"))) { call("Scroll down so the whole pitch shows"); nextT = setTimeout(bowl, 400); return; }   // never bowl off screen
     var p = plan[ball]; call("");
     cur = { p: p, t0: now(), swung: false, done: false };
     cur.ideal = cur.t0 + p.ms; cur.speed = (LINE - TOP) / p.ms;
