@@ -1,0 +1,25 @@
+/* Odd Pickle Out: a gold-framed prompt card, one answer box with suggestions under it, then a jar label of 5 compact rows. */
+.op,.op-res{display:flex;flex-direction:column;gap:10px}
+.op-tagrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.op-track{font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--hi-ink);background:var(--gold);border-radius:4px;padding:3px 8px;box-shadow:2px 2px 0 var(--hard)}
+.op-step{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--muted);flex:1}
+.op-early{font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:2px dashed var(--line);border-radius:4px;padding:2px 7px;margin-left:auto}
+.op-q{margin:0;font-family:var(--f-read)!important;font-weight:700;font-size:clamp(19px,5.2vw,24px);line-height:1.3;text-align:center;background:var(--paper);border:4px solid var(--gold);border-radius:10px;padding:16px 14px;box-shadow:6px 6px 0 var(--hard)}
+.op-form{display:flex;gap:8px}
+.op-form input{flex:1;min-width:0;font:inherit;font-family:var(--f-read);font-size:18px;font-weight:700;color:var(--ink);background:var(--panel-2,#22103F);border:3px solid var(--line);border-radius:10px;padding:11px 12px}
+.op-form input:focus{outline:none;border-color:var(--lime)}
+.op-go{font-family:var(--f-display);font-weight:700;font-size:17px;padding:0 16px;border-radius:10px;border:3px solid var(--hard);background:var(--lime);color:var(--hi-ink);cursor:pointer;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.op-go:disabled,.op-form input:disabled{opacity:.6}
+.op-sugs{display:flex;flex-wrap:wrap;gap:6px;min-height:38px}
+.op-sug{font-family:var(--f-read);font-weight:700;font-size:15px;padding:7px 11px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.op-sug:hover,.op-sug:focus-visible{border-color:var(--lime);color:var(--lime)}
+.op-hook{margin:0;min-height:1.5em;color:var(--muted);font-size:15px;text-align:center}
+.op-hook.no{color:var(--no)}
+.op-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.op-row{display:flex;flex-direction:column;gap:1px;background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13.5px;line-height:1.35}
+.op-row.gold{border-color:var(--gold)}
+.op-rq{color:var(--muted);font-size:13px}
+.op-ra{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-read)}
+.op-ra b{color:var(--ink);font-size:15px}
+.op-pts{font-style:normal;font-family:var(--f-mono);font-weight:700;color:var(--lime);white-space:nowrap}
+.op-rm{color:var(--muted);font-size:13px}.op-rm b{color:var(--ink);font-weight:700}

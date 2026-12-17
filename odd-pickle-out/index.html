@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Odd Pickle Out · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Name the answer nobody else does. Five desi movie and cricket prompts a drop, 25 seconds each: the rarer your answer, the more oddness you score. Hunt the hidden Golden Gherkin. New drops twice a day on Pickle Arcade.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Odd Pickle Out · Pickle Arcade"><meta property="og:description" content="Name the answer nobody else does. Five desi movie and cricket prompts a drop, 25 seconds each: the rarer your answer, the more oddness you score. Hunt the hidden Golden Gherkin. New drops twice a day on Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/odd-pickle-out/"><meta property="og:image" content="https://pickle-arcade.com/og/odd-pickle-out.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Odd Pickle Out on Pickle Arcade: Name the answer nobody else does."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Odd Pickle Out · Pickle Arcade"><meta name="twitter:description" content="Name the answer nobody else does. Five desi movie and cricket prompts a drop, 25 seconds each: the rarer your answer, the more oddness you score. Hunt the hidden Golden Gherkin. New drops twice a day on Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og/odd-pickle-out.png"><link rel="canonical" href="https://pickle-arcade.com/odd-pickle-out/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Odd Pickle Out", "url": "https://pickle-arcade.com/odd-pickle-out/", "description": "Name the answer nobody else does. Five desi movie and cricket prompts a drop, 25 seconds each: the rarer your answer, the more oddness you score. Hunt the hidden Golden Gherkin. New drops twice a day on Pickle Arcade.", "image": "https://pickle-arcade.com/og/odd-pickle-out.png", "genre": ["Trivia", "Party"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, then the drop: a gold-framed question card and two big buttons (lime A, pickle-red B). After a vote both turn into split bars. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<link rel="stylesheet" href="../acts.css">
+<style>
+/* Odd Pickle Out: a gold-framed prompt card, one answer box with suggestions under it, then a jar label of 5 compact rows. */
+.op,.op-res{display:flex;flex-direction:column;gap:10px}
+.op-tagrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.op-track{font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--hi-ink);background:var(--gold);border-radius:4px;padding:3px 8px;box-shadow:2px 2px 0 var(--hard)}
+.op-step{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--muted);flex:1}
+.op-early{font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:2px dashed var(--line);border-radius:4px;padding:2px 7px;margin-left:auto}
+.op-q{margin:0;font-family:var(--f-read)!important;font-weight:700;font-size:clamp(19px,5.2vw,24px);line-height:1.3;text-align:center;background:var(--paper);border:4px solid var(--gold);border-radius:10px;padding:16px 14px;box-shadow:6px 6px 0 var(--hard)}
+.op-form{display:flex;gap:8px}
+.op-form input{flex:1;min-width:0;font:inherit;font-family:var(--f-read);font-size:18px;font-weight:700;color:var(--ink);background:var(--panel-2,#22103F);border:3px solid var(--line);border-radius:10px;padding:11px 12px}
+.op-form input:focus{outline:none;border-color:var(--lime)}
+.op-go{font-family:var(--f-display);font-weight:700;font-size:17px;padding:0 16px;border-radius:10px;border:3px solid var(--hard);background:var(--lime);color:var(--hi-ink);cursor:pointer;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.op-go:disabled,.op-form input:disabled{opacity:.6}
+.op-sugs{display:flex;flex-wrap:wrap;gap:6px;min-height:38px}
+.op-sug{font-family:var(--f-read);font-weight:700;font-size:15px;padding:7px 11px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.op-sug:hover,.op-sug:focus-visible{border-color:var(--lime);color:var(--lime)}
+.op-hook{margin:0;min-height:1.5em;color:var(--muted);font-size:15px;text-align:center}
+.op-hook.no{color:var(--no)}
+.op-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.op-row{display:flex;flex-direction:column;gap:1px;background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13.5px;line-height:1.35}
+.op-row.gold{border-color:var(--gold)}
+.op-rq{color:var(--muted);font-size:13px}
+.op-ra{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-read)}
+.op-ra b{color:var(--ink);font-size:15px}
+.op-pts{font-style:normal;font-family:var(--f-mono);font-weight:700;color:var(--lime);white-space:nowrap}
+.op-rm{color:var(--muted);font-size:13px}.op-rm b{color:var(--ink);font-weight:700}
+</style>
+<link rel="stylesheet" href="../ux.css?v=ux5">
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+
+  <header class="mast">
+    <h1 class="logo">ODD PICKLE <span class="mark">OUT</span></h1>
+    <div class="chips">
+      <span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span>
+      <span class="chip" title="Golden Gherkins you've found">🌟 <b id="golds">0</b> golden</span>
+    </div>
+  </header>
+  <p class="howto">Five prompts. Name a real answer the crowd won't. The rarer it is, the more oddness you score.</p>
+  <main id="stage" aria-live="polite"></main>
+  <details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Odd Pickle Out</h2><p>Each drop has five prompts about desi movies and cricket, like "Name a Prabhas movie". You get 25 seconds for each. Type any right answer. The crowd's most common answer scores 10 oddness, and the rarer yours is next to it, the closer you get to 100.</p><h2>FAQ</h2><h3>What's the Golden Gherkin?</h3><p>Each prompt hides one deep-cut answer. Name it and it goes on your Golden Gherkin shelf.</p><h3>What does Early split mean?</h3><p>Until 30 players answer a prompt, the shares blend in our own starting guess of how popular each answer is. It fades out as real answers come in. We never add fake players.</p><h3>Why was my answer not accepted?</h3><p>It isn't on our list for that prompt, or it's spelt too differently. Tap a suggestion to be safe.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish a current drop to earn 2 Pickle Points, up to 20 a day. Spend them in the Pickle Shop.</p></details>
+  <footer class="foot">
+    <p>New drops land at 11:30 AM and 8:30 PM US Eastern. Today's drops earn Pickle Points. Earlier drops wait below for practice.</p>
+    <p>Your answers are anonymous. We only ever show how many people gave each one.</p>
+    <p>Unofficial fan game, just for fun. Films, teams, players and events named here belong to their owners, and none of them is connected to Pickle Arcade.</p>
+  </footer>
+</div>
+
+<script src="../drops.js?v=ux5"></script>
+<script>
+/* Odd Pickle Out prompt bank. Each prompt: id (stable, used as the database key), tag, q, gold (the hidden Golden Gherkin),
+   a: [answer, starter weight, "alias|alias"]. The starter weight is our rough guess of how often fans name it first; it only
+   shapes the labelled "Early split" until 30 real answers come in, then real answers alone decide. */
+var OP_CINEMA = [
+ { id: "rajamouli", q: "Name a film directed by S. S. Rajamouli", gold: "Sye", a: [
+  ["Baahubali 2: The Conclusion", 30, "bahubali 2|baahubali 2|bahubali the conclusion"], ["Baahubali: The Beginning", 26, "baahubali|bahubali|baahubali 1|bahubali 1"],
+  ["RRR", 30, "rrr|rise roar revolt|roudram ranam rudhiram"], ["Magadheera", 16, "magadhira"], ["Eega", 12, "makkhi|naan ee"], ["Vikramarkudu", 5, ""],
+  ["Chatrapathi", 4, "chathrapathi|chhatrapati"], ["Yamadonga", 4, ""], ["Simhadri", 4, ""], ["Maryada Ramanna", 3, ""], ["Student No. 1", 2, "student number 1|student no 1"], ["Sye", 1, "sai"]] },
+ { id: "prabhas", q: "Name a movie with Prabhas in the lead", gold: "Raghavendra", a: [
+  ["Baahubali: The Beginning", 22, "baahubali|bahubali|baahubali 1"], ["Baahubali 2: The Conclusion", 20, "baahubali 2|bahubali 2"], ["Salaar", 16, "salaar part 1|salaar ceasefire"],
+  ["Kalki 2898 AD", 14, "kalki"], ["Saaho", 8, "saho"], ["Mirchi", 6, ""], ["Darling", 6, ""], ["Mr. Perfect", 5, "mr perfect"], ["Chatrapathi", 5, "chathrapathi"],
+  ["Varsham", 5, ""], ["Adipurush", 5, ""], ["Radhe Shyam", 4, "radheshyam"], ["Billa", 3, ""], ["Rebel", 2, ""], ["Bujjigadu", 2, ""], ["Ek Niranjan", 2, ""],
+  ["Yogi", 1, ""], ["Munna", 1, ""], ["Pournami", 1, ""], ["Chakram", 1, ""], ["Adavi Ramudu", 1, ""], ["Eeswar", 1, "eshwar"], ["Raghavendra", 1, ""], ["The Raja Saab", 3, "raja saab|rajasaab"]] },
+ { id: "allu-arjun", q: "Name an Allu Arjun movie", gold: "Happy", a: [
+  ["Pushpa: The Rise", 24, "pushpa|pushpa 1|pushpa the rise"], ["Pushpa 2: The Rule", 22, "pushpa 2|pushpa the rule"], ["Ala Vaikunthapurramuloo", 14, "ala vaikunthapuramlo|ala vaikuntapuramulo|avpl"],
+  ["Arya", 8, "aarya"], ["Arya 2", 5, "aarya 2"], ["Race Gurram", 6, ""], ["Sarrainodu", 5, "sarainodu"], ["Duvvada Jagannadham", 4, "dj|dj duvvada jagannadham"],
+  ["Julayi", 4, "jalayi"], ["Desamuduru", 3, ""], ["Bunny", 3, ""], ["Parugu", 2, ""], ["S/O Satyamurthy", 2, "son of satyamurthy|so satyamurthy|s o satyamurthy"],
+  ["Naa Peru Surya", 2, "na peru surya|naa peru surya naa illu india"], ["Iddarammayilatho", 2, "iddarammayilatho"], ["Gangotri", 2, ""], ["Badrinath", 1, ""], ["Vedam", 1, ""],
+  ["Varudu", 1, ""], ["Rudhramadevi", 1, "rudramadevi"], ["Yevadu", 1, ""], ["Happy", 1, ""]] },
+ { id: "mahesh", q: "Name a Mahesh Babu movie", gold: "Takkari Donga", a: [
+  ["Pokiri", 18, ""], ["Okkadu", 12, ""], ["Athadu", 10, "atadu"], ["Dookudu", 10, ""], ["Srimanthudu", 8, "srimantudu"], ["Guntur Kaaram", 8, "guntur karam"],
+  ["Bharat Ane Nenu", 6, "bharath ane nenu"], ["Sarileru Neekevvaru", 6, ""], ["Maharshi", 5, "maharishi"], ["Sarkaru Vaari Paata", 5, "sarkaru vari pata|svp"],
+  ["Businessman", 4, "business man"], ["Seethamma Vakitlo Sirimalle Chettu", 4, "svsc"], ["1: Nenokkadine", 3, "1 nenokkadine|nenokkadine|one nenokkadine"], ["Khaleja", 4, "mahesh khaleja"],
+  ["Spyder", 2, "spider"], ["Murari", 3, ""], ["Arjun", 1, ""], ["Athidhi", 1, "athithi"], ["Aagadu", 1, ""], ["Brahmotsavam", 1, ""], ["Nijam", 1, ""],
+  ["Rajakumarudu", 1, ""], ["Yuvaraju", 1, ""], ["Vamsi", 1, ""], ["Bobby", 1, ""], ["Naani", 1, ""], ["Sainikudu", 1, ""], ["Takkari Donga", 1, ""]] },
+ { id: "ntr-jr", q: "Name a Jr NTR movie", gold: "Naaga", a: [
+  ["RRR", 22, ""], ["Devara: Part 1", 12, "devara|devara part 1"], ["Temper", 10, ""], ["Simhadri", 8, ""], ["Janatha Garage", 7, "janata garage"],
+  ["Aravinda Sametha Veera Raghava", 6, "aravinda sametha"], ["Yamadonga", 5, ""], ["Adhurs", 4, "adurs"], ["Nannaku Prematho", 5, "nanaku prematho"], ["Jai Lava Kusa", 5, ""],
+  ["Aadi", 3, "adi"], ["Student No. 1", 3, "student number 1|student no 1"], ["Baadshah", 3, "badshah"], ["Brindavanam", 3, "brindavanam"], ["Rakhi", 2, ""], ["Oosaravelli", 2, ""],
+  ["Dammu", 1, ""], ["Shakti", 1, "sakthi"], ["Kantri", 1, ""], ["Ashok", 1, ""], ["Samba", 1, ""], ["Andhrawala", 1, "andhra wala"], ["Allari Ramudu", 1, ""], ["Subbu", 1, ""],
+  ["Naa Alludu", 1, "na alludu"], ["Narasimhudu", 1, ""], ["Ninnu Choodalani", 1, ""], ["Ramayya Vasthavayya", 1, ""], ["Rabhasa", 1, "rabasa"], ["War 2", 3, ""], ["Naaga", 1, "naga"]] },
+ { id: "ram-charan", q: "Name a Ram Charan movie", gold: "Zanjeer", a: [
+  ["RRR", 26, ""], ["Magadheera", 22, "magadhira"], ["Rangasthalam", 16, ""], ["Game Changer", 8, ""], ["Dhruva", 6, ""], ["Orange", 5, ""], ["Chirutha", 4, "chirutha"],
+  ["Racha", 3, "rachcha"], ["Naayak", 3, "nayak"], ["Yevadu", 3, ""], ["Acharya", 3, ""], ["Govindudu Andarivadele", 2, ""], ["Bruce Lee: The Fighter", 2, "bruce lee"],
+  ["Vinaya Vidheya Rama", 2, "vvr"], ["Peddi", 2, ""], ["Zanjeer", 1, "thoofan|toofan"]] },
+ { id: "pawan", q: "Name a Pawan Kalyan movie", gold: "Johnny", a: [
+  ["Gabbar Singh", 18, ""], ["Attarintiki Daredi", 14, ""], ["Kushi", 12, "khushi"], ["Tholi Prema", 8, "toli prema"], ["They Call Him OG", 10, "og"], ["Jalsa", 6, ""],
+  ["Badri", 5, ""], ["Thammudu", 4, "tammudu"], ["Bheemla Nayak", 5, ""], ["Vakeel Saab", 4, "vakil saab"], ["Hari Hara Veera Mallu", 3, "hhvm"], ["Bro", 2, ""],
+  ["Gopala Gopala", 2, ""], ["Sardaar Gabbar Singh", 2, "sardar gabbar singh"], ["Agnyaathavaasi", 2, "agnathavasi|agnyathavasi"], ["Katamarayudu", 2, ""], ["Panjaa", 1, "panja"],
+  ["Cameraman Gangatho Rambabu", 1, ""], ["Teen Maar", 1, "teenmaar"], ["Komaram Puli", 1, "puli"], ["Annavaram", 1, ""], ["Bangaram", 1, ""], ["Balu", 1, ""], ["Gudumba Shankar", 1, ""],
+  ["Suswagatham", 1, ""], ["Gokulamlo Seetha", 1, ""], ["Akkada Ammayi Ikkada Abbayi", 1, ""], ["Johnny", 1, "jhonny"]] },
+ { id: "chiranjeevi", q: "Name a Chiranjeevi movie", gold: "Rudraveena", a: [
+  ["Indra", 14, ""], ["Gharana Mogudu", 10, ""], ["Khaidi", 8, ""], ["Gang Leader", 8, ""], ["Tagore", 6, ""], ["Shankar Dada MBBS", 6, "shankar dada"],
+  ["Jagadeka Veerudu Athiloka Sundari", 6, "jvas"], ["Khaidi No. 150", 6, "khaidi number 150|khaidi no 150"], ["Sye Raa Narasimha Reddy", 5, "sye raa|syeraa"], ["Waltair Veerayya", 5, "waltair veeraya"],
+  ["Stalin", 3, ""], ["Godfather", 3, "god father"], ["Choodalani Vundi", 3, ""], ["Hitler", 2, ""], ["Master", 2, ""], ["Annayya", 2, ""], ["Kondaveeti Donga", 2, ""],
+  ["Rowdy Alludu", 2, ""], ["Challenge", 2, ""], ["Swayamkrushi", 1, ""], ["Mutamestri", 1, ""], ["Yamudiki Mogudu", 1, ""], ["Pasivadi Pranam", 1, ""], ["Mrugaraju", 1, ""],
+  ["Daddy", 1, ""], ["Bavagaru Bagunnara", 1, ""], ["Mechanic Alludu", 1, ""], ["Acharya", 2, ""], ["Bhola Shankar", 2, ""], ["Shankar Dada Zindabad", 1, ""], ["Abhilasha", 1, ""],
+  ["Vijetha", 1, ""], ["Donga", 1, ""], ["Pratibandh", 1, ""], ["Aaj Ka Goonda Raaj", 1, ""], ["Rudraveena", 1, "rudra veena"]] },
+ { id: "nani", q: "Name a movie with Nani in the lead", gold: "Ride", a: [
+  ["Jersey", 16, ""], ["Eega", 12, "makkhi|naan ee"], ["Dasara", 12, ""], ["Hi Nanna", 10, ""], ["Saripodhaa Sanivaaram", 6, "saripoda sanivaram|surya's saturday"],
+  ["Bhale Bhale Magadivoy", 6, ""], ["Shyam Singha Roy", 6, ""], ["Ninnu Kori", 5, ""], ["Ashta Chamma", 4, ""], ["Nenu Local", 4, ""], ["MCA", 3, "middle class abbayi"],
+  ["Ante Sundaraniki", 3, ""], ["HIT: The Third Case", 4, "hit 3|hit the third case"], ["Gentleman", 2, ""], ["Krishnarjuna Yuddham", 2, ""], ["Devadas", 2, ""], ["V", 2, ""],
+  ["Tuck Jagadish", 2, ""], ["Gang Leader", 2, "nani's gang leader"], ["Yevade Subramanyam", 2, ""], ["Ala Modalaindi", 2, "alaa modalaindi"], ["Krishna Gaadi Veera Prema Gaadha", 1, "kvpg"],
+  ["Majnu", 1, ""], ["Yeto Vellipoyindhi Manasu", 1, ""], ["Bheemili Kabaddi Jattu", 1, ""], ["Paisa", 1, ""], ["Aaha Kalyanam", 1, ""], ["Ride", 1, ""]] },
+ { id: "rajini", q: "Name a Rajinikanth movie", gold: "Mullum Malarum", a: [
+  ["Enthiran", 14, "robot|endhiran"], ["Baasha", 14, "basha"], ["Jailer", 12, ""], ["Sivaji", 10, "sivaji the boss"], ["Padayappa", 8, "narasimha"], ["Muthu", 6, ""],
+  ["Kabali", 6, ""], ["2.0", 6, "2 point 0|robot 2|two point o"], ["Chandramukhi", 5, ""], ["Thalapathi", 5, "dalapathi"], ["Annamalai", 3, ""], ["Coolie", 5, ""], ["Petta", 3, "petta"],
+  ["Kaala", 2, ""], ["Darbar", 2, ""], ["Lingaa", 2, "linga"], ["Vettaiyan", 3, ""], ["Arunachalam", 2, ""], ["Baba", 2, ""], ["Annaatthe", 1, "annatthe"], ["Kuselan", 1, "kathanayakudu"],
+  ["Mannan", 1, ""], ["Billa", 1, ""], ["Murattu Kaalai", 1, ""], ["Moondru Mudichu", 1, ""], ["Apoorva Raagangal", 1, ""], ["Thillu Mullu", 1, ""], ["Andhaa Kaanoon", 1, "andha kanoon"],
+  ["Mullum Malarum", 1, ""]] },
+ { id: "kamal", q: "Name a Kamal Haasan movie", gold: "Pushpak", a: [
+  ["Vikram", 16, ""], ["Nayakan", 10, "nayagan"], ["Indian", 10, "bharateeyudu|hindustani"], ["Dasavathaaram", 8, "dasavatharam|dashavatar"], ["Vishwaroopam", 8, "vishwaroop"],
+  ["Anbe Sivam", 6, ""], ["Thevar Magan", 4, ""], ["Michael Madana Kama Rajan", 4, "mmkr"], ["Sagara Sangamam", 4, "salangai oli"], ["Swathi Muthyam", 3, "swati mutyam"],
+  ["Ek Duuje Ke Liye", 3, "ek duje ke liye"], ["Chachi 420", 3, "avvai shanmughi|avvai shanmugi"], ["Apoorva Sagodharargal", 3, "appu raja|vichitra sodarulu"], ["Indian 2", 2, ""],
+  ["Thug Life", 2, ""], ["Kalki 2898 AD", 2, "kalki"], ["Papanasam", 2, ""], ["Hey Ram", 2, ""], ["Panchathantiram", 2, "panchatantiram"], ["Vettaiyaadu Vilaiyaadu", 1, ""],
+  ["Unnaipol Oruvan", 1, ""], ["Uttama Villain", 1, ""], ["Guna", 2, ""], ["Moondram Pirai", 1, "sadma"], ["Mahanadhi", 1, "mahanadi"], ["Kuruthipunal", 1, ""],
+  ["Vasool Raja MBBS", 1, ""], ["Thenali", 1, ""], ["Manmadhan Ambu", 1, ""], ["Thoongaavanam", 1, "cheekati rajyam"], ["16 Vayathinile", 1, "pathinaaru vayathinile"], ["Pushpak", 1, "pushpaka vimana|pushpaka vimanam"]] },
+ { id: "srk", q: "Name a Shah Rukh Khan movie", gold: "Chamatkar", a: [
+  ["Dilwale Dulhania Le Jayenge", 16, "ddlj"], ["Kuch Kuch Hota Hai", 10, "kkhh"], ["Pathaan", 10, "pathan"], ["Jawan", 10, ""], ["Kabhi Khushi Kabhie Gham", 6, "k3g|kabhi khushi kabhi gham"],
+  ["Chak De! India", 6, "chak de india"], ["Om Shanti Om", 5, ""], ["Devdas", 4, ""], ["My Name Is Khan", 4, "mnik"], ["Kal Ho Naa Ho", 4, "kal ho na ho"], ["Swades", 4, ""],
+  ["Don", 3, ""], ["Baazigar", 3, "bazigar"], ["Darr", 2, ""], ["Chennai Express", 3, ""], ["Main Hoon Na", 3, ""], ["Veer-Zaara", 2, "veer zaara"], ["Dunki", 2, ""],
+  ["Rab Ne Bana Di Jodi", 2, ""], ["Dil To Pagal Hai", 2, ""], ["Mohabbatein", 2, ""], ["Dil Se", 2, ""], ["Karan Arjun", 2, ""], ["Raees", 1, ""], ["Ra.One", 1, "ra one|raone"],
+  ["Don 2", 1, ""], ["Jab Tak Hai Jaan", 1, ""], ["Happy New Year", 1, ""], ["Dilwale", 1, ""], ["Fan", 1, ""], ["Zero", 1, ""], ["Dear Zindagi", 1, ""], ["Jab Harry Met Sejal", 1, ""],
+  ["Kabhi Alvida Naa Kehna", 1, "kank"], ["Paheli", 1, ""], ["Asoka", 1, "ashoka"], ["Deewana", 1, ""], ["Anjaam", 1, ""], ["Kabhi Haan Kabhi Naa", 1, ""], ["Yes Boss", 1, ""],
+  ["Pardes", 1, ""], ["Duplicate", 1, ""], ["Baadshah", 1, "badshah"], ["Raju Ban Gaya Gentleman", 1, ""], ["Dil Aashna Hai", 1, ""], ["King", 1, ""], ["Chamatkar", 1, ""]] },
+ { id: "salman", q: "Name a Salman Khan movie", gold: "Garv", a: [
+  ["Bajrangi Bhaijaan", 14, ""], ["Hum Aapke Hain Koun..!", 10, "hum aapke hain kaun|hahk"], ["Dabangg", 10, "dabang"], ["Maine Pyar Kiya", 8, ""], ["Sultan", 6, ""], ["Tere Naam", 5, ""],
+  ["Ek Tha Tiger", 5, ""], ["Tiger Zinda Hai", 4, ""], ["Wanted", 4, ""], ["Bodyguard", 4, ""], ["Hum Dil De Chuke Sanam", 4, ""], ["Kick", 3, ""], ["Karan Arjun", 3, ""],
+  ["Andaz Apna Apna", 3, "andaaz apna apna"], ["Judwaa", 2, "judwa"], ["Prem Ratan Dhan Payo", 2, ""], ["Tiger 3", 2, ""], ["Sikandar", 2, ""], ["Partner", 2, ""], ["No Entry", 1, ""],
+  ["Ready", 1, ""], ["Dabangg 2", 1, ""], ["Dabangg 3", 1, ""], ["Jai Ho", 1, ""], ["Race 3", 1, ""], ["Bharat", 1, ""], ["Radhe", 1, ""], ["Tubelight", 1, ""], ["Kisi Ka Bhai Kisi Ki Jaan", 1, ""],
+  ["Saajan", 1, ""], ["Biwi No. 1", 1, "biwi number 1|biwi no 1"], ["Hum Saath-Saath Hain", 1, "hum saath saath hain"], ["Mujhse Shaadi Karogi", 1, ""], ["Pyar Kiya To Darna Kya", 1, ""],
+  ["Baaghi", 1, ""], ["Jaanam Samjha Karo", 1, ""], ["Chal Mere Bhai", 1, ""], ["Maine Pyaar Kyun Kiya", 1, ""], ["Veer", 1, ""], ["Kyon Ki", 1, ""], ["Antim", 1, ""],
+  ["Lucky: No Time for Love", 1, "lucky"], ["Garv", 1, "garv pride and honour"]] },
+ { id: "ranbir", q: "Name a Ranbir Kapoor movie", gold: "Besharam", a: [
+  ["Animal", 18, ""], ["Yeh Jawaani Hai Deewani", 14, "yjhd"], ["Rockstar", 10, ""], ["Barfi!", 8, "barfi"], ["Sanju", 8, ""], ["Brahmastra", 6, "brahmastra part one"],
+  ["Tamasha", 5, ""], ["Ae Dil Hai Mushkil", 4, "adhm"], ["Wake Up Sid", 4, ""], ["Ajab Prem Ki Ghazab Kahani", 3, ""], ["Tu Jhoothi Main Makkaar", 2, "tjmm"], ["Rocket Singh", 1, "rocket singh salesman of the year"],
+  ["Bachna Ae Haseeno", 2, ""], ["Saawariya", 1, "saawariya"], ["Raajneeti", 1, "rajneeti"], ["Anjaana Anjaani", 1, ""], ["Jagga Jasoos", 1, ""], ["Bombay Velvet", 1, ""], ["Roy", 1, ""],
+  ["Shamshera", 1, ""], ["Besharam", 1, ""]] },
+ { id: "rahman", q: "Name a film with music by A. R. Rahman", gold: "Thiruda Thiruda", a: [
+  ["Roja", 12, ""], ["Slumdog Millionaire", 10, ""], ["Dil Se", 6, ""], ["Bombay", 6, ""], ["Lagaan", 6, ""], ["Rang De Basanti", 6, ""], ["Rockstar", 5, ""],
+  ["Jodhaa Akbar", 3, "jodha akbar"], ["Taal", 3, ""], ["Delhi-6", 2, "delhi 6"], ["Swades", 3, ""], ["Guru", 2, ""], ["Raanjhanaa", 2, "ranjhana"], ["Sivaji", 2, "sivaji the boss"],
+  ["Enthiran", 2, "robot|endhiran"], ["2.0", 1, "robot 2"], ["Ponniyin Selvan", 3, "ponniyin selvan part 1|ps1|ps 1"], ["Muthu", 1, ""], ["Kadhalan", 1, "premikudu|humse hai muqabla"],
+  ["Gentleman", 1, ""], ["Indian", 1, "bharateeyudu"], ["Jeans", 1, ""], ["Padayappa", 1, ""], ["Alaipayuthey", 1, "sakhi"], ["Minsaara Kanavu", 1, "merupu kalalu|sapnay"],
+  ["Rangeela", 2, ""], ["Yuva", 1, "aayutha ezhuthu"], ["Highway", 1, ""], ["Tamasha", 1, ""], ["Mersal", 1, ""], ["Bigil", 1, ""], ["Vinnaithaandi Varuvaayaa", 1, "ye maaya chesave|vtv"],
+  ["127 Hours", 1, ""], ["Atrangi Re", 1, ""], ["Mimi", 1, ""], ["Amar Singh Chamkila", 1, "chamkila"], ["OK Kanmani", 1, "ok bangaram|ok jaanu"], ["Kannathil Muthamittal", 1, "amrutha"],
+  ["Rhythm", 1, ""], ["Mohenjo Daro", 1, ""], ["Kaatru Veliyidai", 1, "cheliyaa"], ["Thiruda Thiruda", 1, "donga donga"]] },
+ { id: "dsp", q: "Name a film with music by Devi Sri Prasad", gold: "Kumari 21F", a: [
+  ["Pushpa: The Rise", 18, "pushpa|pushpa 1"], ["Pushpa 2: The Rule", 12, "pushpa 2"], ["Arya", 8, "aarya"], ["Gabbar Singh", 8, ""], ["Rangasthalam", 8, ""], ["Attarintiki Daredi", 6, ""],
+  ["Jalsa", 5, ""], ["Arya 2", 4, ""], ["Varsham", 4, ""], ["Bommarillu", 4, ""], ["Srimanthudu", 4, "srimantudu"], ["Sarileru Neekevvaru", 3, ""], ["Uppena", 3, ""], ["Mirchi", 3, ""],
+  ["Julayi", 3, ""], ["Ready", 2, ""], ["Bhadra", 2, ""], ["Venky", 2, ""], ["Manmadhudu", 2, ""], ["Nuvvostanante Nenoddantana", 2, "nuvvostanante nenoddantana|nnn"],
+  ["Shankar Dada MBBS", 1, ""], ["Bharat Ane Nenu", 2, ""], ["Maharshi", 2, ""], ["Waltair Veerayya", 2, ""], ["Khaidi No. 150", 1, "khaidi number 150"], ["Janatha Garage", 2, ""],
+  ["Nannaku Prematho", 1, ""], ["Jai Lava Kusa", 1, ""], ["1: Nenokkadine", 1, "nenokkadine|1 nenokkadine"], ["100% Love", 1, "100 percent love|hundred percent love"], ["Mr. Perfect", 1, "mr perfect"],
+  ["Jagadam", 1, ""], ["Iddarammayilatho", 1, ""], ["Singam", 1, ""], ["Villu", 1, ""], ["Sachein", 1, ""], ["Anandam", 1, ""], ["Kanguva", 1, ""], ["Thandel", 1, ""], ["King", 1, ""],
+  ["Bunny", 1, ""], ["Kumari 21F", 1, "kumari 21 f"]] },
+ { id: "trivikram", q: "Name a film directed by Trivikram Srinivas", gold: "Nuvve Nuvve", a: [
+  ["Ala Vaikunthapurramuloo", 22, "ala vaikunthapuramlo|avpl"], ["Athadu", 16, "atadu"], ["Attarintiki Daredi", 14, ""], ["Guntur Kaaram", 10, "guntur karam"], ["Julayi", 8, ""],
+  ["Jalsa", 7, ""], ["Khaleja", 6, "mahesh khaleja"], ["Aravinda Sametha Veera Raghava", 5, "aravinda sametha"], ["S/O Satyamurthy", 3, "son of satyamurthy|so satyamurthy"],
+  ["A Aa", 3, "a aa"], ["Agnyaathavaasi", 3, "agnathavasi|agnyathavasi"], ["Nuvve Nuvve", 1, ""]] },
+ { id: "sukumar", q: "Name a film directed by Sukumar", gold: "Jagadam", a: [
+  ["Pushpa: The Rise", 26, "pushpa|pushpa 1"], ["Pushpa 2: The Rule", 22, "pushpa 2"], ["Rangasthalam", 18, ""], ["Arya", 14, "aarya"], ["Arya 2", 6, "aarya 2"],
+  ["1: Nenokkadine", 5, "nenokkadine|1 nenokkadine"], ["Nannaku Prematho", 5, ""], ["100% Love", 3, "100 percent love|hundred percent love"], ["Jagadam", 1, ""]] }
+];
+var OP_CRICKET = [
+ { id: "ipl-teams", q: "Name an IPL team, past or present", gold: "Kochi Tuskers Kerala", a: [
+  ["Chennai Super Kings", 24, "csk|chennai"], ["Mumbai Indians", 22, "mi|mumbai"], ["Royal Challengers Bengaluru", 20, "rcb|royal challengers bangalore|bangalore|bengaluru"],
+  ["Kolkata Knight Riders", 12, "kkr|kolkata"], ["Sunrisers Hyderabad", 8, "srh|sunrisers|hyderabad"], ["Rajasthan Royals", 5, "rr|rajasthan"], ["Delhi Capitals", 4, "dc|delhi daredevils|dd|delhi"],
+  ["Punjab Kings", 4, "pbks|kings xi punjab|kxip|punjab"], ["Gujarat Titans", 3, "gt|gujarat"], ["Lucknow Super Giants", 3, "lsg|lucknow"], ["Deccan Chargers", 2, "deccan"],
+  ["Pune Warriors India", 1, "pune warriors|pwi"], ["Rising Pune Supergiant", 1, "rising pune supergiants|rps|pune supergiant"], ["Gujarat Lions", 1, "gl"], ["Kochi Tuskers Kerala", 1, "kochi tuskers|kochi|ktk"]] },
+ { id: "ipl-champs", q: "Name a team that won an IPL title from 2008 to 2025", gold: "Deccan Chargers", a: [
+  ["Chennai Super Kings", 30, "csk|chennai"], ["Mumbai Indians", 28, "mi|mumbai"], ["Kolkata Knight Riders", 14, "kkr|kolkata"], ["Royal Challengers Bengaluru", 12, "rcb|royal challengers bangalore|bangalore|bengaluru"],
+  ["Gujarat Titans", 6, "gt|gujarat"], ["Sunrisers Hyderabad", 5, "srh|sunrisers"], ["Rajasthan Royals", 4, "rr|rajasthan"], ["Deccan Chargers", 1, "deccan"]] },
+ { id: "wc-2011", q: "Name a player in India's 2011 World Cup winning squad", gold: "Munaf Patel", a: [
+  ["MS Dhoni", 20, "dhoni|mahendra singh dhoni|ms"], ["Sachin Tendulkar", 18, "sachin|tendulkar"], ["Yuvraj Singh", 12, "yuvraj|yuvi"], ["Virat Kohli", 10, "kohli|virat"],
+  ["Gautam Gambhir", 8, "gambhir"], ["Virender Sehwag", 8, "sehwag|viru"], ["Zaheer Khan", 6, "zaheer|zak"], ["Harbhajan Singh", 5, "harbhajan|bhajji"], ["Suresh Raina", 4, "raina"],
+  ["Yusuf Pathan", 2, "yusuf"], ["Ashish Nehra", 2, "nehra"], ["R Ashwin", 2, "ashwin|ravichandran ashwin"], ["Sreesanth", 1, "s sreesanth|shanthakumaran sreesanth"],
+  ["Piyush Chawla", 1, "chawla"], ["Munaf Patel", 1, "munaf"]] },
+ { id: "t20wc-2007", q: "Name a player in India's 2007 T20 World Cup winning squad", gold: "Piyush Chawla", a: [
+  ["MS Dhoni", 20, "dhoni|mahendra singh dhoni"], ["Yuvraj Singh", 18, "yuvraj|yuvi"], ["Gautam Gambhir", 10, "gambhir"], ["Rohit Sharma", 8, "rohit"], ["Joginder Sharma", 8, "joginder"],
+  ["Irfan Pathan", 7, "irfan"], ["Sreesanth", 6, "s sreesanth"], ["Robin Uthappa", 5, "uthappa"], ["Virender Sehwag", 5, "sehwag"], ["Harbhajan Singh", 4, "harbhajan|bhajji"],
+  ["RP Singh", 4, "r p singh|rudra pratap singh"], ["Yusuf Pathan", 3, "yusuf"], ["Dinesh Karthik", 2, "dk|karthik"], ["Ajit Agarkar", 2, "agarkar"], ["Piyush Chawla", 1, "chawla"]] },
+ { id: "wc-1983", q: "Name a player in India's 1983 World Cup winning squad", gold: "Sunil Valson", a: [
+  ["Kapil Dev", 30, "kapil"], ["Sunil Gavaskar", 14, "gavaskar|sunny"], ["Mohinder Amarnath", 10, "amarnath|jimmy"], ["Krishnamachari Srikkanth", 8, "srikkanth|srikanth|k srikkanth|cheeka"],
+  ["Madan Lal", 6, "madanlal"], ["Roger Binny", 6, "binny"], ["Syed Kirmani", 5, "kirmani"], ["Kirti Azad", 4, "azad"], ["Ravi Shastri", 4, "shastri"], ["Yashpal Sharma", 4, "yashpal"],
+  ["Sandeep Patil", 3, "patil"], ["Dilip Vengsarkar", 3, "vengsarkar"], ["Balwinder Sandhu", 3, "sandhu"], ["Sunil Valson", 1, "valson"]] },
+ { id: "t20wc-2024", q: "Name a player in India's 2024 T20 World Cup winning squad", gold: "Yuzvendra Chahal", a: [
+  ["Rohit Sharma", 18, "rohit|hitman"], ["Virat Kohli", 16, "kohli|virat"], ["Jasprit Bumrah", 14, "bumrah"], ["Hardik Pandya", 10, "hardik"], ["Suryakumar Yadav", 8, "sky|surya|suryakumar"],
+  ["Rishabh Pant", 6, "pant"], ["Ravindra Jadeja", 5, "jadeja|jaddu"], ["Axar Patel", 5, "axar|akshar patel"], ["Arshdeep Singh", 4, "arshdeep"], ["Kuldeep Yadav", 4, "kuldeep"],
+  ["Shivam Dube", 3, "dube"], ["Yashasvi Jaiswal", 2, "jaiswal|yashasvi"], ["Sanju Samson", 2, "samson|sanju"], ["Mohammed Siraj", 2, "siraj"], ["Yuzvendra Chahal", 1, "chahal|yuzi"]] },
+ { id: "test-captains", q: "Name a player who has captained India in a men's Test", gold: "Ghulam Ahmed", a: [
+  ["MS Dhoni", 14, "dhoni"], ["Virat Kohli", 14, "kohli|virat"], ["Sourav Ganguly", 12, "ganguly|dada"], ["Rohit Sharma", 10, "rohit"], ["Sachin Tendulkar", 6, "sachin|tendulkar"],
+  ["Rahul Dravid", 6, "dravid"], ["Kapil Dev", 6, "kapil"], ["Sunil Gavaskar", 5, "gavaskar"], ["Shubman Gill", 5, "gill|shubman"], ["Mohammad Azharuddin", 4, "azharuddin|azhar"],
+  ["Anil Kumble", 3, "kumble"], ["Ajinkya Rahane", 3, "rahane|jinks"], ["Mansur Ali Khan Pataudi", 3, "tiger pataudi|mak pataudi|pataudi|mansoor ali khan pataudi"], ["Jasprit Bumrah", 2, "bumrah"],
+  ["KL Rahul", 2, "k l rahul|lokesh rahul"], ["Virender Sehwag", 1, "sehwag"], ["Ajit Wadekar", 1, "wadekar"], ["Bishan Singh Bedi", 1, "bedi|bishan bedi"], ["Ravi Shastri", 1, "shastri"],
+  ["Dilip Vengsarkar", 1, "vengsarkar"], ["Krishnamachari Srikkanth", 1, "srikkanth|srikanth"], ["Gundappa Viswanath", 1, "viswanath|gr viswanath"], ["Srinivas Venkataraghavan", 1, "venkataraghavan|venkat"],
+  ["CK Nayudu", 1, "nayudu|c k nayudu"], ["Lala Amarnath", 1, ""], ["Vijay Hazare", 1, "hazare"], ["Vinoo Mankad", 1, "mankad"], ["Polly Umrigar", 1, "umrigar"], ["Nari Contractor", 1, "contractor"],
+  ["Chandu Borde", 1, "borde"], ["Hemu Adhikari", 1, "adhikari"], ["Datta Gaekwad", 1, "gaekwad"], ["Pankaj Roy", 1, ""], ["Gulabrai Ramchand", 1, "ramchand|g s ramchand"],
+  ["Iftikhar Ali Khan Pataudi", 1, "nawab of pataudi senior|iftikhar pataudi"], ["Maharajkumar of Vizianagram", 1, "vizzy|vizianagram"], ["Rishabh Pant", 1, "pant"], ["Ghulam Ahmed", 1, ""]] },
+ { id: "test-keepers", q: "Name a wicketkeeper who kept for India in a men's Test", gold: "Naren Tamhane", a: [
+  ["MS Dhoni", 30, "dhoni"], ["Rishabh Pant", 22, "pant"], ["Wriddhiman Saha", 8, "saha"], ["Syed Kirmani", 6, "kirmani"], ["Dinesh Karthik", 5, "dk|karthik"], ["Parthiv Patel", 5, "parthiv"],
+  ["Nayan Mongia", 4, "mongia"], ["Kiran More", 4, "more"], ["Dhruv Jurel", 3, "jurel"], ["KS Bharat", 2, "bharat|srikar bharat|k s bharat"], ["Farokh Engineer", 3, "engineer"],
+  ["Saba Karim", 1, "karim"], ["MSK Prasad", 1, "prasad"], ["Ajay Ratra", 1, "ratra"], ["Deep Dasgupta", 1, "dasgupta"], ["Sameer Dighe", 1, "dighe"], ["Vijay Yadav", 1, ""],
+  ["Chandrakant Pandit", 1, "pandit"], ["Sadanand Viswanath", 1, ""], ["Budhi Kunderan", 1, "kunderan"], ["Probir Sen", 1, ""], ["Bharath Reddy", 1, ""], ["Naren Tamhane", 1, "tamhane"]] },
+ { id: "odi-10k", q: "Name an Indian with 10,000+ men's ODI runs", gold: "MS Dhoni", a: [
+  ["Sachin Tendulkar", 30, "sachin|tendulkar"], ["Virat Kohli", 28, "kohli|virat"], ["Rohit Sharma", 16, "rohit"], ["Sourav Ganguly", 12, "ganguly|dada"], ["Rahul Dravid", 10, "dravid"],
+  ["MS Dhoni", 4, "dhoni"]] },
+ { id: "spin-200", q: "Name an Indian spinner with 200+ Test wickets", gold: "B. S. Chandrasekhar", a: [
+  ["Anil Kumble", 30, "kumble"], ["R Ashwin", 26, "ashwin|ravichandran ashwin"], ["Harbhajan Singh", 18, "harbhajan|bhajji"], ["Ravindra Jadeja", 14, "jadeja|jaddu"],
+  ["Bishan Singh Bedi", 3, "bedi|bishan bedi"], ["B. S. Chandrasekhar", 1, "chandrasekhar|bhagwath chandrasekhar|chandra"]] },
+ { id: "ct-2025", q: "Name a player in India's 2025 Champions Trophy winning squad", gold: "Harshit Rana", a: [
+  ["Rohit Sharma", 18, "rohit"], ["Virat Kohli", 18, "kohli|virat"], ["Shubman Gill", 10, "gill|shubman"], ["Shreyas Iyer", 8, "shreyas|iyer"], ["KL Rahul", 6, "rahul|k l rahul"],
+  ["Hardik Pandya", 6, "hardik"], ["Ravindra Jadeja", 5, "jadeja"], ["Varun Chakaravarthy", 5, "varun|chakravarthy|varun chakravarthy"], ["Mohammed Shami", 5, "shami"],
+  ["Kuldeep Yadav", 4, "kuldeep"], ["Axar Patel", 4, "axar"], ["Rishabh Pant", 3, "pant"], ["Arshdeep Singh", 2, "arshdeep"], ["Washington Sundar", 2, "washington|sundar"], ["Harshit Rana", 1, "harshit"]] },
+ { id: "test-300", q: "Name an Indian bowler with 300+ Test wickets", gold: "Ishant Sharma", a: [
+  ["Anil Kumble", 28, "kumble"], ["R Ashwin", 24, "ashwin|ravichandran ashwin"], ["Kapil Dev", 18, "kapil"], ["Harbhajan Singh", 12, "harbhajan|bhajji"], ["Ravindra Jadeja", 8, "jadeja|jaddu"],
+  ["Zaheer Khan", 6, "zaheer|zak"], ["Ishant Sharma", 2, "ishant"]] }
+];
+
+/* Odd Pickle Out: name the answer fewest other players give. 5 prompts a drop, 25 seconds each.
+   Oddness per answer: the crowd's top answer scores 10; the rarer yours is next to it, the closer to 100. Drop max 500, day score out of 1000.
+   Answer counts: the database on the live site (op_answer / op_counts); this browser only on previews. */
+(function () {
+"use strict";
+var LINK = "https://pickle-arcade.com/odd-pickle-out/";
+var SECS = 25, PER = 5, MAX = 500;
+var RPC = "https://qkvxzcrpgxivuvzptwzq.supabase.co/rest/v1/rpc/";
+var KEY = "sb_publishable_FcDEuF1AOC5HgzFGrEUmdA_giruVnns";
+var LIVE = /(^|\.)pickle-arcade\.com$/.test(location.hostname);
+var D = PKDrops, $ = function (id) { return document.getElementById(id); }, esc = D.esc;
+
+/* ---------- prompts ---------- */
+var BYID = {};
+function prep(p, tag) {
+  p.tag = tag; p.keys = {}; p.list = [];
+  p.a.forEach(function (x) {
+    var k = slug(x[0]), al = [x[0]].concat(x[2] ? x[2].split("|") : []);
+    var row = { k: k, name: x[0], w: x[1], exact: al.map(norm), forms: al.map(squash).filter(function (f) { return f.length >= 3; }), words: norm(x[0]).split(" ") };
+    p.keys[k] = row; p.list.push(row);
+  });
+  p.goldKey = slug(p.gold); BYID[p.id] = p;
+}
+OP_CINEMA.forEach(function (p) { prep(p, "Cinema"); });
+OP_CRICKET.forEach(function (p) { prep(p, "Cricket"); });
+// Drop n: cinema, cricket, cinema, cricket, cinema. Each pool runs in a shuffled order that's the same for everyone, no repeats until it's used up.
+function from(pool, key, i) { var c = Math.floor(i / pool.length); return D.shuffle(pool, D.rng(D.hash(key) + c * 7919))[i % pool.length]; }
+function item(n) {
+  var ps = [], ci = (n - 1) * 3, ki = (n - 1) * 2;
+  ps.push(from(OP_CINEMA, "op-cin", ci), from(OP_CRICKET, "op-cri", ki), from(OP_CINEMA, "op-cin", ci + 1), from(OP_CRICKET, "op-cri", ki + 1), from(OP_CINEMA, "op-cin", ci + 2));
+  return { n: n, ps: ps };
+}
+
+/* ---------- answer matching: aliases, spelling variants, small typos ---------- */
+function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(); }
+function slug(s) { return norm(s).replace(/ /g, "-").slice(0, 60) || "x"; }
+// Telugu/Hindi titles get spelt many ways: Magadheera/Magadhira, Baahubali/Bahubali, Thammudu/Tammudu.
+function squash(s) {
+  var t = norm(s).replace(/^the /, "").replace(/ /g, "");
+  return t.replace(/aa+/g, "a").replace(/ee+/g, "i").replace(/oo+/g, "u").replace(/([bdgkpt])h/g, "$1").replace(/sh/g, "s").replace(/w/g, "v").replace(/z/g, "j").replace(/y$/g, "i").replace(/(.)\1+/g, "$1");
+}
+function lev(a, b, cap) {
+  if (Math.abs(a.length - b.length) > cap) return cap + 1;
+  var prev = [], cur, i, j;
+  for (j = 0; j <= b.length; j++) prev[j] = j;
+  for (i = 1; i <= a.length; i++) {
+    cur = [i]; var lo = i;
+    for (j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (cur[j] < lo) lo = cur[j]; }
+    if (lo > cap) return cap + 1; prev = cur;
+  }
+  return prev[b.length];
+}
+function match(p, text) {
+  var t = norm(text); if (!t) return null;
+  for (var i = 0; i < p.list.length; i++) if (p.list[i].exact.indexOf(t) >= 0) return p.list[i];
+  var s = squash(text); if (s.length < 3) return null;   // short typed answers must match exactly (RRR, MI, CSK)
+  var best = null, bd = 9;
+  p.list.forEach(function (r) {
+    r.forms.forEach(function (f) {
+      var cap = f.length >= 9 ? 2 : f.length >= 5 ? 1 : 0, d = f === s ? 0 : lev(s, f, cap);
+      if (d <= cap && d < bd) { bd = d; best = r; }
+    });
+  });
+  return best;
+}
+// Suggestions: after 3 letters, names with a word that starts with what you typed (helps spelling, gives nothing away up front).
+function suggest(p, text) {
+  var t = norm(text); if (t.replace(/ /g, "").length < 3) return [];
+  return p.list.filter(function (r) { var n = norm(r.name); return n.indexOf(t) === 0 || r.words.some(function (w) { return w.indexOf(t) === 0; }); }).slice(0, 4);
+}
+
+/* ---------- counts: real answers, blended with our starter guess until 30 come in ("Early split") ---------- */
+var EARLY = 30, PRIOR = 20;
+function shares(p, counts) {
+  var real = 0, tw = 0, k; counts = counts || {};
+  for (k in counts) if (p.keys[k]) real += +counts[k] || 0;
+  p.list.forEach(function (r) { tw += r.w; });
+  var w = real < EARLY ? PRIOR * (1 - real / EARLY) : 0, tot = real + w, out = {};
+  p.list.forEach(function (r) { out[r.k] = tot ? ((+counts[r.k] || 0) + w * r.w / tw) / tot : 0; });
+  return { s: out, real: real, early: w > 0 };
+}
+function mostSaid(p, sh) { var b = p.list[0]; p.list.forEach(function (r) { if (sh.s[r.k] > sh.s[b.k]) b = r; }); return b; }
+function pct(x) { var v = Math.round(x * 100); return x > 0 && v < 1 ? "<1" : String(v); }
+function odd(x, t) { return !t ? 100 : Math.max(10, Math.min(100, 10 + Math.round(90 * (1 - x / t)))); }
+
+function mockCounts(n, pid, add) {
+  var all = {}; try { all = JSON.parse(localStorage.getItem("op:mock") || "{}"); } catch (e) {}
+  var key = n + ":" + pid, c = all[key];
+  if (!c) {   // a few pretend players so the preview has something to blend; never on the live site
+    c = {}; var p = BYID[pid], r = D.rng(D.hash(key)), tw = 0;
+    p.list.forEach(function (x) { tw += x.w; });
+    for (var i = 0; i < 6; i++) { var t = r() * tw; for (var j = 0; j < p.list.length; j++) { t -= p.list[j].w; if (t <= 0) { c[p.list[j].k] = (c[p.list[j].k] || 0) + 1; break; } } }
+  }
+  if (add && !c._mine) { c[add] = (c[add] || 0) + 1; c._mine = add; }
+  all[key] = c; try { localStorage.setItem("op:mock", JSON.stringify(all)); } catch (e) {}
+  var out = {}; for (var k in c) if (k !== "_mine") out[k] = c[k];
+  return Promise.resolve(out);
+}
+function send(n, pid, k) {
+  if (!LIVE) return mockCounts(n, pid, k);
+  var PP = window.PicklePoints;
+  if (!PP || !PP.asPlayer) return Promise.reject(new Error("points not loaded"));
+  return PP.asPlayer("op_answer", { p_drop: n, p_prompt: pid, p_answer: k });
+}
+function counts(n, pid) {
+  if (!LIVE) return mockCounts(n, pid);
+  return fetch(RPC + "op_counts", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_drop: n, p_prompt: pid }) })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r); });
+}
+function withTimeout(pr, ms) { return Promise.race([pr, new Promise(function (_, no) { setTimeout(function () { no(new Error("slow")); }, ms); })]); }
+
+/* ---------- Golden Gherkins found (this browser) ---------- */
+function shelf() { try { return JSON.parse(localStorage.getItem("op:gold") || "[]"); } catch (e) { return []; } }
+function addGold(pid) { var s = shelf(); if (s.indexOf(pid) < 0) { s.push(pid); try { localStorage.setItem("op:gold", JSON.stringify(s)); } catch (e) {} } }
+
+/* ---------- one round ---------- */
+function play(el, q, n, finish) {
+  var i = 0, out = [], done = false, clock = null, last = "";
+  function step() {
+    if (i >= PER) {
+      var p = out.reduce(function (a, r) { return a + (r.o || 0); }, 0);
+      done = true; return finish({ p: p, g: p >= 300 ? "🌶️" : p >= 150 ? "🥒" : "🫙", x: { r: out } });
+    }
+    var pr = q.ps[i], answered = false, tried = 0;
+    if (clock) clock.stop();
+    clock = D.qtimer(SECS, function () { if (answered || done) return; answered = true; out.push({ id: pr.id, k: null, o: 0 }); last = "⏰ Time's up on that one: 0 oddness."; i++; step(); });
+    el.innerHTML = '<div class="op">' +
+      '<div class="op-tagrow"><span class="op-track">' + pr.tag + '</span><span class="op-step">' + (i + 1) + " of " + PER + "</span>" + clock.html() + "</div>" +
+      '<p class="op-q">' + esc(pr.q) + "</p>" +
+      '<form class="op-form" autocomplete="off"><input id="op-in" type="text" inputmode="text" enterkeyhint="go" autocapitalize="words" spellcheck="false" placeholder="Type your answer" aria-label="Your answer" maxlength="60">' +
+      '<button type="submit" class="op-go">Lock it</button></form>' +
+      '<div class="op-sugs" id="op-sugs" role="listbox" aria-label="Suggestions"></div>' +
+      '<p class="op-hook" id="op-hook">' + esc(last || (i === 0 ? "Name one the crowd won't. The crowd's top answer scores 10, a rare one up to 100." : "")) + "</p></div>";
+    var inp = $("op-in"), sugs = $("op-sugs"), hook = $("op-hook");
+    function lock(r) {
+      if (answered || done) return; answered = true; clock.stop();
+      inp.disabled = true; el.querySelector(".op-go").disabled = true; sugs.innerHTML = "";
+      hook.textContent = "Locked: " + r.name + ". Checking the crowd…";
+      var go = false;
+      function next(c) {
+        if (go) return; go = true;
+        var sh = shares(pr, c || {}), o = odd(sh.s[r.k] || 0, sh.s[mostSaid(pr, sh).k]), gold = r.k === pr.goldKey;
+        if (gold) addGold(pr.id);
+        out.push({ id: pr.id, k: r.k, o: o, s: sh.s[r.k] || 0, e: sh.early, g: gold });
+        last = (gold ? "🌟 Golden Gherkin! " : "") + r.name + ": " + pct(sh.s[r.k] || 0) + "% said it, +" + o + " oddness.";
+        i++; step();
+      }
+      withTimeout(send(q.n, pr.id, r.k), 5000).then(next, function () { counts(q.n, pr.id).then(function (c) { var x = {}; for (var k in c) x[k] = c[k]; x[r.k] = (+x[r.k] || 0) + 1; next(x); }, function () { next({}); }); });
+    }
+    function drawSugs() {
+      var list = suggest(pr, inp.value);
+      sugs.innerHTML = list.map(function (r) { return '<button type="button" class="op-sug" data-k="' + r.k + '">' + esc(r.name) + "</button>"; }).join("");
+      sugs.querySelectorAll(".op-sug").forEach(function (b) { b.onclick = function () { lock(pr.keys[b.dataset.k]); }; });
+    }
+    inp.addEventListener("input", function () { drawSugs(); if (hook.classList.contains("no")) { hook.classList.remove("no"); hook.textContent = ""; } });
+    el.querySelector(".op-form").addEventListener("submit", function (e) {
+      e.preventDefault(); if (answered) return;
+      var r = match(pr, inp.value);
+      if (r) return lock(r);
+      tried++;
+      hook.classList.add("no");
+      hook.textContent = inp.value.trim() ? "Not on our list for this one. Try another." : "Type an answer first.";
+    });
+    inp.focus({ preventScroll: true });
+  }
+  step();
+}
+
+/* ---------- result: one compact row per prompt ---------- */
+function row(r, n) {
+  var p = BYID[r.id]; if (!p) return "";
+  var mine = r.k && p.keys[r.k];
+  return '<li class="op-row' + (r.g ? " gold" : "") + '" data-id="' + p.id + '"><span class="op-rq">' + esc(p.q) + "</span>" +
+    '<span class="op-ra"><b>' + (mine ? esc(mine.name) : "⏰ no answer") + "</b>" + (mine ? " · " + pct(r.s) + "% said it" : "") + '<i class="op-pts">+' + (r.o || 0) + "</i></span>" +
+    '<span class="op-rm">Most say: <b class="op-most">…</b>' + (r.g ? " · 🌟 you found the Golden Gherkin" : ' · 🌟 Golden Gherkin: <b>' + esc(p.gold) + "</b>") + "</span></li>";
+}
+function reveal(q, res, n) {
+  var rs = (res.x && res.x.r) || [], early = rs.some(function (r) { return r.e; });
+  return '<div class="op-res" data-n="' + n + '"><div class="op-tagrow"><span class="op-track">Your jar label</span><span class="op-early"' + (early ? "" : " hidden") +
+    ' title="A starting guess, blended with real answers until 30 come in for a question">Early split</span></div><ol class="op-rows">' + rs.map(function (r) { return row(r, n); }).join("") + "</ol></div>";
+}
+// Fill in "Most say" from the latest counts. Your own oddness stays as it was scored.
+function refresh(n) {
+  var box = document.querySelector('.op-res[data-n="' + n + '"]'); if (!box) return;
+  box.querySelectorAll(".op-row").forEach(function (li) {
+    var p = BYID[li.dataset.id];
+    counts(n, p.id).then(function (c) { if (!li.isConnected) return; var sh = shares(p, c), t = mostSaid(p, sh); li.querySelector(".op-most").textContent = t.name + " (" + pct(sh.s[t.k]) + "%)"; },
+      function () { var sh = shares(p, {}), t = mostSaid(p, sh); li.querySelector(".op-most").textContent = t.name; });
+  });
+}
+function bar(r) { return !r.k ? "⬛" : r.g ? "🌟" : r.o >= 80 ? "🟪" : r.o >= 50 ? "🟩" : "🟨"; }
+function today(n) {   // today's two drops added up, once both are played (same rule as every drop game)
+  var a = D.firstOfDay(D.dropNow()), b = a + 1; if (n < a || b > D.dropNow()) return null;
+  try { var x = JSON.parse(localStorage.getItem("op:drop:" + a)), y = JSON.parse(localStorage.getItem("op:drop:" + b)); return x && y ? x.p + y.p : null; } catch (e) { return null; }
+}
+D.mount({
+  stage: $("stage"), ns: "op", first: 49, title: "Odd Pickle Out", label: "Odd Pickle Out", boxId: "opsb", max: MAX, link: LINK, nextLabel: "Next drop 👉",
+  item: item, play: play, reveal: reveal,
+  score: function (res) { return "ODDNESS " + res.p + "/" + MAX; },
+  badge: function (res) { return "🥒 " + res.p; },
+  cell: function (n, x) { return D.slot(n) + " #" + n; },
+  share: function (n, res, isToday) {
+    var rs = (res.x && res.x.r) || [], t = isToday ? today(n) : null, g = rs.filter(function (r) { return r.g; }).length;
+    var out = [rs.map(bar).join("") + " " + res.p + "/" + MAX + " oddness" + (g ? " · " + g + " Golden Gherkin" + (g > 1 ? "s" : "") : "")];
+    if (t != null) out.push("Today: " + t + "/" + 2 * MAX + " pts");
+    return out;
+  },
+  onView: function (n) { $("dayno").textContent = D.dropNow(); $("golds").textContent = shelf().length; setTimeout(function () { refresh(n); }, 0); }
+});
+
+// for tests and the preview
+window.OddPickle = { item: item, match: match, suggest: suggest, shares: shares, BYID: BYID };
+})();
+</script>
+
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../leaderboard.js?v=house4" data-game="odd-pickle-out" defer></script>
+<script src="../brag.js" data-game="odd-pickle-out" defer></script>
+<script src="../ux.js?v=ux5" defer></script>
+</body>
+</html>

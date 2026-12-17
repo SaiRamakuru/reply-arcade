@@ -21,6 +21,7 @@
     "who-said-it": [["💬", "Read the famous movie line."], ["👆", "Tap who said it."], ["⭐", "One point a line. New lines twice a day."]],
     "pickle-jars": [["🫙", "Tap 4 films that share something."], ["🔒", "Tap Seal to close the jar."], ["⚠️", "Four wrong jars and the brine spills."]],
     "pickle-dilemma": [["⚖️", "Read the dilemma."], ["👆", "Pick a side."], ["📊", "See how everyone else voted."]],
+    "odd-pickle-out": [["🎬", "Five movie and cricket prompts, 25 seconds each."], ["⌨️", "Type a right answer the crowd won't think of."], ["🌟", "The rarer it is, the more oddness. Find the hidden Golden Gherkin."]],
     "pickle-airport": [["✈️", "Every pickle is a real flight near New York JFK."], ["👆", "Tap one to see who it is."], ["🔍", "Then answer the drop's questions about the sky."]],
     "dunesday": [["🏜️", "A new 5-question drop every day until Dec 18."], ["👆", "Tap an answer for each question."], ["🥒", "Finish a drop for +2 Pickle Points."]],
     "pickle-wrapped": [["🎁", "Five quick questions on a slice of 2026."], ["👆", "Tap an answer for each one."], ["🎄", "Finish on the day for double Pickle Points."]],

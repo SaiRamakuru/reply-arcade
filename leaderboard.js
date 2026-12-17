@@ -54,6 +54,8 @@
       read: function (t) { return dropDay(t, 1); } },
     "pickle-jars": { name: "Pickle Jars", unit: "/12", max: 12, box: "#sb",
       read: function (t) { return dropDay(t, 6); } },
+    "odd-pickle-out": { name: "Odd Pickle Out", unit: "/1000", max: 1000, box: "#opsb",
+      read: function (t) { return dropDay(t, 500); } },
     "reel-pickle": { name: "Reel Pickle", unit: "/16", max: 16, box: "#sb",
       route: function (t) { return /(^|\n)Reel Pickle Telugu #/.test(t) ? "reel-pickle-telugu" : /(^|\n)Reel Pickle Hindi #/.test(t) ? "reel-pickle-hindi" : /(^|\n)Reel Pickle Tamil #/.test(t) ? "reel-pickle-tamil" : /(^|\n)Reel Pickle Kannada #/.test(t) ? "reel-pickle-kannada" : /(^|\n)Reel Pickle Malayalam #/.test(t) ? "reel-pickle-malayalam" : /(^|\n)Reel Pickle Hollywood #/.test(t) ? "reel-pickle-hollywood" : null; },
       read: function () { return { why: "Pick a cinema and play both of today's drops to post your day score." }; } },
@@ -175,7 +177,7 @@
         return s == null ? { why: "Play both of today's drops, then post your day score out of 16." } : { score: s };
       } }
   };
-  var ORDER = ["real-or-fake", "emoji-movie-night", "emoji-movie-night-hindi", "emoji-movie-night-telugu", "emoji-movie-night-tamil", "emoji-movie-night-kannada", "higher-or-lower", "who-said-it", "pickle-jars", "fandom-trivia", "reel-pickle-telugu", "reel-pickle-hindi", "reel-pickle-tamil", "reel-pickle-kannada", "reel-pickle-malayalam", "reel-pickle-hollywood", "cricket-cards-men", "cricket-cards-women", "football-cards-men", "basketball-cards-men", "gridiron-cards-pro", "baseball-cards-hitters", "baseball-cards-pitchers", "tennis-cards-men", "tennis-cards-women", "grand-prix-cards-drivers"];
+  var ORDER = ["real-or-fake", "emoji-movie-night", "emoji-movie-night-hindi", "emoji-movie-night-telugu", "emoji-movie-night-tamil", "emoji-movie-night-kannada", "higher-or-lower", "who-said-it", "pickle-jars", "odd-pickle-out", "fandom-trivia", "reel-pickle-telugu", "reel-pickle-hindi", "reel-pickle-tamil", "reel-pickle-kannada", "reel-pickle-malayalam", "reel-pickle-hollywood", "cricket-cards-men", "cricket-cards-women", "football-cards-men", "basketball-cards-men", "gridiron-cards-pro", "baseball-cards-hitters", "baseball-cards-pitchers", "tennis-cards-men", "tennis-cards-women", "grand-prix-cards-drivers"];
 
   /* ---------- small helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
