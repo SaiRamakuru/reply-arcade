@@ -368,7 +368,7 @@ a.ph-card:hover{background:var(--card-hi)!important;border-color:var(--lime)!imp
     while ((days[ymd(d)] || []).length) { st++; d.setDate(d.getDate() - 1); }
     if (st >= 2) { $("ph-streak").textContent = st + "-day streak"; $("ph-streak").hidden = false; }
     var seen = {}; Object.keys(days).forEach(function (k) { (days[k] || []).forEach(function (g) { seen[g] = 1; }); }); seen[last.s] = 1;
-    var cands = [["pickle-housie", "Pickle Housie"], ["real-or-fake", "Real or Fake"], ["emoji-movie-night", "Emoji Movie Night"], ["book-cricket", "Pickle Book Cricket"], ["fandom-trivia", "Fandom Trivia"], ["reel-pickle", "Reel Pickle"], ["pickle-mini", "Pickle Mini"], ["cricket-cards", "Cricket Cards"], ["pickle-jars", "Pickle Jars"], ["dill-drive", "Dill Drive"]];
+    var cands = [["book-cricket", "Pickle Book Cricket"], ["fandom-trivia", "Fandom Trivia"], ["reel-pickle", "Reel Pickle"], ["pickle-mini", "Pickle Mini"], ["cricket-cards", "Cricket Cards"], ["pickle-jars", "Pickle Jars"], ["dill-drive", "Dill Drive"]];
     for (var i = 0; i < cands.length; i++) {
       if (!seen[cands[i][0]]) { $("pa-try-a").href = cands[i][0] + "/"; $("pa-try-a").textContent = cands[i][1]; $("ph-try").hidden = false; break; }
     }
