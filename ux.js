@@ -145,9 +145,25 @@
     qt = setTimeout(function () { var q = queue; queue = []; qt = null; q.forEach(function (n) { if (n.isConnected) fixFonts(n); }); pickers(); }, 120);
   }
 
+  /* ---------- 4. Remember the last game for the home page (Continue card, streak, "try something new") ----------
+     pa-last = { s: slug, n: name, u: address with the cinema or show, t: time }, pa-days = { "2026-12-18": [slugs] } for 40 days. */
+  function remember() {
+    if (slug === "home" || !(HOW[slug] || NOFONT[slug])) return;
+    var name = (document.title.split(" \u00b7 ")[0] || slug).replace(/ Headline$/, "").trim().slice(0, 40);
+    var hash = (location.hash || "").replace(/^#/, "");
+    if (/^[a-z][a-z-]{1,30}$/.test(hash)) name += " \u00b7 " + hash.replace(/-/g, " ").replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+    var d = new Date(), day = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    var days = {}; try { days = JSON.parse(get("pa-days") || "{}") || {}; } catch (e) {}
+    var list = days[day] || []; if (list.indexOf(slug) < 0) list.push(slug); days[day] = list;
+    var keys = Object.keys(days).sort(); while (keys.length > 40) delete days[keys.shift()];
+    set("pa-days", JSON.stringify(days));
+    set("pa-last", JSON.stringify({ s: slug, n: name, u: location.href.split("?")[0], t: Date.now() }));
+  }
+
   function start() {
     if (slug !== "home" && !NOFONT[slug]) document.documentElement.classList.add("ux-game");
-    howTo(); pickers(); fixFonts(document.body);
+    howTo(); pickers(); fixFonts(document.body); remember();
+    addEventListener("hashchange", remember);
     new MutationObserver(function (ms) {
       ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1 && !n.closest(".ux-how,.ux-pick")) later(n); }); });
     }).observe(document.body, { childList: true, subtree: true });

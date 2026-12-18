@@ -1,5 +1,5 @@
 /* Pickle Arcade: shared navigation.
-   Adds a bottom dock (Arcade, Games, Referrals), a game switcher sheet with
+   Adds a bottom dock (Home, All games, Pickle Points), a game switcher sheet with
    quick links into each game's cinemas or teams, and a "Play another"
    strip above the footer of every game. Load it on every page with
    <script src="nav.js" defer> (or "../nav.js" from a game folder).
@@ -48,7 +48,8 @@
     { slug: "jar-stack", name: "Jar Stack", icon: "🫙", blurb: "Fit the jars, clear the shelf." },
     { slug: "desk-pickle", name: "Desk Pickle", icon: "📊", blurb: "A spreadsheet hiding a pickle puzzle." },
     { slug: "jar-scrub", name: "Jar Scrub", icon: "🧽", blurb: "Scrub a crusty jar till it sparkles." },
-    { slug: "pickle-housie", name: "Pickle Housie", icon: "🎟️", blurb: "Live Housie every 5 minutes." }
+    { slug: "pickle-housie", name: "Pickle Housie", icon: "🎟️", blurb: "Live Housie every 5 minutes." },
+    { slug: "dill-drive", name: "Dill Drive", icon: "🚗", blurb: "An endless pickle ride. Keep the brine full." }
   ];
 
   var base = new URL(".", me.src);
@@ -135,11 +136,11 @@
   function modeHref(g, m) { return href(g.slug) + (m.hash ? "#" + m.hash : ""); }
 
   /* ---- Bottom dock ---- */
-  var dock = el("nav", { class: "pa-dock", "aria-label": "Arcade menu" });
-  var aHome = el("a", { href: href("") }, '<span class="pa-i" aria-hidden="true">🕹️</span>Arcade');
+  var dock = el("nav", { class: "pa-dock", "aria-label": "Main menu" });
+  var aHome = el("a", { href: href("") }, '<span class="pa-i" aria-hidden="true">🏠</span>Home');
   var bGames = el("button", { type: "button", "aria-haspopup": "dialog", "aria-expanded": "false" },
-    '<span class="pa-i" aria-hidden="true">🥒</span>Games');
-  var aRefs = el("a", { href: href("points") }, '<span class="pa-i" aria-hidden="true">🎁</span>Referrals');
+    '<span class="pa-i" aria-hidden="true">🎮</span>All games');
+  var aRefs = el("a", { href: href("points") }, '<span class="pa-i" aria-hidden="true">🥒</span>Pickle Points');
   if (page === "home") aHome.setAttribute("aria-current", "page");
   if (page === "referrals") aRefs.setAttribute("aria-current", "page");
   dock.appendChild(aHome); dock.appendChild(bGames); dock.appendChild(aRefs);
@@ -171,7 +172,7 @@
   }).join("");
   sheet.innerHTML = '<div class="pa-head"><h2 id="pa-title">Pick a game</h2><button class="pa-x" type="button" aria-label="Close">✕</button></div>' +
     '<ul class="pa-list">' + rows + "</ul>" +
-    '<div class="pa-more"><a href="' + href("leaderboards") + '">🏆 Leaderboards</a><a href="' + href("") + '">🕹️ Arcade home</a></div>' +
+    '<div class="pa-more"><a href="' + href("leaderboards") + '">🏆 Leaderboards</a><a href="' + href("") + '">🏠 Home</a></div>' +
     '<a class="pa-idea" href="' + href("suggest") + '">💡 Got an idea? Suggest a game ▸</a>';
   document.body.appendChild(scrim);
   document.body.appendChild(sheet);
