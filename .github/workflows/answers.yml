@@ -1,0 +1,35 @@
+# Rebuilds the trivia hubs and the past-drop answers pages once a day, after the 11:30 AM ET drop has been out for a while.
+# Only past drops are written; the current drop never appears. Runs on main only (scheduled workflows run from the default branch).
+name: Daily answers pages
+on:
+  schedule:
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read answers from the games' own code
+        run: |
+          npm install --no-save --prefix /tmp/jd jsdom@24
+          NODE_PATH=/tmp/jd/node_modules node tools/trivia/extract_answers.js "$PWD" /tmp/answers.json
+      - name: Build pages
+        run: python3 tools/trivia/build_trivia.py "$PWD" /tmp/answers.json
+      - name: Commit if anything changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "pickle-arcade-bot"
+            git config user.email "pickle-arcade-bot@users.noreply.github.com"
+            git add -A trivia reel-pickle/answers cricket-cards/answers emoji-movie-night/answers sitemap.xml tools/trivia/updated.json about llms.txt
+            git commit -m "Daily answers pages"
+            git push
+          fi

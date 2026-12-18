@@ -1,0 +1,32 @@
+# Pickle Arcade
+
+> Free daily browser games and pop culture trivia: TV show quizzes, Telugu, Hindi, Tamil, Kannada, Malayalam and Hollywood movie games, and cricket quizzes. New puzzles drop twice a day at 11:30 AM and 8:30 PM US Eastern. No app or sign-up.
+
+## Trivia
+- [All trivia](https://pickle-arcade.com/trivia/): hub for every quiz
+- [TV show trivia](https://pickle-arcade.com/trivia/tv-shows/): 82 quizzes
+- [Telugu movie quiz](https://pickle-arcade.com/trivia/telugu-movies/): Tollywood
+- [Bollywood quiz](https://pickle-arcade.com/trivia/hindi-movies/): Hindi movies
+- [South Indian movie quiz](https://pickle-arcade.com/trivia/tamil-movies/): Tamil, Kannada, Malayalam
+- [Hollywood movie trivia](https://pickle-arcade.com/trivia/hollywood/): Films and quotes
+- [Cricket quiz](https://pickle-arcade.com/trivia/cricket/): Guess the cricketer
+- [Emoji movie quiz](https://pickle-arcade.com/trivia/emoji-movie-quiz/): Guess from emoji
+
+## Games
+- [Reel Pickle](https://pickle-arcade.com/reel-pickle/): Guess the movie from clue tiles
+- [Emoji Movie Night](https://pickle-arcade.com/emoji-movie-night/): Guess the movie from emoji
+- [Fandom Trivia](https://pickle-arcade.com/fandom-trivia/): TV show quiz
+- [Who Said It?](https://pickle-arcade.com/who-said-it/): Famous movie lines
+- [Cricket Cards](https://pickle-arcade.com/cricket-cards/): Guess the cricketer
+- [Higher or Lower](https://pickle-arcade.com/higher-or-lower/): Box office and more
+- [Real or Fake](https://pickle-arcade.com/real-or-fake/): Spot the real headline
+- [Super Over](https://pickle-arcade.com/super-over/): Six balls, one target
+- [Pickle Book Cricket](https://pickle-arcade.com/book-cricket/): The back-bench classic
+
+## Answers to past drops
+- [Reel Pickle answers](https://pickle-arcade.com/reel-pickle/answers/): Past mystery movies
+- [Cricket Cards answers](https://pickle-arcade.com/cricket-cards/answers/): Past mystery players
+- [Emoji Movie Night answers](https://pickle-arcade.com/emoji-movie-night/answers/): Past emoji puzzles
+
+## About
+- [About Pickle Arcade](https://pickle-arcade.com/about/)
