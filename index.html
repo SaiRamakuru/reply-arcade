@@ -255,6 +255,49 @@ a.ph-card:hover{border-color:var(--lime)}
 .ph-soon .ph-txt b{color:var(--ink)}
 .ph-soon li:last-child .ph-card{border-color:var(--lime);border-style:dashed}
 .ph-tag{flex:none;font-size:12px;font-weight:700;padding:3px 8px;border:1px solid var(--line);border-radius:4px;color:var(--muted)}
+
+/* Fix pass (Dec 18): flat background, cards that stand out, one link style, one chip style, one card style. */
+:root{--bg:#13061F;--card:#3A1D66;--card-hi:#46247A}
+html,body{background:var(--bg)!important}
+body::after,.pa-snow{display:none!important}
+a.ph-link,.ph-link{color:var(--lime);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+a.ph-link:hover{color:var(--ink)}
+footer .pa-social a{color:var(--lime)!important;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}
+.ph-card{background:var(--card)!important;border:3px solid var(--gold)!important;border-radius:12px!important;box-shadow:4px 4px 0 var(--hard)!important}
+a.ph-card:hover{background:var(--card-hi)!important;border-color:var(--lime)!important}
+.ph-card .ph-txt b{color:var(--ink)}
+.ph-time{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--gold);margin-top:1px}
+.ph-arrow{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:var(--lime);color:var(--btn-ink)!important;font-size:15px}
+.ph-soon .ph-card{background:transparent!important;border-style:dashed!important;border-color:var(--line)!important;box-shadow:none!important}
+.ph-soon .ph-arrow{background:none;color:var(--lime)!important}
+.ph-cta{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;margin-top:22px;font-weight:700;font-size:19px;line-height:1;padding:16px 20px 18px;border-radius:12px;background:var(--lime);color:var(--btn-ink);text-decoration:none;box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)}
+.ph-cta:active{transform:translateY(2px)}
+.ph-cta2{text-align:center;margin:14px 0 0;font-size:16px}
+.ph-panel{margin-top:18px;padding:14px;border:3px solid var(--gold);border-radius:14px;background:var(--card);box-shadow:4px 4px 0 var(--hard);scroll-margin-top:70px}
+.ph-chips{margin-top:14px}
+.ph-panel .ph-chips:first-of-type{margin-top:10px}
+.ph-chips-k{display:block;font-size:14px;font-weight:700;color:var(--muted);margin:0 0 6px}
+.ph-chips-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px 4px}
+.ph-chips-row::-webkit-scrollbar{display:none}
+.ph-chip{all:unset;box-sizing:border-box;flex:none;cursor:pointer;font-weight:700;font-size:15px;line-height:1.1;padding:9px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.ph-chip:hover{border-color:var(--lime)}
+.ph-chip[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--btn-ink)}
+.ph-chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ph-panel .ph-chip{background:var(--bg)}
+.ph-panel .ph-chip[aria-pressed=true]{background:var(--lime)}
+.ph-res{margin-top:14px}
+.ph-res .ph-card{background:var(--bg)!important}
+.ph-res-k{font-size:14px;color:var(--muted);margin:0 0 6px}
+.ph-again{all:unset;cursor:pointer;display:inline-block;margin-top:10px;font-weight:700;font-size:15px;color:var(--lime);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.ph-browse{margin-top:28px}
+.ph-browse .ph-chips-row{margin:0 -16px;padding:2px 16px 4px}
+.ph-hidden{display:none!important}
+.ph-h2{font-family:var(--f-pixel);font-weight:400;font-size:clamp(13px,3.4vw,16px);line-height:1.5;color:var(--lime);text-transform:uppercase;margin:0}
+.frame,.ph-step,.ph-cont,.ph-allbtn,.ph-drops{background:var(--card)!important}
+a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!important}
+.frame .screen{background:#1F0B38}
+.shelf .sec a.count{color:var(--lime)!important;text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:2px}
+.ph-hot{text-align:center}
 </style>
 </head>
 <body>
@@ -292,11 +335,11 @@ a.ph-card:hover{border-color:var(--lime)}
     <span class="ph-cont-d" id="ph-cont-d"></span>
     <span class="ph-cont-go">Continue ▸</span>
   </a>
-  <p class="ph-try" id="ph-try" hidden>Or try something new: <a id="pa-try-a" href="./"></a></p>
+  <p class="ph-try" id="ph-try" hidden>Or try something new: <a class="ph-link" id="pa-try-a" href="./"></a></p>
 </section>
 <p class="ph-drops">New drops at 11:30 AM and 8:30 PM ET. <span>Next one in <b id="pa-cd">soon</b>.</span></p>
 <section class="cat shelf" id="shelf-top" aria-labelledby="shelf-top-h">
-  <div class="sec"><h2 id="shelf-top-h">Most played this week</h2><a class="count" href="games/">All games ▸</a></div>
+  <div class="sec"><h2 id="shelf-top-h">Most played this week</h2><a class="count" href="games/">All games</a></div>
   <p class="cat-sub">What other players picked most this week.</p>
   <ul class="grid row"><li><a class="frame" href="pickle-housie/">
       <h3>Pickle Housie</h3>
@@ -330,7 +373,7 @@ a.ph-card:hover{border-color:var(--lime)}
     </a></li></ul>
 </section>
 <section class="cat shelf" id="shelf-movies" aria-labelledby="shelf-movies-h">
-  <div class="sec"><h2 id="shelf-movies-h">Movies and TV</h2><a class="count" href="games/#movies">All games ▸</a></div>
+  <div class="sec"><h2 id="shelf-movies-h">Movies and TV</h2><a class="count" href="games/#movies">All games</a></div>
   <p class="cat-sub">Guess the film, the show, the line.</p>
   <ul class="grid row"><li><a class="frame" href="reel-pickle/">
       <h3>Reel Pickle</h3>
@@ -369,7 +412,7 @@ a.ph-card:hover{border-color:var(--lime)}
     </a></li></ul>
 </section>
 <section class="cat shelf" id="shelf-sports" aria-labelledby="shelf-sports-h">
-  <div class="sec"><h2 id="shelf-sports-h">Cricket and sports</h2><a class="count" href="games/#sports">All games ▸</a></div>
+  <div class="sec"><h2 id="shelf-sports-h">Cricket and sports</h2><a class="count" href="games/#sports">All games</a></div>
   <p class="cat-sub">Guess the star, flip the notebook.</p>
   <ul class="grid row"><li><a class="frame" href="cricket-cards/">
       <h3>Cricket Cards</h3>
@@ -413,7 +456,7 @@ a.ph-card:hover{border-color:var(--lime)}
     </a></li></ul>
 </section>
 <section class="cat shelf" id="shelf-puzzles" aria-labelledby="shelf-puzzles-h">
-  <div class="sec"><h2 id="shelf-puzzles-h">Daily puzzles</h2><a class="count" href="games/#puzzles">All games ▸</a></div>
+  <div class="sec"><h2 id="shelf-puzzles-h">Daily puzzles</h2><a class="count" href="games/#puzzles">All games</a></div>
   <p class="cat-sub">A mini crossword, a word hive, sudoku, picture logic and more. Same puzzle for everyone each drop.</p>
   <ul class="grid row"><li><a class="frame" href="pickle-mini/">
       <h3>Pickle Mini</h3>
@@ -467,7 +510,7 @@ a.ph-card:hover{border-color:var(--lime)}
     </a></li></ul>
 </section>
 <section class="cat shelf" id="shelf-quick" aria-labelledby="shelf-quick-h">
-  <div class="sec"><h2 id="shelf-quick-h">Quick brain</h2><a class="count" href="games/#quick">All games ▸</a></div>
+  <div class="sec"><h2 id="shelf-quick-h">Quick brain</h2><a class="count" href="games/#quick">All games</a></div>
   <p class="cat-sub">One tap a question. A minute or two, tops.</p>
   <ul class="grid row"><li><a class="frame" href="real-or-fake/">
       <h3>Real or Fake</h3>
@@ -496,7 +539,7 @@ a.ph-card:hover{border-color:var(--lime)}
     </a></li></ul>
 </section>
 <section class="cat shelf" id="shelf-live" aria-labelledby="shelf-live-h">
-  <div class="sec"><h2 id="shelf-live-h">Live with others</h2><a class="count" href="games/#live">All games ▸</a></div>
+  <div class="sec"><h2 id="shelf-live-h">Live with others</h2><a class="count" href="games/#live">All games</a></div>
   <p class="cat-sub">Play along with everyone at the same time.</p>
   <ul class="grid row"><li><a class="frame" href="pickle-housie/">
       <h3>Pickle Housie</h3>
@@ -520,7 +563,7 @@ a.ph-card:hover{border-color:var(--lime)}
     </a></li></ul>
 </section>
 <section class="cat shelf" id="shelf-odd" aria-labelledby="shelf-odd-h">
-  <div class="sec"><h2 id="shelf-odd-h">Something different</h2><a class="count" href="games/#odd">All games ▸</a></div>
+  <div class="sec"><h2 id="shelf-odd-h">Something different</h2><a class="count" href="games/#odd">All games</a></div>
   <p class="cat-sub">Drive, scrub, fish, mix and the 90s classics.</p>
   <ul class="grid row"><li><a class="frame" href="dill-drive/">
       <h3>Dill Drive</h3>
@@ -559,8 +602,9 @@ a.ph-card:hover{border-color:var(--lime)}
     </a></li></ul>
 </section>
 <section aria-label="Drop alerts" class="alerts"><div id="pa-home-bell"></div><div id="pa-install"></div></section>
-<p class="ph-hot"><a href="leaderboards/">🏆 Today's top players: Hot Pickle ▸</a></p>
+<p class="ph-hot"><a class="ph-link" href="leaderboards/">🏆 Today's top players: Hot Pickle</a></p>
 <a class="ph-allbtn" href="games/"><span><b>See all 40 games</b><span>Pick a vibe or browse the full list</span></span><span class="ph-allgo" aria-hidden="true">▸</span></a>
+<p class="ph-cta2"><a class="ph-link" href="games/#pick">Not sure? Help me pick</a></p>
 
   <footer><div class="pa-social"><span class="pa-social-label">Follow</span><a href="https://x.com/picklearcadeHQ" target="_blank" rel="noopener" aria-label="Pickle Arcade on X (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@picklearcadeHQ</a><a href="https://www.reddit.com/r/picklearcade/" target="_blank" rel="noopener" aria-label="Pickle Arcade on Reddit (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>r/picklearcade</a></div><b>Pickle Arcade</b> New puzzles daily. Scores stay in your browser unless you post one to a daily leaderboard. Unofficial fan games, not affiliated with any studio, network or publisher.</footer>
 </main>
