@@ -41,7 +41,6 @@
     { slug: "brinesweeper", name: "Brinesweeper", icon: "🫙", blurb: "The old mines game, with brine jars." },
     { slug: "jar-pet", name: "Jar Pet", icon: "🥚", blurb: "Hatch a pickle. Keep it happy." },
     { slug: "quick-dill", name: "Quick Dill", icon: "⚡", blurb: "Tap the instant the jar pops." },
-    { slug: "super-over", name: "Super Over", icon: "🏏", blurb: "Six balls, two wickets, one target." },
     { slug: "pickle-stall", name: "Pickle Stall", icon: "🪙", blurb: "Give the right change, fast." },
     { slug: "gherkin-fishin", name: "Gherkin Gone Fishin'", icon: "🎣", blurb: "Tap to cast, hold to reel." },
     { slug: "brine-lab", name: "Brine Lab", icon: "🧪", blurb: "Mix a brine, meet a pickle." },
