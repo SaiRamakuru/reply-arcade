@@ -636,7 +636,7 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
       var a = cands[i], g = (a.getAttribute("href") || "").split("/")[0];
       if (g && !seen[g]) {
         var nm = a.querySelector("b, h3"); $("pa-try-a").href = a.getAttribute("href");
-        $("pa-try-a").textContent = (nm ? nm.textContent : g) + " \u25b8"; $("ph-try").hidden = false; break;
+        $("pa-try-a").textContent = (nm ? nm.textContent : g); $("ph-try").hidden = false; break;
       }
     }
   }
