@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Pixel Pickle · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Pixel Pickle is a free daily nonogram: a pixel art puzzle where row and column number clues reveal a hidden picture. A fresh grid every drop.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Pixel Pickle · Pickle Arcade"><meta property="og:description" content="Pixel Pickle is a free daily nonogram: a pixel art puzzle where row and column number clues reveal a hidden picture. A fresh grid every drop."><meta property="og:url" content="https://pickle-arcade.com/pixel-pickle/"><meta property="og:image" content="https://pickle-arcade.com/og/pixel-pickle.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pixel Pickle on Pickle Arcade: Crack the clues. Reveal the picture."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pixel Pickle · Pickle Arcade"><meta name="twitter:description" content="Pixel Pickle is a free daily nonogram: a pixel art puzzle where row and column number clues reveal a hidden picture. A fresh grid every drop."><meta name="twitter:image" content="https://pickle-arcade.com/og/pixel-pickle.png"><link rel="canonical" href="https://pickle-arcade.com/pixel-pickle/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pixel Pickle", "url": "https://pickle-arcade.com/pixel-pickle/", "description": "Pixel Pickle is a free daily nonogram: a pixel art puzzle where row and column number clues reveal a hidden picture. A fresh grid every drop.", "image": "https://pickle-arcade.com/og/pixel-pickle.png", "genre": ["Puzzle", "Logic"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, then the drop: a gold-framed question card and two big buttons (lime A, pickle-red B). After a vote both turn into split bars. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<link rel="stylesheet" href="../acts.css">
+<style>
+/* Pickle picks: shared bits */
+.foot{color:var(--muted);font-size:13.5px}.foot p{margin:6px 0}
+.nres{background:var(--paper);padding:14px;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+.nres-h{margin:0;font-family:var(--f-read,var(--f-display));font-weight:700;font-size:20px;color:var(--gold)}
+.nres-sub{margin:0;color:var(--muted);font-size:15px}
+.nres .score{margin:0;line-height:1.1}
+/* Pixel Pickle: a gold-framed puzzle grid. Number clues sit on the top and left, filled squares are lime, X marks are faint.
+   On solve the squares turn into the coloured pixel picture on a cream background. */
+.px{display:flex;flex-direction:column;align-items:center;gap:12px}
+.px-hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.px-hud .chip{font-size:13px;padding:5px 10px}
+.px-board{--n:10;width:min(100%,470px);display:grid;grid-template-columns:max-content repeat(var(--n),minmax(0,1fr));gap:1px;padding:6px;background:#22103F;border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.px-board:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.px-k{background:transparent}
+.px-cc,.px-rc{font-family:var(--f-mono);font-weight:700;color:var(--ink);line-height:1.15;font-size:clamp(10px,3.1vw,14px);transition:opacity .2s}
+.px-cc{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 0 4px}
+.px-rc{display:flex;justify-content:flex-end;align-items:center;gap:.45em;padding:0 6px 0 2px;white-space:nowrap}
+.px-cc.ok,.px-rc.ok{opacity:.32}
+.px-cc.hl,.px-rc.hl{color:var(--gold)}
+.px-c{aspect-ratio:1/1;min-width:0;background:#3A1D63;cursor:pointer;position:relative;border-radius:2px}
+.px-c.gr{border-right:2px solid var(--line)}
+.px-c.gb{border-bottom:2px solid var(--line)}
+.px-c.on{background:var(--lime);box-shadow:inset 0 -3px 0 var(--lime-deep)}
+.px-c.x::after{content:"";position:absolute;inset:28%;background:linear-gradient(45deg,transparent 42%,var(--muted) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,var(--muted) 42% 58%,transparent 58%);opacity:.75}
+.px-c.bad{background:#C62E28;box-shadow:inset 0 0 0 2px #FF8A8A}
+.px-c.kc{outline:2px solid var(--gold);outline-offset:-2px;z-index:1}
+.px-board.done{background:#FFF6DA}
+.px-board.done .px-cc,.px-board.done .px-rc{color:var(--hi-ink)}
+.px-board.done .px-c{border-radius:0;box-shadow:none;cursor:default;border:0}
+.px-board.done .px-c::after{display:none}
+.px-title{margin:0;font-family:var(--f-pixel);font-size:clamp(13px,4vw,17px);color:var(--lime);text-align:center;line-height:1.4}
+.px-tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.px-tools .filter{min-height:44px;padding:8px 12px;font-size:15.5px}
+.px-tools .filter:disabled{opacity:.45;cursor:default}
+.bw-tip{margin:0;text-align:center;color:var(--muted);font-size:14.5px}
+#act-area{width:min(100%,470px)}
+.px .nres{box-shadow:6px 6px 0 var(--hard)}
+
+</style>
+<link rel="stylesheet" href="../ux.css?v=ux5">
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+  <header class="mast">
+    <h1 class="logo">PIXEL <span class="mark">PICKLE</span></h1>
+    <div class="chips"><span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span><span class="chip" title="Your best time this drop">⏱ best <b id="bestchip">–</b></span></div>
+  </header>
+  <p class="howto">Fill squares so every row and column matches its numbers. A pixel picture appears.</p>
+  <script src="pics.js"></script>
+  <main id="stage" class="px">
+    <div class="px-hud"><span class="chip">🖼 <b id="pxsize">10×10</b></span><span class="chip">⏱ <b id="pxtime">0:00</b></span><span class="chip">🔍 Checks <b id="pxchecks">0</b></span></div>
+    <div class="px-board" id="board" role="grid" aria-label="Picture puzzle grid" tabindex="0"></div>
+    <p class="px-title" id="pxtitle" hidden></p>
+    <div class="px-tools" id="tools">
+      <button type="button" class="filter" id="mfill" aria-pressed="true">■ Fill</button>
+      <button type="button" class="filter" id="mx" aria-pressed="false">✕ Mark X</button>
+      <button type="button" class="filter" id="undo">↶ Undo</button>
+      <button type="button" class="filter" id="check">🔍 Check</button>
+    </div>
+    <p class="bw-tip" id="tip">Tap a square to fill it, or drag along a row. Long press or right click marks an X.</p>
+    <div id="act-area"></div>
+  </main>
+
+<details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Pixel Pickle</h2><p>The numbers beside each row and above each column tell you the runs of filled squares in that line, in order. A clue of 3 1 means a run of 3 filled squares, at least one gap, then 1 more. Tap a square to fill it, or drag along a row or column to fill several. Switch to Mark X (or long press, or right click) to mark squares you know are empty. Use the clues together until every line fits and the pixel picture appears in colour. Check marks any wrong squares in red and adds to your check count.</p><h2>FAQ</h2><h3>Is it the same picture for everyone?</h3><p>Yes. Every drop has one picture for all players. The morning drop is a 10 by 10 grid and the evening drop is a 12 by 12 grid.</p><h3>Do I ever need to guess?</h3><p>No. Every picture has exactly one answer and can be solved with logic alone, one row or column at a time.</p><h3>Does Check cost me anything?</h3><p>Check shows any wrong squares in red. It doesn&#x27;t change your points, but your check count shows on your result.</p><h3>What are the pictures?</h3><p>Original pixel art drawn for Pickle Arcade: pickles, snacks, cricket gear, movie night things, animals and more.</p><h3>How often is there a new one?</h3><p>Every drop, twice a day at 11:30 AM and 8:30 PM US Eastern, brings a fresh round and fresh points.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish a round during the current drop to earn 2 Pickle Points, once per drop and up to 20 a day across the arcade. Extra rounds are just for fun. Spend points in the Pickle Shop.</p></details>
+  <footer class="foot">
+    <p>A fresh Pixel Pickle picture comes with every drop at 11:30 AM and 8:30 PM US Eastern. Solve one per drop for Pickle Points.</p>
+    <p>Just for fun. An original puzzle game made by Pickle Arcade. Not connected to any company or brand.</p>
+  </footer>
+</div>
+<script src="../drops.js?v=ux5"></script>
+<script>
+/* Shared helpers for the Pickle picks games (Dec 16). Every finished round's share box starts "<Game> · #N" (today's drop),
+   so brag.js gives +2 Pickle Points once per drop. Repeat rounds in the same drop are free play. */
+var PK = (function () {
+  "use strict";
+  var D = window.PKDrops, N = D.dropNow();
+  function $(id) { return document.getElementById(id); }
+  function store(pre) {
+    return {
+      get: function (k, d) { try { var v = localStorage.getItem(pre + ":" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set: function (k, v) { try { localStorage.setItem(pre + ":" + k, JSON.stringify(v)); } catch (e) {} }
+    };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function seeded(slug, extra) { return D.rng(D.hash(slug + "#" + N + (extra ? ":" + extra : ""))); }
+  // One flat result card: headline, big number, one line, then Again (primary) / Play other games / Brag. Share text sits in a hidden box.
+  function result(o) {
+    var a = $("act-area");
+    a.innerHTML = '<section class="nres result" aria-label="Result">' +
+      '<p class="nres-h">' + esc(o.head) + '</p><p class="score">' + esc(o.big) + '</p><p class="nres-sub">' + esc(o.sub) + "</p>" +
+      '<div class="pk-acts"><button type="button" class="pk-act pri" id="again"><span class="l">' + esc(o.again || "Play again ▸") + '</span><span class="s">' +
+      esc(o.againSub || "This drop's points count once") + "</span></button>" +
+      '<a class="pk-act" href="../" data-act="games">Play other games</a><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
+      '<textarea id="' + o.box + '" class="pk-sharebox" readonly rows="3" tabindex="-1" aria-hidden="true"></textarea></section>';
+    $(o.box).value = o.name + " · #" + N + "\n" + o.line + "\n" + (o.url || ("https://pickle-arcade.com/" + o.slug + "/"));
+    $("again").onclick = function () { a.innerHTML = ""; if (o.onAgain) o.onAgain(); };
+  }
+  // Is enough of el on screen to play? need = px from its top that must show above the fixed bottom menu (about 100px).
+  function inView(el, need) {
+    var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+    if (!r.height && !r.width) return true;            // not laid out (tests): treat as visible
+    return r.top >= -10 && r.top + (need || r.height) <= vh - 100;
+  }
+  function chip(v) { var c = $("bestchip"); if (c) c.textContent = v; }
+  var dn = $("dayno"); if (dn) dn.textContent = N;
+  return { D: D, N: N, $: $, store: store, esc: esc, seeded: seeded, result: result, chip: chip, inView: inView };
+})();
+
+/* Pixel Pickle: a daily picture logic puzzle (nonogram). Original code; original pixel pictures in pics.js.
+   Morning drop (11:30 AM ET, odd drop numbers) = one 10x10 picture. Evening drop (8:30 PM ET, even) = one 12x12.
+   Pictures come in a fixed shuffled order, one per day per size, so everyone gets the same picture each drop.
+   Every picture was checked offline to be uniquely solvable by row/column line logic alone.
+   Controls: tap or drag to fill (a drag sticks to the row or column it starts in), Mark-X mode, right click or long press marks X.
+   Mistakes are never shown on their own; Check marks wrong squares in red and counts as a check.
+   Solving reveals the picture in colour and its title, then one flat result card. Share line 2: "Popcorn · 3:05 · 0 checks". */
+(function () {
+  "use strict";
+  var $ = PK.$, S = PK.store("pixelpickle"), DATA = window.PXP_PICS, N = PK.N, D = PK.D;
+  var EMPTY = 0, FILL = 1, XM = 2;
+  var pic, n, sol, rcl, ccl, st, mode = FILL, checks, t0, tAcc, tick, solved, daily, freeK = 0, undo, cells, cur = 0, drag = null;
+
+  function parse(e) { var rows = e[1].split("/"); return { t: e[0], rows: rows }; }
+  function order(len, key) {
+    var r = D.rng(D.hash("pixel-pickle:" + key)), a = [];
+    for (var i = 0; i < len; i++) a.push(i);
+    for (i = len - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  // The drop's picture: odd drops (morning) are 10x10, even drops (evening) are 12x12. Day k of each size gets the k-th picture of its shuffled order.
+  function dailyPick(drop) {
+    var big = drop % 2 === 0, list = big ? DATA.p12 : DATA.p10, o = order(list.length, big ? "o12" : "o10");
+    return parse(list[o[Math.floor((drop - 1) / 2) % o.length]]);
+  }
+  function freePick(k, avoid) {
+    var r = PK.seeded("pixel-pickle", "free" + k), list = r() < 0.5 ? DATA.p10 : DATA.p12, p;
+    do { p = parse(list[Math.floor(r() * list.length)]); } while (p.t === avoid);
+    return p;
+  }
+  function runs(a) { var out = [], c = 0; for (var i = 0; i < a.length; i++) { if (a[i]) c++; else if (c) { out.push(c); c = 0; } } if (c) out.push(c); return out; }
+  function rowOf(arr, r) { return arr.slice(r * n, r * n + n); }
+  function colOf(arr, c) { var o = []; for (var r = 0; r < n; r++) o.push(arr[r * n + c]); return o; }
+  function same(a, b) { return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); }
+  function fmt(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function elapsed() { return tAcc + (t0 ? (Date.now() - t0) / 1000 : 0); }
+
+  function load(p, isDaily) {
+    pic = p; daily = isDaily; n = p.rows.length; sol = [];
+    p.rows.forEach(function (row) { for (var c = 0; c < n; c++) sol.push(row[c] === "." ? 0 : 1); });
+    rcl = []; ccl = [];
+    for (var i = 0; i < n; i++) { rcl.push(runs(rowOf(sol, i))); ccl.push(runs(colOf(sol, i))); }
+    st = []; for (i = 0; i < n * n; i++) st.push(EMPTY);
+    checks = 0; tAcc = 0; t0 = 0; solved = false; undo = []; cur = 0; stopTick();
+    if (daily) {
+      var sv = S.get("g:" + N, null);
+      if (sv && sv.s && sv.s.length === n * n) { st = sv.s.split("").map(Number); tAcc = sv.t || 0; checks = sv.c || 0; }
+      if (S.get("done:" + N, null)) st = sol.slice();
+    }
+    build(); hud();
+    $("pxtitle").hidden = true; $("tools").hidden = false; $("tip").hidden = false;
+    $("tip").textContent = daily ? "Tap a square to fill it, or drag along a row. Long press or right click marks an X."
+      : "Free play: a bonus picture, just for fun.";
+    $("pxsize").textContent = n + "×" + n + (daily ? (N % 2 ? " · morning" : " · evening") : " · free play");
+    if (isSolved()) win(true);
+  }
+  function build() {
+    var b = $("board"), g = n === 10 ? 5 : 4, h = '<div class="px-k" aria-hidden="true"></div>';
+    b.style.setProperty("--n", n); b.className = "px-board";
+    for (var c = 0; c < n; c++) h += '<div class="px-cc" id="cc' + c + '" aria-label="Column ' + (c + 1) + " clue " + ccl[c].join(" ") + '">' + ccl[c].map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>";
+    for (var r = 0; r < n; r++) {
+      h += '<div class="px-rc" id="rc' + r + '" aria-label="Row ' + (r + 1) + " clue " + rcl[r].join(" ") + '">' + rcl[r].map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>";
+      for (c = 0; c < n; c++) {
+        var cls = "px-c" + ((c + 1) % g === 0 && c < n - 1 ? " gr" : "") + ((r + 1) % g === 0 && r < n - 1 ? " gb" : "");
+        h += '<div class="' + cls + '" data-i="' + (r * n + c) + '" role="gridcell"></div>';
+      }
+    }
+    b.innerHTML = h;
+    cells = [].slice.call(b.querySelectorAll(".px-c"));
+    for (var i = 0; i < n * n; i++) paint(i);
+    for (i = 0; i < n; i++) { lineOk(i, -1); lineOk(-1, i); }
+  }
+  function paint(i) {
+    var e = cells[i];
+    e.classList.toggle("on", st[i] === FILL); e.classList.toggle("x", st[i] === XM); e.classList.remove("bad");
+    e.setAttribute("aria-label", "Row " + (Math.floor(i / n) + 1) + ", column " + (i % n + 1) + (st[i] === FILL ? ", filled" : st[i] === XM ? ", marked empty" : ""));
+  }
+  function filled(a) { return a.map(function (v) { return v === FILL ? 1 : 0; }); }
+  function lineOk(r, c) {
+    if (r >= 0) { var okr = same(runs(filled(rowOf(st, r))), rcl[r]); $("rc" + r).classList.toggle("ok", okr); return okr; }
+    var okc = same(runs(filled(colOf(st, c))), ccl[c]); $("cc" + c).classList.toggle("ok", okc); return okc;
+  }
+  function isSolved() { for (var i = 0; i < n; i++) if (!same(runs(filled(rowOf(st, i))), rcl[i]) || !same(runs(filled(colOf(st, i))), ccl[i])) return false; return true; }
+  function set(i, v) { st[i] = v; paint(i); lineOk(Math.floor(i / n), -1); lineOk(-1, i % n); }
+  function hud() { $("pxtime").textContent = fmt(elapsed()); $("pxchecks").textContent = checks; }
+  function startTick() { if (t0 || solved) return; t0 = Date.now(); tick = setInterval(hud, 1000); }
+  function stopTick() { if (t0) { tAcc += (Date.now() - t0) / 1000; t0 = 0; } if (tick) clearInterval(tick); tick = null; }
+  function save() { if (daily && !solved) S.set("g:" + N, { s: st.join(""), t: Math.floor(elapsed()), c: checks }); }
+
+  // One action = one tap, or one drag along a line. It only changes squares that were in the same state as the first one.
+  function begin(i, xm) {
+    if (solved) return;
+    var o = st[i];
+    drag = { i0: i, r0: Math.floor(i / n), c0: i % n, from: o, to: xm ? (o === XM ? EMPTY : XM) : (o === FILL ? EMPTY : FILL), axis: null, batch: [], last: i };
+    apply(i); startTick();
+  }
+  function apply(i) { if (st[i] !== drag.from || st[i] === drag.to) return; drag.batch.push([i, st[i]]); set(i, drag.to); }
+  function extend(i) {
+    if (!drag || drag.pending || i === drag.last) return;
+    var r = Math.floor(i / n), c = i % n;
+    if (!drag.axis) { if (r === drag.r0 && c === drag.c0) return; drag.axis = Math.abs(c - drag.c0) >= Math.abs(r - drag.r0) ? "r" : "c"; }
+    drag.last = i;
+    if (drag.axis === "r") { var a = Math.min(c, drag.c0), z = Math.max(c, drag.c0); for (var k = a; k <= z; k++) apply(drag.r0 * n + k); }
+    else { a = Math.min(r, drag.r0); z = Math.max(r, drag.r0); for (k = a; k <= z; k++) apply(k * n + drag.c0); }
+  }
+  function finish() {
+    if (!drag) return;
+    var d = drag; drag = null; if (d.lp) clearTimeout(d.lp);
+    if (d.batch.length) undo.push(d.batch);
+    save();
+    if (isSolved()) win(false);
+  }
+  function cellFrom(el) { el = el && el.closest ? el.closest(".px-c") : null; return el && $("board").contains(el) ? +el.getAttribute("data-i") : -1; }
+  function at(x, y) { return document.elementFromPoint ? cellFrom(document.elementFromPoint(x, y)) : -1; }
+
+  var B = $("board");
+  B.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  B.addEventListener("pointerdown", function (e) {
+    var i = cellFrom(e.target); if (i < 0 || solved || drag) return;
+    e.preventDefault();
+    var xm = e.button === 2 || mode === XM, touch = e.pointerType === "touch" || e.pointerType === "pen";
+    cur = i; showCursor(false);
+    if (touch && !xm) {
+      // Hold still for a moment to mark an X; move or lift sooner for a normal fill.
+      drag = { pending: true, i0: i, lp: setTimeout(function () { if (drag && drag.pending) { drag = null; begin(i, true); if (navigator.vibrate) navigator.vibrate(15); } }, 450) };
+    } else begin(i, xm);
+    try { B.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  B.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var i = at(e.clientX, e.clientY); if (i < 0) return;
+    if (drag.pending) { if (i === drag.i0) return; clearTimeout(drag.lp); var i0 = drag.i0; drag = null; begin(i0, false); }
+    extend(i);
+  });
+  function up() { if (drag && drag.pending) { clearTimeout(drag.lp); var i0 = drag.i0; drag = null; begin(i0, false); } finish(); }
+  B.addEventListener("pointerup", up);
+  B.addEventListener("pointercancel", up);
+  B.addEventListener("lostpointercapture", function () { if (drag && !drag.pending) finish(); });
+
+  // Keyboard: arrows move, Space or Enter acts in the current mode, X marks.
+  function showCursor(on) { cells.forEach(function (c, i) { c.classList.toggle("kc", on && i === cur); }); }
+  B.addEventListener("keydown", function (e) {
+    if (solved) return;
+    var r = Math.floor(cur / n), c = cur % n, k = e.key;
+    if (k === "ArrowUp") r = (r + n - 1) % n; else if (k === "ArrowDown") r = (r + 1) % n; else if (k === "ArrowLeft") c = (c + n - 1) % n; else if (k === "ArrowRight") c = (c + 1) % n;
+    else if (k === " " || k === "Enter" || k === "x" || k === "X") { e.preventDefault(); begin(cur, k === "x" || k === "X" || mode === XM); finish(); showCursor(true); return; }
+    else return;
+    e.preventDefault(); cur = r * n + c; showCursor(true);
+  });
+  B.addEventListener("blur", function () { showCursor(false); });
+
+  function setMode(m) { mode = m; $("mfill").setAttribute("aria-pressed", String(m === FILL)); $("mx").setAttribute("aria-pressed", String(m === XM)); }
+  $("mfill").onclick = function () { setMode(FILL); };
+  $("mx").onclick = function () { setMode(XM); };
+  $("undo").onclick = function () {
+    if (solved) return;
+    var b = undo.pop(); if (!b) { $("tip").textContent = "Nothing to undo."; return; }
+    for (var j = b.length - 1; j >= 0; j--) set(b[j][0], b[j][1]);
+    save();
+  };
+  $("check").onclick = function () {
+    if (solved) return;
+    checks++; startTick();
+    var bad = 0;
+    for (var i = 0; i < n * n; i++) if ((st[i] === FILL && !sol[i]) || (st[i] === XM && sol[i])) { cells[i].classList.add("bad"); bad++; }
+    $("tip").textContent = bad ? bad + " square" + (bad === 1 ? " is" : "s are") + " wrong (in red). Fix " + (bad === 1 ? "it" : "them") + " and carry on." : "No mistakes so far. Keep going.";
+    hud(); save();
+  };
+
+  function win(restored) {
+    solved = true; stopTick();
+    var t = Math.floor(elapsed()), done = daily ? S.get("done:" + N, null) : null;
+    if (restored && done) { t = done.t; checks = done.c; }
+    hud();
+    // Reveal the picture in colour.
+    $("board").classList.add("done");
+    for (var i = 0; i < n * n; i++) {
+      var ch = pic.rows[Math.floor(i / n)][i % n];
+      st[i] = sol[i] ? FILL : EMPTY; cells[i].className = cells[i].className.replace(/\b(on|x|bad|kc)\b/g, "").trim();
+      cells[i].style.background = sol[i] ? DATA.pal[ch] : "#FFF6DA";
+    }
+    for (i = 0; i < n; i++) { $("rc" + i).classList.add("ok"); $("cc" + i).classList.add("ok"); }
+    $("pxtitle").textContent = pic.t + " revealed!"; $("pxtitle").hidden = false;
+    $("tools").hidden = true; $("tip").hidden = true;
+    var best = null;
+    if (daily) {
+      if (!done) S.set("done:" + N, { t: t, c: checks });
+      best = S.get("best:" + N, null);
+      if (best == null || t < best) { best = t; S.set("best:" + N, t); }
+      showBest();
+    }
+    var cl = checks + (checks === 1 ? " check" : " checks");
+    PK.result({ box: "pxsb", name: "Pixel Pickle", slug: "pixel-pickle",
+      head: checks === 0 ? "Solved clean: " + pic.t + "!" : "Solved: " + pic.t + "!", big: fmt(t),
+      sub: n + "×" + n + " picture with " + cl + "." + (daily ? " Best this drop: " + fmt(best) + "." : " Free play, no points."),
+      line: pic.t + " · " + fmt(t) + " · " + cl, again: "Another picture ▸", againSub: "Free play, just for fun",
+      onAgain: function () { freeK++; load(freePick(freeK, pic.t), false); } });
+  }
+  function showBest() { var b = S.get("best:" + N, null); PK.chip(b == null ? "–" : fmt(b)); }
+
+  document.addEventListener("visibilitychange", function () { if (document.hidden && t0 && !solved) { stopTick(); save(); } });
+  window.addEventListener("pagehide", save);
+
+  load(dailyPick(N), true); showBest();
+  window.__pxp = {
+    get n() { return n; }, get pic() { return pic; }, get st() { return st; }, get solved() { return solved; }, get checks() { return checks; },
+    clues: function () { return { rows: rcl, cols: ccl }; }, dailyPick: dailyPick, freePick: freePick,
+    tap: function (i, xm) { begin(i, !!xm); finish(); }, drag: function (a, b) { begin(a, false); extend(b); finish(); }
+  };
+})();
+
+</script>
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../brag.js" data-game="pixel-pickle" defer></script>
+<script src="../ux.js?v=ux6" defer></script>
+</body>
+</html>

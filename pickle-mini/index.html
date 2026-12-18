@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Pickle Mini · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Pickle Mini is a free daily mini crossword built from TV trivia: 5 to 8 pop culture answers on a tiny grid. A new puzzle every drop on Pickle Arcade.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Pickle Mini · Pickle Arcade"><meta property="og:description" content="Pickle Mini is a free daily mini crossword built from TV trivia: 5 to 8 pop culture answers on a tiny grid. A new puzzle every drop on Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/pickle-mini/"><meta property="og:image" content="https://pickle-arcade.com/og/pickle-mini.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Mini on Pickle Arcade: A tiny crossword of TV trivia."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pickle Mini · Pickle Arcade"><meta name="twitter:description" content="Pickle Mini is a free daily mini crossword built from TV trivia: 5 to 8 pop culture answers on a tiny grid. A new puzzle every drop on Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og/pickle-mini.png"><link rel="canonical" href="https://pickle-arcade.com/pickle-mini/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pickle Mini", "url": "https://pickle-arcade.com/pickle-mini/", "description": "Pickle Mini is a free daily mini crossword built from TV trivia: 5 to 8 pop culture answers on a tiny grid. A new puzzle every drop on Pickle Arcade.", "image": "https://pickle-arcade.com/og/pickle-mini.png", "genre": ["Puzzle", "Crossword", "Trivia"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, then the drop: a gold-framed question card and two big buttons (lime A, pickle-red B). After a vote both turn into split bars. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<link rel="stylesheet" href="../acts.css">
+<style>
+/* Pickle picks: shared bits */
+.foot{color:var(--muted);font-size:13.5px}.foot p{margin:6px 0}
+.nres{background:var(--paper);padding:14px;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+.nres-h{margin:0;font-family:var(--f-read,var(--f-display));font-weight:700;font-size:20px;color:var(--gold)}
+.nres-sub{margin:0;color:var(--muted);font-size:15px}
+.nres .score{margin:0;line-height:1.1}
+/* Pickle Mini: a small daily crossword in a gold frame. Lime squares are letters, deep purple are blocks.
+   The clue for the selected word sits above the grid; an A-Z key pad sits under it. */
+.pm{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pm-hud{display:flex;gap:8px}
+.pm-hud .chip{font-size:14px;padding:5px 12px}
+.pm-cluebar{width:min(100%,400px);display:flex;align-items:stretch;gap:6px}
+.pm-nav{flex:0 0 44px;min-height:56px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink,#F6F1FF);font-size:24px;cursor:pointer;padding:0}
+.pm-clue{flex:1;margin:0;min-height:56px;display:flex;align-items:center;gap:8px;padding:6px 10px;border:2px solid var(--gold);border-radius:8px;background:var(--paper);font-family:var(--f-read);font-size:15px;line-height:1.3;text-align:left}
+.pm-clue b{font-family:var(--f-mono);color:var(--lime);font-size:13px;flex:0 0 auto}
+.pm-board{width:min(100%,400px);display:grid;gap:3px;padding:6px;background:#1B0B2E;border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.pm-cell{position:relative;aspect-ratio:1/1;min-width:0;min-height:0;padding:0;border:0;border-radius:4px;background:#F4F8E8;color:#1B0B2E;font-family:var(--f-mono);font-weight:700;font-size:clamp(18px,6vw,28px);cursor:pointer;display:flex;align-items:center;justify-content:center;text-transform:uppercase}
+.pm-cell.blk{background:transparent;cursor:default}
+.pm-cell .n{position:absolute;top:2px;left:4px;font-size:10px;font-weight:700;color:#4A3A66;line-height:1}
+.pm-cell.word{background:#D7F2A6}
+.pm-cell.cur{background:var(--gold);box-shadow:inset 0 0 0 2px #A8740C}
+.pm-cell.wr{color:#C0262D}
+.pm-cell.wr::after{content:"";position:absolute;left:12%;right:12%;top:50%;height:2px;background:#C0262D;transform:rotate(-20deg)}
+.pm-cell.rv{color:var(--lime-deep)}
+.pm-cell.rv::before{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--lime-deep)}
+.pm-tools{width:min(100%,400px);display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pm-tool{min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink,#F6F1FF);font-family:var(--f-read);font-size:15px;font-weight:700;cursor:pointer}
+.pm-kb{width:min(100%,400px);display:grid;grid-template-columns:repeat(7,1fr);gap:5px;touch-action:manipulation}
+.pm-key{min-height:46px;border:2px solid var(--line);border-radius:8px;background:#3A1D63;color:var(--ink,#F6F1FF);font-family:var(--f-mono);font-weight:700;font-size:18px;cursor:pointer;padding:0}
+.pm-key:active{background:var(--lime-deep)}
+.pm-key.bk{grid-column:span 2;font-size:15px}
+.pm-list{width:min(100%,400px);display:grid;grid-template-columns:1fr;gap:6px}
+.pm-list h2{margin:6px 0 0;font-family:var(--f-display);color:var(--lime);font-size:18px}
+.pm-list ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.pm-list button{width:100%;text-align:left;min-height:44px;display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink,#F6F1FF);font-family:var(--f-read);font-size:14.5px;line-height:1.3;cursor:pointer}
+.pm-list button b{font-family:var(--f-mono);color:var(--lime);flex:0 0 28px}
+.pm-list button.on{border-color:var(--gold)}
+.pm-list button.ok{opacity:.55}
+.pm-list button.ok span{text-decoration:line-through}
+#act-area{width:min(100%,400px)}
+.pm .nres{box-shadow:6px 6px 0 var(--hard)}
+@media (min-width:720px){.pm-list{grid-template-columns:1fr 1fr;width:min(100%,640px)}}
+
+</style>
+<link rel="stylesheet" href="../ux.css?v=ux5">
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+  <header class="mast">
+    <h1 class="logo">PICKLE <span class="mark">MINI</span></h1>
+    <div class="chips"><span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span><span class="chip" title="Your best time this drop">⏱ best <b id="bestchip">–</b></span></div>
+  </header>
+  <p class="howto">Tap a square, type the answer. Tap it again to switch across or down. Clues come from our TV trivia.</p>
+  <main id="stage" class="pm">
+    <div class="pm-hud"><span class="chip">⏱ <b id="pmtime">0:00</b></span><span class="chip">🔎 <b id="pmchecks">0</b></span><span class="chip">💡 <b id="pmhints">0</b></span></div>
+    <div class="pm-cluebar" id="pmbar">
+      <button type="button" class="pm-nav" id="pmprev" aria-label="Previous clue">‹</button>
+      <p class="pm-clue" id="pmclue" aria-live="polite"><b id="pmcnum">1A</b> <span id="pmctext"></span></p>
+      <button type="button" class="pm-nav" id="pmnext" aria-label="Next clue">›</button>
+    </div>
+    <div class="pm-board" id="pmboard" role="grid" aria-label="Pickle Mini crossword"></div>
+    <div class="pm-tools" id="pmtools">
+      <button type="button" class="pm-tool" id="pmcheck">🔎 Check</button>
+      <button type="button" class="pm-tool" id="pmreveal">💡 Reveal letter</button>
+    </div>
+    <div class="pm-kb" id="pmkb" aria-label="Letter keys"></div>
+    <div id="act-area"></div>
+    <section class="pm-list" id="pmlist" aria-label="Clues"></section>
+  </main>
+  <script src="pool.js"></script>
+
+<details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Pickle Mini</h2><p>Tap a square and type. Tap the same square again to switch between across and down. The clue for the word you are on shows above the grid, and every clue is listed below it. Type with your keyboard or the letter pad under the grid. The timer starts with your first letter. Check marks wrong letters in red, and Reveal letter fills in the square you are on. Fill every square correctly to finish.</p><h2>FAQ</h2><h3>Where do the clues come from?</h3><p>Every clue is a question from Pickle Arcade&#x27;s own TV trivia, with the show named in brackets. The answer is one word.</p><h3>Is it the same puzzle for everyone?</h3><p>Yes. Each drop has one mini, built the same way for every player. Another mini after that is free play.</p><h3>Do Check and Reveal letter cost anything?</h3><p>No points are lost. Your result just shows how many checks and hints you used, so a clean solve looks better when you brag.</p><h3>How often is there a new one?</h3><p>Every drop, twice a day at 11:30 AM and 8:30 PM US Eastern, brings a fresh round and fresh points.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish a round during the current drop to earn 2 Pickle Points, once per drop and up to 20 a day across the arcade. Extra rounds are just for fun. Spend points in the Pickle Shop.</p></details>
+  <footer class="foot">
+    <p>A fresh Pickle Mini round comes with every drop at 11:30 AM and 8:30 PM US Eastern. Finish one per drop for Pickle Points.</p>
+    <p>Just for fun. An unofficial fan game made by Pickle Arcade. Shows are named in clues only for trivia. Not connected to any show, studio, network or brand.</p>
+  </footer>
+</div>
+<script src="../drops.js?v=ux5"></script>
+<script>
+/* Shared helpers for the Pickle picks games (Dec 16). Every finished round's share box starts "<Game> · #N" (today's drop),
+   so brag.js gives +2 Pickle Points once per drop. Repeat rounds in the same drop are free play. */
+var PK = (function () {
+  "use strict";
+  var D = window.PKDrops, N = D.dropNow();
+  function $(id) { return document.getElementById(id); }
+  function store(pre) {
+    return {
+      get: function (k, d) { try { var v = localStorage.getItem(pre + ":" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set: function (k, v) { try { localStorage.setItem(pre + ":" + k, JSON.stringify(v)); } catch (e) {} }
+    };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function seeded(slug, extra) { return D.rng(D.hash(slug + "#" + N + (extra ? ":" + extra : ""))); }
+  // One flat result card: headline, big number, one line, then Again (primary) / Play other games / Brag. Share text sits in a hidden box.
+  function result(o) {
+    var a = $("act-area");
+    a.innerHTML = '<section class="nres result" aria-label="Result">' +
+      '<p class="nres-h">' + esc(o.head) + '</p><p class="score">' + esc(o.big) + '</p><p class="nres-sub">' + esc(o.sub) + "</p>" +
+      '<div class="pk-acts"><button type="button" class="pk-act pri" id="again"><span class="l">' + esc(o.again || "Play again ▸") + '</span><span class="s">' +
+      esc(o.againSub || "This drop's points count once") + "</span></button>" +
+      '<a class="pk-act" href="../" data-act="games">Play other games</a><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
+      '<textarea id="' + o.box + '" class="pk-sharebox" readonly rows="3" tabindex="-1" aria-hidden="true"></textarea></section>';
+    $(o.box).value = o.name + " · #" + N + "\n" + o.line + "\n" + (o.url || ("https://pickle-arcade.com/" + o.slug + "/"));
+    $("again").onclick = function () { a.innerHTML = ""; if (o.onAgain) o.onAgain(); };
+  }
+  // Is enough of el on screen to play? need = px from its top that must show above the fixed bottom menu (about 100px).
+  function inView(el, need) {
+    var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+    if (!r.height && !r.width) return true;            // not laid out (tests): treat as visible
+    return r.top >= -10 && r.top + (need || r.height) <= vh - 100;
+  }
+  function chip(v) { var c = $("bestchip"); if (c) c.textContent = v; }
+  var dn = $("dayno"); if (dn) dn.textContent = N;
+  return { D: D, N: N, $: $, store: store, esc: esc, seeded: seeded, result: result, chip: chip, inView: inView };
+})();
+
+/* Pickle Mini. A small daily crossword (up to 7x7, 5 to 8 answers, every answer crosses another).
+   Answers and clues come from Pickle Arcade's own TV trivia bank (pool.js). Each drop picks entries with PK.seeded("pickle-mini")
+   and lays them out with the vendored layout generator below, retrying until the grid is connected, fits 7x7 and has 5+ answers.
+   Our own light player: tap a square (tap again to switch across/down), type with a keyboard or the on-screen A-Z pad.
+   Timer starts on the first letter. Check marks wrong letters, Reveal letter fills one. Solving shares "Pickle Mini · #N". */
+
+/* ---- Vendored: Crossword-Layout-Generator, layout_generator.js
+   https://github.com/MichaelWehar/Crossword-Layout-Generator
+   MIT License. Copyright (c) 2018 Michael Wehar. Additional credits: Itay Livni, Michael Blättler.
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+   files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+   modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software
+   is furnished to do so, subject to the following conditions:
+   The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+   OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+   LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+   IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+   Changes for Pickle Arcade: wrapped in a function scope (no globals), its debug console.log silenced, the Node export removed. ---- */
+var PickleMiniLayout = (function () {
+var console = { log: function () {} };
+// Author: Michael Wehar
+// Additional credits: Itay Livni, Michael Blättler
+// MIT License
+
+// Math functions
+function distance(x1, y1, x2, y2){
+  return Math.abs(x1 - x2) + Math.abs(y1 - y2);
+}
+
+function weightedAverage(weights, values){
+  var temp = 0;
+  for(let k = 0; k < weights.length; k++){
+    temp += weights[k] * values[k];
+  }
+
+  if(temp < 0 || temp > 1){
+    console.log("Error: " + values);
+  }
+
+  return temp;
+}
+
+
+// Component scores
+// 1. Number of connections
+function computeScore1(connections, word){
+  return (connections / (word.length / 2));
+}
+
+// 2. Distance from center
+function computeScore2(rows, cols, i, j){
+  return 1 - (distance(rows / 2, cols / 2, i, j) / ((rows / 2) + (cols / 2)));
+}
+
+// 3. Vertical versus horizontal orientation
+function computeScore3(a, b, verticalCount, totalCount){
+  if(verticalCount > totalCount / 2){
+    return a;
+  }
+  else if(verticalCount < totalCount / 2){
+    return b;
+  }
+  else{
+    return 0.5;
+  }
+}
+
+// 4. Word length
+function computeScore4(val, word){
+  return word.length / val;
+}
+
+
+// Word functions
+function addWord(best, words, table){
+  var bestScore = best[0];
+  var word = best[1];
+  var index = best[2];
+  var bestI = best[3];
+  var bestJ = best[4];
+  var bestO = best[5];
+
+  words[index].startx = bestJ + 1;
+  words[index].starty = bestI + 1;
+
+  if(bestO == 0){
+    for(let k = 0; k < word.length; k++){
+      table[bestI][bestJ + k] = word.charAt(k);
+    }
+    words[index].orientation = "across";
+  }
+  else{
+    for(let k = 0; k < word.length; k++){
+      table[bestI + k][bestJ] = word.charAt(k);
+    }
+    words[index].orientation = "down";
+  }
+  console.log(word + ", " + bestScore);
+}
+
+function assignPositions(words){
+  var positions = {};
+  for(let index in words){
+    var word = words[index];
+    if(word.orientation != "none"){
+      var tempStr = word.starty + "," + word.startx;
+      if(tempStr in positions){
+        word.position = positions[tempStr];
+      }
+      else{
+        // Object.keys is supported in ES5-compatible environments
+        positions[tempStr] = Object.keys(positions).length + 1;
+        word.position = positions[tempStr];
+      }
+    }
+  }
+}
+
+function computeDimension(words, factor){
+  var temp = 0;
+  for(let i = 0; i < words.length; i++){
+    if(temp < words[i].answer.length){
+      temp = words[i].answer.length;
+    }
+  }
+
+  return temp * factor;
+}
+
+
+// Table functions
+function initTable(rows, cols){
+  var table = [];
+  for(let i = 0; i < rows; i++){
+    for(let j = 0; j < cols; j++){
+      if(j == 0){
+        table[i] = ["-"];
+      }
+      else{
+        table[i][j] = "-";
+      }
+    }
+  }
+
+  return table;
+}
+
+function isConflict(table, isVertical, character, i, j){
+  if(character != table[i][j] && table[i][j] != "-"){
+    return true;
+  }
+  else if(table[i][j] == "-" && !isVertical && (i + 1) in table && table[i + 1][j] != "-"){
+    return true;
+  }
+  else if(table[i][j] == "-" && !isVertical && (i - 1) in table && table[i - 1][j] != "-"){
+    return true;
+  }
+  else if(table[i][j] == "-" && isVertical && (j + 1) in table[i] && table[i][j + 1] != "-"){
+    return true;
+  }
+  else if(table[i][j] == "-" && isVertical && (j - 1) in table[i] && table[i][j - 1] != "-"){
+    return true
+  }
+  else{
+    return false;
+  }
+}
+
+function attemptToInsert(rows, cols, table, weights, verticalCount, totalCount, word, index){
+  var bestI = 0;
+  var bestJ = 0;
+  var bestO = 0;
+  var bestScore = -1;
+
+  // Horizontal
+  for(let i = 0; i < rows; i++){
+    for(let j = 0; j < cols - word.length + 1; j++){
+      var isValid = true;
+      var atleastOne = false;
+      var connections = 0;
+      var prevFlag = false;
+
+      for(let k = 0; k < word.length; k++){
+        if(isConflict(table, false, word.charAt(k), i, j + k)){
+          isValid = false;
+          break;
+        }
+        else if(table[i][j + k] == "-"){
+          prevFlag = false;
+          atleastOne = true;
+        }
+        else{
+          if(prevFlag){
+            isValid = false;
+            break;
+          }
+          else{
+            prevFlag = true;
+            connections += 1;
+          }
+        }
+      }
+
+      if((j - 1) in table[i] && table[i][j - 1] != "-"){
+        isValid = false;
+      }
+      else if((j + word.length) in table[i] && table[i][j + word.length] != "-"){
+        isValid = false;
+      }
+
+      if(isValid && atleastOne && word.length > 1){
+        var tempScore1 = computeScore1(connections, word);
+        var tempScore2 = computeScore2(rows, cols, i, j + (word.length / 2), word);
+        var tempScore3 = computeScore3(1, 0, verticalCount, totalCount);
+        var tempScore4 = computeScore4(rows, word);
+        var tempScore = weightedAverage(weights, [tempScore1, tempScore2, tempScore3, tempScore4]);
+
+        if(tempScore > bestScore){
+          bestScore = tempScore;
+          bestI = i;
+          bestJ = j;
+          bestO = 0;
+        }
+      }
+    }
+  }
+
+  // Vertical
+  for(let i = 0; i < rows - word.length + 1; i++){
+    for(let j = 0; j < cols; j++){
+      var isValid = true;
+      var atleastOne = false;
+      var connections = 0;
+      var prevFlag = false;
+
+      for(let k = 0; k < word.length; k++){
+        if(isConflict(table, true, word.charAt(k), i + k, j)){
+          isValid = false;
+          break;
+        }
+        else if(table[i + k][j] == "-"){
+          prevFlag = false;
+          atleastOne = true;
+        }
+        else{
+          if(prevFlag){
+            isValid = false;
+            break;
+          }
+          else{
+            prevFlag = true;
+            connections += 1;
+          }
+        }
+      }
+
+      if((i - 1) in table && table[i - 1][j] != "-"){
+        isValid = false;
+      }
+      else if((i + word.length) in table && table[i + word.length][j] != "-"){
+        isValid = false;
+      }
+
+      if(isValid && atleastOne && word.length > 1){
+        var tempScore1 = computeScore1(connections, word);
+        var tempScore2 = computeScore2(rows, cols, i + (word.length / 2), j, word);
+        var tempScore3 = computeScore3(0, 1, verticalCount, totalCount);
+        var tempScore4 = computeScore4(rows, word);
+        var tempScore = weightedAverage(weights, [tempScore1, tempScore2, tempScore3, tempScore4]);
+
+        if(tempScore > bestScore){
+          bestScore = tempScore;
+          bestI = i;
+          bestJ = j;
+          bestO = 1;
+        }
+      }
+    }
+  }
+
+  if(bestScore > -1){
+    return [bestScore, word, index, bestI, bestJ, bestO];
+  }
+  else{
+    return [-1];
+  }
+}
+
+function generateTable(table, rows, cols, words, weights){
+  var verticalCount = 0;
+  var totalCount = 0;
+
+  for(let outerIndex in words){
+    var best = [-1];
+    for(let innerIndex in words){
+      if("answer" in words[innerIndex] && !("startx" in words[innerIndex])){
+        var temp = attemptToInsert(rows, cols, table, weights, verticalCount, totalCount, words[innerIndex].answer, innerIndex);
+        if(temp[0] > best[0]){
+          best = temp;
+        }
+      }
+    }
+
+    if(best[0] == -1){
+      break;
+    }
+    else{
+      addWord(best, words, table);
+      if(best[5] == 1){
+        verticalCount += 1;
+      }
+      totalCount += 1;
+    }
+  }
+
+  for(let index in words){
+    if(!("startx" in words[index])){
+      words[index].orientation = "none";
+    }
+  }
+
+  return {"table": table, "result": words};
+}
+
+function removeIsolatedWords(data){
+  var oldTable = data.table;
+  var words = data.result;
+  var rows = oldTable.length;
+  var cols = oldTable[0].length;
+  var newTable = initTable(rows, cols);
+
+  // Draw intersections as "X"'s
+  for(let wordIndex in words){
+    var word = words[wordIndex];
+    if(word.orientation == "across"){
+      var i = word.starty - 1;
+      var j = word.startx - 1;
+      for(let k = 0; k < word.answer.length; k++){
+        if(newTable[i][j + k] == "-"){
+          newTable[i][j + k] = "O";
+        }
+        else if(newTable[i][j + k] == "O"){
+          newTable[i][j + k] = "X";
+        }
+      }
+    }
+    else if(word.orientation == "down"){
+      var i = word.starty - 1;
+      var j = word.startx - 1;
+      for(let k = 0; k < word.answer.length; k++){
+        if(newTable[i + k][j] == "-"){
+          newTable[i + k][j] = "O";
+        }
+        else if(newTable[i + k][j] == "O"){
+          newTable[i + k][j] = "X";
+        }
+      }
+    }
+  }
+
+  // Set orientations to "none" if they have no intersections
+  for(let wordIndex in words){
+    var word = words[wordIndex];
+    var isIsolated = true;
+    if(word.orientation == "across"){
+      var i = word.starty - 1;
+      var j = word.startx - 1;
+      for(let k = 0; k < word.answer.length; k++){
+        if(newTable[i][j + k] == "X"){
+          isIsolated = false;
+          break;
+        }
+      }
+    }
+    else if(word.orientation == "down"){
+      var i = word.starty - 1;
+      var j = word.startx - 1;
+      for(let k = 0; k < word.answer.length; k++){
+        if(newTable[i + k][j] == "X"){
+          isIsolated = false;
+          break;
+        }
+      }
+    }
+    if(word.orientation != "none" && isIsolated){
+      delete words[wordIndex].startx;
+      delete words[wordIndex].starty;
+      delete words[wordIndex].position;
+      words[wordIndex].orientation = "none";
+    }
+  }
+
+  // Draw new table
+  newTable = initTable(rows, cols);
+  for(let wordIndex in words){
+    var word = words[wordIndex];
+    if(word.orientation == "across"){
+      var i = word.starty - 1;
+      var j = word.startx - 1;
+      for(let k = 0; k < word.answer.length; k++){
+        newTable[i][j + k] = word.answer.charAt(k);
+      }
+    }
+    else if(word.orientation == "down"){
+      var i = word.starty - 1;
+      var j = word.startx - 1;
+      for(let k = 0; k < word.answer.length; k++){
+        newTable[i + k][j] = word.answer.charAt(k);
+      }
+    }
+  }
+
+  return {"table": newTable, "result": words};
+}
+
+function trimTable(data){
+  var table = data.table;
+  var rows = table.length;
+  var cols = table[0].length;
+
+  var leftMost = cols;
+  var topMost = rows;
+  var rightMost = -1;
+  var bottomMost = -1;
+
+  for(let i = 0; i < rows; i++){
+    for(let j = 0; j < cols; j++){
+      if(table[i][j] != "-"){
+        var x = j;
+        var y = i;
+
+        if(x < leftMost){
+          leftMost = x;
+        }
+        if(x > rightMost){
+          rightMost = x;
+        }
+        if(y < topMost){
+          topMost = y;
+        }
+        if(y > bottomMost){
+          bottomMost = y;
+        }
+      }
+    }
+  }
+
+  var trimmedTable = initTable(bottomMost - topMost + 1, rightMost - leftMost + 1);
+  for(let i = topMost; i < bottomMost + 1; i++){
+    for(let j = leftMost; j < rightMost + 1; j++){
+      trimmedTable[i - topMost][j - leftMost] = table[i][j];
+    }
+  }
+
+  var words = data.result;
+  for(let entry in words){
+    if("startx" in words[entry]) {
+      words[entry].startx -= leftMost;
+      words[entry].starty -= topMost;
+    }
+  }
+
+  return {"table": trimmedTable, "result": words, "rows": Math.max(bottomMost - topMost + 1, 0), "cols": Math.max(rightMost - leftMost + 1, 0)};
+}
+
+function tableToString(table, delim){
+  var rows = table.length;
+  if(rows >= 1){
+    var cols = table[0].length;
+    var output = "";
+    for(let i = 0; i < rows; i++){
+      for(let j = 0; j < cols; j++){
+        output += table[i][j];
+      }
+      output += delim;
+    }
+    return output;
+  }
+  else{
+    return "";
+  }
+}
+
+function generateSimpleTable(words){
+  var rows = computeDimension(words, 3);
+  var cols = rows;
+  var blankTable = initTable(rows, cols);
+  var table = generateTable(blankTable, rows, cols, words, [0.7, 0.15, 0.1, 0.05]);
+  var newTable = removeIsolatedWords(table);
+  var finalTable = trimTable(newTable);
+  assignPositions(finalTable.result);
+  return finalTable;
+}
+
+function generateLayout(words_json){
+  var layout = generateSimpleTable(words_json);
+  layout.table_string = tableToString(layout.table, "<br>");
+  return layout;
+}
+
+return generateLayout;
+})();
+/* ---- end of vendored code ---- */
+
+(function () {
+  "use strict";
+  var $ = PK.$, S = PK.store("picklemini"), MAX = 7;
+  var ENTRIES = [];
+  (window.PICKLE_MINI_POOL || []).forEach(function (s) { s[1].forEach(function (e) { if (e[0].length <= MAX) ENTRIES.push({ a: e[0], q: e[1], s: s[0] }); }); });
+
+  // ---------- puzzle maker ----------
+  // ws: [{a, x, y, d(0 across,1 down), e}] -> null if the grid breaks a rule, else its size.
+  function check(ws) {
+    var cell = {}, minx = 99, miny = 99, maxx = -1, maxy = -1, i, k, w;
+    for (i = 0; i < ws.length; i++) {
+      w = ws[i];
+      for (k = 0; k < w.a.length; k++) {
+        var x = w.x + (w.d ? 0 : k), y = w.y + (w.d ? k : 0), key = x + "," + y;
+        if (cell[key] && cell[key].c !== w.a[k]) return null;
+        if (!cell[key]) cell[key] = { c: w.a[k], n: 0 };
+        cell[key].n++;
+        if (x < minx) minx = x; if (y < miny) miny = y; if (x > maxx) maxx = x; if (y > maxy) maxy = y;
+      }
+    }
+    var starts = {};
+    ws.forEach(function (w) { starts[w.x + "," + w.y + "," + w.d] = w.a.length; });
+    function has(x, y) { return !!cell[x + "," + y]; }
+    for (var ck in cell) {           // every run of 2+ letters must be exactly one of our answers
+      var p = ck.split(","), cx = +p[0], cy = +p[1];
+      for (var d = 0; d < 2; d++) {
+        var dx = d ? 0 : 1, dy = d ? 1 : 0;
+        if (has(cx - dx, cy - dy) || !has(cx + dx, cy + dy)) continue;
+        var L = 0; while (has(cx + dx * L, cy + dy * L)) L++;
+        if (starts[cx + "," + cy + "," + d] !== L) return null;
+      }
+    }
+    for (i = 0; i < ws.length; i++) {   // every answer crosses another
+      w = ws[i]; var crosses = false;
+      for (k = 0; k < w.a.length; k++) if (cell[(w.x + (w.d ? 0 : k)) + "," + (w.y + (w.d ? k : 0))].n > 1) crosses = true;
+      if (!crosses) return null;
+    }
+    var keys = Object.keys(cell), seen = {}, st = [keys[0]], cnt = 0;   // one connected grid
+    seen[keys[0]] = 1;
+    while (st.length) {
+      var q = st.pop().split(","), qx = +q[0], qy = +q[1]; cnt++;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (v) { var nk = (qx + v[0]) + "," + (qy + v[1]); if (cell[nk] && !seen[nk]) { seen[nk] = 1; st.push(nk); } });
+    }
+    if (cnt !== keys.length) return null;
+    return { W: maxx - minx + 1, H: maxy - miny + 1, minx: minx, miny: miny };
+  }
+  function attempt(r) {
+    // 9 to 11 candidates, leaning to short answers (they pack tighter); the generator keeps the ones that cross
+    var k = 9 + Math.floor(r() * 3), pick = [], used = {}, guard = 0;
+    while (pick.length < k && guard++ < 500) { var e = ENTRIES[Math.floor(r() * ENTRIES.length)]; if (used[e.a] || (e.a.length > 5 && r() < 0.6)) continue; used[e.a] = 1; pick.push(e); }
+    var lay = PickleMiniLayout(pick.map(function (e) { return { answer: e.a, clue: e.q }; })), ws = [];
+    lay.result.forEach(function (o, i) { if (o.orientation === "across" || o.orientation === "down") ws.push({ a: o.answer, x: o.startx, y: o.starty, d: o.orientation === "down" ? 1 : 0, e: pick[i] }); });
+    var c = ws.length >= 5 ? check(ws) : null;
+    while (c && (c.W > MAX || c.H > MAX || ws.length > 8) && ws.length > 5) {   // drop answers that stick out until it fits
+      var best = null;
+      for (var i = 0; i < ws.length; i++) {
+        var rest = ws.slice(0, i).concat(ws.slice(i + 1)), cc = check(rest);
+        if (cc && (!best || cc.W * cc.H < best.c.W * best.c.H)) best = { ws: rest, c: cc };
+      }
+      if (!best) return null;
+      ws = best.ws; c = best.c;
+    }
+    return c && c.W <= MAX && c.H <= MAX && ws.length >= 5 && ws.length <= 8 ? { ws: ws, c: c } : null;
+  }
+  // Same rng -> same puzzle. Takes the fullest of the first 3 good grids.
+  function makePuzzle(r) {
+    var best = null, good = 0;
+    for (var t = 0; t < 1500 && good < 3; t++) {
+      var m = attempt(r);
+      if (m) { good++; if (!best || m.ws.length > best.ws.length) best = m; }
+    }
+    if (!best) return null;
+    var W = best.c.W, H = best.c.H, sol = [], i;
+    for (i = 0; i < W * H; i++) sol.push(null);
+    var words = best.ws.map(function (w) {
+      var cells = [];
+      for (var k = 0; k < w.a.length; k++) { var x = w.x - best.c.minx + (w.d ? 0 : k), y = w.y - best.c.miny + (w.d ? k : 0); cells.push(y * W + x); sol[y * W + x] = w.a[k]; }
+      return { a: w.a, d: w.d, cells: cells, clue: w.e.q, show: w.e.s };
+    });
+    // number the starts in reading order
+    var num = {}, n = 0;
+    words.slice().sort(function (p, q) { return p.cells[0] - q.cells[0]; }).forEach(function (w) { if (!num[w.cells[0]]) num[w.cells[0]] = ++n; w.n = num[w.cells[0]]; });
+    words.sort(function (p, q) { return p.d - q.d || p.n - q.n; });
+    return { W: W, H: H, sol: sol, words: words, num: num };
+  }
+
+  // ---------- player ----------
+  var P, grid, sel, dir, t0, timer, secs, checks, hints, done, free = 0, cellsEl = [], wrong = {}, revealed = {};
+
+  function wordAt(i, d) { for (var k = 0; k < P.words.length; k++) if (P.words[k].d === d && P.words[k].cells.indexOf(i) >= 0) return P.words[k]; return null; }
+  function curWord() { return wordAt(sel, dir) || wordAt(sel, 1 - dir); }
+  function fmt(s) { return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+  function startTimer() {
+    if (t0) return;
+    t0 = Date.now(); secs = 0;
+    timer = setInterval(function () { secs = Math.floor((Date.now() - t0) / 1000); $("pmtime").textContent = fmt(secs); }, 500);
+  }
+  function hud() { $("pmchecks").textContent = checks; $("pmhints").textContent = hints; if (!t0) $("pmtime").textContent = "0:00"; }
+
+  function load(rng) {
+    P = makePuzzle(rng);
+    for (var fb = 1; !P && fb <= 5; fb++) P = makePuzzle(PK.seeded("pickle-mini", "fallback" + fb));   // never seen, but stay playable
+    grid = P.sol.map(function (c) { return c ? "" : null; });
+    wrong = {}; revealed = {}; checks = 0; hints = 0; done = false; t0 = 0; secs = 0; clearInterval(timer);
+    dir = P.words[0].d; sel = P.words[0].cells[0];
+    var b = $("pmboard"), h = "";
+    b.style.gridTemplateColumns = "repeat(" + P.W + ",1fr)";
+    b.style.width = "min(100%," + Math.round(400 * Math.max(P.W, 5) / 7 + 12) + "px)";
+    for (var i = 0; i < P.sol.length; i++) {
+      if (!P.sol[i]) { h += '<div class="pm-cell blk" aria-hidden="true"></div>'; continue; }
+      h += '<button type="button" class="pm-cell" data-i="' + i + '" aria-label="Square ' + (Math.floor(i / P.W) + 1) + "-" + (i % P.W + 1) + '">' +
+        (P.num[i] ? '<span class="n">' + P.num[i] + "</span>" : "") + '<span class="l"></span></button>';
+    }
+    b.innerHTML = h;
+    cellsEl = [];
+    [].forEach.call(b.children, function (el, i) { cellsEl[i] = el; });
+    $("pmlist").innerHTML = ["Across", "Down"].map(function (t, d) {
+      return "<div><h2>" + t + "</h2><ol>" + P.words.map(function (w, wi) {
+        return w.d === d ? '<li><button type="button" data-w="' + wi + '"><b>' + w.n + '</b><span>' + PK.esc(w.clue) + " (" + PK.esc(w.show) + ")</span></button></li>" : "";
+      }).join("") + "</ol></div>";
+    }).join("");
+    $("pmtools").hidden = false; $("pmkb").hidden = false; $("pmbar").hidden = false;
+    hud(); draw();
+  }
+
+  function draw() {
+    var w = curWord();
+    cellsEl.forEach(function (el, i) {
+      if (!P.sol[i]) return;
+      el.className = "pm-cell" + (w && w.cells.indexOf(i) >= 0 ? " word" : "") + (i === sel && !done ? " cur" : "") + (wrong[i] ? " wr" : "") + (revealed[i] ? " rv" : "");
+      el.querySelector(".l").textContent = grid[i] || "";
+    });
+    if (w) { dir = w.d; $("pmcnum").textContent = w.n + (w.d ? "D" : "A"); $("pmctext").textContent = w.clue + " (" + w.show + ")"; }
+    [].forEach.call($("pmlist").querySelectorAll("button[data-w]"), function (bt) {
+      var ww = P.words[+bt.getAttribute("data-w")];
+      bt.className = (ww === w ? "on" : "") + (ww.cells.every(function (c) { return grid[c] === P.sol[c]; }) ? " ok" : "");
+    });
+  }
+
+  function selectWord(w) {
+    sel = w.cells.filter(function (c) { return !grid[c]; })[0];
+    if (sel == null) sel = w.cells[0];
+    dir = w.d; draw();
+  }
+  function stepWord(delta) {
+    var w = curWord(), i = P.words.indexOf(w);
+    selectWord(P.words[(i + delta + P.words.length) % P.words.length]);
+  }
+  // after a letter: next empty square in this word, else the next word with an empty square
+  function advance() {
+    var w = curWord(), pos = w.cells.indexOf(sel);
+    for (var k = pos + 1; k < w.cells.length; k++) if (!grid[w.cells[k]]) { sel = w.cells[k]; return; }
+    for (k = 0; k < pos; k++) if (!grid[w.cells[k]]) { sel = w.cells[k]; return; }
+    var i = P.words.indexOf(w);
+    for (var j = 1; j <= P.words.length; j++) {
+      var nw = P.words[(i + j) % P.words.length];
+      for (k = 0; k < nw.cells.length; k++) if (!grid[nw.cells[k]]) { sel = nw.cells[k]; dir = nw.d; return; }
+    }
+    if (pos < w.cells.length - 1) sel = w.cells[pos + 1];
+  }
+  function type(ch) {
+    if (done) return;
+    startTimer();
+    grid[sel] = ch; delete wrong[sel];
+    if (revealed[sel] && ch !== P.sol[sel]) delete revealed[sel];
+    advance(); draw(); solved();
+  }
+  function back() {
+    if (done) return;
+    if (grid[sel]) { grid[sel] = ""; delete wrong[sel]; delete revealed[sel]; draw(); return; }
+    var w = curWord(), pos = w.cells.indexOf(sel);
+    if (pos > 0) { sel = w.cells[pos - 1]; grid[sel] = ""; delete wrong[sel]; delete revealed[sel]; }
+    draw();
+  }
+  function move(dx, dy) {
+    var x = sel % P.W, y = Math.floor(sel / P.W);
+    var nd = dx ? 0 : 1;
+    if (nd !== dir && wordAt(sel, nd)) { dir = nd; draw(); return; }
+    for (;;) {
+      x += dx; y += dy;
+      if (x < 0 || y < 0 || x >= P.W || y >= P.H) break;
+      if (P.sol[y * P.W + x]) { sel = y * P.W + x; if (wordAt(sel, nd)) dir = nd; break; }
+    }
+    draw();
+  }
+  function tap(i) {
+    if (done || !P.sol[i]) return;
+    if (i === sel) { if (wordAt(i, 1 - dir)) dir = 1 - dir; }
+    else { sel = i; if (!wordAt(i, dir)) dir = 1 - dir; }
+    draw();
+  }
+  function doCheck() {
+    if (done) return;
+    checks++;
+    P.sol.forEach(function (c, i) { if (c && grid[i] && grid[i] !== c) wrong[i] = 1; });
+    hud(); draw();
+  }
+  function doReveal() {
+    if (done) return;
+    var w = curWord(), target = null;
+    if (grid[sel] !== P.sol[sel]) target = sel;
+    else target = w.cells.filter(function (c) { return grid[c] !== P.sol[c]; })[0];
+    if (target == null) for (var i = 0; i < P.sol.length; i++) if (P.sol[i] && grid[i] !== P.sol[i]) { target = i; break; }
+    if (target == null) return;
+    startTimer();
+    hints++; grid[target] = P.sol[target]; revealed[target] = 1; delete wrong[target]; sel = target;
+    if (!wordAt(sel, dir)) dir = 1 - dir;
+    advance(); hud(); draw(); solved();
+  }
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function solved() {
+    for (var i = 0; i < P.sol.length; i++) if (P.sol[i] && grid[i] !== P.sol[i]) return;
+    done = true; clearInterval(timer);
+    secs = t0 ? Math.max(1, Math.round((Date.now() - t0) / 1000)) : 0;
+    $("pmtime").textContent = fmt(secs); draw();
+    var daily = !free, key = "best:" + PK.N, best = S.get(key, 0);
+    if (daily && (!best || secs < best)) { S.set(key, secs); best = secs; }
+    showBest();
+    var help = [hints ? plural(hints, "hint") : "", checks ? plural(checks, "check") : ""].filter(Boolean);
+    $("pmtools").hidden = true; $("pmkb").hidden = true; $("pmbar").hidden = true;
+    PK.result({ box: "pmsb", name: "Pickle Mini", slug: "pickle-mini",
+      head: hints ? "Solved, with a little help" : "Solved!",
+      big: fmt(secs),
+      sub: plural(P.words.length, "answer") + ", " + (help.length ? help.join(", ") : "no help") + "." + (best ? " Best this drop: " + fmt(best) + "." : ""),
+      line: "Solved in " + fmt(secs) + " · " + (help.length ? help.join(" · ") : "no help"),
+      again: "Another mini ▸", againSub: "Free play. This drop's points count once",
+      onAgain: function () { free++; load(PK.seeded("pickle-mini", "free" + free)); } });
+  }
+  function showBest() { var b = S.get("best:" + PK.N, 0); PK.chip(b ? fmt(b) : "–"); }
+
+  // ---------- input ----------
+  var kb = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function (c) { return '<button type="button" class="pm-key" data-k="' + c + '">' + c + "</button>"; }).join("");
+  $("pmkb").innerHTML = kb + '<button type="button" class="pm-key bk" data-k="BS" aria-label="Delete letter">⌫</button>';
+  $("pmkb").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-k]"); if (!b) return;
+    var k = b.getAttribute("data-k"); if (k === "BS") back(); else type(k);
+  });
+  $("pmboard").addEventListener("click", function (e) { var b = e.target.closest("[data-i]"); if (b) tap(+b.getAttribute("data-i")); });
+  $("pmlist").addEventListener("click", function (e) { var b = e.target.closest("[data-w]"); if (b && !done) selectWord(P.words[+b.getAttribute("data-w")]); });
+  $("pmprev").onclick = function () { if (!done) stepWord(-1); };
+  $("pmnext").onclick = function () { if (!done) stepWord(1); };
+  $("pmclue").onclick = function () { if (!done) tap(sel); };
+  $("pmcheck").onclick = doCheck;
+  $("pmreveal").onclick = doReveal;
+  document.addEventListener("keydown", function (e) {
+    if (done || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    var k = e.key;
+    if (/^[a-zA-Z]$/.test(k)) { type(k.toUpperCase()); e.preventDefault(); }
+    else if (k === "Backspace" || k === "Delete") { back(); e.preventDefault(); }
+    else if (k === "ArrowLeft") { move(-1, 0); e.preventDefault(); }
+    else if (k === "ArrowRight") { move(1, 0); e.preventDefault(); }
+    else if (k === "ArrowUp") { move(0, -1); e.preventDefault(); }
+    else if (k === "ArrowDown") { move(0, 1); e.preventDefault(); }
+    else if ((k === "Enter" || k === " ") && t && (t.tagName === "BUTTON" || t.tagName === "A") && !t.hasAttribute("data-i")) return;
+    else if (k === "Enter") { stepWord(e.shiftKey ? -1 : 1); e.preventDefault(); }
+    else if (k === " ") { tap(sel); e.preventDefault(); }
+  });
+
+  load(PK.seeded("pickle-mini"));
+  showBest();
+  // for tests: the current puzzle (answers included; anyone can read the page source anyway)
+  window.PickleMini = { puzzle: function () { return P; }, make: function (extra) { return makePuzzle(PK.seeded("pickle-mini", extra)); }, type: type, tap: tap };
+})();
+
+</script>
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../brag.js" data-game="pickle-mini" defer></script>
+<script src="../ux.js?v=ux6" defer></script>
+</body>
+</html>

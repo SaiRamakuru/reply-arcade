@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Pickle Hive · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Pickle Hive is a free word puzzle and daily word game. Make words from 7 letters on a jar lid, always using the gold centre letter. New jar every drop.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Pickle Hive · Pickle Arcade"><meta property="og:description" content="Pickle Hive is a free word puzzle and daily word game. Make words from 7 letters on a jar lid, always using the gold centre letter. New jar every drop."><meta property="og:url" content="https://pickle-arcade.com/pickle-hive/"><meta property="og:image" content="https://pickle-arcade.com/og/pickle-hive.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Hive on Pickle Arcade: 7 letters. One gold one. How many words?"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pickle Hive · Pickle Arcade"><meta name="twitter:description" content="Pickle Hive is a free word puzzle and daily word game. Make words from 7 letters on a jar lid, always using the gold centre letter. New jar every drop."><meta name="twitter:image" content="https://pickle-arcade.com/og/pickle-hive.png"><link rel="canonical" href="https://pickle-arcade.com/pickle-hive/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pickle Hive", "url": "https://pickle-arcade.com/pickle-hive/", "description": "Pickle Hive is a free word puzzle and daily word game. Make words from 7 letters on a jar lid, always using the gold centre letter. New jar every drop.", "image": "https://pickle-arcade.com/og/pickle-hive.png", "genre": ["Puzzle", "Word"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, then the drop: a gold-framed question card and two big buttons (lime A, pickle-red B). After a vote both turn into split bars. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<link rel="stylesheet" href="../acts.css">
+<style>
+/* Pickle picks: shared bits */
+.foot{color:var(--muted);font-size:13.5px}.foot p{margin:6px 0}
+.nres{background:var(--paper);padding:14px;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+.nres-h{margin:0;font-family:var(--f-read,var(--f-display));font-weight:700;font-size:20px;color:var(--gold)}
+.nres-sub{margin:0;color:var(--muted);font-size:15px}
+.nres .score{margin:0;line-height:1.1}
+/* Pickle Hive: a round jar lid in a gold rim holding 7 hexagon letter tiles (gold centre, pickle-green ring).
+   Word line above, Delete / Shuffle / Enter below, then the found-words list and a quiet "Seal the jar" button. */
+.ph{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ph-top{width:min(100%,400px);display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ph-rk{font-family:var(--f-display);font-weight:700;font-size:20px;color:var(--lime)}
+.ph-pts{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ph-pts b{color:var(--gold);font-size:15px}
+.ph-next{display:block;text-align:right;font-size:12px}
+.ph-ladder{width:min(100%,400px);display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.ph-ladder i{height:8px;border-radius:2px;background:var(--paper);border:1px solid var(--line)}
+.ph-ladder i.on{background:var(--lime-deep);border-color:var(--lime-deep)}
+.ph-ladder i.cur{background:var(--gold);border-color:var(--gold)}
+.ph-word{width:min(100%,400px);min-height:48px;display:flex;align-items:center;justify-content:center;font-family:var(--f-read);font-weight:700;font-size:30px;letter-spacing:2px;text-transform:uppercase;color:var(--ink);border-bottom:2px solid var(--line);overflow:hidden;white-space:nowrap}
+.ph-word .c{color:var(--gold)}
+.ph-word::after{content:"";display:inline-block;width:3px;height:30px;margin-left:3px;background:var(--lime);animation:ph-blink 1s steps(1) infinite}
+@keyframes ph-blink{50%{opacity:0}}
+.ph-lid{position:relative;width:min(100%,300px);aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#4A2580 0%,#2B1250 70%);border:6px solid var(--gold);box-shadow:inset 0 0 0 4px var(--gold-deep),6px 6px 0 var(--hard);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.ph-hex{position:absolute;width:30%;height:25.98%;border:0;padding:0;margin:0;cursor:pointer;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#7BC63A;color:var(--hi-ink);font-family:var(--f-display);font-weight:700;font-size:clamp(24px,8vw,32px);line-height:1;text-transform:uppercase;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.ph-hex.c{background:var(--gold)}
+.ph-hex:hover{filter:brightness(1.08)}
+.ph-hex:active{filter:brightness(.88)}
+.ph-hex:focus-visible{outline:none!important;background:#C8F07A}
+.ph-hex.c:focus-visible{background:#FFE08A}
+.ph-ctl{width:min(100%,400px);display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.ph-btn{min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--paper);font-family:var(--f-display);font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 3px 0 var(--hard)}
+.ph-btn:hover{border-color:var(--lime)}
+.ph-btn.pri{background:var(--lime);color:var(--hi-ink);border-color:var(--lime);box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.ph-tip{min-height:1.5em}
+.ph-tip.good{color:var(--lime)}
+.ph-tip.gold{color:var(--gold)}
+.ph-found{width:min(100%,400px);border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:8px 10px}
+.ph-fh{margin:0 0 4px;font-size:14px;color:var(--muted)}
+.ph-fl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 10px;font-family:var(--f-read);font-size:15px;text-transform:capitalize}
+.ph-fl li.pw{color:var(--gold);font-weight:700}
+.ph-seal{width:min(100%,400px);min-height:44px;border-radius:10px;border:2px solid var(--gold);background:transparent;font-family:var(--f-display);font-weight:600;font-size:16px;cursor:pointer}
+.ph-seal:hover{background:rgba(255,200,61,.08)}
+.ph.over .ph-lid,.ph.over .ph-ctl,.ph.over .ph-seal{opacity:.5;pointer-events:none}
+#act-area{width:min(100%,400px)}
+.ph .nres{box-shadow:6px 6px 0 var(--hard)}
+.ph .nres .score{font-size:clamp(30px,8vw,42px)!important}
+@media (prefers-reduced-motion:reduce){.ph-word::after{animation:none}}
+
+</style>
+<link rel="stylesheet" href="../ux.css?v=ux5">
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+  <header class="mast">
+    <h1 class="logo">PICKLE <span class="mark">HIVE</span></h1>
+    <div class="chips"><span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span><span class="chip" title="Your best rank this drop">🫙 best <b id="bestchip">–</b></span></div>
+  </header>
+  <p class="howto">Make words from the 7 letters on the jar lid. Every word needs the gold centre letter. 4 letters or more, and letters can repeat.</p>
+  <script src="words.js"></script>
+  <main id="stage" class="ph">
+    <div class="ph-top">
+      <span class="ph-rk" id="rank">Seed</span>
+      <span class="ph-pts"><b id="score">0</b> pts <span class="ph-next" id="next"></span></span>
+    </div>
+    <div class="ph-ladder" id="ladder" aria-hidden="true"></div>
+    <div class="ph-word" id="word" aria-live="polite" aria-label="Your word"></div>
+    <div class="ph-lid" id="lid" role="group" aria-label="Jar lid letters"></div>
+    <div class="ph-ctl" id="ctl">
+      <button type="button" class="ph-btn" id="del">Delete</button>
+      <button type="button" class="ph-btn" id="shuf" aria-label="Shuffle letters">🔀 Shuffle</button>
+      <button type="button" class="ph-btn pri" id="enter">Enter</button>
+    </div>
+    <p class="bw-tip ph-tip" id="tip" aria-live="polite">Tap the letters or type. The gold one goes in every word.</p>
+    <div id="act-area"></div>
+    <section class="ph-found" aria-label="Words you found">
+      <p class="ph-fh" id="fhead">0 words so far</p>
+      <ul class="ph-fl" id="flist"></ul>
+    </section>
+    <button type="button" class="ph-seal" id="seal">Seal the jar 🫙</button>
+  </main>
+
+<details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Pickle Hive</h2><p>The jar lid shows 7 letters: one gold letter in the centre and 6 around it. Make words of 4 letters or more using only those letters. Every word must include the gold centre letter, and letters can be used more than once. Tap the letters or type, then press Enter. A 4-letter word scores 1 point, a longer word scores 1 point per letter, and a Pickle word that uses all 7 letters scores 7 extra. Climb from Seed to Golden Jar. Tap Seal the jar whenever you are done, or keep going until you reach Golden Jar.</p><h2>FAQ</h2><h3>Is the jar the same for everyone?</h3><p>Yes. Each drop has one jar of letters, the same for every player. Bonus jars after that are just for fun.</p><h3>What is a Pickle word?</h3><p>A word that uses all 7 letters on the lid at least once. Every jar has at least one, and each is worth 7 extra points.</p><h3>Why was my word not accepted?</h3><p>It may be shorter than 4 letters, miss the gold centre letter, or not be in our word list. We leave out proper nouns, abbreviations, words with the letter S, and rude or offensive words.</p><h3>Where do the words come from?</h3><p>From the public-domain 12dicts word lists by Alan Beale, trimmed for a family-friendly game.</p><h3>How often is there a new one?</h3><p>Every drop, twice a day at 11:30 AM and 8:30 PM US Eastern, brings a fresh round and fresh points.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish a round during the current drop to earn 2 Pickle Points, once per drop and up to 20 a day across the arcade. Extra rounds are just for fun. Spend points in the Pickle Shop.</p></details>
+  <footer class="foot">
+    <p>A fresh Pickle Hive jar comes with every drop at 11:30 AM and 8:30 PM US Eastern. Finish one per drop for Pickle Points.</p>
+    <p>Just for fun. An unofficial fan game made by Pickle Arcade. Not connected to any company or brand.</p>
+  </footer>
+</div>
+<script src="../drops.js?v=ux5"></script>
+<script>
+/* Shared helpers for the Pickle picks games (Dec 16). Every finished round's share box starts "<Game> · #N" (today's drop),
+   so brag.js gives +2 Pickle Points once per drop. Repeat rounds in the same drop are free play. */
+var PK = (function () {
+  "use strict";
+  var D = window.PKDrops, N = D.dropNow();
+  function $(id) { return document.getElementById(id); }
+  function store(pre) {
+    return {
+      get: function (k, d) { try { var v = localStorage.getItem(pre + ":" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set: function (k, v) { try { localStorage.setItem(pre + ":" + k, JSON.stringify(v)); } catch (e) {} }
+    };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function seeded(slug, extra) { return D.rng(D.hash(slug + "#" + N + (extra ? ":" + extra : ""))); }
+  // One flat result card: headline, big number, one line, then Again (primary) / Play other games / Brag. Share text sits in a hidden box.
+  function result(o) {
+    var a = $("act-area");
+    a.innerHTML = '<section class="nres result" aria-label="Result">' +
+      '<p class="nres-h">' + esc(o.head) + '</p><p class="score">' + esc(o.big) + '</p><p class="nres-sub">' + esc(o.sub) + "</p>" +
+      '<div class="pk-acts"><button type="button" class="pk-act pri" id="again"><span class="l">' + esc(o.again || "Play again ▸") + '</span><span class="s">' +
+      esc(o.againSub || "This drop's points count once") + "</span></button>" +
+      '<a class="pk-act" href="../" data-act="games">Play other games</a><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
+      '<textarea id="' + o.box + '" class="pk-sharebox" readonly rows="3" tabindex="-1" aria-hidden="true"></textarea></section>';
+    $(o.box).value = o.name + " · #" + N + "\n" + o.line + "\n" + (o.url || ("https://pickle-arcade.com/" + o.slug + "/"));
+    $("again").onclick = function () { a.innerHTML = ""; if (o.onAgain) o.onAgain(); };
+  }
+  // Is enough of el on screen to play? need = px from its top that must show above the fixed bottom menu (about 100px).
+  function inView(el, need) {
+    var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+    if (!r.height && !r.width) return true;            // not laid out (tests): treat as visible
+    return r.top >= -10 && r.top + (need || r.height) <= vh - 100;
+  }
+  function chip(v) { var c = $("bestchip"); if (c) c.textContent = v; }
+  var dn = $("dayno"); if (dn) dn.textContent = N;
+  return { D: D, N: N, $: $, store: store, esc: esc, seeded: seeded, result: result, chip: chip, inView: inView };
+})();
+
+/* Pickle Hive. Original code for Pickle Arcade.
+   A jar lid holds 7 letters: one gold centre letter and 6 around it. Make words of 4+ letters from those letters only
+   (repeats allowed); every word must use the centre letter. 4-letter word = 1 point, longer = 1 point per letter,
+   a word that uses all 7 letters is a "Pickle word" worth 7 extra. Ranks are fixed shares of the jar's max score.
+   The round ends when the player taps "Seal the jar" or reaches Golden Jar. The daily jar comes from PK.seeded("pickle-hive");
+   "Another jar" deals bonus jars (seeded with an extra key) that earn nothing. Word data: words.js (public-domain 12dicts list). */
+(function () {
+  "use strict";
+  var $ = PK.$, S = PK.store("picklehive");
+  var SETS = (window.PH_SETS || "").split(" "), WORDS = (window.PH_WORDS || "").split(" ");
+  var RANKS = [["Seed", 0], ["Sprout", 0.03], ["Cucumber", 0.1], ["Gherkin", 0.2], ["Dill", 0.32], ["Big Dill", 0.5], ["Golden Jar", 0.7]];
+  var TOP = RANKS.length - 1;
+  var jar, found, cur, over, daily, bonusNo = 0, ring;
+
+  function isPickle(w) { var u = {}, n = 0; for (var i = 0; i < w.length; i++) if (!u[w[i]]) { u[w[i]] = 1; n++; } return n === 7; }
+  function points(w) { return (w.length === 4 ? 1 : w.length) + (isPickle(w) ? 7 : 0); }
+
+  // Pick a jar with a seeded RNG. Answers = every listed word that uses only the jar's letters and includes the centre.
+  function makeJar(rng, avoid) {
+    var e;
+    for (var t = 0; t < 10; t++) { e = SETS[Math.floor(rng() * SETS.length)]; if (e.slice(0, 7) !== avoid) break; }
+    var key = e.slice(0, 7), c = key[0], ok = {};
+    for (var i = 0; i < 7; i++) ok[key[i]] = 1;
+    var answers = WORDS.filter(function (w) {
+      if (w.indexOf(c) < 0) return false;
+      for (var j = 0; j < w.length; j++) if (!ok[w[j]]) return false;
+      return true;
+    });
+    var max = 0, pk = 0;
+    answers.forEach(function (w) { max += points(w); if (isPickle(w)) pk++; });
+    return { key: key, centre: c, outer: key.slice(1).split(""), answers: answers, set: toSet(answers), max: max, pickles: pk, count: +e.slice(7) };
+  }
+  function toSet(a) { var o = {}; a.forEach(function (w) { o[w] = 1; }); return o; }
+  function score() { return found.reduce(function (s, w) { return s + points(w); }, 0); }
+  function need(r) { return Math.round(RANKS[r][1] * jar.max); }
+  function rankOf(sc) { var r = 0; for (var i = 0; i < RANKS.length; i++) if (sc >= need(i)) r = i; return r; }
+  function pickleCount() { return found.filter(isPickle).length; }
+
+  function start(isDaily) {
+    daily = isDaily; over = false; cur = "";
+    if (daily) {
+      jar = makeJar(PK.seeded("pickle-hive"));
+      var saved = S.get("day:" + PK.N, null);
+      found = saved && saved.key === jar.key ? saved.found.filter(function (w) { return jar.set[w]; }) : [];
+    } else {
+      bonusNo++;
+      jar = makeJar(PK.seeded("pickle-hive", "bonus" + bonusNo), makeJar(PK.seeded("pickle-hive")).key);
+      found = [];
+    }
+    ring = jar.outer.slice();
+    $("stage").classList.remove("over");
+    drawLid(); drawWord(); drawFound(); hud();
+    tip(daily ? (found.length ? "Welcome back. Your words from this drop are still in the jar." : "Tap the letters or type. The gold one goes in every word.")
+      : "Bonus jar, just for fun. Same rules.", "");
+  }
+
+  // Flat-top hexes: centre plus 6 neighbours (top, bottom, and 4 diagonals). Sizes are % of the square lid.
+  var HW = 30, HH = 25.98, G = 1.06;
+  var POS = [[0, -HH * G], [0.75 * HW * G, -HH / 2 * G], [0.75 * HW * G, HH / 2 * G], [0, HH * G], [-0.75 * HW * G, HH / 2 * G], [-0.75 * HW * G, -HH / 2 * G]];
+  function hexBtn(l, x, y, c) {
+    return '<button type="button" class="ph-hex' + (c ? " c" : "") + '" data-l="' + l + '" style="left:' + (50 + x - HW / 2).toFixed(2) + "%;top:" + (50 + y - HH / 2).toFixed(2) +
+      '%" aria-label="Letter ' + l.toUpperCase() + (c ? ", centre, needed in every word" : "") + '">' + l + "</button>";
+  }
+  function drawLid() {
+    var h = hexBtn(jar.centre, 0, 0, true);
+    ring.forEach(function (l, i) { h += hexBtn(l, POS[i][0], POS[i][1], false); });
+    $("lid").innerHTML = h;
+  }
+  function drawWord() {
+    $("word").innerHTML = cur.split("").map(function (l) { return l === jar.centre ? '<span class="c">' + l + "</span>" : PK.esc(l); }).join("");
+  }
+  function drawFound() {
+    var list = found.slice().sort();
+    $("flist").innerHTML = list.map(function (w) { return "<li" + (isPickle(w) ? ' class="pw" title="Pickle word"' : "") + ">" + PK.esc(w) + "</li>"; }).join("");
+    var pc = pickleCount();
+    $("fhead").textContent = found.length + " of " + jar.answers.length + " words · " + pc + " of " + jar.pickles + " Pickle word" + (jar.pickles === 1 ? "" : "s");
+  }
+  function hud() {
+    var sc = score(), r = rankOf(sc);
+    $("score").textContent = sc; $("rank").textContent = RANKS[r][0];
+    $("next").textContent = r < TOP ? (need(r + 1) - sc) + " to " + RANKS[r + 1][0] : "Top rank!";
+    var h = ""; for (var i = 0; i < RANKS.length; i++) h += '<i class="' + (i < r ? "on" : i === r ? "cur" : "") + '" title="' + RANKS[i][0] + '"></i>';
+    $("ladder").innerHTML = h;
+  }
+  function tip(t, cls) { var el = $("tip"); el.textContent = t; el.className = "bw-tip ph-tip" + (cls ? " " + cls : ""); }
+
+  function type(l) { if (over || cur.length >= 19) return; if (l !== jar.centre && jar.outer.indexOf(l) < 0) return; cur += l; drawWord(); }
+  function back() { if (over) return; cur = cur.slice(0, -1); drawWord(); }
+  function shuffle() {
+    if (over) return;
+    for (var i = ring.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = ring[i]; ring[i] = ring[j]; ring[j] = t; }
+    drawLid();
+  }
+  // Returns true if the word was accepted.
+  function submit(w) {
+    if (over) return false;
+    w = (w == null ? cur : w).toLowerCase(); cur = ""; drawWord();
+    if (!w) return false;
+    if (w.length < 4) { tip("Too short. Words need 4 letters or more.", ""); return false; }
+    if (w.indexOf(jar.centre) < 0) { tip("Every word needs the gold letter " + jar.centre.toUpperCase() + ".", ""); return false; }
+    if (found.indexOf(w) >= 0) { tip("Already in the jar.", ""); return false; }
+    if (!jar.set[w]) { tip("Not in our word list.", ""); return false; }
+    var r0 = rankOf(score());
+    found.push(w);
+    var p = points(w), r1 = rankOf(score());
+    if (daily) S.set("day:" + PK.N, { key: jar.key, found: found });
+    if (isPickle(w)) tip("Pickle word! " + w.toUpperCase() + " uses all 7 letters. +" + p + (r1 > r0 ? " · Up to " + RANKS[r1][0] + "!" : ""), "gold");
+    else tip((p >= 7 ? "Brilliant! " : p >= 5 ? "Nice! " : "Good! ") + "+" + p + (r1 > r0 ? " · Up to " + RANKS[r1][0] + "!" : ""), "good");
+    drawFound(); hud(); saveBest();
+    if (r1 === TOP && r0 < TOP) setTimeout(end, 600);
+    return true;
+  }
+  function saveBest() {
+    if (!daily) return;
+    var r = rankOf(score()), b = S.get("best:" + PK.N, -1);
+    if (r > b) S.set("best:" + PK.N, r);
+    showBest();
+  }
+  function showBest() { var b = S.get("best:" + PK.N, -1); PK.chip(b >= 0 ? RANKS[b][0] : "–"); }
+
+  function end() {
+    if (over) return;
+    over = true; cur = ""; drawWord(); saveBest();
+    $("stage").classList.add("over");
+    var sc = score(), r = rankOf(sc), n = found.length, pc = pickleCount();
+    var words = n + " word" + (n === 1 ? "" : "s"), pw = pc + " Pickle word" + (pc === 1 ? "" : "s");
+    tip(daily ? "Sealed. Your words stay in this drop's jar if you come back." : "Bonus jar sealed.", "");
+    PK.result({ box: "phvsb", name: "Pickle Hive", slug: "pickle-hive",
+      head: r === TOP ? "Golden Jar! Top of the shelf." : n ? "Jar sealed." : "Sealed an empty jar.",
+      big: RANKS[r][0],
+      sub: sc + " of " + jar.max + " points · " + words + " · " + pw + (daily ? "" : " · bonus jar"),
+      line: "🫙 " + RANKS[r][0] + " · " + words + " · " + pw + (daily ? "" : " · bonus jar"),
+      again: "Another jar ▸", againSub: "A bonus jar, just for fun", onAgain: function () { start(false); } });
+  }
+
+  $("lid").addEventListener("click", function (e) { var b = e.target.closest(".ph-hex"); if (b) type(b.getAttribute("data-l")); });
+  $("del").addEventListener("click", back);
+  $("shuf").addEventListener("click", shuffle);
+  $("enter").addEventListener("click", function () { submit(); });
+  $("seal").addEventListener("click", end);
+  document.addEventListener("keydown", function (e) {
+    if (over || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    var k = e.key;
+    if (k === "Enter") {
+      if (t && t.closest && t.closest("a,button,summary") && !t.closest(".ph-lid")) return; // let focused buttons and links work
+      e.preventDefault(); submit(); return;
+    }
+    if (k === "Backspace") { e.preventDefault(); back(); return; }
+    if (k && k.length === 1 && /[a-z]/i.test(k)) type(k.toLowerCase());
+  });
+
+  start(true); showBest();
+  window.__ph = { makeJar: makeJar, points: points, type: type, submit: submit, seal: end, back: back,
+    get jar() { return jar; }, get found() { return found; }, get over() { return over; }, get daily() { return daily; }, get score() { return score(); }, rank: function () { return RANKS[rankOf(score())][0]; } };
+})();
+
+</script>
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../brag.js" data-game="pickle-hive" defer></script>
+<script src="../ux.js?v=ux6" defer></script>
+</body>
+</html>

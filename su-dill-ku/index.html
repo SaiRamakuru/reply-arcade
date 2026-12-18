@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Su-Dill-Ku · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Free daily sudoku with a pickle twist. Fill nine jar lids with 1 to 9: Easy dill in the morning, Spicy at night. Same puzzle for everyone on Pickle Arcade.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Su-Dill-Ku · Pickle Arcade"><meta property="og:description" content="Free daily sudoku with a pickle twist. Fill nine jar lids with 1 to 9: Easy dill in the morning, Spicy at night. Same puzzle for everyone on Pickle Arcade."><meta property="og:url" content="https://pickle-arcade.com/su-dill-ku/"><meta property="og:image" content="https://pickle-arcade.com/og/su-dill-ku.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Su-Dill-Ku on Pickle Arcade: Daily sudoku, pickled."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Su-Dill-Ku · Pickle Arcade"><meta name="twitter:description" content="Free daily sudoku with a pickle twist. Fill nine jar lids with 1 to 9: Easy dill in the morning, Spicy at night. Same puzzle for everyone on Pickle Arcade."><meta name="twitter:image" content="https://pickle-arcade.com/og/su-dill-ku.png"><link rel="canonical" href="https://pickle-arcade.com/su-dill-ku/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Su-Dill-Ku", "url": "https://pickle-arcade.com/su-dill-ku/", "description": "Free daily sudoku with a pickle twist. Fill nine jar lids with 1 to 9: Easy dill in the morning, Spicy at night. Same puzzle for everyone on Pickle Arcade.", "image": "https://pickle-arcade.com/og/su-dill-ku.png", "genre": ["Puzzle", "Logic"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, then the drop: a gold-framed question card and two big buttons (lime A, pickle-red B). After a vote both turn into split bars. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<link rel="stylesheet" href="../acts.css">
+<style>
+/* Pickle picks: shared bits */
+.foot{color:var(--muted);font-size:13.5px}.foot p{margin:6px 0}
+.nres{background:var(--paper);padding:14px;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+.nres-h{margin:0;font-family:var(--f-read,var(--f-display));font-weight:700;font-size:20px;color:var(--gold)}
+.nres-sub{margin:0;color:var(--muted);font-size:15px}
+.nres .score{margin:0;line-height:1.1}
+/* Su-Dill-Ku: a 9x9 board in a gold frame. Each 3x3 box is a jar lid: a ridged gold rim around nine dark squares.
+   Givens are gold, your digits lime, pencil marks small and muted. The pad below is 1-9 plus erase, then Notes / Undo / Check. */
+.sdk{display:flex;flex-direction:column;align-items:center;gap:12px}
+.sdk-hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sdk-hud .chip{font-size:14px;padding:5px 12px}
+.sdk-hud .chip b{font-variant-numeric:tabular-nums}
+.sdk-board{width:min(100%,460px);aspect-ratio:1/1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:4px;padding:4px;
+  background:var(--hard);border:3px solid var(--gold-deep,#A8740C);border-radius:12px;box-shadow:6px 6px 0 var(--hard);
+  touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sdk-box{padding:3px;border-radius:9px;min-width:0;min-height:0;display:flex;
+  background:repeating-linear-gradient(90deg,var(--gold) 0 3px,#D99F22 3px 5px);box-shadow:inset 0 0 0 1px var(--gold-deep,#A8740C)}
+.sdk-in{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:1px;background:#4A2D78;border-radius:6px;overflow:hidden}
+.sdk-cell{min-width:0;min-height:0;padding:0;margin:0;border:0;border-radius:0;background:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-read,var(--f-body));font-weight:700;font-size:clamp(18px,5.6vw,26px);line-height:1;color:var(--lime);font-variant-numeric:tabular-nums}
+.sdk-cell.giv{color:var(--gold)}
+.sdk-cell.mine{color:var(--lime)}
+.sdk-cell.peer{background:#3A1D63}
+.sdk-cell.same{background:#3E5A1A}
+.sdk-cell.sel{background:#5B3A8E;box-shadow:inset 0 0 0 3px var(--lime)}
+.sdk-cell.bad{background:#43172C;color:#FF8A8A;text-decoration:line-through;text-decoration-thickness:2px}
+.sdk-cell.done{cursor:default}
+.sdk-cell:focus-visible{outline:3px solid var(--gold)!important;outline-offset:-3px}
+.sdk-notes{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;padding:2px}
+.sdk-notes i{font-style:normal;font-family:var(--f-mono);font-weight:700;font-size:clamp(8px,2.3vw,11px);line-height:1;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.sdk-notes i.hl{color:var(--lime)}
+.sdk-pad{width:min(100%,460px);display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.sdk-key{position:relative;min-height:52px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--lime);cursor:pointer;
+  font-family:var(--f-display);font-size:26px;font-weight:700;line-height:1;padding:0;box-shadow:3px 3px 0 var(--hard)}
+.sdk-key small{position:absolute;right:5px;bottom:3px;font-family:var(--f-mono);font-size:10px;color:var(--muted);font-weight:500}
+.sdk-key:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--hard)}
+.sdk-key.full{opacity:.35}
+.sdk-erase{color:var(--ink);font-size:22px}
+.sdk-tools{width:min(100%,460px);display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sdk-tool{min-height:46px;border:2px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer;font-family:var(--f-display);font-size:16px;font-weight:600;padding:6px 8px}
+.sdk-tool[aria-pressed="true"]{border-color:var(--lime);box-shadow:0 0 0 2px var(--lime);color:var(--lime)}
+.sdk-tool:disabled{opacity:.45;cursor:default}
+.sdk .bw-tip{margin:0;text-align:center;color:var(--muted);font-size:14.5px;min-height:1.5em}
+.sdk #act-area{width:min(100%,460px)}
+.sdk .nres{box-shadow:6px 6px 0 var(--hard)}
+@media (max-width:420px){.sdk-board{width:calc(100% + 20px);margin:0 -10px;padding:3px;gap:3px;border-width:2px}.sdk-box{padding:2px}}
+
+</style>
+<link rel="stylesheet" href="../ux.css?v=ux5">
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+  <header class="mast">
+    <h1 class="logo">SU-DILL <span class="mark">KU</span></h1>
+    <div class="chips"><span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span><span class="chip" title="Your best time this drop">⏱ best <b id="bestchip">–</b></span></div>
+  </header>
+  <p class="howto">Fill every row, column and jar lid with 1 to 9. Tap a square, then a number.</p>
+  <main id="stage" class="sdk">
+    <div class="sdk-hud"><span class="chip" id="lvl">🥒 Easy dill</span><span class="chip">⏱ <b id="clock">0:00</b></span><span class="chip">🔎 Checks <b id="checks">0</b></span></div>
+    <div class="sdk-board" id="board" role="grid" aria-label="Sudoku board, 9 by 9, in nine jar lids"></div>
+    <div class="sdk-pad" id="pad" aria-label="Number pad"></div>
+    <div class="sdk-tools">
+      <button type="button" class="sdk-tool" id="notesbtn" aria-pressed="false">✏️ Notes <b>off</b></button>
+      <button type="button" class="sdk-tool" id="undobtn">↶ Undo</button>
+      <button type="button" class="sdk-tool" id="checkbtn">🔎 Check</button>
+    </div>
+    <p class="bw-tip" id="tip" aria-live="polite">Tap a square, then a number.</p>
+    <div id="act-area"></div>
+  </main>
+
+<details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Su-Dill-Ku</h2><p>Fill the 9 by 9 board so every row, every column and every 3 by 3 jar lid holds the digits 1 to 9 exactly once. Tap a square, then a number on the pad, or type 1 to 9, move with the arrow keys and erase with Backspace. Turn on Notes to pencil in small candidates. Wrong digits are not flagged on their own: press Check to mark mistakes in red, and each press counts as a check. The clock starts on your first digit.</p><h2>FAQ</h2><h3>Is it the same puzzle for everyone?</h3><p>Yes. Each drop has one puzzle, the same for every player. The 11:30 AM Eastern drop is Easy dill (about 40 givens) and the 8:30 PM Eastern drop is Spicy (about 30 givens).</p><h3>Does it tell me when I&#x27;m wrong?</h3><p>Only when you ask. Press Check to mark wrong digits in red. Your share line shows your time and how many checks you used.</p><h3>Does every puzzle have one answer?</h3><p>Yes. A solver checks each puzzle has exactly one solution, so logic alone can get you there.</p><h3>Will I lose my progress if I leave?</h3><p>No. Your board, notes, checks and clock are saved on this device for the rest of the drop.</p><h3>How often is there a new one?</h3><p>Every drop, twice a day at 11:30 AM and 8:30 PM US Eastern, brings a fresh round and fresh points.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish a round during the current drop to earn 2 Pickle Points, once per drop and up to 20 a day across the arcade. Extra rounds are just for fun. Spend points in the Pickle Shop.</p></details>
+  <footer class="foot">
+    <p>A fresh Su-Dill-Ku round comes with every drop at 11:30 AM and 8:30 PM US Eastern. Finish one per drop for Pickle Points.</p>
+    <p>Just for fun. An unofficial fan game made by Pickle Arcade. Not connected to any company or brand.</p>
+  </footer>
+</div>
+<script src="../drops.js?v=ux5"></script>
+<script>
+/* Shared helpers for the Pickle picks games (Dec 16). Every finished round's share box starts "<Game> · #N" (today's drop),
+   so brag.js gives +2 Pickle Points once per drop. Repeat rounds in the same drop are free play. */
+var PK = (function () {
+  "use strict";
+  var D = window.PKDrops, N = D.dropNow();
+  function $(id) { return document.getElementById(id); }
+  function store(pre) {
+    return {
+      get: function (k, d) { try { var v = localStorage.getItem(pre + ":" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set: function (k, v) { try { localStorage.setItem(pre + ":" + k, JSON.stringify(v)); } catch (e) {} }
+    };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function seeded(slug, extra) { return D.rng(D.hash(slug + "#" + N + (extra ? ":" + extra : ""))); }
+  // One flat result card: headline, big number, one line, then Again (primary) / Play other games / Brag. Share text sits in a hidden box.
+  function result(o) {
+    var a = $("act-area");
+    a.innerHTML = '<section class="nres result" aria-label="Result">' +
+      '<p class="nres-h">' + esc(o.head) + '</p><p class="score">' + esc(o.big) + '</p><p class="nres-sub">' + esc(o.sub) + "</p>" +
+      '<div class="pk-acts"><button type="button" class="pk-act pri" id="again"><span class="l">' + esc(o.again || "Play again ▸") + '</span><span class="s">' +
+      esc(o.againSub || "This drop's points count once") + "</span></button>" +
+      '<a class="pk-act" href="../" data-act="games">Play other games</a><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
+      '<textarea id="' + o.box + '" class="pk-sharebox" readonly rows="3" tabindex="-1" aria-hidden="true"></textarea></section>';
+    $(o.box).value = o.name + " · #" + N + "\n" + o.line + "\n" + (o.url || ("https://pickle-arcade.com/" + o.slug + "/"));
+    $("again").onclick = function () { a.innerHTML = ""; if (o.onAgain) o.onAgain(); };
+  }
+  // Is enough of el on screen to play? need = px from its top that must show above the fixed bottom menu (about 100px).
+  function inView(el, need) {
+    var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+    if (!r.height && !r.width) return true;            // not laid out (tests): treat as visible
+    return r.top >= -10 && r.top + (need || r.height) <= vh - 100;
+  }
+  function chip(v) { var c = $("bestchip"); if (c) c.textContent = v; }
+  var dn = $("dayno"); if (dn) dn.textContent = N;
+  return { D: D, N: N, $: $, store: store, esc: esc, seeded: seeded, result: result, chip: chip, inView: inView };
+})();
+
+/* Su-Dill-Ku: a daily 9x9 sudoku for Pickle Arcade.
+   The puzzle generator and solver below are vendored from Sudoku.js by Rob McGuire-Dale
+   (https://github.com/robatron/sudoku.js, sudoku.js on the master branch, fetched Dec 18, 2026), MIT licence:
+
+   The MIT License (MIT)
+   Copyright (c) 2014 Rob McGuire-Dale
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+   documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+   the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+   to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all copies or substantial portions
+   of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+   THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+   CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+   DEALINGS IN THE SOFTWARE.
+
+   Our only change to the library: it attaches to a private object (PKSudokuLib) instead of the page's global `this`. */
+var PKSudokuLib = (function () {
+var LIB = {};
+/*
+    Sudoku.js
+    ---------
+
+    A Sudoku puzzle generator and solver JavaScript library.
+
+    Please see the README for more details.
+*/
+
+(function(root){
+    var sudoku = root.sudoku = {};  // Global reference to the sudoku library
+
+    sudoku.DIGITS = "123456789";    // Allowed sudoku.DIGITS
+    var ROWS = "ABCDEFGHI";         // Row lables
+    var COLS = sudoku.DIGITS;       // Column lables
+    var SQUARES = null;             // Square IDs
+
+    var UNITS = null;               // All units (row, column, or box)
+    var SQUARE_UNITS_MAP = null;    // Squares -> units map
+    var SQUARE_PEERS_MAP = null;    // Squares -> peers map
+    
+    var MIN_GIVENS = 17;            // Minimum number of givens 
+    var NR_SQUARES = 81;            // Number of squares
+    
+    // Define difficulties by how many squares are given to the player in a new
+    // puzzle.
+    var DIFFICULTY = {
+        "easy":         62,
+        "medium":       53,
+        "hard":         44,
+        "very-hard":    35,
+        "insane":       26,
+        "inhuman":      17,
+    };
+
+    // Blank character and board representation
+    sudoku.BLANK_CHAR = '.';
+    sudoku.BLANK_BOARD = "...................................................."+
+            ".............................";
+
+    // Init
+    // -------------------------------------------------------------------------
+    function initialize(){
+        /* Initialize the Sudoku library (invoked after library load)
+        */
+        SQUARES             = sudoku._cross(ROWS, COLS);
+        UNITS               = sudoku._get_all_units(ROWS, COLS);
+        SQUARE_UNITS_MAP    = sudoku._get_square_units_map(SQUARES, UNITS);
+        SQUARE_PEERS_MAP    = sudoku._get_square_peers_map(SQUARES, 
+                                    SQUARE_UNITS_MAP);
+    }
+
+    // Generate
+    // -------------------------------------------------------------------------
+    sudoku.generate = function(difficulty, unique){
+        /* Generate a new Sudoku puzzle of a particular `difficulty`, e.g.,
+        
+            // Generate an "easy" sudoku puzzle
+            sudoku.generate("easy");
+            
+        
+        Difficulties are as follows, and represent the number of given squares:
+        
+                "easy":         61
+                "medium":       52
+                "hard":         43
+                "very-hard":    34
+                "insane":       25
+                "inhuman":      17
+            
+            
+        You may also enter a custom number of squares to be given, e.g.,
+        
+            // Generate a new Sudoku puzzle with 60 given squares
+            sudoku.generate(60)
+    
+    
+        `difficulty` must be a number between 17 and 81 inclusive. If it's
+        outside of that range, `difficulty` will be set to the closest bound,
+        e.g., 0 -> 17, and 100 -> 81.
+        
+        
+        By default, the puzzles are unique, unless you set `unique` to false.
+        */
+        
+        // If `difficulty` is a string or undefined, convert it to a number or
+        // default it to "easy" if undefined.
+        if(typeof difficulty === "string" || typeof difficulty === "undefined"){
+            difficulty = DIFFICULTY[difficulty] || DIFFICULTY.easy;
+        }
+        
+        // Force difficulty between 17 and 81 inclusive
+        difficulty = sudoku._force_range(difficulty, NR_SQUARES + 1, 
+                MIN_GIVENS);
+        
+        // Default unique to true
+        if(typeof unique === "undefined"){
+            unique = true;
+        }
+        
+        // Get a set of squares and all possible candidates for each square
+        var blank_board = "";
+        for(var i = 0; i < NR_SQUARES; ++i){
+            blank_board += '.';
+        }
+        var candidates = sudoku._get_candidates_map(blank_board);
+        
+        // For each item in a shuffled list of squares
+        var shuffled_squares = sudoku._shuffle(SQUARES);
+        for(var si in shuffled_squares){
+            var square = shuffled_squares[si];
+            
+            // If an assignment of a random chioce causes a contradictoin, give
+            // up and try again
+            var rand_candidate_idx = 
+                    sudoku._rand_range(candidates[square].length);
+            var rand_candidate = candidates[square][rand_candidate_idx];
+            if(!sudoku._assign(candidates, square, rand_candidate)){
+                break;
+            }
+            
+            // Make a list of all single candidates
+            var single_candidates = [];
+            for(var si in SQUARES){
+                var square = SQUARES[si];
+                
+                if(candidates[square].length == 1){
+                    single_candidates.push(candidates[square]);
+                }
+            }
+            
+            // If we have at least difficulty, and the unique candidate count is
+            // at least 8, return the puzzle!
+            if(single_candidates.length >= difficulty && 
+                    sudoku._strip_dups(single_candidates).length >= 8){
+                var board = "";
+                var givens_idxs = [];
+                for(var i in SQUARES){
+                    var square = SQUARES[i];
+                    if(candidates[square].length == 1){
+                        board += candidates[square];
+                        givens_idxs.push(i);
+                    } else {
+                        board += sudoku.BLANK_CHAR;
+                    }
+                }
+                
+                // If we have more than `difficulty` givens, remove some random
+                // givens until we're down to exactly `difficulty`
+                var nr_givens = givens_idxs.length;
+                if(nr_givens > difficulty){
+                    givens_idxs = sudoku._shuffle(givens_idxs);
+                    for(var i = 0; i < nr_givens - difficulty; ++i){
+                        var target = parseInt(givens_idxs[i]);
+                        board = board.substr(0, target) + sudoku.BLANK_CHAR + 
+                            board.substr(target + 1);
+                    }
+                }
+                
+                // Double check board is solvable
+                // TODO: Make a standalone board checker. Solve is expensive.
+                const solution = sudoku.solve(board);
+                if(solution){
+                    if(!unique){
+                        return board;
+                    }
+                    // Check if "backwards" solution is equal to regular solution.
+                    // If it is, the sudoku has a unique solution.
+                    const reverseSolution = sudoku.solve(board, true);
+                    if(reverseSolution === solution){
+                        return board;
+                    }
+                }
+            }
+        }
+        
+        // Give up and try a new puzzle
+        return sudoku.generate(difficulty);
+    };
+
+    // Solve
+    // -------------------------------------------------------------------------
+    sudoku.solve = function(board, reverse){
+        /* Solve a sudoku puzzle given a sudoku `board`, i.e., an 81-character 
+        string of sudoku.DIGITS, 1-9, and spaces identified by '.', representing the
+        squares. There must be a minimum of 17 givens. If the given board has no
+        solutions, return false.
+        
+        Optionally set `reverse` to solve "backwards", i.e., rotate through the
+        possibilities in reverse. Useful for checking if there is more than one
+        solution.
+        */
+        
+        // Assure a valid board
+        var report = sudoku.validate_board(board);
+        if(report !== true){
+            throw report;
+        }
+        
+        // Check number of givens is at least MIN_GIVENS
+        var nr_givens = 0;
+        for(var i in board){
+            if(board[i] !== sudoku.BLANK_CHAR && sudoku._in(board[i], sudoku.DIGITS)){
+                ++nr_givens;
+            }
+        }
+        if(nr_givens < MIN_GIVENS){
+            throw "Too few givens. Minimum givens is " + MIN_GIVENS;
+        }
+
+        // Default reverse to false
+        reverse = reverse || false;
+
+        var candidates = sudoku._get_candidates_map(board);
+        var result = sudoku._search(candidates, reverse);
+        
+        if(result){
+            var solution = "";
+            for(var square in result){
+                solution += result[square];
+            }
+            return solution;
+        }
+        return false;
+    };
+
+    sudoku.get_candidates = function(board){
+        /* Return all possible candidatees for each square as a grid of 
+        candidates, returnning `false` if a contradiction is encountered.
+        
+        Really just a wrapper for sudoku._get_candidates_map for programmer
+        consumption.
+        */
+        
+        // Assure a valid board
+        var report = sudoku.validate_board(board);
+        if(report !== true){
+            throw report;
+        }
+        
+        // Get a candidates map
+        var candidates_map = sudoku._get_candidates_map(board);
+        
+        // If there's an error, return false
+        if(!candidates_map){
+            return false;
+        }
+        
+        // Transform candidates map into grid
+        var rows = [];
+        var cur_row = [];
+        var i = 0;
+        for(var square in candidates_map){
+            var candidates = candidates_map[square];
+            cur_row.push(candidates);
+            if(i % 9 == 8){
+                rows.push(cur_row);
+                cur_row = [];
+            }
+            ++i;
+        }
+        return rows;
+    }
+
+    sudoku._get_candidates_map = function(board){
+        /* Get all possible candidates for each square as a map in the form
+        {square: sudoku.DIGITS} using recursive constraint propagation. Return `false` 
+        if a contradiction is encountered
+        */
+        
+        // Assure a valid board
+        var report = sudoku.validate_board(board);
+        if(report !== true){
+            throw report;
+        }
+        
+        var candidate_map = {};
+        var squares_values_map = sudoku._get_square_vals_map(board);
+        
+        // Start by assigning every digit as a candidate to every square
+        for(var si in SQUARES){
+            candidate_map[SQUARES[si]] = sudoku.DIGITS;
+        }
+        
+        // For each non-blank square, assign its value in the candidate map and
+        // propigate.
+        for(var square in squares_values_map){
+            var val = squares_values_map[square];
+            
+            if(sudoku._in(val, sudoku.DIGITS)){
+                var new_candidates = sudoku._assign(candidate_map, square, val);
+                
+                // Fail if we can't assign val to square
+                if(!new_candidates){
+                    return false;
+                }
+            }
+        }
+        
+        return candidate_map;
+    };
+
+    sudoku._search = function(candidates, reverse){
+        /* Given a map of squares -> candiates, using depth-first search, 
+        recursively try all possible values until a solution is found, or false
+        if no solution exists. 
+        */
+        
+        // Return if error in previous iteration
+        if(!candidates){
+            return false;
+        }
+        
+        // Default reverse to false
+        reverse = reverse || false;
+        
+        // If only one candidate for every square, we've a solved puzzle!
+        // Return the candidates map.
+        var max_nr_candidates = 0;
+        var max_candidates_square = null;
+        for(var si in SQUARES){
+            var square = SQUARES[si];
+            
+            var nr_candidates = candidates[square].length;
+                
+            if(nr_candidates > max_nr_candidates){
+                max_nr_candidates = nr_candidates;
+                max_candidates_square = square;
+            }
+        }
+        if(max_nr_candidates === 1){
+            return candidates;
+        }
+        
+        // Choose the blank square with the fewest possibilities > 1
+        var min_nr_candidates = 10;
+        var min_candidates_square = null;
+        for(si in SQUARES){
+            var square = SQUARES[si];
+            
+            var nr_candidates = candidates[square].length;
+            
+            if(nr_candidates < min_nr_candidates && nr_candidates > 1){
+                min_nr_candidates = nr_candidates;
+                min_candidates_square = square;
+            }
+        }
+        
+        // Recursively search through each of the candidates of the square 
+        // starting with the one with fewest candidates.
+        
+        // Rotate through the candidates forwards
+        var min_candidates = candidates[min_candidates_square];
+        if(!reverse){
+            for(var vi in min_candidates){
+                var val = min_candidates[vi];
+                
+                // TODO: Implement a non-rediculous deep copy function
+                var candidates_copy = JSON.parse(JSON.stringify(candidates));
+                var candidates_next = sudoku._search(
+                    sudoku._assign(candidates_copy, min_candidates_square, val)
+                );
+                
+                if(candidates_next){
+                    return candidates_next;
+                }
+            }
+            
+        // Rotate through the candidates backwards
+        } else {
+            for(var vi = min_candidates.length - 1; vi >= 0; --vi){
+                var val = min_candidates[vi];
+                
+                // TODO: Implement a non-rediculous deep copy function
+                var candidates_copy = JSON.parse(JSON.stringify(candidates));
+                var candidates_next = sudoku._search(
+                    sudoku._assign(candidates_copy, min_candidates_square, val), 
+                    reverse
+                );
+                
+                if(candidates_next){
+                    return candidates_next;
+                }
+            }
+        }
+        
+        // If we get through all combinations of the square with the fewest
+        // candidates without finding an answer, there isn't one. Return false.
+        return false;
+    };
+
+    sudoku._assign = function(candidates, square, val){
+        /* Eliminate all values, *except* for `val`, from `candidates` at 
+        `square` (candidates[square]), and propagate. Return the candidates map
+        when finished. If a contradiciton is found, return false.
+        
+        WARNING: This will modify the contents of `candidates` directly.
+        */
+
+        // Grab a list of canidates without 'val'
+        var other_vals = candidates[square].replace(val, "");
+
+        // Loop through all other values and eliminate them from the candidates 
+        // at the current square, and propigate. If at any point we get a 
+        // contradiction, return false.
+        for(var ovi in other_vals){
+            var other_val = other_vals[ovi];
+
+            var candidates_next =
+                sudoku._eliminate(candidates, square, other_val);
+
+            if(!candidates_next){
+                //console.log("Contradiction found by _eliminate.");
+                return false;
+            }
+        }
+
+        return candidates;
+    };
+
+    sudoku._eliminate = function(candidates, square, val){
+        /* Eliminate `val` from `candidates` at `square`, (candidates[square]),
+        and propagate when values or places <= 2. Return updated candidates,
+        unless a contradiction is detected, in which case, return false.
+        
+        WARNING: This will modify the contents of `candidates` directly.
+        */
+
+        // If `val` has already been eliminated from candidates[square], return
+        // with candidates.
+        if(!sudoku._in(val, candidates[square])){
+            return candidates;
+        }
+
+        // Remove `val` from candidates[square]
+        candidates[square] = candidates[square].replace(val, '');
+           
+        // If the square has only candidate left, eliminate that value from its 
+        // peers
+        var nr_candidates = candidates[square].length;
+        if(nr_candidates === 1){
+            var target_val = candidates[square];
+            
+            for(var pi in SQUARE_PEERS_MAP[square]){
+                var peer = SQUARE_PEERS_MAP[square][pi];
+                
+                var candidates_new = 
+                        sudoku._eliminate(candidates, peer, target_val);
+                        
+                if(!candidates_new){
+                    return false;
+                }
+            }
+        
+        // Otherwise, if the square has no candidates, we have a contradiction.
+        // Return false.
+        } if(nr_candidates === 0){
+            return false;
+        }
+        
+        // If a unit is reduced to only one place for a value, then assign it
+        for(var ui in SQUARE_UNITS_MAP[square]){
+            var unit = SQUARE_UNITS_MAP[square][ui];
+            
+            var val_places = [];
+            for(var si in unit){
+                var unit_square = unit[si];
+                if(sudoku._in(val, candidates[unit_square])){
+                    val_places.push(unit_square);
+                }
+            }
+            
+            // If there's no place for this value, we have a contradition!
+            // return false
+            if(val_places.length === 0){
+                return false;
+                
+            // Otherwise the value can only be in one place. Assign it there.
+            } else if(val_places.length === 1){
+                var candidates_new = 
+                    sudoku._assign(candidates, val_places[0], val);
+                
+                if(!candidates_new){
+                    return false;
+                }
+            }
+        }
+        
+        return candidates;
+    };
+
+    
+    // Square relationships
+    // -------------------------------------------------------------------------
+    // Squares, and their relationships with values, units, and peers.
+    
+    sudoku._get_square_vals_map = function(board){
+        /* Return a map of squares -> values
+        */
+        var squares_vals_map = {};
+        
+        // Make sure `board` is a string of length 81
+        if(board.length != SQUARES.length){
+            throw "Board/squares length mismatch.";
+            
+        } else {
+            for(var i in SQUARES){
+                squares_vals_map[SQUARES[i]] = board[i];
+            }
+        }
+        
+        return squares_vals_map;
+    };
+
+    sudoku._get_square_units_map = function(squares, units){
+        /* Return a map of `squares` and their associated units (row, col, box)
+        */
+        var square_unit_map = {};
+
+        // For every square...
+        for(var si in squares){
+            var cur_square = squares[si];
+
+            // Maintain a list of the current square's units
+            var cur_square_units = [];
+
+            // Look through the units, and see if the current square is in it,
+            // and if so, add it to the list of of the square's units.
+            for(var ui in units){
+                var cur_unit = units[ui];
+
+                if(cur_unit.indexOf(cur_square) !== -1){
+                    cur_square_units.push(cur_unit);
+                }
+            }
+
+            // Save the current square and its units to the map
+            square_unit_map[cur_square] = cur_square_units;
+        }
+
+        return square_unit_map;
+    };
+
+    sudoku._get_square_peers_map = function(squares, units_map){
+        /* Return a map of `squares` and their associated peers, i.e., a set of
+        other squares in the square's unit.
+        */
+        var square_peers_map = {};
+
+        // For every square...
+        for(var si in squares){
+            var cur_square = squares[si];
+            var cur_square_units = units_map[cur_square];
+
+            // Maintain list of the current square's peers
+            var cur_square_peers = [];
+
+            // Look through the current square's units map...
+            for(var sui in cur_square_units){
+                var cur_unit = cur_square_units[sui];
+
+                for(var ui in cur_unit){
+                    var cur_unit_square = cur_unit[ui];
+
+                    if(cur_square_peers.indexOf(cur_unit_square) === -1 && 
+                            cur_unit_square !== cur_square){
+                        cur_square_peers.push(cur_unit_square);
+                    }
+                }
+            }
+            
+            // Save the current square an its associated peers to the map
+            square_peers_map[cur_square] = cur_square_peers;
+        }
+
+        return square_peers_map;
+    };
+    
+    sudoku._get_all_units = function(rows, cols){
+        /* Return a list of all units (rows, cols, boxes)
+        */
+        var units = [];
+
+        // Rows
+        for(var ri in rows){
+            units.push(sudoku._cross(rows[ri], cols));
+        }
+
+        // Columns
+        for(var ci in cols){
+           units.push(sudoku._cross(rows, cols[ci]));
+        }
+
+        // Boxes
+        var row_squares = ["ABC", "DEF", "GHI"];
+        var col_squares = ["123", "456", "789"];
+        for(var rsi in row_squares){
+            for(var csi in col_squares){
+                units.push(sudoku._cross(row_squares[rsi], col_squares[csi]));
+            }
+        }
+
+        return units;
+    };
+    
+
+    // Conversions
+    // -------------------------------------------------------------------------
+    sudoku.board_string_to_grid = function(board_string){
+        /* Convert a board string to a two-dimensional array
+        */
+        var rows = [];
+        var cur_row = [];
+        for(var i in board_string){
+            cur_row.push(board_string[i]);
+            if(i % 9 == 8){
+                rows.push(cur_row);
+                cur_row = [];
+            }
+        }
+        return rows;
+    };
+    
+    sudoku.board_grid_to_string = function(board_grid){
+        /* Convert a board grid to a string
+        */
+        var board_string = "";
+        for(var r = 0; r < 9; ++r){
+            for(var c = 0; c < 9; ++c){
+                board_string += board_grid[r][c];
+            }   
+        }
+        return board_string;
+    };
+    
+
+    // Utility
+    // -------------------------------------------------------------------------
+
+    sudoku.print_board = function(board){
+        /* Print a sudoku `board` to the console.
+        */
+        
+        // Assure a valid board
+        var report = sudoku.validate_board(board);
+        if(report !== true){
+            throw report;
+        }
+        
+        var V_PADDING = " ";  // Insert after each square
+        var H_PADDING = '\n'; // Insert after each row
+        
+        var V_BOX_PADDING = "  "; // Box vertical padding
+        var H_BOX_PADDING = '\n'; // Box horizontal padding
+
+        var display_string = "";
+        
+        for(var i in board){
+            var square = board[i];
+            
+            // Add the square and some padding
+            display_string += square + V_PADDING;
+            
+            // Vertical edge of a box, insert v. box padding
+            if(i % 3 === 2){
+                display_string += V_BOX_PADDING;
+            }
+            
+            // End of a line, insert horiz. padding
+            if(i % 9 === 8){
+                display_string += H_PADDING;
+            }
+            
+            // Horizontal edge of a box, insert h. box padding
+            if(i % 27 === 26){
+                display_string += H_BOX_PADDING;
+            }
+        }
+
+        console.log(display_string);
+    };
+
+    sudoku.validate_board = function(board){
+        /* Return if the given `board` is valid or not. If it's valid, return
+        true. If it's not, return a string of the reason why it's not.
+        */
+        
+        // Check for empty board
+        if(!board){
+            return "Empty board";
+        }
+        
+        // Invalid board length
+        if(board.length !== NR_SQUARES){
+            return "Invalid board size. Board must be exactly " + NR_SQUARES +
+                    " squares.";
+        }
+        
+        // Check for invalid characters
+        for(var i in board){
+            if(!sudoku._in(board[i], sudoku.DIGITS) && board[i] !== sudoku.BLANK_CHAR){
+                return "Invalid board character encountered at index " + i + 
+                        ": " + board[i];
+            }
+        }
+        
+        // Otherwise, we're good. Return true.
+        return true;
+    };
+
+    sudoku._cross = function(a, b){
+        /* Cross product of all elements in `a` and `b`, e.g.,
+        sudoku._cross("abc", "123") ->
+        ["a1", "a2", "a3", "b1", "b2", "b3", "c1", "c2", "c3"]
+        */
+        var result = [];
+        for(var ai in a){
+            for(var bi in b){
+                result.push(a[ai] + b[bi]);
+            }
+        }
+        return result;
+    };
+    
+    sudoku._in = function(v, seq){
+        /* Return if a value `v` is in sequence `seq`.
+        */
+        return seq.indexOf(v) !== -1;
+    };
+    
+    sudoku._first_true = function(seq){
+        /* Return the first element in `seq` that is true. If no element is
+        true, return false.
+        */
+        for(var i in seq){
+            if(seq[i]){
+                return seq[i];
+            }
+        }
+        return false;
+    };
+
+    sudoku._shuffle = function(seq){
+        /* Return a shuffled version of `seq`
+        */
+        
+        // Create an array of the same size as `seq` filled with false
+        var shuffled = [];
+        for(var i = 0; i < seq.length; ++i){
+            shuffled.push(false);
+        }
+        
+        for(var i in seq){
+            var ti = sudoku._rand_range(seq.length);
+            
+            while(shuffled[ti]){
+                ti = (ti + 1) > (seq.length - 1) ? 0 : (ti + 1);
+            }
+            
+            shuffled[ti] = seq[i];
+        }
+        
+        return shuffled;
+    };
+
+    sudoku._rand_range = function(max, min){
+        /* Get a random integer in the range of `min` to `max` (non inclusive).
+        If `min` not defined, default to 0. If `max` not defined, throw an 
+        error.
+        */
+        min = min || 0;
+        if(max){
+            return Math.floor(Math.random() * (max - min)) + min;
+        } else {
+            throw "Range undefined";
+        }
+    };
+
+    sudoku._strip_dups = function(seq){
+        /* Strip duplicate values from `seq`
+        */
+        var seq_set = [];
+        var dup_map = {};
+        for(var i in seq){
+            var e = seq[i];
+            if(!dup_map[e]){
+                seq_set.push(e);
+                dup_map[e] = true;
+            }
+        }
+        return seq_set;
+    };
+    
+    sudoku._force_range = function(nr, max, min){
+        /* Force `nr` to be within the range from `min` to, but not including, 
+        `max`. `min` is optional, and will default to 0. If `nr` is undefined,
+        treat it as zero.
+        */
+        min = min || 0
+        nr = nr || 0
+        if(nr < min){
+            return min;
+        }
+        if(nr > max){
+            return max;
+        }
+        return nr
+    }
+
+    // Initialize library after load
+    initialize();
+
+// Pass whatever the root object is, lsike 'window' in browsers
+})(LIB);
+return LIB.sudoku;
+})();
+/* ---- end of vendored Sudoku.js ---- */
+
+/* Su-Dill-Ku game. One puzzle per drop, the same for everyone: the morning drop (11:30 AM ET) is "Easy dill"
+   (38-42 givens), the evening drop (8:30 PM ET) is "Spicy" (28-32 givens).
+   How a puzzle is made: Sudoku.js's generator runs with PK.seeded("su-dill-ku") swapped in for Math.random
+   (restored right after), giving a 46-given board; our own solution counter checks it has exactly one answer,
+   then removes givens in a seeded order, keeping each removal only if the answer stays unique, down to the target.
+   If any step fails, the next seed key ("r1", "r2", ...) is tried. Bonus puzzles use the extra key "free<k>".
+   Wrong digits are never flagged on their own; Check marks them and counts as a check.
+   The clock starts on your first entry and pauses while the tab is hidden. Progress is kept per drop on this device. */
+(function () {
+  "use strict";
+  var $ = PK.$, S = PK.store("sudilku"), SLUG = "su-dill-ku", NAME = "Su-Dill-Ku";
+  var SPICY = PK.N % 2 === 0, LVL = SPICY ? "Spicy" : "Easy dill";
+  var BOX = [], PEERS = [];
+  (function () {
+    for (var i = 0; i < 81; i++) { var r = i / 9 | 0, c = i % 9; BOX.push((r / 3 | 0) * 3 + (c / 3 | 0)); }
+    for (i = 0; i < 81; i++) {
+      var p = [];
+      for (var j = 0; j < 81; j++) if (j !== i && ((j / 9 | 0) === (i / 9 | 0) || j % 9 === i % 9 || BOX[j] === BOX[i])) p.push(j);
+      PEERS.push(p);
+    }
+  })();
+
+  // How many answers a board has, stopping at 2. b: 81 numbers, 0 = blank.
+  function countSolutions(b) {
+    var g = b.slice(), rows = [0, 0, 0, 0, 0, 0, 0, 0, 0], cols = rows.slice(), box = rows.slice(), n = 0, i, m;
+    for (i = 0; i < 81; i++) if (g[i]) {
+      m = 1 << g[i];
+      if ((rows[i / 9 | 0] | cols[i % 9] | box[BOX[i]]) & m) return 0;
+      rows[i / 9 | 0] |= m; cols[i % 9] |= m; box[BOX[i]] |= m;
+    }
+    (function go() {
+      var best = -1, bc = 10, bm = 0;
+      for (var i = 0; i < 81; i++) if (!g[i]) {
+        var mm = ~(rows[i / 9 | 0] | cols[i % 9] | box[BOX[i]]) & 0x3FE, k = 0;
+        for (var t = mm; t; t &= t - 1) k++;
+        if (k < bc) { bc = k; best = i; bm = mm; if (k < 2) break; }
+      }
+      if (best < 0) { n++; return; }
+      if (!bc) return;
+      var r = best / 9 | 0, c = best % 9, x = BOX[best];
+      for (var d = 1; d <= 9 && n < 2; d++) if (bm & (1 << d)) {
+        var bit = 1 << d; g[best] = d; rows[r] |= bit; cols[c] |= bit; box[x] |= bit;
+        go();
+        rows[r] &= ~bit; cols[c] &= ~bit; box[x] &= ~bit; g[best] = 0;
+      }
+    })();
+    return n;
+  }
+
+  // The puzzle for this drop (extra = undefined) or a bonus one (extra = "free<k>"). Same inputs, same puzzle.
+  function gen(extra) {
+    for (var tries = 0; tries < 50; tries++) {
+      var key = extra ? extra + (tries ? "-r" + tries : "") : (tries ? "r" + tries : undefined);
+      var r = PK.seeded(SLUG, key), target = (SPICY ? 28 : 38) + Math.floor(r() * 5), raw, sol, real = Math.random;
+      Math.random = r;
+      try { raw = PKSudokuLib.generate(46, false); sol = PKSudokuLib.solve(raw); }
+      catch (e) { raw = null; }
+      finally { Math.random = real; }
+      if (!raw || !sol) continue;
+      var b = raw.split("").map(function (ch) { return ch === "." ? 0 : +ch; });
+      if (countSolutions(b) !== 1) continue;
+      var idx = [], i, j, t;
+      for (i = 0; i < 81; i++) if (b[i]) idx.push(i);
+      for (i = idx.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+      var left = idx.length;
+      for (i = 0; i < idx.length && left > target; i++) {
+        var v = b[idx[i]]; b[idx[i]] = 0;
+        if (countSolutions(b) === 1) left--; else b[idx[i]] = v;
+      }
+      if (left !== target) continue;
+      return { givens: b, sol: sol.split("").map(Number), key: key || "" };
+    }
+    throw new Error("Su-Dill-Ku: no puzzle");
+  }
+
+  var P, id, vals, notes, bad, sel, notesOn = false, hist, checks, msAcc, tRun, started, over, cells = [], tick = null;
+
+  function fmt(ms) {
+    var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0");
+  }
+  function elapsed() { return msAcc + (tRun ? Date.now() - tRun : 0); }
+  function run(on) {
+    if (on && !tRun && started && !over && !document.hidden) tRun = Date.now();
+    if (!on && tRun) { msAcc += Date.now() - tRun; tRun = 0; }
+  }
+  function startClock() { if (!started) { started = true; run(true); } }
+  function save() {
+    if (!P) return;
+    S.set("prog:" + PK.N, { id: id, v: vals, n: notes, ms: elapsed(), c: checks, st: started, over: over });
+  }
+
+  function load(which) {
+    id = which; P = gen(which === "d" ? undefined : which);
+    vals = P.givens.slice(); notes = []; bad = [];
+    for (var i = 0; i < 81; i++) { notes.push(0); bad.push(false); }
+    hist = []; checks = 0; msAcc = 0; tRun = 0; started = false; over = false; notesOn = false;
+    var pr = S.get("prog:" + PK.N, null);
+    if (pr && pr.id === id && !pr.over && pr.v && pr.v.length === 81) {
+      var ok = true;
+      for (i = 0; i < 81; i++) if (P.givens[i] && pr.v[i] !== P.givens[i]) ok = false;
+      if (ok) { vals = pr.v.slice(); notes = (pr.n || notes).slice(); checks = pr.c || 0; msAcc = pr.ms || 0; started = !!pr.st; }
+    }
+    sel = -1;
+    for (i = 0; i < 81; i++) if (!vals[i]) { sel = i; break; }
+    $("act-area").innerHTML = "";
+    $("lvl").textContent = (SPICY ? "🌶 " : "🥒 ") + LVL + (id === "d" ? "" : " · bonus");
+    $("tip").hidden = false;
+    $("tip").textContent = id === "d" ? (started ? "Welcome back. Your board is where you left it." : "Tap a square, then a number. The clock starts on your first digit.")
+      : "You've solved this drop's puzzle. Here's a bonus one, just for fun.";
+    draw(); run(true); hudClock();
+  }
+
+  function build() {
+    var h = "";
+    for (var b = 0; b < 9; b++) {
+      h += '<div class="sdk-box"><div class="sdk-in">';
+      for (var p = 0; p < 9; p++) {
+        var r = (b / 3 | 0) * 3 + (p / 3 | 0), c = (b % 3) * 3 + p % 3, i = r * 9 + c;
+        h += '<button type="button" class="sdk-cell" data-i="' + i + '" tabindex="-1"></button>';
+      }
+      h += "</div></div>";
+    }
+    $("board").innerHTML = h;
+    [].forEach.call($("board").querySelectorAll(".sdk-cell"), function (el) { cells[+el.getAttribute("data-i")] = el; });
+    var pad = "";
+    for (var d = 1; d <= 9; d++) pad += '<button type="button" class="sdk-key" data-d="' + d + '" aria-label="' + d + '">' + d + '<small></small></button>';
+    pad += '<button type="button" class="sdk-key sdk-erase" data-d="0" aria-label="Erase">⌫</button>';
+    $("pad").innerHTML = pad;
+  }
+
+  function draw() {
+    var hl = sel >= 0 ? vals[sel] : 0, cnt = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    for (var i = 0; i < 81; i++) cnt[vals[i]]++;
+    for (i = 0; i < 81; i++) {
+      var el = cells[i], v = vals[i], g = !!P.givens[i], k = "sdk-cell";
+      if (g) k += " giv"; else if (v) k += " mine";
+      if (i === sel) k += " sel";
+      else if (sel >= 0 && !over && PEERS[sel].indexOf(i) >= 0) k += " peer";
+      if (hl && v === hl && i !== sel) k += " same";
+      if (bad[i]) k += " bad";
+      if (over) k += " done";
+      el.className = k;
+      el.tabIndex = i === (sel < 0 ? 0 : sel) ? 0 : -1;
+      var r = (i / 9 | 0) + 1, c = i % 9 + 1;
+      if (v) { el.textContent = v; el.setAttribute("aria-label", "Row " + r + ", column " + c + ", " + (g ? "given " : "") + v + (bad[i] ? ", marked wrong" : "")); }
+      else if (notes[i]) {
+        var h = '<span class="sdk-notes" aria-hidden="true">';
+        for (var d = 1; d <= 9; d++) h += "<i" + (notes[i] & (1 << d) ? (d === hl ? ' class="on hl"' : ' class="on"') : "") + ">" + (notes[i] & (1 << d) ? d : "") + "</i>";
+        el.innerHTML = h + "</span>";
+        el.setAttribute("aria-label", "Row " + r + ", column " + c + ", empty, notes " + [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(function (d) { return notes[i] & (1 << d); }).join(" "));
+      } else { el.textContent = ""; el.setAttribute("aria-label", "Row " + r + ", column " + c + ", empty"); }
+    }
+    [].forEach.call($("pad").querySelectorAll(".sdk-key[data-d]"), function (b) {
+      var d = +b.getAttribute("data-d"); if (!d) return;
+      var left = 9 - cnt[d]; b.querySelector("small").textContent = left > 0 ? left : "";
+      b.classList.toggle("full", left <= 0);
+      b.setAttribute("aria-label", d + (left > 0 ? ", " + left + " left" : ", all placed"));
+    });
+    var nb = $("notesbtn"); nb.setAttribute("aria-pressed", String(notesOn)); nb.querySelector("b").textContent = notesOn ? "on" : "off";
+    $("undobtn").disabled = !hist.length || over;
+    $("checkbtn").disabled = over;
+    $("checks").textContent = checks;
+  }
+  function hudClock() { $("clock").textContent = fmt(elapsed()); }
+
+  function snap() { hist.push({ v: vals.slice(), n: notes.slice(), b: bad.slice() }); if (hist.length > 300) hist.shift(); }
+  function select(i) { if (i < 0 || i > 80) return; sel = i; draw(); }
+  // Put digit d (0 = erase) into the selected square: a digit in normal mode, a pencil mark in notes mode.
+  function enter(d) {
+    if (over) return;
+    if (sel < 0) { $("tip").textContent = "Tap a square first."; return; }
+    if (P.givens[sel]) { $("tip").textContent = "That one came in the jar. Pick an empty square."; return; }
+    if (d && notesOn && vals[sel]) { $("tip").textContent = "Erase that digit first to pencil in notes."; return; }
+    if (d && notesOn) {
+      snap(); notes[sel] ^= 1 << d; startClock();
+    } else if (!d) {
+      if (!vals[sel] && !notes[sel]) return;
+      snap(); if (vals[sel]) vals[sel] = 0; else notes[sel] = 0; bad[sel] = false;
+    } else {
+      snap(); startClock();
+      if (vals[sel] === d) vals[sel] = 0;
+      else { vals[sel] = d; notes[sel] = 0; PEERS[sel].forEach(function (j) { notes[j] &= ~(1 << d); }); }
+      bad[sel] = false;
+    }
+    draw(); save(); checkDone();
+  }
+  function checkDone() {
+    for (var i = 0; i < 81; i++) if (!vals[i]) { $("tip").textContent = notesOn ? "Notes are on: digits go in as pencil marks." : "Keep going."; return; }
+    for (i = 0; i < 81; i++) if (vals[i] !== P.sol[i]) { $("tip").textContent = "The board is full but something's off. Try Check."; return; }
+    finish();
+  }
+  function check() {
+    if (over) return;
+    var n = 0;
+    for (var i = 0; i < 81; i++) if (vals[i] && !P.givens[i] && vals[i] !== P.sol[i]) { bad[i] = true; n++; }
+    checks++; startClock();
+    $("tip").textContent = n ? n + " square" + (n === 1 ? " is" : "s are") + " off. They're marked in red." : "No mistakes so far. Nice brining.";
+    draw(); save();
+  }
+  function undo() {
+    if (over || !hist.length) return;
+    var h = hist.pop(); vals = h.v; notes = h.n; bad = h.b; draw(); save();
+  }
+  function finish() {
+    run(false); over = true;
+    var ms = elapsed(), t = fmt(ms), sub;
+    if (tick) { clearInterval(tick); tick = null; }
+    S.set("prog:" + PK.N, null);
+    if (id === "d") {
+      if (!S.get("done:" + PK.N, null)) S.set("done:" + PK.N, { ms: ms, c: checks });
+      sub = LVL + " · " + checks + " check" + (checks === 1 ? "" : "s") + ". Your time for this drop's puzzle.";
+    } else {
+      S.set("free:" + PK.N, (S.get("free:" + PK.N, 1)) + 1);
+      sub = "Bonus puzzle, just for fun. " + checks + " check" + (checks === 1 ? "" : "s") + ".";
+    }
+    showBest(); hudClock(); sel = -1; draw();
+    $("tip").hidden = true;
+    PK.result({ box: "sdsb", name: NAME, slug: SLUG,
+      head: checks ? "Jar sealed!" : "Sealed clean, no checks!", big: t, sub: sub,
+      line: LVL + " · " + t + " · " + checks + " check" + (checks === 1 ? "" : "s") + (id === "d" ? "" : " · bonus"),
+      again: "Bonus puzzle ▸", againSub: "Free play, earns nothing",
+      onAgain: function () { load("free" + S.get("free:" + PK.N, 1)); restartTick(); } });
+  }
+  function showBest() { var d = S.get("done:" + PK.N, null); PK.chip(d ? fmt(d.ms) : "–"); }
+  function restartTick() {
+    if (tick) clearInterval(tick);
+    tick = setInterval(function () { if (!over) { hudClock(); if (tRun && Math.floor(elapsed() / 1000) % 5 === 0) save(); } }, 1000);
+  }
+
+  build();
+  $("board").addEventListener("click", function (e) {
+    var c = e.target.closest && e.target.closest(".sdk-cell"); if (!c || over) return;
+    select(+c.getAttribute("data-i"));
+  });
+  $("pad").addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".sdk-key"); if (!b) return;
+    enter(+b.getAttribute("data-d"));
+  });
+  $("notesbtn").addEventListener("click", function () { notesOn = !notesOn; $("tip").textContent = notesOn ? "Notes on: digits go in as small pencil marks." : "Notes off: digits go in for real."; draw(); });
+  $("undobtn").addEventListener("click", undo);
+  $("checkbtn").addEventListener("click", check);
+  document.addEventListener("keydown", function (e) {
+    var t = e.target, tag = t && t.tagName;
+    if (over || e.altKey || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    if ((e.ctrlKey || e.metaKey) && (e.key === "z" || e.key === "Z")) { e.preventDefault(); undo(); return; }
+    if (e.ctrlKey || e.metaKey) return;
+    var k = e.key, mv = { ArrowUp: -9, ArrowDown: 9, ArrowLeft: -1, ArrowRight: 1 }[k];
+    if (/^[1-9]$/.test(k)) { e.preventDefault(); enter(+k); }
+    else if (k === "Backspace" || k === "Delete" || k === "0") { e.preventDefault(); enter(0); }
+    else if (k === "n" || k === "N") { $("notesbtn").click(); }
+    else if (mv) {
+      e.preventDefault();
+      var i = sel < 0 ? 40 : sel, r = i / 9 | 0, c = i % 9;
+      if (mv === -9) r = (r + 8) % 9; else if (mv === 9) r = (r + 1) % 9; else if (mv === -1) c = (c + 8) % 9; else c = (c + 1) % 9;
+      var onBoard = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains("sdk-cell");
+      select(r * 9 + c); if (onBoard) cells[sel].focus();
+    }
+  });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { run(false); save(); } else run(true); });
+  window.addEventListener("pagehide", save);
+
+  var done = S.get("done:" + PK.N, null);
+  load(done ? "free" + S.get("free:" + PK.N, 1) : "d");
+  showBest(); restartTick();
+  window.__sdk = { gen: gen, count: countSolutions, select: select, enter: enter, check: check,
+    get puzzle() { return P; }, get vals() { return vals; }, get over() { return over; }, get id() { return id; }, get spicy() { return SPICY; } };
+})();
+
+</script>
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../brag.js" data-game="su-dill-ku" defer></script>
+<script src="../ux.js?v=ux6" defer></script>
+</body>
+</html>

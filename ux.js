@@ -36,6 +36,16 @@
     "gherkin-fishin": [["👆", "Tap the water to cast."], ["✊", "When it bites, press and hold to reel."], ["🐟", "Keep the fish in the green net to land it."]],
     "brine-lab": [["🧪", "Pick a brine and a spice."], ["🌀", "Tap Mix, then squish the jar."], ["📖", "40 pickles to find. Make 3 to finish a round."]],
     "jar-stack": [["👆", "Tap a piece, then a spot on the shelf. Or drag it."], ["🧹", "Full rows and columns clear."], ["🏁", "It ends when no piece fits."]],
+    "pickle-mini": [["👆", "Tap a square. Tap again to turn across or down."], ["⌨️", "Type the answer to the clue above the grid."], ["🏁", "Fill every square right to finish."]],
+    "pickle-hive": [["👆", "Tap the letters or type a word, then Enter."], ["🟡", "Every word needs the gold centre letter."], ["🫙", "Seal the jar when you're done."]],
+    "dill-hunt": [["🔎", "Read the theme, then spot the words."], ["👆", "Drag across a word, or tap first and last letter."], ["⏱", "Find them all. Beat your time."]],
+    "save-the-pickle": [["🎬", "Pick a cinema: Telugu, Hindi, Tamil, Kannada or Hollywood."], ["🔤", "Guess the movie title letter by letter."], ["🫙", "Six wrong letters and the pickle plops."]],
+    "gherkin-grid": [["👆", "Tap a square in the grid."], ["⌨️", "Type a cricketer who fits its row and column."], ["🏁", "9 guesses to fill 9 squares."]],
+    "su-dill-ku": [["👆", "Tap a square, then a number."], ["✏️", "Notes for pencil marks. Check marks mistakes."], ["🏁", "Fill the board to seal the jar."]],
+    "pixel-pickle": [["🔢", "Numbers show the runs of filled squares."], ["👆", "Tap or drag to fill. Long press marks X."], ["🖼", "Every line fits, the picture appears."]],
+    "dill-crowns": [["👆", "Tap once for ✕, twice for a crowned pickle. Drag to lay ✕s."], ["🎨", "One pickle in every row, column and colour patch."], ["🚫", "Pickles can't touch, not even at a corner."]],
+    "pickle-merge": [["👆", "Swipe or use the arrow keys."], ["🥒", "Matching pickles merge into the next one."], ["🏁", "Ends when you're stuck, or tap Bank it."]],
+    "logic-shelf": [["💡", "Tap a jar to pick a puzzle."], ["🧠", "Lamps, bridges, pipes: one answer each."], ["🏁", "Fill all three jars to finish."]],
     "cricket-cards": SPORT("cricketer"), "football-cards": SPORT("footballer"), "basketball-cards": SPORT("player"),
     "gridiron-cards": SPORT("player"), "baseball-cards": SPORT("player"), "tennis-cards": SPORT("player"), "grand-prix-cards": SPORT("driver")
   };

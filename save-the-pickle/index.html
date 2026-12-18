@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Save the Pickle · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Save the Pickle is a guess the movie game: name the film letter by letter before the pickle slips into the brine. Telugu, Hindi, Tamil and Hollywood films.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Save the Pickle · Pickle Arcade"><meta property="og:description" content="Save the Pickle is a guess the movie game: name the film letter by letter before the pickle slips into the brine. Telugu, Hindi, Tamil and Hollywood films."><meta property="og:url" content="https://pickle-arcade.com/save-the-pickle/"><meta property="og:image" content="https://pickle-arcade.com/og/save-the-pickle.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Save the Pickle on Pickle Arcade: Guess the film before the pickle plops."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Save the Pickle · Pickle Arcade"><meta name="twitter:description" content="Save the Pickle is a guess the movie game: name the film letter by letter before the pickle slips into the brine. Telugu, Hindi, Tamil and Hollywood films."><meta name="twitter:image" content="https://pickle-arcade.com/og/save-the-pickle.png"><link rel="canonical" href="https://pickle-arcade.com/save-the-pickle/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Save the Pickle", "url": "https://pickle-arcade.com/save-the-pickle/", "description": "Save the Pickle is a guess the movie game: name the film letter by letter before the pickle slips into the brine. Telugu, Hindi, Tamil and Hollywood films.", "image": "https://pickle-arcade.com/og/save-the-pickle.png", "genre": ["Trivia", "Word", "Movies"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, then the drop: a gold-framed question card and two big buttons (lime A, pickle-red B). After a vote both turn into split bars. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<link rel="stylesheet" href="../acts.css">
+<style>
+/* Pickle picks: shared bits */
+.foot{color:var(--muted);font-size:13.5px}.foot p{margin:6px 0}
+.nres{background:var(--paper);padding:14px;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+.nres-h{margin:0;font-family:var(--f-read,var(--f-display));font-weight:700;font-size:20px;color:var(--gold)}
+.nres-sub{margin:0;color:var(--muted);font-size:15px}
+.nres .score{margin:0;line-height:1.1}
+/* Save the Pickle: a gold-framed scene (dill stalk over an open jar of brine, the pickle clinging on), the title as letter tiles, an A to Z keypad. */
+.stp{display:flex;flex-direction:column;align-items:center;gap:10px}
+.stp-cins{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:min(100%,460px)}
+.stp-cin{min-height:40px;min-width:60px;padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-family:var(--f-display);font-weight:700;font-size:15px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stp-cin:hover{border-color:var(--lime)}
+.stp-cin[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--hard);box-shadow:0 3px 0 var(--hard)}
+.stp-hud{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.stp-hud .chip{font-size:13px;padding:4px 10px}
+.stp-scene{width:min(100%,340px);aspect-ratio:80/50;background:linear-gradient(#3A1C66,#2C1650);border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);overflow:hidden}
+.stp-scene svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+
+.stp-slips{margin:0;font-family:var(--f-mono);font-size:13px;color:var(--muted);letter-spacing:.5px}
+.stp-slips b{color:var(--gold);font-weight:700}
+.stp-title{width:min(100%,460px);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;padding:4px 0}
+.stp-w{display:flex;gap:3px}
+.stp-t{width:26px;height:34px;display:flex;align-items:flex-end;justify-content:center;border-bottom:3px solid var(--lime);font-family:var(--f-display);font-weight:700;font-size:22px;line-height:1;color:var(--ink);padding-bottom:3px}
+.stp-t.p{border-bottom-color:transparent;width:auto;min-width:10px;color:var(--muted)}
+.stp-t.miss{color:var(--no)}
+.stp-title.sm .stp-t{width:21px;font-size:18px;height:30px}
+.stp-title.sm .stp-w{gap:2px}
+.stp-row{display:flex;align-items:center;gap:10px;width:min(100%,460px);justify-content:center;flex-wrap:wrap}
+.stp-hint{min-height:40px;padding:6px 12px;border-radius:8px;border:2px solid var(--gold);background:var(--paper);color:var(--gold);font-family:var(--f-display);font-weight:700;font-size:15px;cursor:pointer}
+.stp-hint small{color:var(--muted);font-weight:400}
+.stp-hint:disabled{opacity:.45;cursor:default}
+.stp-hinttx{margin:0;color:var(--ink);font-size:14.5px;text-align:center}
+.stp-hinttx:empty{display:none}
+.stp .bw-tip{margin:0;text-align:center;color:var(--muted);font-size:14.5px;min-height:1.5em}
+.stp-next{width:min(100%,340px)}
+.stp-next .pk-act{width:100%}
+.stp-keys{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:min(100%,380px);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.stp-k{min-height:44px;padding:0;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-family:var(--f-display);font-weight:700;font-size:19px;cursor:pointer;box-shadow:0 3px 0 var(--hard);-webkit-tap-highlight-color:transparent}
+.stp-k:hover:not(:disabled){border-color:var(--lime)}
+.stp-k:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--hard)}
+.stp-k.hit{background:var(--lime-deep);border-color:var(--lime);color:#fff;box-shadow:none}
+.stp-k.miss{background:#43172C;border-color:#6B2A44;color:#B98AA0;box-shadow:none}
+.stp-k:disabled{cursor:default}
+.stp-keys.off .stp-k:not(.hit):not(.miss){opacity:.5}
+#act-area{width:min(100%,400px)}
+#act-area:empty{display:none}
+.stp .nres{box-shadow:6px 6px 0 var(--hard);border:2px solid var(--gold);border-radius:10px}
+
+</style>
+<link rel="stylesheet" href="../ux.css?v=ux5">
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+  <header class="mast">
+    <h1 class="logo">SAVE THE <span class="mark">PICKLE</span></h1>
+    <div class="chips"><span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span><span class="chip" title="Your best score this drop">🥒 best <b id="bestchip">–</b></span></div>
+  </header>
+  <p class="howto">Guess the movie, one letter at a time. Every wrong letter, the pickle slips lower. Six and it plops in the brine.</p>
+  <script src="films.js"></script>
+  <main id="stage" class="stp">
+    <div class="stp-cins" id="cins" role="group" aria-label="Pick a cinema"></div>
+    <div class="stp-hud"><span class="chip">🎬 Film <b id="fno">1</b>/5</span><span class="chip">🥒 Saved <b id="saved">0</b></span><span class="chip">⭐ <b id="score">0</b></span></div>
+    <div class="stp-scene" id="scene" aria-hidden="true"></div>
+    <p class="stp-slips" id="slips" aria-live="polite"></p>
+    <div class="stp-title" id="title" aria-label="The movie title"></div>
+    <div class="stp-row" id="hintrow">
+      <button type="button" class="stp-hint" id="hint">💡 Hint <small>−20</small></button>
+      <p class="stp-hinttx" id="hinttx"></p>
+    </div>
+    <p class="bw-tip" id="tip" aria-live="polite">Pick a letter.</p>
+    <div class="stp-next" id="nextrow" hidden><button type="button" class="pk-act pri" id="next"><span class="l">Next film ▸</span></button></div>
+    <div id="act-area"></div>
+    <div class="stp-keys" id="keys" aria-label="Letters"></div>
+  </main>
+
+<details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Save the Pickle</h2><p>Pick a cinema at the top: Telugu, Hindi, Tamil, Kannada or Hollywood. Then guess the movie title one letter at a time with the letter keys (or your keyboard). Spaces, numbers and punctuation are filled in for you. Every wrong letter makes the pickle slip one notch down its dill stalk, and the sixth wrong letter drops it into the jar of brine. A round is five films. Each film you save scores 100, minus 10 for every wrong letter and 20 for every hint. The hint button shows the year first, then who stars in it.</p><h2>FAQ</h2><h3>Are the films the same for everyone?</h3><p>Yes. Each drop has one set of five films per cinema, the same for every player. A film won&#x27;t come back for at least 30 drops. Next round after that gives you extra films just for fun.</p><h3>Where do the films come from?</h3><p>From Pickle Arcade&#x27;s own movie lists, the same ones behind Reel Pickle and Emoji Movie Night: well-known films with their release year and lead stars. Titles are written in English letters the way they are usually spelled. Spot a mistake? Tell us.</p><h3>Does switching cinema reset my round?</h3><p>No. Each cinema keeps its own round for the drop on this device, and your pick is remembered for next time. Next round always stays in the cinema you picked.</p><h3>Is there Malayalam?</h3><p>Not yet. It comes once our Malayalam list is ready.</p><h3>How often is there a new one?</h3><p>Every drop, twice a day at 11:30 AM and 8:30 PM US Eastern, brings a fresh round and fresh points.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish a round during the current drop to earn 2 Pickle Points, once per drop and up to 20 a day across the arcade. Extra rounds are just for fun. Spend points in the Pickle Shop.</p></details>
+  <footer class="foot">
+    <p>Fresh films for every cinema come with every drop at 11:30 AM and 8:30 PM US Eastern. Finish one round per drop for Pickle Points.</p>
+    <p>Just for fun. An unofficial fan game made by Pickle Arcade. Not affiliated with, endorsed by or connected to any film studio, producer or actor. Film titles belong to their owners. No posters or logos are used.</p>
+  </footer>
+</div>
+<script src="../drops.js?v=ux5"></script>
+<script>
+/* Shared helpers for the Pickle picks games (Dec 16). Every finished round's share box starts "<Game> · #N" (today's drop),
+   so brag.js gives +2 Pickle Points once per drop. Repeat rounds in the same drop are free play. */
+var PK = (function () {
+  "use strict";
+  var D = window.PKDrops, N = D.dropNow();
+  function $(id) { return document.getElementById(id); }
+  function store(pre) {
+    return {
+      get: function (k, d) { try { var v = localStorage.getItem(pre + ":" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set: function (k, v) { try { localStorage.setItem(pre + ":" + k, JSON.stringify(v)); } catch (e) {} }
+    };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function seeded(slug, extra) { return D.rng(D.hash(slug + "#" + N + (extra ? ":" + extra : ""))); }
+  // One flat result card: headline, big number, one line, then Again (primary) / Play other games / Brag. Share text sits in a hidden box.
+  function result(o) {
+    var a = $("act-area");
+    a.innerHTML = '<section class="nres result" aria-label="Result">' +
+      '<p class="nres-h">' + esc(o.head) + '</p><p class="score">' + esc(o.big) + '</p><p class="nres-sub">' + esc(o.sub) + "</p>" +
+      '<div class="pk-acts"><button type="button" class="pk-act pri" id="again"><span class="l">' + esc(o.again || "Play again ▸") + '</span><span class="s">' +
+      esc(o.againSub || "This drop's points count once") + "</span></button>" +
+      '<a class="pk-act" href="../" data-act="games">Play other games</a><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
+      '<textarea id="' + o.box + '" class="pk-sharebox" readonly rows="3" tabindex="-1" aria-hidden="true"></textarea></section>';
+    $(o.box).value = o.name + " · #" + N + "\n" + o.line + "\n" + (o.url || ("https://pickle-arcade.com/" + o.slug + "/"));
+    $("again").onclick = function () { a.innerHTML = ""; if (o.onAgain) o.onAgain(); };
+  }
+  // Is enough of el on screen to play? need = px from its top that must show above the fixed bottom menu (about 100px).
+  function inView(el, need) {
+    var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+    if (!r.height && !r.width) return true;            // not laid out (tests): treat as visible
+    return r.top >= -10 && r.top + (need || r.height) <= vh - 100;
+  }
+  function chip(v) { var c = $("bestchip"); if (c) c.textContent = v; }
+  var dn = $("dayno"); if (dn) dn.textContent = N;
+  return { D: D, N: N, $: $, store: store, esc: esc, seeded: seeded, result: result, chip: chip, inView: inView };
+})();
+
+/* Save the Pickle. Guess the movie title letter by letter. A little pickle clings to a dill stalk over an open jar of brine;
+   each wrong letter it slips one notch lower, and on the 6th it plops into the brine (no harm done, it's a pickle).
+   A round is 5 films from one cinema. The cinema pick is remembered; "Next round" stays in that cinema.
+   Daily: each cinema's film list is walked in a seeded order, 5 films per drop, so a film can't come back within 30 drops
+   (the order is reshuffled each pass only inside blocks, so no film moves far enough to repeat early). The 5 films are
+   then put in the drop's order with PK.seeded("save-the-pickle", cinema). Free play rounds after that earn nothing.
+   Score: 100 per film saved, minus 10 per wrong letter and 20 per hint. Original code. Film data: Pickle Arcade's own lists. */
+(function () {
+  "use strict";
+  var $ = PK.$, S = PK.store("stp"), D = PK.D, N = PK.N;
+  var SLUG = "save-the-pickle", NAME = "Save the Pickle", BOX = "stpsb";
+  var DATA = window.STP_FILMS || {};
+  var CINS = [{ k: "telugu", n: "Telugu" }, { k: "hindi", n: "Hindi" }, { k: "tamil", n: "Tamil" }, { k: "kannada", n: "Kannada" }, { k: "hollywood", n: "Hollywood" }]
+    .filter(function (c) { return DATA[c.k] && DATA[c.k].length >= 20; });
+  var PER = 5, MAXW = 6, GAP = 150, STEP = 2.4;
+  var KEYS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  var cin = null, R = null; // R = round state, saved after every move
+
+  function cinName(k) { for (var i = 0; i < CINS.length; i++) if (CINS[i].k === k) return CINS[i].n; return k; }
+  function base(ch) { var b = ch.normalize ? ch.normalize("NFD").charAt(0) : ch; b = b.toUpperCase(); return b >= "A" && b <= "Z" ? b : ""; }
+  function lettersOf(t) { var o = {}; for (var i = 0; i < t.length; i++) { var b = base(t.charAt(i)); if (b) o[b] = 1; } return Object.keys(o); }
+
+  /* ---------- daily order ---------- */
+  function shuffle(a, r) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var OC = {};
+  // Order of the film list on pass c. Pass 0 is a full shuffle; each later pass reshuffles only inside blocks of B,
+  // so a film moves at most B-1 places and the gap to its next showing is at least L-B+1 = GAP slots (30 drops of 5).
+  function passOrder(k, c) {
+    var L = DATA[k].length, B = L > GAP ? L - GAP + 1 : Math.max(2, Math.floor(L / 3)), oc = OC[k];
+    if (!oc || oc.c > c) { var idx = []; for (var i = 0; i < L; i++) idx.push(i); oc = OC[k] = { c: 0, o: shuffle(idx, D.rng(D.hash(SLUG + ":" + k + ":pass0"))) }; }
+    while (oc.c < c) {
+      var nc = oc.c + 1, r = D.rng(D.hash(SLUG + ":" + k + ":pass" + nc)), off = nc % 2 ? Math.floor(B / 2) : 0, o = [], cuts = [0];
+      for (var s = off; s < L; s += B) if (s > 0) cuts.push(s);
+      cuts.push(L);
+      for (var j = 0; j + 1 < cuts.length; j++) o = o.concat(shuffle(oc.o.slice(cuts[j], cuts[j + 1]), r));
+      oc.c = nc; oc.o = o;
+    }
+    return oc.o;
+  }
+  function dailyIds(k, n) {
+    var L = DATA[k].length, ids = [];
+    for (var i = 0; i < PER; i++) { var s = PER * n + i, c = Math.floor(s / L); ids.push(passOrder(k, c)[s % L]); }
+    var r = n === N ? PK.seeded(SLUG, k) : D.rng(D.hash(SLUG + "#" + n + ":" + k));
+    return shuffle(ids, r);
+  }
+  function freeIds(k, m) {
+    var r = PK.seeded(SLUG, k + ":free" + m), skip = {}, ids = [], L = DATA[k].length;
+    dailyIds(k, N).forEach(function (i) { skip[i] = 1; });
+    while (ids.length < PER) { var i = Math.floor(r() * L); if (!skip[i]) { skip[i] = 1; ids.push(i); } }
+    return ids;
+  }
+
+  /* ---------- round state ---------- */
+  function newRound(k, mode) {
+    var m = 0;
+    if (mode === "free") { m = (S.get("fm", 0) | 0) + 1; S.set("fm", m); }
+    R = { n: N, k: k, mode: mode, m: m, ids: mode === "daily" ? dailyIds(k, N) : freeIds(k, m), fi: 0, res: [], g: "", w: 0, h: 0, end: 0 };
+    save();
+  }
+  function save() { S.set("r:" + R.k, R); }
+  function film() { var f = DATA[R.k][R.ids[R.fi]]; return { t: f[0], y: f[1], lead: f[2], dir: f[3] }; }
+  function filmOver() { return R.end !== 0; }
+  function solved() { var f = film(); return lettersOf(f.t).every(function (L) { return R.g.indexOf(L) >= 0; }); }
+
+  /* ---------- the scene (viewBox 80 x 40 pixels) ---------- */
+  function rr(x, y, w, h, c, o) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"' + (o ? ' opacity="' + o + '"' : "") + "/>"; }
+  function scene(w, state) { // state: 0 hanging, 1 saved, -1 plopped
+    var s = "", x;
+    // dill branch across the top, with feathery leaves
+    s += rr(4, 2, 72, 1, "#4F8A12");
+    for (x = 6; x < 74; x += 4) s += rr(x, 1, 2, 1, "#A3E635") + rr(x + 2, 3, 2, 1, "#7CC242");
+    // the dill stalk the pickle hangs on
+    s += rr(39, 3, 2, 25, "#4F8A12");
+    for (var y = 6; y < 27; y += 3) s += ((y / 3) % 2 ? rr(36, y, 3, 1, "#7CC242") : rr(41, y, 3, 1, "#7CC242"));
+    // jar back + brine, then the pickle, then the brine front (so a plopped pickle sits in it)
+    s += rr(30, 29, 20, 10, "#1E3A2A", ".55");
+    var dy = state === -1 ? 23 : state === 1 ? 0 : Math.min(w, MAXW - 1) * STEP;
+    s += '<g class="pk" transform="translate(0 ' + dy + ')">' + pickle(w, state) + "</g>";
+    s += rr(30, 31, 20, 8, "#8FD14F", ".5") + rr(30, 31, 20, 1, "#B4EB5A", ".9");
+    s += rr(29, 28, 1, 11, "#CDE7F7", ".85") + rr(50, 28, 1, 11, "#CDE7F7", ".85") + rr(29, 39, 22, 1, "#CDE7F7", ".85") + rr(28, 27, 24, 1, "#FFC83D");
+    if (state === -1) s += rr(33, 29, 1, 1, "#FFFFFF", ".8") + rr(46, 28, 1, 1, "#FFFFFF", ".8") + rr(44, 25, 1, 1, "#FFFFFF", ".7") + rr(35, 26, 1, 1, "#FFFFFF", ".6");
+    if (state === 1) s += rr(47, 4, 1, 3, "#FFC83D") + rr(46, 5, 3, 1, "#FFC83D") + rr(32, 9, 1, 1, "#FFC83D") + rr(49, 11, 1, 1, "#FFC83D");
+    return '<svg viewBox="0 0 80 40" xmlns="http://www.w3.org/2000/svg" role="img">' + s + "</svg>";
+  }
+  function pickle(w, state) {
+    var g = "#6FB83A", d = "#3E7A16", s = "";
+    // arms up, hands on the stalk
+    s += rr(37, 4, 1, 1, g) + rr(38, 3, 1, 1, g) + rr(42, 4, 1, 1, g) + rr(41, 3, 1, 1, g);
+    // body with rounded ends, a shine stripe and bumps
+    s += rr(38, 5, 4, 1, g) + rr(37, 6, 6, 8, g) + rr(38, 14, 4, 1, g) + rr(38, 6, 1, 7, "#B4EB5A");
+    s += rr(42, 11, 1, 1, d) + rr(39, 13, 1, 1, d) + rr(37, 10, 1, 1, d);
+    if (state === 1) { // shades on, saved
+      s += rr(37, 7, 6, 2, "#111111") + rr(38, 7, 1, 1, "#7E62AE") + rr(39, 11, 2, 1, d) + rr(38, 10, 1, 1, d) + rr(41, 10, 1, 1, d);
+    } else if (state === -1) { // eyes shut, little "o": splash!
+      s += rr(38, 8, 2, 1, d) + rr(41, 8, 2, 1, d) + rr(39, 10, 2, 2, d);
+    } else {
+      s += rr(38, 7, 2, 2, "#FFFFFF") + rr(41, 7, 2, 2, "#FFFFFF") + rr(39, 8, 1, 1, "#1B0B2E") + rr(42, 8, 1, 1, "#1B0B2E");
+      if (w < 3) s += rr(39, 11, 2, 1, d) + rr(38, 10, 1, 1, d) + rr(41, 10, 1, 1, d);
+      else if (w < 5) s += rr(39, 11, 2, 1, d) + rr(38, 6, 2, 1, d) + rr(41, 6, 2, 1, d);
+      else s += rr(39, 10, 2, 2, d) + rr(44, 6, 1, 2, "#8FD3FF");
+    }
+    return s;
+  }
+
+  /* ---------- drawing ---------- */
+  function drawCins() {
+    $("cins").innerHTML = CINS.map(function (c) {
+      return '<button type="button" class="stp-cin" data-k="' + c.k + '" aria-pressed="' + (c.k === cin) + '">' + PK.esc(c.n) + "</button>";
+    }).join("");
+  }
+  function drawKeys() {
+    $("keys").innerHTML = KEYS.map(function (L) { return '<button type="button" class="stp-k" data-l="' + L + '" aria-label="Letter ' + L + '">' + L + "</button>"; }).join("");
+  }
+  function total() { return R.res.reduce(function (a, r) { return a + r.sc; }, 0); }
+  function draw() {
+    var f = film(), over = filmOver(), letters = lettersOf(f.t);
+    $("fno").textContent = Math.min(R.fi + 1, PER);
+    $("saved").textContent = R.res.filter(function (r) { return r.ok; }).length;
+    $("score").textContent = total();
+    $("scene").innerHTML = scene(R.w, R.end === 1 ? 1 : R.end === -1 ? -1 : 0);
+    $("slips").innerHTML = R.end === -1 ? "Plop! Into the brine." : R.end === 1 ? "Saved with <b>" + (MAXW - R.w) + "</b> slips to spare." : "Slips left <b>" + (MAXW - R.w) + "</b> of " + MAXW;
+    var words = f.t.split(" "), pat = [], longest = 0;
+    $("title").innerHTML = words.map(function (wd) {
+      longest = Math.max(longest, wd.length);
+      var h = "";
+      for (var i = 0; i < wd.length; i++) {
+        var ch = wd.charAt(i), b = base(ch);
+        if (!b) { h += '<span class="stp-t p">' + PK.esc(ch) + "</span>"; pat.push(ch); continue; }
+        var got = R.g.indexOf(b) >= 0;
+        h += '<span class="stp-t' + (!got && over ? " miss" : "") + '">' + (got || over ? PK.esc(ch) : "") + "</span>";
+        pat.push(got || over ? ch : "_");
+      }
+      pat.push(" ");
+      return '<span class="stp-w">' + h + "</span>";
+    }).join("");
+    $("title").classList.toggle("sm", longest > 10 || f.t.length > 22);
+    $("title").setAttribute("aria-label", "Movie title: " + pat.join("").trim());
+    var hl = hintList(f);
+    $("hint").disabled = over || R.h >= hl.length;
+    $("hinttx").textContent = hl.slice(0, over ? hl.length : R.h).join(" · ");
+    [].forEach.call($("keys").children, function (b) {
+      var L = b.getAttribute("data-l"), used = R.g.indexOf(L) >= 0;
+      b.className = "stp-k" + (used ? (letters.indexOf(L) >= 0 ? " hit" : " miss") : "");
+      b.disabled = used || over;
+    });
+    $("keys").classList.toggle("off", over);
+  }
+  function hintList(f) {
+    var h = ["Year: " + f.y];
+    if (f.lead) h.push("Starring " + f.lead); else if (f.dir) h.push("Directed by " + f.dir);
+    return h;
+  }
+  function tip(t) { $("tip").textContent = t; }
+
+  /* ---------- play ---------- */
+  function guess(L) {
+    if (!R || filmOver() || R.done) return false;
+    L = String(L).toUpperCase();
+    if (KEYS.indexOf(L) < 0 || R.g.indexOf(L) >= 0) return false;
+    R.g += L;
+    var f = film(), hit = lettersOf(f.t).indexOf(L) >= 0;
+    if (hit) {
+      var c = 0; for (var i = 0; i < f.t.length; i++) if (base(f.t.charAt(i)) === L) c++;
+      tip(c > 1 ? "Yes! " + c + " " + L + "'s." : "Yes! There's a " + L + ".");
+    } else { R.w++; tip("No " + L + ". The pickle slips."); }
+    if (solved()) endFilm(true);
+    else if (R.w >= MAXW) endFilm(false);
+    else { save(); draw(); }
+    return true;
+  }
+  function useHint() {
+    if (!R || filmOver() || R.done) return;
+    var hl = hintList(film()); if (R.h >= hl.length) return;
+    R.h++; save(); draw(); tip("Hint costs 20 points.");
+  }
+  function endFilm(ok) {
+    var f = film(), sc = ok ? Math.max(0, 100 - 10 * R.w - 20 * R.h) : 0;
+    R.end = ok ? 1 : -1;
+    R.res.push({ ok: ok, sc: sc });
+    save(); draw();
+    tip(ok ? "Saved! +" + sc + ". It's " + f.t + " (" + f.y + ")." : "It was " + f.t + " (" + f.y + "). The pickle's fine, just briny.");
+    if (R.fi >= PER - 1) finish();
+    else { $("nextrow").hidden = false; }
+  }
+  function nextFilm() {
+    if (!R || !filmOver() || R.fi >= PER - 1) return;
+    R.fi++; R.g = ""; R.w = 0; R.h = 0; R.end = 0; save();
+    $("nextrow").hidden = true; draw(); tip("Film " + (R.fi + 1) + " of " + PER + ". Pick a letter.");
+  }
+  function finish() {
+    var t = total(), sv = R.res.filter(function (r) { return r.ok; }).length, nm = cinName(R.k);
+    R.done = 1; save();
+    if (R.mode === "daily") S.set("done:" + R.k, N);
+    var b = S.get("best", null); if (!b || b.n !== N || t > b.v) S.set("best", { n: N, v: t });
+    showBest();
+    $("nextrow").hidden = true; $("keys").hidden = true; $("hintrow").hidden = true;
+    PK.result({
+      name: NAME, slug: SLUG, box: BOX,
+      head: sv === PER ? "All five pickles saved!" : sv === 0 ? "Every pickle went for a swim." : "You saved " + sv + " of " + PER + " pickles.",
+      big: t + " pts",
+      sub: R.res.map(function (r) { return r.ok ? "🥒" : "🫙"; }).join("") + " · " + nm + (R.mode === "daily" ? " · this drop's round" : " · free play"),
+      line: nm + " · saved " + sv + "/" + PER + " · " + t,
+      again: "Next round ▸", againSub: "More " + nm + " films, just for fun",
+      onAgain: function () { start(R.k, "free"); }
+    });
+  }
+  function showBest() { var b = S.get("best", null); PK.chip(b && b.n === N ? b.v : "–"); }
+
+  function start(k, mode) {
+    cin = k; S.set("cin", k);
+    $("act-area").innerHTML = ""; $("keys").hidden = false; $("hintrow").hidden = false; $("nextrow").hidden = true;
+    newRound(k, mode);
+    drawCins(); draw();
+    tip(mode === "daily" ? cinName(k) + " round for this drop. Pick a letter." : "Free play: " + cinName(k) + ". Pick a letter.");
+  }
+  function open(k) {
+    cin = k; S.set("cin", k);
+    var r = S.get("r:" + k, null);
+    if (r && r.n === N && !r.done && r.ids && r.ids.length === PER) {
+      R = r; $("act-area").innerHTML = ""; $("keys").hidden = false; $("hintrow").hidden = false;
+      drawCins(); draw();
+      $("nextrow").hidden = !(filmOver() && R.fi < PER - 1);
+      tip(filmOver() ? "Tap Next film to go on." : "Welcome back. Pick a letter.");
+      return;
+    }
+    if (S.get("done:" + k, 0) === N) { start(k, "free"); tip("You played this drop's " + cinName(k) + " round. Here's a free one (points count once per drop)."); }
+    else start(k, "daily");
+  }
+
+  /* ---------- wiring ---------- */
+  if (!CINS.length) { tip("The film list didn't load. Try a refresh."); return; }
+  var hk = (location.hash || "").replace("#", ""), saved = S.get("cin", null);
+  var first = CINS.filter(function (c) { return c.k === hk; })[0] || CINS.filter(function (c) { return c.k === saved; })[0] || CINS[0];
+  drawKeys();
+  $("cins").addEventListener("click", function (e) { var b = e.target.closest(".stp-cin"); if (b && b.getAttribute("data-k") !== cin) open(b.getAttribute("data-k")); });
+  $("keys").addEventListener("click", function (e) { var b = e.target.closest(".stp-k"); if (b && !b.disabled) guess(b.getAttribute("data-l")); });
+  $("hint").addEventListener("click", useHint);
+  $("next").addEventListener("click", nextFilm);
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    if (e.key === "Enter" && !$("nextrow").hidden) { e.preventDefault(); nextFilm(); return; }
+    if (/^[a-zA-Z]$/.test(e.key) && !$("keys").hidden) { if (guess(e.key)) e.preventDefault(); }
+  });
+  open(first.k); showBest();
+  window.__stp = {
+    get R() { return R; }, film: function () { return film(); }, guess: guess, hint: useHint, next: nextFilm, open: open,
+    dailyIds: dailyIds, data: DATA, cins: CINS.map(function (c) { return c.k; }), lettersOf: lettersOf
+  };
+})();
+
+</script>
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../brag.js" data-game="save-the-pickle" defer></script>
+<script src="../ux.js?v=ux6" defer></script>
+</body>
+</html>

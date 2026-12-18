@@ -1,0 +1,57 @@
+/* Pixel Pickle pictures: all drawn by hand for Pickle Arcade (original art, no brands).
+   One letter per square: "." is empty, any other letter is a filled square in that colour.
+   Every picture was checked offline with a row/column line solver: it is solvable by logic alone and has exactly one answer. */
+window.PXP_PICS = {
+ pal: {"g": "#7BC63A", "d": "#3E7A16", "l": "#B4EB5A", "k": "#1B0B2E", "y": "#FFC83D", "o": "#F28C28", "r": "#E0453A", "b": "#A86B32", "n": "#5C3216", "c": "#F5D58A", "u": "#4F8FE0", "a": "#9ED8F5", "p": "#F49AC1", "s": "#9A9AB4", "m": "#8B5CF6", "w": "#C9D6EC"},
+ p10: [
+  ["Cool Pickle", "....gg..../...gggg.../.kkkkkkkk./.kkk..kkk./..gggggg../..g.gg.g../..gg..gg../..gggggg../...gggg.../....dd...."],
+  ["Pickle Jar", "..yyyyyy../..yyyyyy../.ww....ww./.w.gg...w./.w.gg.g.w./.w.gg.g.w./.w.gg.g.w./.w....g.w./.w......w./..wwwwww.."],
+  ["Cucumber Slice", "...dddd.../.ddlllldd./.dllcclld./dlcl..lcld/dlc.ww.cld/dlc.ww.cld/dlcl..lcld/.dllcclld./.ddlllldd./...dddd..."],
+  ["Chilli", "......d.../......dd../.....dddd./....rrrrr./...rrrrrr./..rrrrrr../.rrrrrr.../.rrrrr..../rrrr....../.r........"],
+  ["Popcorn", "..y..yy.../.yyy.yyy.y/yyyyyyyyyy/.rwrwrwrw./.rwrwrwrw./..wrwrwr../..wrwrwr../..wrwrwr../..wrwrwr../...rwrw..."],
+  ["Film Reel", "...ssss.../.ssssssss./.s..ss..s./ss..ss..ss/sssskkssss/sssskkssss/ss..ss..ss/.s..ss..s./.ssssssss./...ssss..."],
+  ["Clapperboard", "kkk.kkk.kk/.kkk.kkk.k/........../kkk.kkk.kk/kkkkkkkkkk/kwwwwwwwwk/kkkkkkkkkk/kwwwwkwwwk/kkkkkkkkkk/kkkkkkkkkk"],
+  ["Pickle TV", "..k....k../...k..k.../...kkkk.../ssssssssss/s......sss/s..gg..sks/s.gggg.sss/s......sks/ssssssssss/.s......s."],
+  ["Joystick", "..rrrr..../.rrrrrr.../.rrrrrr.../..rrrr..../...kk...../...kk..rr./...kk..rr./mmmmmmmmmm/mmmmmmmmmm/.mm....mm."],
+  ["Trophy", "yyyyyyyyyy/y.yyyyyy.y/y.yyyyyy.y/.yyyyyyyy./..yyyyyy../...yyyy.../....yy..../....yy..../..nnnnnn../..nnnnnn.."],
+  ["Kite", "....r...../...rry..../..rrryy.../.rrrryyy../uuuuuoooo./.uuuuooo../..uuuoo.../...uuo..../....k...../...k.kk..."],
+  ["Chai Cup", "..w..w..../...w..w.../..w..w..../wwwwwwww../wbbbbbbwww/wwwwwwww.w/wwwwwwww.w/wwwwwwwww./.wwwwww.../yyyyyyyyy."],
+  ["Samosa", "....cc..../....cc..../...cccc.../...cccc.../..cccccc../..cccccc../.cccccccc./.cccccccc./cccccccccc/..g....g.."],
+  ["Mango", "......dd../.....ddd../...oyy..../..oyyyyy../.ooyyyyyy./.ooyyyyyyy/.ooyyyyyyy/..ooyyyyy./...oooyy../.....oo..."],
+  ["Rocket", "....rr..../...rwwr.../...wwww.../...wuuw.../...wuuw.../...wwww.../..rwwwwr../.rrwwwwrr./.r.oyyo.r./....oo...."],
+  ["Cat", ".s......s./ss......ss/ssssssssss/ss.ssss.ss/ssssssssss/ssssppssss/sss.ss.sss/.ssssssss./..ssssss../...ssss..."],
+  ["Music Notes", "...kkkkkkk/...kkkkkkk/...k.....k/...k.....k/...k.....k/...k.....k/.kkk...kkk/kkkk..kkkk/kkkk..kkkk/.kk....kk."],
+  ["Ice Cream", "....r...../...pppp.../..pppppp../.pppppppp./.pppppppp./.cccccccc./..cccccc../...cccc.../...cccc.../....cc...."],
+  ["Umbrella", "....uu..../..uuuuuu../.uuuuuuuu./uuuuuuuuuu/.....k..../.....k..../.....k..../.....k..../...k.k..../....k....."],
+  ["Key", "..yyyy..../.yy..yy.../.y....y.../.y....y.../.yy..yy.../..yyyy..../...yy...../...yyyy.../...yy...../...yyyy..."],
+  ["Light Bulb", "...yyyy.../..yyyyyy../.yyy..yyy./.yy.yy.yy./.yy.yy.yy./..yy..yy../...yyyy.../...ssss.../...ssss.../....ss...."],
+  ["Cherries", ".....ddd../.....dd.../....d.d.../...dd.d.../..d...d.../..d...d.../.rr...rr../rrrr.rrrr./rrrr.rrrr./.rr...rr.."],
+  ["House", "....rr..../...rrrr.../..rrrrrr../.rrrrrrrr./rrrrrrrrrr/.wwwwwwww./.wuuwwnnw./.wuuwwnnw./.wwwwwnnw./gggggggggg"]
+ ],
+ p12: [
+  ["Bat and Ball", "....nn....../....nn....../....nn....../...cccc...../...cccc...../...cccc...../...cccc..rr./...cccc.rrrr/...cccc.rrrr/...cccc..rr./...cccc...../....cc......"],
+  ["Stumps", "....yyyyyyyy/....nn.nn.nn/....cc.cc.cc/....cc.cc.cc/....cc.cc.cc/rr..cc.cc.cc/rr..cc.cc.cc/....cc.cc.cc/....cc.cc.cc/....cc.cc.cc/gggggggggggg/gggggggggggg"],
+  ["Auto-Rickshaw", "..kkkkkkkk../.kkkkkkkkkk./.k...k....k./.k...k....kk/.k...k.....k/gggggggggggg/gggggggggggg/yyyyyyyyyyyy/yyyyyyyyyyyy/.kkk....kkk./kk.kk..kk.kk/.kkk....kkk."],
+  ["Puppy", ".nn......nn./nnnbbbbbbnnn/nnbbbbbbbbnn/nnb.bbbb.bnn/nnbbbbbbbbnn/nn.bbbbbb.nn/n..bbkkbb..n/...bbkkbb.../...bbbbbb.../....bppb..../.....pp...../............"],
+  ["Camera", "............/..kkkk....y./.kkkkkk..yy./ssssssssssss/ssss....ssss/sss.kkkk.sss/ss.kk..kk.ss/ss.kk..kk.ss/sss.kkkk.sss/ssss....ssss/ssssssssssss/............"],
+  ["Headphones", "...kkkkkk.../..kk....kk../.kk......kk./.k........k./kk........kk/k..........k/k..........k/rrr......rrr/rrrr....rrrr/rrrr....rrrr/rrrr....rrrr/.rr......rr."],
+  ["Microphone", "....ssss..../...ssssss.../...s.ss.s.../...ssssss.../...s.ss.s.../...ssssss.../....ssss..../.kk..kk..kk./.kk..kk..kk./..kkkkkkkk../.....kk...../...kkkkkk..."],
+  ["Pizza Slice", "cccccccccccc/cyyyyyyyyyyc/.yryyyyyryy./.yyyyyryyy../..yyyyyyyy../..yyryyyy.../...yyyyyy.../...yyyry..../....yyyy..../....yyy...../.....yy...../.....y......"],
+  ["Donut", "....pppp..../..pppppppp../.pppbpppppp./.ppppp.pbpp./pppp....pppp/pbpp....ppbp/pppp....pppp/pppp....pppp/.ppbpp.ppp../.pppppppppp./..pppppppp../....pppp...."],
+  ["Watermelon", "rrrrrrrrrrrr/rrkrrrrrkrrr/.rrrrkrrrrr./.rrrrrrrrkr./..rkrrrrrr../..rrrrrkrr../...rrrrrr.../...lrrrrl.../....llll..../....dddd..../............/............"],
+  ["Rubber Duck", "....yyyy..../...yyyyyy.../...yykyyyoo./...yyyyyyooo/....yyyyy.../.....yyy..../y..yyyyyyy../yyyyyyyyyyy./yyyyy..yyyyy/yyyyyy..yyyy/.yyyyyyyyyy./..yyyyyyyy.."],
+  ["Bus", "............/oooooooooooo/oaaoaaoaaoao/oaaoaaoaaoao/oooooooooooo/oooooooooooo/oooooooooooy/oooooooooooo/.kk.....kk../kkkk...kkkk./.kk.....kk../............"],
+  ["Airplane", "......ww..../......www.../w.....www.../ww....wwww../wwwwwwwwwwww/wwwwwwwwwwwk/ww....wwww../w.....www.../......www.../......ww..../............/............"],
+  ["Snowman", "....kkkk..../....kkkk..../...kkkkkk.../....wwww..../...wkwwkw.../...wwoowww../....wwww..../..wwwwwwww../.wwwwkwwwww./.wwwwwwwwww./.wwwwkwwwww./..wwwwwwww.."],
+  ["Gift Box", "..rr....rr../...rr..rr.../....rrrr..../uuuuurruuuuu/uuuuurruuuuu/............/.uuuurruuuu./.uuuurruuuu./.uuuurruuuu./.uuuurruuuu./.uuuurruuuu./.uuuurruuuu."],
+  ["Paper Boat", "......w...../.....ww...../....www...../...wwww...../..wwwww...../......w...../wwwwwwwwwwww/.wwwwwwwwww./..wwwwwwww../............/u.uu.uu.uu.u/.u..u..u..u."],
+  ["Teapot", ".....ss...../....ssss..../...ssssss.../..ssssssss../..ssssssssss/s.ssssssss.s/ss.ssssss.s./.sssssssss../..ssssssss../..ssssssss../...ssssss.../..ssssssss.."],
+  ["Pickle King", "..y.y.y.y.../..yyyyyyy.../..yyyyyyy.../..ggggggg.../.ggkgggkgg../.ggggggggg../.gggkkkggg../.ggggggggg../..ggggggg.../..ggggggg.../...ggggg..../....ddd....."],
+  ["Robot", ".....rr...../.....ss...../..ssssssss../..s.ss.ss.s./..ssssssss../..ss....ss../..ssssssss../....ssss..../ssssssssssss/s.ssssssss.s/s.ssssssss.s/...ss..ss..."],
+  ["Football", "....kkkk..../..kkwwwwkk../.kwwwkkwwwk./.kwwkkkkwwk./kwwwwkkwwwwk/kkwwwwwwwwkk/kkkwwwwwwkkk/kwwwwwwwwwwk/.kwwwkkwwwk./.kwwkkkkwwk./..kkwwwwkk../....kkkk...."],
+  ["Tree", ".....gg...../....gggg..../...gggggg.../..gggggggg../...gggggg.../..gggggggg../.gggggggggg./..gggggggg../.gggggggggg./gggggggggggg/.....nn...../....nnnn...."],
+  ["Hot Air Balloon", "...rrrrrr.../..rrryyrrr../.rrryyyyrrr./.rryyyyyyrr./rrryyyyyyrrr/rrryyyyyyrrr/.rrryyyyrrr./..rrryyrrr../...k....k.../....k..k..../....bbbb..../....bbbb...."],
+  ["Guitar", "..........nn/.........nnn/........nn../.......nn.../..oooonn..../.oooonn...../ooo.oooo..../oo...ooo..../ooo.ooo...../oooooooo..../.oooooo...../..ooo......."],
+  ["Owl", ".n........n./.nn......nn./.nnnnnnnnnn./nn..nnnn..nn/n.yy.nn.yy.n/nn..nnnn..nn/nnnnnoonnnnn/nnnnnnnnnnnn/.nncnccnccn./.ncnccnccnn./..nnnnnnnn../...yy..yy..."]
+ ]
+};

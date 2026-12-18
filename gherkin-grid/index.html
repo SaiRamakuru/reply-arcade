@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Gherkin Grid · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Gherkin Grid is a daily cricket quiz: a guess the cricketer grid where each square needs a player who fits its row and column. Men&#x27;s and women&#x27;s grids, free.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Gherkin Grid · Pickle Arcade"><meta property="og:description" content="Gherkin Grid is a daily cricket quiz: a guess the cricketer grid where each square needs a player who fits its row and column. Men&#x27;s and women&#x27;s grids, free."><meta property="og:url" content="https://pickle-arcade.com/gherkin-grid/"><meta property="og:image" content="https://pickle-arcade.com/og/gherkin-grid.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Gherkin Grid on Pickle Arcade: Nine squares. Nine cricketers."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Gherkin Grid · Pickle Arcade"><meta name="twitter:description" content="Gherkin Grid is a daily cricket quiz: a guess the cricketer grid where each square needs a player who fits its row and column. Men&#x27;s and women&#x27;s grids, free."><meta name="twitter:image" content="https://pickle-arcade.com/og/gherkin-grid.png"><link rel="canonical" href="https://pickle-arcade.com/gherkin-grid/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Gherkin Grid", "url": "https://pickle-arcade.com/gherkin-grid/", "description": "Gherkin Grid is a daily cricket quiz: a guess the cricketer grid where each square needs a player who fits its row and column. Men's and women's grids, free.", "image": "https://pickle-arcade.com/og/gherkin-grid.png", "genre": ["Trivia", "Puzzle", "Sports"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, then the drop: a gold-framed question card and two big buttons (lime A, pickle-red B). After a vote both turn into split bars. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<link rel="stylesheet" href="../acts.css">
+<style>
+/* Pickle picks: shared bits */
+.foot{color:var(--muted);font-size:13.5px}.foot p{margin:6px 0}
+.nres{background:var(--paper);padding:14px;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+.nres-h{margin:0;font-family:var(--f-read,var(--f-display));font-weight:700;font-size:20px;color:var(--gold)}
+.nres-sub{margin:0;color:var(--muted);font-size:15px}
+.nres .score{margin:0;line-height:1.1}
+/* Gherkin Grid: a 3x3 board in a gold frame on a dark pitch green; filled squares turn lime with the player's name. */
+.gg{display:flex;flex-direction:column;align-items:center;gap:12px}
+.gg-mode{display:flex;gap:8px}
+.gg-mode button{min-height:40px;min-width:88px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:inherit;font-family:var(--f-read,inherit);font-size:15px;font-weight:700;cursor:pointer}
+.gg-mode button[aria-pressed="true"]{border-color:var(--lime);color:var(--lime);box-shadow:0 0 0 2px var(--lime) inset}
+.gg-hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.gg-hud .chip{font-size:14px;padding:5px 12px}
+.gg-board{width:min(100%,440px);display:grid;grid-template-columns:minmax(64px,.85fr) repeat(3,1fr);gap:4px;padding:6px;background:#1E3A14;border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard)}
+.gg-corner{display:flex;align-items:center;justify-content:center;font-size:24px}
+.gg-lab{display:flex;align-items:center;justify-content:center;text-align:center;padding:4px 2px;min-height:48px;font-family:var(--f-mono);font-size:12px;line-height:1.2;font-weight:700;color:var(--gold);hyphens:manual;overflow-wrap:anywhere}
+.gg-row{justify-content:flex-start;text-align:left;padding-left:4px}
+.gg-cell{aspect-ratio:1/1;min-height:64px;min-width:0;padding:3px;border-radius:6px;border:2px solid #3E6B26;background:#2C5219;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font:inherit}
+.gg-cell:hover:not(:disabled){border-color:var(--lime)}
+.gg-cell.sel{border-color:var(--lime);box-shadow:0 0 0 3px var(--lime) inset;background:#356322}
+.gg-cell.ok{background:#B4EB5A;border-color:#3E7A16;color:#1B2B0A;cursor:default}
+.gg-cell.miss{background:#140A22;border-color:var(--line);cursor:default}
+.gg-plus{font-size:26px;opacity:.6}
+.gg-x{font-size:20px;color:var(--muted);opacity:.7}
+.gg-nm{font-family:var(--f-read,inherit);font-weight:700;font-size:12.5px;line-height:1.15;overflow-wrap:anywhere}
+.gg-ask{width:min(100%,440px);display:flex;flex-direction:column;gap:6px}
+.gg-ask[hidden]{display:none}
+.gg-q{font-family:var(--f-read,inherit);font-weight:700;font-size:15.5px;color:var(--lime);text-align:center}
+.gg-in{width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border-radius:8px;border:2px solid var(--gold);background:var(--paper);color:inherit;font-size:16px;font-family:var(--f-read,inherit)}
+.gg-in:focus{outline:3px solid var(--lime);outline-offset:1px}
+.gg-sug{display:flex;flex-direction:column;gap:4px}
+.gg-opt{min-height:44px;text-align:left;padding:8px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:inherit;font-family:var(--f-read,inherit);font-size:15px;font-weight:700;cursor:pointer}
+.gg-opt small{font-weight:400;color:var(--muted);font-size:12.5px}
+.gg-opt.hi,.gg-opt:hover{border-color:var(--lime)}
+.gg .bw-tip{margin:0;text-align:center;color:var(--muted);font-size:14.5px;max-width:440px}
+.gg-rev{width:min(100%,440px);background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.gg-rev[hidden]{display:none}
+.gg-revh{margin:0 0 6px;color:var(--gold);font-weight:700}
+.gg-rev ul{margin:0;padding-left:18px}.gg-rev li{margin:3px 0}
+.gg-end{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13.5px;min-height:40px;cursor:pointer}
+.gg-end[hidden]{display:none}
+.gg #act-area{width:min(100%,440px)}
+.gg .nres{box-shadow:6px 6px 0 var(--hard)}
+@media (max-width:380px){.gg-lab{font-size:11px}.gg-nm{font-size:11.5px}.gg-board{gap:3px;padding:4px}}
+
+</style>
+<link rel="stylesheet" href="../ux.css?v=ux5">
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+  <header class="mast">
+    <h1 class="logo">GHERKIN <span class="mark">GRID</span></h1>
+    <div class="chips"><span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span><span class="chip" title="Your best this drop">🥒 best <b id="bestchip">–</b></span></div>
+  </header>
+  <p class="howto">Fill the 3×3 grid with cricketers. Each square needs a player who fits its row and its column. 9 guesses, one player per square.</p>
+  <script src="players.js"></script>
+  <main id="stage" class="gg">
+    <div class="gg-mode" role="group" aria-label="Men's or women's cricket"><button type="button" data-m="men" aria-pressed="true">Men</button><button type="button" data-m="women" aria-pressed="false">Women</button></div>
+    <div class="gg-hud"><span class="chip">🥒 Filled <b id="ggfill">0</b>/9</span><span class="chip">🏏 Guesses left <b id="ggleft">9</b></span></div>
+    <div class="gg-board" id="ggboard" role="group" aria-label="The grid: rows and columns are cricket conditions"></div>
+    <div class="gg-ask" id="ggask">
+      <label class="gg-q" for="ggin" id="ggq">Pick a square</label>
+      <input id="ggin" class="gg-in" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Type a cricketer's name" aria-autocomplete="list" aria-controls="ggsug">
+      <div class="gg-sug" id="ggsug" role="listbox" aria-label="Matching players"></div>
+    </div>
+    <p class="bw-tip" id="ggtip"></p>
+    <div class="gg-rev" id="ggrev" hidden></div>
+    <button type="button" class="gg-end" id="ggend">End round and show answers</button>
+    <div id="act-area"></div>
+  </main>
+
+<details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Gherkin Grid</h2><p>Each row and each column is a cricket condition, like a country, a debut decade, 5,000+ runs or 200+ wickets. Tap a square, start typing a cricketer&#x27;s name and pick from the list. The player has to fit both the row and the column of that square. You get 9 guesses for 9 squares, a guess that doesn&#x27;t fit still uses one, and each player can go in only one square. Stats are international careers (Tests, ODIs and T20Is added together) from our own player list. When the round ends we show players who fit any squares you left open.</p><h2>FAQ</h2><h3>Is the grid the same for everyone?</h3><p>Yes. Each drop has one men&#x27;s grid and one women&#x27;s grid, the same for every player. New grid ▸ after a round gives you extra free-play grids.</p><h3>Where do the stats come from?</h3><p>Our own list of 527 men and 238 women who played international cricket, the same list Cricket Cards uses: career totals across Tests, ODIs and T20Is from ESPNcricinfo Statsguru, read Nov 27, 2026. Players still playing may have moved on since.</p><h3>Why didn&#x27;t my player count?</h3><p>Every answer is checked against our list. After a guess we show that player&#x27;s numbers for the row and the column, so you can see which one missed. Players who aren&#x27;t in our list can&#x27;t be picked.</p><h3>Is there a rarity score?</h3><p>No. We don&#x27;t collect everyone&#x27;s answers, so we only count how many squares you fill.</p><h3>How often is there a new one?</h3><p>Every drop, twice a day at 11:30 AM and 8:30 PM US Eastern, brings a fresh round and fresh points.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish a round during the current drop to earn 2 Pickle Points, once per drop and up to 20 a day across the arcade. Extra rounds are just for fun. Spend points in the Pickle Shop.</p></details>
+  <footer class="foot">
+    <p>A fresh Gherkin Grid comes with every drop at 11:30 AM and 8:30 PM US Eastern. Finish one per drop for Pickle Points. Stats are international careers (Tests, ODIs and T20Is added together) from ESPNcricinfo Statsguru, read Nov 27, 2026.</p>
+    <p>Just for fun. An unofficial fan game made by Pickle Arcade. Not affiliated with, endorsed by or connected to any cricket board, league, team or player. Player names belong to their owners.</p>
+  </footer>
+</div>
+<script src="../drops.js?v=ux5"></script>
+<script>
+/* Shared helpers for the Pickle picks games (Dec 16). Every finished round's share box starts "<Game> · #N" (today's drop),
+   so brag.js gives +2 Pickle Points once per drop. Repeat rounds in the same drop are free play. */
+var PK = (function () {
+  "use strict";
+  var D = window.PKDrops, N = D.dropNow();
+  function $(id) { return document.getElementById(id); }
+  function store(pre) {
+    return {
+      get: function (k, d) { try { var v = localStorage.getItem(pre + ":" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set: function (k, v) { try { localStorage.setItem(pre + ":" + k, JSON.stringify(v)); } catch (e) {} }
+    };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function seeded(slug, extra) { return D.rng(D.hash(slug + "#" + N + (extra ? ":" + extra : ""))); }
+  // One flat result card: headline, big number, one line, then Again (primary) / Play other games / Brag. Share text sits in a hidden box.
+  function result(o) {
+    var a = $("act-area");
+    a.innerHTML = '<section class="nres result" aria-label="Result">' +
+      '<p class="nres-h">' + esc(o.head) + '</p><p class="score">' + esc(o.big) + '</p><p class="nres-sub">' + esc(o.sub) + "</p>" +
+      '<div class="pk-acts"><button type="button" class="pk-act pri" id="again"><span class="l">' + esc(o.again || "Play again ▸") + '</span><span class="s">' +
+      esc(o.againSub || "This drop's points count once") + "</span></button>" +
+      '<a class="pk-act" href="../" data-act="games">Play other games</a><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
+      '<textarea id="' + o.box + '" class="pk-sharebox" readonly rows="3" tabindex="-1" aria-hidden="true"></textarea></section>';
+    $(o.box).value = o.name + " · #" + N + "\n" + o.line + "\n" + (o.url || ("https://pickle-arcade.com/" + o.slug + "/"));
+    $("again").onclick = function () { a.innerHTML = ""; if (o.onAgain) o.onAgain(); };
+  }
+  // Is enough of el on screen to play? need = px from its top that must show above the fixed bottom menu (about 100px).
+  function inView(el, need) {
+    var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+    if (!r.height && !r.width) return true;            // not laid out (tests): treat as visible
+    return r.top >= -10 && r.top + (need || r.height) <= vh - 100;
+  }
+  function chip(v) { var c = $("bestchip"); if (c) c.textContent = v; }
+  var dn = $("dayno"); if (dn) dn.textContent = N;
+  return { D: D, N: N, $: $, store: store, esc: esc, seeded: seeded, result: result, chip: chip, inView: inView };
+})();
+
+/* Gherkin Grid. A 3x3 cricket grid: three row conditions, three column conditions, each square needs one cricketer who fits both.
+   9 guesses for 9 squares; a guess that doesn't fit still uses a guess; a player can go in one square only.
+   Players and stats come only from our own list (players.js, the same data Cricket Cards uses), so every answer is checked against it.
+   The drop's grid comes from PK.seeded("gherkin-grid", mode) with mode "men" or "women"; every square has 3+ answers in the list
+   and the grid has a full answer with 9 different players. Finishing shares "Gherkin Grid · #N". Original code. */
+(function () {
+  "use strict";
+  var $ = PK.$, S = PK.store("gherkingrid"), RAW = window.GG_DATA, DB = {};
+  var MODES = { men: { code: "m", name: "Men" }, women: { code: "w", name: "Women" } };
+  var fmt = function (n) { return Number(n).toLocaleString("en-US"); };
+
+  function norm(s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function load(code) {
+    if (DB[code]) return DB[code];
+    var raw = RAW[code];
+    var ps = raw.p.map(function (r, i) {
+      var p = { i: i, t: r[0], aka: r[1], cty: r[2].map(function (x) { return raw.c[x]; }), y0: r[3], y1: r[4], m: r[5], r: r[6], hs: r[7], h: r[8], w: r[9], ct: r[10], st: r[11], role: raw.roles[r[12]], s: r[13] };
+      p.n = norm(p.t); p.an = p.aka ? norm(p.aka) : ""; return p;
+    });
+    return (DB[code] = { ps: ps });
+  }
+
+  /* ---- conditions: g = group. A group marked multi may repeat, but only on one side of the grid. Others appear once per grid. ---- */
+  function cty(c) { return { id: "c-" + c, g: "cty", multi: 1, label: c, long: "Played for " + c, f: function (p) { return p.cty.indexOf(c) >= 0; }, why: function (p) { return p.cty.join(" / "); } }; }
+  function dec(d) { return { id: "d" + d, g: "dec", multi: 1, label: "Debut " + d + "s", long: "International debut in the " + d + "s", f: function (p) { return p.y0 >= d && p.y0 < d + 10; }, why: function (p) { return "debut " + p.y0; } }; }
+  function num(k, n, label, long, unit) {
+    return { id: k + n, g: k, label: label, long: long, f: function (p) { return p[k] >= n; }, why: function (p) { return fmt(p[k]) + " " + unit; } };
+  }
+  var LATE = { id: "e20", g: "era", multi: 1, label: "Played in 2020s", long: "Played an international in 2020 or later", f: function (p) { return p.y1 >= 2020; }, why: function (p) { return "last played " + p.y1; } };
+  var WK = { id: "wk", g: "role", label: "Wicket\u00ADkeeper", long: "A wicketkeeper in our list", f: function (p) { return p.role === "Wicketkeeper"; }, why: function (p) { return p.role.toLowerCase(); } };
+  var HS = function (n) { return { id: "hs" + n, g: "hs", label: n + "+ in an innings", long: "Highest international score " + n + " or more", f: function (p) { return p.hs >= n; }, why: function (p) { return "best score " + p.hs; } }; };
+  var CONDS = {
+    m: ["India", "Australia", "England", "Pakistan", "South Africa", "New Zealand", "Sri Lanka", "West Indies", "Bangladesh", "Zimbabwe"].map(cty).concat([
+      dec(1970), dec(1980), dec(1990), dec(2000), dec(2010), LATE,
+      { id: "e99", g: "era", multi: 1, label: "Last game by 1999", long: "Last international before 2000", f: function (p) { return p.y1 < 2000; }, why: function (p) { return "last played " + p.y1; } },
+      num("r", 5000, "5,000+ runs", "5,000 or more international runs", "runs"), num("r", 10000, "10,000+ runs", "10,000 or more international runs", "runs"),
+      num("w", 100, "100+ wickets", "100 or more international wickets", "wickets"), num("w", 200, "200+ wickets", "200 or more international wickets", "wickets"), num("w", 300, "300+ wickets", "300 or more international wickets", "wickets"),
+      num("m", 200, "200+ matches", "200 or more international matches", "matches"), num("m", 300, "300+ matches", "300 or more international matches", "matches"),
+      num("h", 10, "10+ hundreds", "10 or more international hundreds", "hundreds"), num("h", 20, "20+ hundreds", "20 or more international hundreds", "hundreds"),
+      HS(200), num("ct", 100, "100+ catches", "100 or more international catches", "catches"), WK]),
+    w: ["India", "Australia", "England", "New Zealand", "South Africa", "West Indies", "Sri Lanka", "Pakistan", "Ireland", "Bangladesh"].map(cty).concat([
+      dec(1990), dec(2000), dec(2010), LATE,
+      { id: "e09", g: "era", multi: 1, label: "Last game by 2009", long: "Last international before 2010", f: function (p) { return p.y1 < 2010; }, why: function (p) { return "last played " + p.y1; } },
+      num("r", 1000, "1,000+ runs", "1,000 or more international runs", "runs"), num("r", 3000, "3,000+ runs", "3,000 or more international runs", "runs"), num("r", 5000, "5,000+ runs", "5,000 or more international runs", "runs"),
+      num("w", 50, "50+ wickets", "50 or more international wickets", "wickets"), num("w", 100, "100+ wickets", "100 or more international wickets", "wickets"),
+      num("m", 100, "100+ matches", "100 or more international matches", "matches"), num("m", 150, "150+ matches", "150 or more international matches", "matches"),
+      num("h", 1, "Made a hundred", "At least one international hundred", "hundreds"), num("h", 3, "3+ hundreds", "3 or more international hundreds", "hundreds"),
+      num("ct", 50, "50+ catches", "50 or more international catches", "catches"), WK])
+  };
+  var CAP = { m: 70, w: 45 };   // a square with more answers than this is too easy, so that grid is skipped
+  var BYID = {};
+  ["m", "w"].forEach(function (c) { BYID[c] = {}; CONDS[c].forEach(function (x) { BYID[c][x.id] = x; }); });
+
+  function answers(code, a, b) { return load(code).ps.filter(function (p) { return a.f(p) && b.f(p); }); }
+  // one full answer with 9 different players (bipartite matching), or null
+  function solve(code, rows, cols) {
+    var lists = [], own = {};
+    for (var i = 0; i < 9; i++) lists.push(answers(code, rows[Math.floor(i / 3)], cols[i % 3]).map(function (p) { return p.i; }));
+    function aug(c, seen) {
+      for (var k = 0; k < lists[c].length; k++) {
+        var p = lists[c][k]; if (seen[p]) continue; seen[p] = 1;
+        if (own[p] == null || aug(own[p], seen)) { own[p] = c; return true; }
+      }
+      return false;
+    }
+    for (i = 0; i < 9; i++) if (!aug(i, {})) return null;
+    var out = []; Object.keys(own).forEach(function (p) { out[own[p]] = +p; }); return out;
+  }
+  function shuffle(a, r) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  // Build a grid: one side holds 0, 2 or 3 countries (topped up with other conditions), the other side holds 3 non-country conditions.
+  function generate(mode, extra) {
+    var code = MODES[mode].code, r = PK.seeded("gherkin-grid", extra ? mode + ":" + extra : mode), all = CONDS[code];
+    var C = all.filter(function (x) { return x.g === "cty"; }), O = all.filter(function (x) { return x.g !== "cty"; });
+    for (var tries = 0; tries < 2000; tries++) {
+      var u = r(), nC = u < 0.2 ? 0 : u < 0.6 ? 2 : 3;
+      var A = shuffle(C, r).slice(0, nC), B = [], others = shuffle(O, r);
+      var gA = {}, gB = {};
+      A.forEach(function (x) { gA[x.g] = 1; });
+      for (var k = 0; k < others.length && (A.length < 3 || B.length < 3); k++) {
+        var x = others[k];
+        if (A.length < 3 && !gB[x.g] && (!gA[x.g] || x.multi)) { A.push(x); gA[x.g] = 1; continue; }
+        if (B.length < 3 && !gA[x.g] && (!gB[x.g] || x.multi)) { B.push(x); gB[x.g] = 1; }
+      }
+      if (A.length < 3 || B.length < 3) continue;
+      var flip = r() < 0.5, rows = flip ? B : shuffle(A, r), cols = flip ? shuffle(A, r) : B, ok = true;
+      for (var i = 0; i < 9 && ok; i++) { var na = answers(code, rows[Math.floor(i / 3)], cols[i % 3]).length; if (na < 3 || na > CAP[code]) ok = false; }
+      if (ok && solve(code, rows, cols)) return { mode: mode, extra: extra || "", rows: rows.map(function (x) { return x.id; }), cols: cols.map(function (x) { return x.id; }) };
+    }
+    return null;
+  }
+
+  /* ---- state ---- */
+  var mode = S.get("mode", "men"); if (!MODES[mode]) mode = "men";
+  var G, st, selCell = -1, sug = [], hi = 0, free = 0;
+  function code() { return MODES[mode].code; }
+  function rowC(i) { return BYID[code()][G.rows[Math.floor(i / 3)]]; }
+  function colC(i) { return BYID[code()][G.cols[i % 3]]; }
+  function dayKey() { return "d:" + PK.N + ":" + mode; }
+  function save() { if (!G.extra) S.set(dayKey(), st); }
+  function startDaily() {
+    free = 0; G = generate(mode);
+    var s = S.get(dayKey(), null);
+    st = s && s.cells && s.cells.length === 9 ? s : { cells: [null, null, null, null, null, null, null, null, null], left: 9, done: false };
+    begin();
+  }
+  function startFree() { free++; G = generate(mode, "free" + free + ":" + Date.now()); st = { cells: [null, null, null, null, null, null, null, null, null], left: 9, done: false }; begin(); }
+  function begin() {
+    $("act-area").innerHTML = ""; $("ggrev").hidden = true; $("ggrev").innerHTML = "";
+    selCell = st.cells.indexOf(null); $("ggin").value = ""; showSug([]);
+    $("ggtip").textContent = G.extra ? "Free play grid. Just for fun." : "Tap a square, then type a cricketer who fits its row and column.";
+    [].forEach.call(document.querySelectorAll(".gg-mode button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-m") === mode)); });
+    draw();
+    if (st.done) finish(true);
+  }
+  function filled() { return st.cells.filter(function (c) { return c != null; }).length; }
+  function player(i) { return load(code()).ps[i]; }
+
+  /* ---- drawing ---- */
+  function draw() {
+    var h = '<div class="gg-corner" aria-hidden="true">🥒</div>';
+    G.cols.forEach(function (id) { var c = BYID[code()][id]; h += '<div class="gg-lab gg-col" title="' + PK.esc(c.long) + '">' + PK.esc(c.label) + "</div>"; });
+    for (var r = 0; r < 3; r++) {
+      var rc = BYID[code()][G.rows[r]];
+      h += '<div class="gg-lab gg-row" title="' + PK.esc(rc.long) + '">' + PK.esc(rc.label) + "</div>";
+      for (var c = 0; c < 3; c++) {
+        var i = r * 3 + c, p = st.cells[i] != null ? player(st.cells[i]) : null, cls = "gg-cell" + (p ? " ok" : st.done ? " miss" : "") + (i === selCell && !st.done ? " sel" : "");
+        var lab = rc.long + " and " + BYID[code()][G.cols[c]].long.toLowerCase() + (p ? ": " + p.t : "");
+        h += '<button type="button" class="' + cls + '" data-i="' + i + '" aria-label="' + PK.esc(lab) + '"' + (p || st.done ? " disabled" : "") + ">" +
+          (p ? '<span class="gg-nm">' + PK.esc(p.t) + "</span>" : st.done ? '<span class="gg-x">✕</span>' : '<span class="gg-plus">+</span>') + "</button>";
+      }
+    }
+    $("ggboard").innerHTML = h;
+    $("ggfill").textContent = filled(); $("ggleft").textContent = st.left;
+    $("ggask").hidden = st.done; $("ggend").hidden = st.done;
+    if (!st.done && selCell >= 0) $("ggq").textContent = "Who fits " + rowC(selCell).label.replace(/\u00AD/g, "") + " × " + colC(selCell).label.replace(/\u00AD/g, "") + "?";
+  }
+
+  /* ---- autocomplete ---- */
+  function search(q) {
+    var n = norm(q); if (!n) return [];
+    var toks = n.split(" "), sq = n.replace(/ /g, ""), used = {};
+    st.cells.forEach(function (c) { if (c != null) used[c] = 1; });
+    return load(code()).ps.filter(function (p) {
+      if (used[p.i]) return false;
+      var w = p.n.split(" "), aw = p.an ? p.an.split(" ") : [];
+      return toks.every(function (t) { return w.some(function (x) { return x.indexOf(t) === 0; }); }) ||
+        (aw.length && toks.every(function (t) { return aw.some(function (x) { return x.indexOf(t) === 0; }); })) ||
+        (sq.length > 3 && p.n.replace(/ /g, "").indexOf(sq) >= 0);
+    }).sort(function (a, b) { return b.s - a.s || (a.t < b.t ? -1 : 1); }).slice(0, 6);
+  }
+  function showSug(list) {
+    sug = list; hi = 0;
+    $("ggsug").innerHTML = list.map(function (p, k) {
+      return '<button type="button" role="option" class="gg-opt' + (k === hi ? " hi" : "") + '" data-p="' + p.i + '" aria-selected="' + (k === hi) + '">' +
+        PK.esc(p.t) + ' <small>' + PK.esc(p.cty.join(" / ")) + " · " + p.y0 + "–" + p.y1 + "</small></button>";
+    }).join("");
+  }
+  function hiMove(d) {
+    if (!sug.length) return; hi = (hi + d + sug.length) % sug.length;
+    [].forEach.call($("ggsug").children, function (b, k) { b.classList.toggle("hi", k === hi); b.setAttribute("aria-selected", String(k === hi)); });
+  }
+
+  /* ---- guessing ---- */
+  function guess(pi) {
+    if (st.done || selCell < 0 || st.cells[selCell] != null) return false;
+    if (st.cells.indexOf(pi) >= 0) { $("ggtip").textContent = "That player is already on your grid."; return false; }
+    var p = player(pi), a = rowC(selCell), b = colC(selCell), fit = a.f(p) && b.f(p);
+    st.left--;
+    if (fit) {
+      st.cells[selCell] = pi;
+      $("ggtip").textContent = "🥒 " + p.t + " fits: " + a.why(p) + ", " + b.why(p) + ".";
+      var nxt = -1; for (var k = 1; k <= 9; k++) { var j = (selCell + k) % 9; if (st.cells[j] == null) { nxt = j; break; } } selCell = nxt;
+    } else {
+      $("ggtip").textContent = "Not a fit. " + p.t + ": " + a.why(p) + ", " + b.why(p) + ".";
+    }
+    $("ggin").value = ""; showSug([]);
+    if (filled() === 9 || st.left <= 0) st.done = true;
+    save(); draw();
+    if (st.done) finish(false);
+    return fit;
+  }
+  function finish(again) {
+    var n = filled(), best = S.get("best:" + PK.N, 0);
+    if (n > best) S.set("best:" + PK.N, n);
+    PK.chip(S.get("best:" + PK.N, n) + "/9");
+    // up to 3 answers for each square left open, best-known first, none already on the grid
+    var used = {}, rev = "";
+    st.cells.forEach(function (c) { if (c != null) used[c] = 1; });
+    for (var i = 0; i < 9; i++) if (st.cells[i] == null) {
+      var ans = answers(code(), rowC(i), colC(i)).filter(function (p) { return !used[p.i]; }).sort(function (x, y) { return y.s - x.s; }).slice(0, 3);
+      rev += "<li><b>" + PK.esc(rowC(i).label.replace(/\u00AD/g, "") + " × " + colC(i).label.replace(/\u00AD/g, "")) + ":</b> " + PK.esc(ans.map(function (p) { return p.t; }).join(", ")) + "</li>";
+    }
+    if (rev) { $("ggrev").innerHTML = '<p class="gg-revh">Players who fit the open squares</p><ul>' + rev + "</ul>"; $("ggrev").hidden = false; }
+    $("ggtip").textContent = "";
+    var em = ""; for (i = 0; i < 9; i++) { em += st.cells[i] != null ? "🥒" : "⬛"; if (i % 3 === 2 && i < 8) em += "\n"; }
+    PK.result({ box: "ggsb", name: "Gherkin Grid", slug: "gherkin-grid",
+      head: n === 9 ? "Full grid! Every square pickled." : n >= 6 ? "Strong grid!" : n ? "Some squares stayed empty." : "Tough grid this time.",
+      big: n + "/9", sub: (G.extra ? "Free play grid. " : "") + MODES[mode].name + " · best this drop " + S.get("best:" + PK.N, n) + "/9.",
+      line: MODES[mode].name + " · " + n + "/9\n" + em, again: "New grid ▸", againSub: MODES[mode].name + " free play, just for fun", onAgain: startFree });
+  }
+
+  /* ---- events ---- */
+  $("ggboard").addEventListener("click", function (e) {
+    var c = e.target.closest(".gg-cell"); if (!c || st.done) return;
+    var i = +c.getAttribute("data-i"); if (st.cells[i] != null) return;
+    selCell = i; draw(); $("ggin").focus();
+  });
+  $("ggin").addEventListener("input", function () { showSug(search($("ggin").value)); });
+  $("ggin").addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); hiMove(1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); hiMove(-1); }
+    else if (e.key === "Enter") { e.preventDefault(); if (sug[hi]) guess(sug[hi].i); }
+    else if (e.key === "Escape") { showSug([]); }
+  });
+  $("ggsug").addEventListener("click", function (e) { var b = e.target.closest(".gg-opt"); if (b) guess(+b.getAttribute("data-p")); });
+  $("ggend").addEventListener("click", function () { if (st.done) return; st.done = true; save(); draw(); finish(false); });
+  [].forEach.call(document.querySelectorAll(".gg-mode button"), function (b) {
+    b.addEventListener("click", function () { var m = b.getAttribute("data-m"); if (!MODES[m] || m === mode) return; mode = m; S.set("mode", mode); startDaily(); });
+  });
+
+  startDaily();
+  PK.chip(S.get("best:" + PK.N, 0) ? S.get("best:" + PK.N, 0) + "/9" : "–");
+  // for tests: generator, solver and a guess hook
+  window.__gg = { generate: generate, solve: function (g) { var c = MODES[g.mode].code; return solve(c, g.rows.map(function (x) { return BYID[c][x]; }), g.cols.map(function (x) { return BYID[c][x]; })); },
+    answers: function (g, i) { var c = MODES[g.mode].code; return answers(c, BYID[c][g.rows[Math.floor(i / 3)]], BYID[c][g.cols[i % 3]]); },
+    get grid() { return G; }, get state() { return st; }, get mode() { return mode; }, player: function (i) { return player(i); } };
+})();
+
+</script>
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../brag.js" data-game="gherkin-grid" defer></script>
+<script src="../ux.js?v=ux6" defer></script>
+</body>
+</html>

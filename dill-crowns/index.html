@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Dill Crowns · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Dill Crowns is a free daily logic puzzle and brain game: crown one pickle in every row, column and colour patch, with no two touching. New board every drop.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Dill Crowns · Pickle Arcade"><meta property="og:description" content="Dill Crowns is a free daily logic puzzle and brain game: crown one pickle in every row, column and colour patch, with no two touching. New board every drop."><meta property="og:url" content="https://pickle-arcade.com/dill-crowns/"><meta property="og:image" content="https://pickle-arcade.com/og/dill-crowns.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dill Crowns on Pickle Arcade: One pickle per row, column and patch."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Dill Crowns · Pickle Arcade"><meta name="twitter:description" content="Dill Crowns is a free daily logic puzzle and brain game: crown one pickle in every row, column and colour patch, with no two touching. New board every drop."><meta name="twitter:image" content="https://pickle-arcade.com/og/dill-crowns.png"><link rel="canonical" href="https://pickle-arcade.com/dill-crowns/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Dill Crowns", "url": "https://pickle-arcade.com/dill-crowns/", "description": "Dill Crowns is a free daily logic puzzle and brain game: crown one pickle in every row, column and colour patch, with no two touching. New board every drop.", "image": "https://pickle-arcade.com/og/dill-crowns.png", "genre": ["Puzzle", "Logic"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, then the drop: a gold-framed question card and two big buttons (lime A, pickle-red B). After a vote both turn into split bars. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<link rel="stylesheet" href="../acts.css">
+<style>
+/* Pickle picks: shared bits */
+.foot{color:var(--muted);font-size:13.5px}.foot p{margin:6px 0}
+.nres{background:var(--paper);padding:14px;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+.nres-h{margin:0;font-family:var(--f-read,var(--f-display));font-weight:700;font-size:20px;color:var(--gold)}
+.nres-sub{margin:0;color:var(--muted);font-size:15px}
+.nres .score{margin:0;line-height:1.1}
+/* Dill Crowns: a gold-framed board of soft colour patches with thick dark lines between patches.
+   Every patch also has its own faint pattern and a corner letter, so it reads without colour. */
+.dc{display:flex;flex-direction:column;align-items:center;gap:12px}
+.dc-hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.dc-hud .chip{font-size:14px;padding:5px 12px}
+.dc-frame{width:min(100%,460px);padding:6px;background:#1B0B2E;border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard)}
+.dc-board{display:grid;grid-template-columns:repeat(var(--n,8),1fr);grid-template-rows:repeat(var(--n,8),1fr);aspect-ratio:1/1;width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#1B0B2E}
+.dc-cell{position:relative;min-width:0;min-height:0;padding:0;margin:0;cursor:pointer;background-color:var(--c);color:#1B0B2E;font:inherit;
+  border:1px solid rgba(27,11,46,.28);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;border-radius:0}
+.dc-cell.bt{border-top:3px solid #1B0B2E}.dc-cell.br{border-right:3px solid #1B0B2E}.dc-cell.bb{border-bottom:3px solid #1B0B2E}.dc-cell.bl{border-left:3px solid #1B0B2E}
+.dc-cell::before{content:attr(data-l);position:absolute;left:3px;top:1px;font-family:var(--f-mono);font-size:9px;line-height:1;font-weight:700;color:rgba(27,11,46,.42);pointer-events:none}
+.dc-cell:hover{filter:brightness(1.07)}
+.dc-cell:focus-visible{outline:3px solid #FFFDF3!important;outline-offset:-4px;z-index:2}
+/* faint patterns, one per patch */
+.dc-cell.p0{background-image:repeating-linear-gradient(45deg,rgba(27,11,46,.09) 0 2px,transparent 2px 8px)}
+.dc-cell.p1{background-image:radial-gradient(rgba(27,11,46,.13) 1.2px,transparent 1.6px);background-size:7px 7px}
+.dc-cell.p2{background-image:repeating-linear-gradient(-45deg,rgba(27,11,46,.09) 0 2px,transparent 2px 8px)}
+.dc-cell.p3{background-image:repeating-linear-gradient(0deg,rgba(27,11,46,.09) 0 2px,transparent 2px 7px)}
+.dc-cell.p4{background-image:repeating-linear-gradient(90deg,rgba(27,11,46,.09) 0 2px,transparent 2px 7px)}
+.dc-cell.p5{background-image:linear-gradient(rgba(27,11,46,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(27,11,46,.08) 2px,transparent 2px);background-size:8px 8px}
+.dc-cell.p6{background-image:radial-gradient(circle,transparent 2px,rgba(27,11,46,.11) 2.5px,transparent 3.2px);background-size:9px 9px}
+.dc-cell.p7{background-image:repeating-linear-gradient(60deg,rgba(27,11,46,.08) 0 1px,transparent 1px 5px)}
+/* p8 stays plain */
+.dc-m{display:flex;align-items:center;justify-content:center;width:100%;height:100%;pointer-events:none;font-weight:700;font-size:clamp(14px,4.4vw,22px);line-height:1}
+.dc-cell.x .dc-m{color:#1B0B2E;opacity:.75}
+.dc-cell.ax .dc-m{color:#1B0B2E;opacity:.35;font-size:clamp(11px,3.4vw,16px)}
+.dc-m svg{width:78%;height:78%}
+.dc-m .cr{fill:#FFC83D;stroke:#1B0B2E;stroke-width:1.1;stroke-linejoin:round}
+.dc-m .bd{fill:#4F8A12;stroke:#1B0B2E;stroke-width:1.1}
+.dc-m .bp{fill:#B4EB5A}
+.dc-cell.bad{box-shadow:inset 0 0 0 3px #E0182D}
+.dc-cell.bad .bd{fill:#E0182D}
+.dc-cell.bad .bp{fill:#FFC1C8}
+.dc-board.won .dc-cell.q .dc-m svg{filter:drop-shadow(0 0 2px #FFFDF3)}
+.dc-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.dc-tools .filter{min-height:44px;padding:8px 14px;font-size:16px}
+.dc-tools[hidden]{display:none}
+.bw-tip{margin:0;text-align:center;color:var(--muted);font-size:14.5px}
+#act-area{width:min(100%,460px)}
+.dc .nres{box-shadow:6px 6px 0 var(--hard)}
+@media (max-width:380px){.dc-frame{padding:4px;border-width:3px}.dc-cell::before{font-size:8px;left:2px}}
+.dc-cell.bad::after{content:"!";position:absolute;right:2px;top:1px;font-family:var(--f-mono);font-weight:700;font-size:11px;line-height:1;color:#fff;background:#E0182D;border-radius:3px;padding:1px 3px;pointer-events:none}
+
+</style>
+<link rel="stylesheet" href="../ux.css?v=ux5">
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+  <header class="mast">
+    <h1 class="logo">DILL <span class="mark">CROWNS</span></h1>
+    <div class="chips"><span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span><span class="chip" title="Your best time this drop">👑 best <b id="bestchip">–</b></span></div>
+  </header>
+  <p class="howto">One crowned pickle in every row, column and colour patch. Pickles can't touch, not even at a corner.</p>
+  <main id="stage" class="dc">
+    <div class="dc-hud"><span class="chip">⏱ <b id="dc-time">0:00</b></span><span class="chip">👑 <b id="dc-left">0/8</b></span><span class="chip">▦ <b id="dc-size">8x8</b></span></div>
+    <div class="dc-frame"><div class="dc-board" id="dc-board" role="grid" aria-label="Dill Crowns board"></div></div>
+    <div class="dc-tools" id="dc-tools">
+      <button type="button" class="filter" id="dc-undo">↶ Undo</button>
+      <button type="button" class="filter" id="dc-clear">Clear</button>
+      <button type="button" class="filter" id="dc-autox" aria-pressed="false">Auto ✕: off</button>
+    </div>
+    <p class="bw-tip" id="dc-tip">Tap once for ✕, twice for a pickle. Drag to lay ✕s.</p>
+    <div id="act-area"></div>
+  </main>
+
+<details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Dill Crowns</h2><p>The board is split into colour patches, one patch per row. Put exactly one crowned pickle in every row, every column and every colour patch. No two pickles may touch, not even at a corner. Tap a square once to cross it out with an X, twice to place a pickle, and a third time to clear it. Press and drag across squares to cross out many at once. Clashing pickles turn red right away. Every board has exactly one answer and can be solved by pure reasoning, no guessing needed. The morning drop is a 7 by 7 board; the evening drop is 8 by 8, and sometimes 9 by 9.</p><h2>FAQ</h2><h3>Do I ever need to guess?</h3><p>No. Every board is checked by our own solver: it has exactly one answer and can be finished step by step with plain logic.</p><h3>What does Auto ✕ do?</h3><p>When it is on, every square a pickle rules out (its row, column, patch and the eight squares around it) gets a faint X for you. It is off by default.</p><h3>Is the board the same for everyone?</h3><p>Yes. Each drop has one board for every player, so you can compare times with friends. New board ▸ gives extra boards just for fun.</p><h3>I can&#x27;t tell some colours apart. What helps?</h3><p>Every patch also has its own faint pattern and a small letter in the corner of each square, and thick dark lines mark the patch edges.</p><h3>How often is there a new one?</h3><p>Every drop, twice a day at 11:30 AM and 8:30 PM US Eastern, brings a fresh round and fresh points.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish a round during the current drop to earn 2 Pickle Points, once per drop and up to 20 a day across the arcade. Extra rounds are just for fun. Spend points in the Pickle Shop.</p></details>
+  <footer class="foot">
+    <p>A fresh Dill Crowns board comes with every drop at 11:30 AM (7x7) and 8:30 PM (8x8 or 9x9) US Eastern. Finish one per drop for Pickle Points.</p>
+    <p>Just for fun. An original logic puzzle made by Pickle Arcade.</p>
+  </footer>
+</div>
+<script src="../drops.js?v=ux5"></script>
+<script>
+/* Shared helpers for the Pickle picks games (Dec 16). Every finished round's share box starts "<Game> · #N" (today's drop),
+   so brag.js gives +2 Pickle Points once per drop. Repeat rounds in the same drop are free play. */
+var PK = (function () {
+  "use strict";
+  var D = window.PKDrops, N = D.dropNow();
+  function $(id) { return document.getElementById(id); }
+  function store(pre) {
+    return {
+      get: function (k, d) { try { var v = localStorage.getItem(pre + ":" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set: function (k, v) { try { localStorage.setItem(pre + ":" + k, JSON.stringify(v)); } catch (e) {} }
+    };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function seeded(slug, extra) { return D.rng(D.hash(slug + "#" + N + (extra ? ":" + extra : ""))); }
+  // One flat result card: headline, big number, one line, then Again (primary) / Play other games / Brag. Share text sits in a hidden box.
+  function result(o) {
+    var a = $("act-area");
+    a.innerHTML = '<section class="nres result" aria-label="Result">' +
+      '<p class="nres-h">' + esc(o.head) + '</p><p class="score">' + esc(o.big) + '</p><p class="nres-sub">' + esc(o.sub) + "</p>" +
+      '<div class="pk-acts"><button type="button" class="pk-act pri" id="again"><span class="l">' + esc(o.again || "Play again ▸") + '</span><span class="s">' +
+      esc(o.againSub || "This drop's points count once") + "</span></button>" +
+      '<a class="pk-act" href="../" data-act="games">Play other games</a><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
+      '<textarea id="' + o.box + '" class="pk-sharebox" readonly rows="3" tabindex="-1" aria-hidden="true"></textarea></section>';
+    $(o.box).value = o.name + " · #" + N + "\n" + o.line + "\n" + (o.url || ("https://pickle-arcade.com/" + o.slug + "/"));
+    $("again").onclick = function () { a.innerHTML = ""; if (o.onAgain) o.onAgain(); };
+  }
+  // Is enough of el on screen to play? need = px from its top that must show above the fixed bottom menu (about 100px).
+  function inView(el, need) {
+    var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+    if (!r.height && !r.width) return true;            // not laid out (tests): treat as visible
+    return r.top >= -10 && r.top + (need || r.height) <= vh - 100;
+  }
+  function chip(v) { var c = $("bestchip"); if (c) c.textContent = v; }
+  var dn = $("dayno"); if (dn) dn.textContent = N;
+  return { D: D, N: N, $: $, store: store, esc: esc, seeded: seeded, result: result, chip: chip, inView: inView };
+})();
+
+/* Dill Crowns. A daily logic puzzle: an N x N board split into N colour patches. Put one crowned pickle in every row,
+   every column and every patch, and no two pickles may touch, not even at a corner.
+   Original code for Pickle Arcade. The generator places a random valid answer, grows N patches out from the answer's
+   pickles with a seeded random fill, then keeps the board only if the step-by-step solver below can finish it with
+   plain deductions (that also proves the answer is the only one). A brute-force counter double checks uniqueness.
+   Drop sizes: the morning drop is 7x7, the evening drop 8x8 (about one evening in four, 9x9).
+   Tap: empty -> X -> pickle -> empty. Drag across cells to lay many Xs. Finishing shares "Dill Crowns · #N". */
+(function () {
+  "use strict";
+  var $ = PK.$, S = PK.store("dillcrowns");
+
+  /*GEN-START*/
+  var DC = (function () {
+    function shuffle(a, r) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function range(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
+
+    // A random answer: one pickle per row and column, no two touching (rows next to each other differ by 2+ columns).
+    function answer(n, r) {
+      var col = [], used = [];
+      function go(row) {
+        if (row === n) return true;
+        var opts = shuffle(range(n), r);
+        for (var k = 0; k < n; k++) {
+          var c = opts[k];
+          if (used[c] || (row && Math.abs(col[row - 1] - c) < 2)) continue;
+          used[c] = 1; col[row] = c;
+          if (go(row + 1)) return true;
+          used[c] = 0;
+        }
+        return false;
+      }
+      go(0); return col;
+    }
+
+    // Grow N patches out from the answer's pickles. Each patch gets its own appetite, so some stay small and some sprawl.
+    function grow(n, col, r) {
+      var reg = [], i, k, cnt = n;
+      for (i = 0; i < n * n; i++) reg.push(-1);
+      var want = [];
+      for (k = 0; k < n; k++) { reg[k * n + col[k]] = k; want.push(0.45 + r() * 1.1); }
+      var left = n * n - n;
+      while (left > 0) {
+        // frontier of each patch
+        var tot = 0, fr = [];
+        for (k = 0; k < n; k++) fr.push([]);
+        for (i = 0; i < n * n; i++) {
+          if (reg[i] >= 0) continue;
+          var x = i % n, y = (i - x) / n, nb = [];
+          if (x > 0) nb.push(i - 1); if (x < n - 1) nb.push(i + 1); if (y > 0) nb.push(i - n); if (y < n - 1) nb.push(i + n);
+          for (var q = 0; q < nb.length; q++) { var g = reg[nb[q]]; if (g >= 0 && fr[g].indexOf(i) < 0) fr[g].push(i); }
+        }
+        for (k = 0; k < n; k++) if (fr[k].length) tot += want[k];
+        var pick = r() * tot, kk = -1;
+        for (k = 0; k < n; k++) if (fr[k].length) { pick -= want[k]; kk = k; if (pick <= 0) break; }
+        var cell = fr[kk][Math.floor(r() * fr[kk].length)];
+        reg[cell] = kk; left--;
+      }
+      return reg;
+    }
+
+    function peers(n) {      // for each cell: the 8 touching cells
+      var p = [];
+      for (var i = 0; i < n * n; i++) {
+        var x = i % n, y = (i - x) / n, a = [];
+        for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue; var X = x + dx, Y = y + dy;
+          if (X >= 0 && Y >= 0 && X < n && Y < n) a.push(Y * n + X);
+        }
+        p.push(a);
+      }
+      return p;
+    }
+    function units(n, reg) { // [rows, cols, patches], each a list of cell lists
+      var R = [], C = [], P = [], i;
+      for (i = 0; i < n; i++) { R.push([]); C.push([]); P.push([]); }
+      for (i = 0; i < n * n; i++) { R[Math.floor(i / n)].push(i); C[i % n].push(i); P[reg[i]].push(i); }
+      return [R, C, P];
+    }
+
+    // Count answers (stops at 2): plain backtracking, row by row.
+    function count(n, reg) {
+      var used = [], usedR = [], col = [], found = 0;
+      function go(row) {
+        if (row === n) { found++; return; }
+        for (var c = 0; c < n && found < 2; c++) {
+          var g = reg[row * n + c];
+          if (used[c] || usedR[g] || (row && Math.abs(col[row - 1] - c) < 2)) continue;
+          used[c] = usedR[g] = 1; col[row] = c; go(row + 1); used[c] = usedR[g] = 0;
+        }
+      }
+      go(0); return found;
+    }
+
+    // Step-by-step solver with the deductions a person makes. Returns {ok, steps, hard} where ok means it finished.
+    // Rules, easiest first:
+    //  1 a row, column or patch with one spot left gets its pickle (and its row, column, patch and neighbours are crossed out)
+    //  2 k patches that only fit inside k rows (or columns) own those rows; any other way round between rows, columns and patches too
+    //  3 a spot whose pickle would wipe out every spot of some row, column or patch is crossed out
+    function solve(n, reg, maxK) {
+      var U = units(n, reg), P = peers(n), all = U[0].concat(U[1], U[2]);
+      var cand = [], crowned = [], i, steps = 0, hard = 0;
+      for (i = 0; i < n * n; i++) { cand.push(true); crowned.push(false); }
+      var rowOf = function (c) { return Math.floor(c / n); }, colOf = function (c) { return c % n; };
+      var unitOf = [rowOf, colOf, function (c) { return reg[c]; }];
+      function hit(c) {           // cells crossed out if c holds a pickle
+        var out = {}, x = rowOf(c), y = colOf(c), g = reg[c], j;
+        for (j = 0; j < n; j++) { out[x * n + j] = 1; out[j * n + y] = 1; }
+        U[2][g].forEach(function (z) { out[z] = 1; });
+        P[c].forEach(function (z) { out[z] = 1; });
+        delete out[c]; return out;
+      }
+      function place(c) {
+        crowned[c] = true; var h = hit(c);
+        for (var z in h) cand[z] = false;
+      }
+      function open(u) { var a = []; for (var j = 0; j < u.length; j++) if (cand[u[j]] && !crowned[u[j]]) a.push(u[j]); return a; }
+      function done(u) { for (var j = 0; j < u.length; j++) if (crowned[u[j]]) return true; return false; }
+      function combos(arr, k, f) {
+        var pickd = [];
+        (function rec(s) {
+          if (pickd.length === k) return f(pickd);
+          for (var j = s; j < arr.length; j++) { pickd.push(arr[j]); if (rec(j + 1)) return true; pickd.pop(); }
+          return false;
+        })(0);
+      }
+      for (var guard = 0; guard < 500; guard++) {
+        var changed = false, q, t;
+        // contradiction check + rule 1
+        for (q = 0; q < all.length; q++) {
+          if (done(all[q])) continue;
+          var o = open(all[q]);
+          if (!o.length) return { ok: false, steps: steps, hard: hard };
+          if (o.length === 1) { place(o[0]); changed = true; steps++; }
+        }
+        if (changed) continue;
+        var placed = 0; for (i = 0; i < n * n; i++) if (crowned[i]) placed++;
+        if (placed === n) return { ok: true, steps: steps, hard: hard };
+        // rule 2: k units of one kind whose open spots sit inside k units of another kind
+        for (var k = 1; k <= maxK && !changed; k++) {
+          for (var a = 0; a < 3 && !changed; a++) for (var b = 0; b < 3 && !changed; b++) {
+            if (a === b) continue;
+            var live = U[a].filter(function (u) { return !done(u); });
+            if (live.length <= k) continue;
+            combos(live, k, function (set) {
+              var cover = {}, ncov = 0, inSet = {};
+              for (var s = 0; s < set.length; s++) {
+                var oo = open(set[s]);
+                for (var m = 0; m < oo.length; m++) { inSet[oo[m]] = 1; var key = unitOf[b](oo[m]); if (!cover[key]) { cover[key] = 1; ncov++; if (ncov > k) return false; } }
+              }
+              if (ncov !== k) return false;
+              var did = false;
+              for (var key2 in cover) {
+                var ob = open(U[b][key2]);
+                for (var m2 = 0; m2 < ob.length; m2++) if (!inSet[ob[m2]]) { cand[ob[m2]] = false; did = true; }
+              }
+              if (did) { changed = true; steps++; if (k > 1) hard++; }
+              return did;
+            });
+          }
+        }
+        if (changed) continue;
+        // rule 3: one-step look ahead
+        for (i = 0; i < n * n && !changed; i++) {
+          if (!cand[i] || crowned[i]) continue;
+          var h = hit(i);
+          for (q = 0; q < all.length; q++) {
+            if (done(all[q])) continue;
+            var oo2 = open(all[q]), wiped = oo2.length > 0;
+            for (t = 0; t < oo2.length; t++) if (!h[oo2[t]] && oo2[t] !== i) { wiped = false; break; }
+            if (wiped && oo2.indexOf(i) < 0) { cand[i] = false; changed = true; steps++; hard++; break; }
+          }
+        }
+        if (!changed) return { ok: false, steps: steps, hard: hard };
+      }
+      return { ok: false, steps: steps, hard: hard };
+    }
+
+    // Find an answer other than sol, or null.
+    function other(n, reg, sol) {
+      var used = [], usedR = [], col = [], hit = null;
+      function go(row) {
+        if (row === n) { for (var j = 0; j < n; j++) if (col[j] !== sol[j]) { hit = col.slice(); return true; } return false; }
+        for (var c = 0; c < n; c++) {
+          var g = reg[row * n + c];
+          if (used[c] || usedR[g] || (row && Math.abs(col[row - 1] - c) < 2)) continue;
+          used[c] = usedR[g] = 1; col[row] = c;
+          if (go(row + 1)) return true;
+          used[c] = usedR[g] = 0;
+        }
+        return false;
+      }
+      go(0); return hit;
+    }
+    function connected(n, reg, g, skip) {   // is patch g still in one piece without cell skip?
+      var cellsG = [], i;
+      for (i = 0; i < n * n; i++) if (reg[i] === g && i !== skip) cellsG.push(i);
+      if (!cellsG.length) return false;
+      var seen = {}, st = [cellsG[0]], cnt = 0; seen[cellsG[0]] = 1;
+      while (st.length) {
+        var c = st.pop(), x = c % n; cnt++;
+        [x > 0 ? c - 1 : -1, x < n - 1 ? c + 1 : -1, c - n, c + n].forEach(function (z) {
+          if (z >= 0 && z < n * n && z !== skip && reg[z] === g && !seen[z]) { seen[z] = 1; st.push(z); }
+        });
+      }
+      return cnt === cellsG.length;
+    }
+    // Make the answer the only one: while another answer exists, hand one of its pickle cells to a neighbouring patch,
+    // which breaks that other answer and keeps ours.
+    var MIN = 2;
+    function repair(n, reg, sol, r) {
+      for (var it = 0; it < 60; it++) {
+        var alt = other(n, reg, sol);
+        if (!alt) return true;
+        var opts = [];
+        for (var row = 0; row < n; row++) {
+          if (alt[row] === sol[row]) continue;
+          var q = row * n + alt[row], g = reg[q], x = q % n, sz = 0;
+          for (var z0 = 0; z0 < n * n; z0++) if (reg[z0] === g) sz++;
+          if (sz <= MIN || !connected(n, reg, g, q)) continue;
+          [x > 0 ? q - 1 : -1, x < n - 1 ? q + 1 : -1, q - n, q + n].forEach(function (z) {
+            if (z >= 0 && z < n * n && reg[z] !== g) opts.push([q, reg[z]]);
+          });
+        }
+        if (!opts.length) return false;
+        var o = opts[Math.floor(r() * opts.length)];
+        reg[o[0]] = o[1];
+      }
+      return false;
+    }
+
+    // Patches of a fair size: none smaller than 2 cells, none bigger than about 2.4 times the average.
+    function fair(n, reg) {
+      var sz = [], i; for (i = 0; i < n; i++) sz.push(0);
+      for (i = 0; i < n * n; i++) sz[reg[i]]++;
+      for (i = 0; i < n; i++) if (sz[i] < MIN || sz[i] > Math.ceil(n * 2.4)) return false;
+      return true;
+    }
+    // Build a board: n, seeded rng. Returns {n, reg, sol, tries}.
+    function make(n, r) {
+      var maxK = n <= 7 ? 2 : 3, cap = n <= 7 ? 3 : 6, best = null;
+      for (var tries = 1; tries < 600; tries++) {
+        var col = answer(n, r), reg = grow(n, col, r);
+        if (!repair(n, reg, col, r) || !fair(n, reg)) continue;
+        var res = solve(n, reg, maxK);
+        if (!res.ok || count(n, reg) !== 1) continue;
+        var b = { n: n, reg: reg, sol: col, tries: tries, steps: res.steps, hard: res.hard };
+        if (res.hard <= cap) return b;          // easy enough: a few deductions, no deep chains
+        if (!best || res.hard < best.hard) best = b;
+      }
+      return best;
+    }
+    function sizeFor(N) {   // odd drop = morning 7x7, even drop = evening 8x8, about 1 evening in 4 is 9x9
+      if (N % 2) return 7;
+      return PKD_hash("dill-crowns-size#" + N) % 4 === 0 ? 9 : 8;
+    }
+    function PKD_hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+    return { make: make, solve: solve, count: count, sizeFor: sizeFor, peers: peers, answer: answer, grow: grow };
+  })();
+  /*GEN-END*/
+
+  var COLS = ["#F4A6A6", "#FFD166", "#8FD694", "#7CC6FE", "#C9AEFF", "#FFB074", "#6FDDD0", "#F5A3D9", "#DDD3C0"];
+  var LET = "ABCDEFGHI";
+  var CROWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="cr" d="M6.5 9.2 7.6 3.6 10.2 6.6 12 2.6 13.8 6.6 16.4 3.6 17.5 9.2Z"/>' +
+    '<rect class="bd" x="7.4" y="9" width="9.2" height="13.4" rx="4.6"/><circle class="bp" cx="10" cy="13" r=".9"/><circle class="bp" cx="13.8" cy="15.6" r=".9"/><circle class="bp" cx="10.4" cy="18.6" r=".9"/></svg>';
+
+  var game, n, reg, marks, cells = [], hist = [], peersOf, started, t0, elapsed, tick, solved, daily, freeNo = 0, autoX = !!S.get("autox", false);
+  var drag = null;
+
+  function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function secs() { return started ? elapsed + (Date.now() - t0) / 1000 : elapsed; }
+
+  function load(isDaily) {
+    daily = isDaily;
+    var size = DC.sizeFor(PK.N);
+    var r = isDaily ? PK.seeded("dill-crowns") : PK.seeded("dill-crowns", "free" + freeNo);
+    game = DC.make(size, r); n = game.n; reg = game.reg; peersOf = DC.peers(n);
+    marks = []; for (var i = 0; i < n * n; i++) marks.push(0);   // 0 empty, 1 X, 2 pickle
+    hist = []; solved = false; started = false; elapsed = 0;
+    if (isDaily) {
+      var sv = S.get("prog:" + PK.N, null);
+      if (sv && sv.m && sv.m.length === n * n) { marks = sv.m; elapsed = sv.t || 0; }
+    }
+    build(); paint(); hud();
+    $("dc-tip").hidden = false;
+    $("dc-tip").textContent = isDaily ? "Tap once for ✕, twice for a pickle. Drag to lay ✕s." : "Extra board, just for fun.";
+    $("dc-tools").hidden = false;
+  }
+
+  function build() {
+    var b = $("dc-board"), h = "";
+    b.style.setProperty("--n", n);
+    b.className = "dc-board n" + n;
+    b.setAttribute("aria-label", "Dill Crowns board, " + n + " by " + n);
+    for (var i = 0; i < n * n; i++) {
+      var x = i % n, y = (i - x) / n, g = reg[i], cls = "dc-cell p" + g;
+      if (y === 0 || reg[i - n] !== g) cls += " bt";
+      if (x === n - 1 || reg[i + 1] !== g) cls += " br";
+      if (y === n - 1 || reg[i + n] !== g) cls += " bb";
+      if (x === 0 || reg[i - 1] !== g) cls += " bl";
+      h += '<button type="button" class="' + cls + '" data-i="' + i + '" data-l="' + LET[g] + '" style="--c:' + COLS[g] + '" aria-label="Row ' + (y + 1) +
+        ", column " + (x + 1) + ", patch " + LET[g] + '"><span class="dc-m"></span></button>';
+    }
+    b.innerHTML = h; cells = [].slice.call(b.children);
+  }
+
+  // Which cells conflict, and which empty cells the pickles rule out (for auto ✕)
+  function analyse() {
+    var bad = {}, cover = {}, qs = [], i, j;
+    for (i = 0; i < n * n; i++) if (marks[i] === 2) qs.push(i);
+    for (i = 0; i < qs.length; i++) for (j = i + 1; j < qs.length; j++) {
+      var a = qs[i], b = qs[j];
+      if (Math.floor(a / n) === Math.floor(b / n) || a % n === b % n || reg[a] === reg[b] || peersOf[a].indexOf(b) >= 0) { bad[a] = 1; bad[b] = 1; }
+    }
+    if (autoX) qs.forEach(function (q) {
+      for (var k = 0; k < n * n; k++) if (k !== q && (Math.floor(k / n) === Math.floor(q / n) || k % n === q % n || reg[k] === reg[q] || peersOf[q].indexOf(k) >= 0)) cover[k] = 1;
+    });
+    return { bad: bad, cover: cover, count: qs.length };
+  }
+  function paint() {
+    var A = analyse();
+    cells.forEach(function (c, i) {
+      var m = marks[i], st = m === 2 ? "q" : m === 1 ? "x" : (A.cover[i] ? "ax" : "");
+      c.classList.toggle("q", st === "q"); c.classList.toggle("x", st === "x"); c.classList.toggle("ax", st === "ax");
+      c.classList.toggle("bad", !!A.bad[i]);
+      var inner = st === "q" ? CROWN : (st === "x" || st === "ax") ? "✕" : "";
+      var sp = c.firstChild; if (sp.getAttribute("data-s") !== st) { sp.innerHTML = inner; sp.setAttribute("data-s", st); }
+      var base = c.getAttribute("aria-label").replace(/: .*$/, "");
+      c.setAttribute("aria-label", base + (st === "q" ? ": pickle" + (A.bad[i] ? ", clashes" : "") : st ? ": crossed out" : ""));
+    });
+    var badN = Object.keys(A.bad).length;
+    $("dc-left").textContent = A.count + "/" + n;
+    $("dc-board").classList.toggle("clash", badN > 0);
+    if (!solved && badN) $("dc-tip").textContent = "Red pickles clash: same row, column or patch, or touching.";
+    return A;
+  }
+  function hud() {
+    $("dc-size").textContent = n + "x" + n;
+    $("dc-time").textContent = fmt(secs());
+  }
+  function startClock() {
+    if (started || solved) return;
+    started = true; t0 = Date.now();
+    clearInterval(tick); tick = setInterval(function () { hud(); if (daily && !solved) S.set("prog:" + PK.N, { m: marks, t: secs() }); }, 1000);
+  }
+  function snapshot() { hist.push(marks.slice()); if (hist.length > 200) hist.shift(); }
+  function set(i, v) { marks[i] = v; }
+  function after() {
+    var A = paint();
+    if (daily) S.set("prog:" + PK.N, { m: marks, t: secs() });
+    if (A.count === n && !Object.keys(A.bad).length) win();
+  }
+  function cycle(i) {
+    if (solved) return;
+    startClock(); snapshot();
+    var m = marks[i];
+    set(i, m === 0 ? 1 : m === 1 ? 2 : 0);
+    if (!Object.keys(analyse().bad).length) $("dc-tip").textContent = marks[i] === 2 ? "Pickle placed. Tap again to clear it." : marks[i] === 1 ? "✕ means \"not here\". Tap again for a pickle." : "Cleared.";
+    after();
+  }
+
+  function win() {
+    solved = true; var t = Math.max(1, Math.round(secs())); started = false; clearInterval(tick); elapsed = t; hud();
+    cells.forEach(function (c) { c.disabled = false; });
+    $("dc-board").classList.add("won");
+    $("dc-tools").hidden = true; $("dc-tip").hidden = true;
+    var line = "👑 " + n + "x" + n + " · " + fmt(t), best;
+    if (daily) {
+      S.set("prog:" + PK.N, null);
+      best = S.get("best:" + PK.N, 0); if (!best || t < best) { best = t; S.set("best:" + PK.N, t); }
+      showBest();
+    }
+    PK.result({ box: "dcsb", name: "Dill Crowns", slug: "dill-crowns",
+      head: daily ? "Every pickle crowned!" : "Extra board crowned!",
+      big: fmt(t),
+      sub: n + "x" + n + " board." + (daily ? " Best this drop: " + fmt(best) + "." : " Extra boards are just for fun."),
+      line: line, again: "New board ▸", againSub: "Extra boards are just for fun", onAgain: function () { freeNo++; load(false); } });
+  }
+  function showBest() { var b = S.get("best:" + PK.N, 0); PK.chip(b ? fmt(b) : "–"); }
+
+  // Input: tap cycles; press and drag across cells lays ✕s (one undo step per drag).
+  function cellAt(x, y) {
+    var el = document.elementFromPoint ? document.elementFromPoint(x, y) : null;
+    el = el && el.closest ? el.closest(".dc-cell") : null;
+    return el && el.parentNode === $("dc-board") ? +el.getAttribute("data-i") : -1;
+  }
+  var board = $("dc-board");
+  board.addEventListener("pointerdown", function (e) {
+    var c = e.target.closest && e.target.closest(".dc-cell"); if (!c || solved) return;
+    if (e.button && e.button !== 0) return;
+    e.preventDefault();
+    drag = { start: +c.getAttribute("data-i"), moved: false, seen: {} };
+  });
+  document.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var i = cellAt(e.clientX, e.clientY);
+    if (i < 0 || (i === drag.start && !drag.moved)) return;
+    if (!drag.moved) {
+      drag.moved = true; startClock(); snapshot();
+      if (marks[drag.start] === 0) set(drag.start, 1);
+    }
+    if (!drag.seen[i] && marks[i] === 0) { set(i, 1); paint(); }
+    drag.seen[i] = 1;
+  });
+  document.addEventListener("pointerup", function () {
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (d.moved) { $("dc-tip").textContent = "✕s laid. Tap a cell twice for a pickle."; after(); }
+    else cycle(d.start);
+  });
+  document.addEventListener("pointercancel", function () { if (drag && drag.moved) after(); drag = null; });
+  // Keyboard: Enter or Space on a focused cell cycles it (a pointer tap is handled above), arrows move around.
+  board.addEventListener("click", function (e) {
+    if (e.detail !== 0) return;
+    var c = e.target.closest && e.target.closest(".dc-cell"); if (c) cycle(+c.getAttribute("data-i"));
+  });
+  board.addEventListener("keydown", function (e) {
+    var c = e.target.closest && e.target.closest(".dc-cell"); if (!c) return;
+    var i = +c.getAttribute("data-i"), x = i % n, y = (i - x) / n, d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (d) { e.preventDefault(); var X = Math.min(n - 1, Math.max(0, x + d[0])), Y = Math.min(n - 1, Math.max(0, y + d[1])); cells[Y * n + X].focus(); }
+    else if (e.key === "x" || e.key === "X") { e.preventDefault(); if (!solved) { startClock(); snapshot(); set(i, marks[i] === 1 ? 0 : 1); after(); } }
+  });
+  board.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+  $("dc-undo").addEventListener("click", function () {
+    if (solved || !hist.length) return; marks = hist.pop(); $("dc-tip").textContent = "Undone."; after();
+  });
+  $("dc-clear").addEventListener("click", function () {
+    if (solved || !marks.some(function (m) { return m; })) return; snapshot(); for (var i = 0; i < marks.length; i++) marks[i] = 0;
+    $("dc-tip").textContent = "Board cleared. The clock keeps going."; after();
+  });
+  var ax = $("dc-autox");
+  function axLabel() { ax.setAttribute("aria-pressed", String(autoX)); ax.textContent = "Auto ✕: " + (autoX ? "on" : "off"); }
+  ax.addEventListener("click", function () { autoX = !autoX; S.set("autox", autoX); axLabel(); paint(); });
+  axLabel();
+
+  load(true); showBest();
+  window.__dc = { DC: DC, get game() { return game; }, get marks() { return marks; }, cycle: cycle, get solved() { return solved; },
+    get n() { return n; }, gen: function (key) { return DC.make(DC.sizeFor(PK.N), key ? PK.seeded("dill-crowns", key) : PK.seeded("dill-crowns")); } };
+})();
+
+</script>
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../brag.js" data-game="dill-crowns" defer></script>
+<script src="../ux.js?v=ux6" defer></script>
+</body>
+</html>
