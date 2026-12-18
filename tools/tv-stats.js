@@ -58,7 +58,7 @@ for (const g of ["cricket-cards", "football-cards", "basketball-cards", "gridiro
   cards[g] = Object.values(blocks(read(g + "/index.html"))).reduce((n, d) => n + d.p.length, 0);
 
 // Games live: tiles on the home page grid that aren't coming soon
-const grid = read("index.html");   // tiles now sit in one row per category; count them all
+const grid = read("games/index.html");   // the All games page lists every game once (and the coming-soon ones)
 const games = (grid.match(/<li data-tags="[^"]*"/g) || []).filter(t => !/\bsoon\b/.test(t)).length;
 
 const sum = o => Object.values(o).reduce((a, b) => a + b, 0);

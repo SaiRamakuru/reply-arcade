@@ -1,5 +1,5 @@
 /* Pickle Arcade: shared navigation.
-   Adds a bottom dock (Home, All games, Pickle Points), a game switcher sheet with
+   Adds a bottom dock (Home, All games page, Pickle Points), a game switcher sheet with
    quick links into each game's cinemas or teams, and a "Play another"
    strip above the footer of every game. Load it on every page with
    <script src="nav.js" defer> (or "../nav.js" from a game folder).
@@ -64,9 +64,10 @@
   var homePath = pathOf(href(""));
   var pointsPath = pathOf(href("points"));
   var shopPath = pathOf(href("shop"));
+  var gamesPath = pathOf(href("games"));
   var current = null;
   GAMES.forEach(function (g) { if (here.indexOf(pathOf(href(g.slug))) === 0) current = g; });
-  var page = current ? "game" : here === pointsPath ? "referrals" : here === homePath ? "home" : here === shopPath ? "shop" : "other";
+  var page = current ? "game" : here === pointsPath ? "referrals" : here === homePath ? "home" : here === shopPath ? "shop" : here === gamesPath ? "games" : "other";
 
   var css = [
     ".pa-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:45;",
@@ -138,11 +139,12 @@
   /* ---- Bottom dock ---- */
   var dock = el("nav", { class: "pa-dock", "aria-label": "Main menu" });
   var aHome = el("a", { href: href("") }, '<span class="pa-i" aria-hidden="true">🏠</span>Home');
-  var bGames = el("button", { type: "button", "aria-haspopup": "dialog", "aria-expanded": "false" },
+  var bGames = el("a", { href: href("games") },
     '<span class="pa-i" aria-hidden="true">🎮</span>All games');
   var aRefs = el("a", { href: href("points") }, '<span class="pa-i" aria-hidden="true">🥒</span>Pickle Points');
   if (page === "home") aHome.setAttribute("aria-current", "page");
   if (page === "referrals") aRefs.setAttribute("aria-current", "page");
+  if (page === "games") bGames.setAttribute("aria-current", "page");
   dock.appendChild(aHome); dock.appendChild(bGames); dock.appendChild(aRefs);
   document.body.appendChild(el("div", { class: "pa-spacer", "aria-hidden": "true" }));
   document.body.appendChild(dock);
@@ -181,20 +183,17 @@
   function openSheet() {
     lastFocus = document.activeElement;
     scrim.hidden = false; sheet.hidden = false;
-    bGames.setAttribute("aria-expanded", "true");
     document.documentElement.style.overflow = "hidden";
     requestAnimationFrame(function () { scrim.classList.add("pa-show"); sheet.classList.add("pa-show"); });
     var t = sheet.querySelector(".pa-x"); if (t) t.focus({ preventScroll: true });
   }
   function closeSheet() {
     scrim.classList.remove("pa-show"); sheet.classList.remove("pa-show");
-    bGames.setAttribute("aria-expanded", "false");
     document.documentElement.style.overflow = "";
     setTimeout(function () { scrim.hidden = true; sheet.hidden = true; }, 220);
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   window.paOpenGames = openSheet;
-  bGames.addEventListener("click", function () { sheet.hidden ? openSheet() : closeSheet(); });
   scrim.addEventListener("click", closeSheet);
   sheet.querySelector(".pa-x").addEventListener("click", closeSheet);
   document.addEventListener("keydown", function (e) {

@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-06",
- "games": 17,
- "questions": 24478,
+ "updated": "2026-12-18",
+ "games": 31,
+ "questions": 25185,
  "trivia": {
-  "fandom-trivia": 19467,
+  "fandom-trivia": 20174,
   "who-said-it": 94,
   "real-or-fake": 70,
   "higher-or-lower": 3114,
@@ -21,7 +21,7 @@
   "tennis-cards": 299,
   "grand-prix-cards": 223
  },
- "shows": 79,
+ "shows": 82,
  "cinemas": 6,
  "players": 2673
 }
