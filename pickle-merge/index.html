@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Pickle Merge · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Pickle Merge is a free tile game: slide the 4x4 board, merge matching pickles from Seed to Golden Jar. A daily merge puzzle with the same tiles for everyone.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Pickle Merge · Pickle Arcade"><meta property="og:description" content="Pickle Merge is a free tile game: slide the 4x4 board, merge matching pickles from Seed to Golden Jar. A daily merge puzzle with the same tiles for everyone."><meta property="og:url" content="https://pickle-arcade.com/pickle-merge/"><meta property="og:image" content="https://pickle-arcade.com/og/pickle-merge.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Merge on Pickle Arcade: Slide. Merge. Grow a Golden Jar."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pickle Merge · Pickle Arcade"><meta name="twitter:description" content="Pickle Merge is a free tile game: slide the 4x4 board, merge matching pickles from Seed to Golden Jar. A daily merge puzzle with the same tiles for everyone."><meta name="twitter:image" content="https://pickle-arcade.com/og/pickle-merge.png"><link rel="canonical" href="https://pickle-arcade.com/pickle-merge/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pickle Merge", "url": "https://pickle-arcade.com/pickle-merge/", "description": "Pickle Merge is a free tile game: slide the 4x4 board, merge matching pickles from Seed to Golden Jar. A daily merge puzzle with the same tiles for everyone.", "image": "https://pickle-arcade.com/og/pickle-merge.png", "genre": ["Puzzle"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, then the drop: a gold-framed question card and two big buttons (lime A, pickle-red B). After a vote both turn into split bars. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<link rel="stylesheet" href="../acts.css">
+<style>
+/* Pickle picks: shared bits */
+.foot{color:var(--muted);font-size:13.5px}.foot p{margin:6px 0}
+.nres{background:var(--paper);padding:14px;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+.nres-h{margin:0;font-family:var(--f-read,var(--f-display));font-weight:700;font-size:20px;color:var(--gold)}
+.nres-sub{margin:0;color:var(--muted);font-size:15px}
+.nres .score{margin:0;line-height:1.1}
+/* Pickle Merge: a 4x4 jar shelf in a gold frame. Tiles climb a pickle ladder from pale green Seed to the Golden Jar. */
+.pm{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pm-hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pm-hud .chip{font-size:14px;padding:5px 12px}
+.pm-board{--g:8px;position:relative;width:min(100%,420px);aspect-ratio:1/1;background:#5C3216;border:4px solid var(--gold);border-radius:12px;box-shadow:6px 6px 0 var(--hard);touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:contain;outline:none;box-sizing:border-box}
+.pm-board:focus-visible{box-shadow:6px 6px 0 var(--hard),0 0 0 3px var(--lime)}
+.pm-bg,.pm-tiles{position:absolute;inset:var(--g)}
+.pm-bg{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:var(--g)}
+.pm-bg i{background:#7A4A22;border-radius:8px}
+.pm-t{position:absolute;left:0;top:0;width:calc((100% - 3 * var(--g)) / 4);height:calc((100% - 3 * var(--g)) / 4);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px;box-sizing:border-box;color:#1B0B2E;text-align:center;transition:transform .1s linear;z-index:2;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.pm-t.dead{z-index:1}
+.pm-lv{display:inline-block;min-width:22px;padding:1px 5px;border:2px solid #1B0B2E;border-radius:4px;background:rgba(255,255,255,.55);font-family:var(--f-mono);font-size:12px;font-weight:700;line-height:1.3}
+.pm-nm{font-family:var(--f-read,var(--f-display));font-weight:700;font-size:clamp(10.5px,3.1vw,14px);line-height:1.1;overflow-wrap:anywhere}
+.pm-t.l1{background:#EEF9DC}.pm-t.l2{background:#DDF3BE}.pm-t.l3{background:#CBEDA0}.pm-t.l4{background:#B8E682}
+.pm-t.l5{background:#A3DE63}.pm-t.l6{background:#8CCF4A}.pm-t.l7{background:#7BC63A}.pm-t.l8{background:#A6C938}
+.pm-t.l9{background:#CBC236}.pm-t.l10{background:#EDC23A}.pm-t.l11{background:#FFC83D;box-shadow:inset 0 0 0 3px #A8740C,inset 0 -4px 0 rgba(0,0,0,.18)}
+.pm-t.lx{background:#FFD86B;box-shadow:inset 0 0 0 3px #A8740C,0 0 0 2px #FFE9A8}
+.pm-row{width:min(100%,420px);display:flex;gap:10px;align-items:stretch}
+.pm-pad{display:flex;gap:6px;flex:1}
+.pm-mv{flex:1;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:inherit;font-size:16px;cursor:pointer}
+.pm-bank{min-height:44px;padding:0 18px;border:2px solid var(--gold);border-radius:10px;background:var(--lime);color:#1B0B2E;font-family:var(--f-read,var(--f-display));font-weight:700;font-size:16px;cursor:pointer;box-shadow:3px 3px 0 var(--hard)}
+.pm-mv:disabled,.pm-bank:disabled{opacity:.45;cursor:default}
+.bw-tip{margin:0;text-align:center;color:var(--muted);font-size:14.5px}
+#act-area{width:min(100%,420px)}
+.pm .nres{box-shadow:6px 6px 0 var(--hard)}
+@media (prefers-reduced-motion:reduce){.pm-t{transition:none}}
+
+</style>
+<link rel="stylesheet" href="../ux.css?v=ux5">
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+  <header class="mast">
+    <h1 class="logo">PICKLE <span class="mark">MERGE</span></h1>
+    <div class="chips"><span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span><span class="chip" title="Your best score this drop">🫙 best <b id="bestchip">–</b></span></div>
+  </header>
+  <p class="howto">Swipe the board or use the arrow keys. Two matching pickles merge into the next one. Grow a Golden Jar.</p>
+  <main id="stage" class="pm">
+    <div class="pm-hud"><span class="chip">🥒 Score <b id="pmscore">0</b></span><span class="chip">🫙 Top <b id="pmtop">Seed</b></span></div>
+    <div class="pm-board" id="pmboard" role="application" aria-label="Pickle Merge board, 4 by 4. Use arrow keys or swipe." tabindex="0">
+      <div class="pm-bg" aria-hidden="true"></div>
+      <div class="pm-tiles" id="pmtiles"></div>
+    </div>
+    <div class="pm-row" id="pmrow">
+      <div class="pm-pad" aria-label="Move buttons">
+        <button type="button" class="pm-mv" data-d="0" aria-label="Move left">◀</button><button type="button" class="pm-mv" data-d="2" aria-label="Move up">▲</button><button type="button" class="pm-mv" data-d="3" aria-label="Move down">▼</button><button type="button" class="pm-mv" data-d="1" aria-label="Move right">▶</button>
+      </div>
+      <button type="button" class="pm-bank" id="pmbank">Bank it</button>
+    </div>
+    <p class="bw-tip" id="tip" aria-live="polite">Swipe to slide every tile. Bank your score any time.</p>
+    <div id="act-area"></div>
+  </main>
+
+<details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Pickle Merge</h2><p>Swipe the board (or use the arrow keys, WASD or the arrow buttons) to slide every tile as far as it goes. Two tiles of the same pickle that meet merge into the next one up the ladder: Seed, Sprout, Flower, Baby Cucumber, Cucumber, Gherkin, Dill, Spicy Dill, Garlic Dill, Big Dill, then the Golden Jar at level 11, and more beyond it. Each merge scores the new tile&#x27;s value, which doubles with every level. After each move a new Seed or Sprout appears. The round ends when no move is left, or when you tap Bank it to keep your score.</p><h2>FAQ</h2><h3>Are the new tiles the same for everyone?</h3><p>Yes. Each drop has one fixed order of new tiles, so the same moves give the same board for every player.</p><h3>Is there an undo?</h3><p>No. Every slide counts, so think before you swipe.</p><h3>What happens after the Golden Jar?</h3><p>You can keep going. Jar of Jars, Pickle Crown and more wait above it, or bank your score whenever you like.</p><h3>How often is there a new one?</h3><p>Every drop, twice a day at 11:30 AM and 8:30 PM US Eastern, brings a fresh round and fresh points.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish a round during the current drop to earn 2 Pickle Points, once per drop and up to 20 a day across the arcade. Extra rounds are just for fun. Spend points in the Pickle Shop.</p></details>
+  <footer class="foot">
+    <p>A fresh Pickle Merge round comes with every drop at 11:30 AM and 8:30 PM US Eastern. Finish one per drop for Pickle Points.</p>
+    <p>Just for fun. An unofficial fan game made by Pickle Arcade. Not connected to any company or brand.</p>
+  </footer>
+</div>
+<script src="../drops.js?v=ux5"></script>
+<script>
+/* Shared helpers for the Pickle picks games (Dec 16). Every finished round's share box starts "<Game> · #N" (today's drop),
+   so brag.js gives +2 Pickle Points once per drop. Repeat rounds in the same drop are free play. */
+var PK = (function () {
+  "use strict";
+  var D = window.PKDrops, N = D.dropNow();
+  function $(id) { return document.getElementById(id); }
+  function store(pre) {
+    return {
+      get: function (k, d) { try { var v = localStorage.getItem(pre + ":" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set: function (k, v) { try { localStorage.setItem(pre + ":" + k, JSON.stringify(v)); } catch (e) {} }
+    };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function seeded(slug, extra) { return D.rng(D.hash(slug + "#" + N + (extra ? ":" + extra : ""))); }
+  // One flat result card: headline, big number, one line, then Again (primary) / Play other games / Brag. Share text sits in a hidden box.
+  function result(o) {
+    var a = $("act-area");
+    a.innerHTML = '<section class="nres result" aria-label="Result">' +
+      '<p class="nres-h">' + esc(o.head) + '</p><p class="score">' + esc(o.big) + '</p><p class="nres-sub">' + esc(o.sub) + "</p>" +
+      '<div class="pk-acts"><button type="button" class="pk-act pri" id="again"><span class="l">' + esc(o.again || "Play again ▸") + '</span><span class="s">' +
+      esc(o.againSub || "This drop's points count once") + "</span></button>" +
+      '<a class="pk-act" href="../" data-act="games">Play other games</a><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
+      '<textarea id="' + o.box + '" class="pk-sharebox" readonly rows="3" tabindex="-1" aria-hidden="true"></textarea></section>';
+    $(o.box).value = o.name + " · #" + N + "\n" + o.line + "\n" + (o.url || ("https://pickle-arcade.com/" + o.slug + "/"));
+    $("again").onclick = function () { a.innerHTML = ""; if (o.onAgain) o.onAgain(); };
+  }
+  // Is enough of el on screen to play? need = px from its top that must show above the fixed bottom menu (about 100px).
+  function inView(el, need) {
+    var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+    if (!r.height && !r.width) return true;            // not laid out (tests): treat as visible
+    return r.top >= -10 && r.top + (need || r.height) <= vh - 100;
+  }
+  function chip(v) { var c = $("bestchip"); if (c) c.textContent = v; }
+  var dn = $("dayno"); if (dn) dn.textContent = N;
+  return { D: D, N: N, $: $, store: store, esc: esc, seeded: seeded, result: result, chip: chip, inView: inView };
+})();
+
+/* Pickle Merge. A 4x4 slide-and-merge puzzle (original code, written for Pickle Arcade; the slide-and-merge idea is the classic
+   open tile game). Tiles climb a pickle ladder: level 1 Seed ... level 11 Golden Jar, and beyond.
+   A tile of level L is worth 2^L; merging two level-L tiles makes one level L+1 and scores 2^(L+1).
+   New tiles come from PK.seeded("pickle-merge"): every spawn draws exactly two numbers (spot among the empty cells in reading
+   order, then 90% level 1 / 10% level 2), so the same moves give the same tiles for everyone in a drop.
+   The round ends when no move is left or the player taps "Bank it". Finishing shares "Pickle Merge · #N". No undo. */
+(function () {
+  "use strict";
+  var $ = PK.$, S = PK.store("picklemerge"), W = 4, SLUG = "pickle-merge";
+  var NAMES = ["", "Seed", "Sprout", "Flower", "Baby Cucumber", "Cucumber", "Gherkin", "Dill", "Spicy Dill", "Garlic Dill", "Big Dill",
+    "Golden Jar", "Jar of Jars", "Pickle Crown", "Brine Legend", "Dill Galaxy", "Pickle Universe"];
+  function nameOf(l) { return NAMES[l] || ("Mega Jar " + (l - 16)); }
+  // Lines for each direction (0 left, 1 right, 2 up, 3 down), each listed from the edge tiles slide towards.
+  var LINES = [[], [], [], []];
+  for (var a = 0; a < W; a++) {
+    var L = [], R = [], U = [], D = [];
+    for (var b = 0; b < W; b++) { L.push(a * W + b); R.push(a * W + W - 1 - b); U.push(b * W + a); D.push((W - 1 - b) * W + a); }
+    LINES[0].push(L); LINES[1].push(R); LINES[2].push(U); LINES[3].push(D);
+  }
+
+  // Pure engine: no DOM. tiles: {id, lv, i (cell), dead, merged}
+  function Engine(rng) {
+    var e = { cells: [], score: 0, top: 1, moves: 0, nextId: 1, born: [], dead: [] };
+    for (var k = 0; k < W * W; k++) e.cells.push(null);
+    e.spawn = function () {
+      var empty = []; for (var i = 0; i < W * W; i++) if (!e.cells[i]) empty.push(i);
+      var r1 = rng(), r2 = rng();                       // always two draws per spawn, even if the board is full
+      if (!empty.length) return null;
+      var t = { id: e.nextId++, lv: r2 < 0.9 ? 1 : 2, i: empty[Math.floor(r1 * empty.length)] };
+      e.cells[t.i] = t; e.born.push(t); if (t.lv > e.top) e.top = t.lv; return t;
+    };
+    e.move = function (dir) {
+      var moved = false; e.born = []; e.dead = [];
+      LINES[dir].forEach(function (line) {
+        var out = [], last = null;
+        line.forEach(function (ci) {
+          var t = e.cells[ci]; if (!t) return;
+          if (last && last.lv === t.lv && !last.merged) {
+            last.lv++; last.merged = true; e.score += Math.pow(2, last.lv); if (last.lv > e.top) e.top = last.lv;
+            t.dead = true; t.into = last; e.dead.push(t); moved = true;
+          } else { out.push(t); last = t; }
+        });
+        line.forEach(function (ci, k) {
+          var t = out[k] || null;
+          if (t && t.i !== ci) moved = true;
+          e.cells[ci] = t; if (t) t.i = ci;
+        });
+      });
+      e.dead.forEach(function (t) { t.i = t.into.i; });
+      for (var i = 0; i < W * W; i++) if (e.cells[i]) e.cells[i].merged = false;
+      if (moved) { e.moves++; e.spawn(); }
+      return moved;
+    };
+    e.canMove = function () {
+      for (var i = 0; i < W * W; i++) {
+        var t = e.cells[i]; if (!t) return true;
+        if (i % W < W - 1 && e.cells[i + 1] && e.cells[i + 1].lv === t.lv) return true;
+        if (i + W < W * W && e.cells[i + W] && e.cells[i + W].lv === t.lv) return true;
+      }
+      return false;
+    };
+    e.levels = function () { return e.cells.map(function (t) { return t ? t.lv : 0; }); };
+    e.spawn(); e.spawn();
+    return e;
+  }
+
+  var eng, over, hist, els = {}, timers = [], shownGold = false;
+  var tilesEl = $("pmtiles");
+
+  function pos(el, i) { el.style.transform = "translate(calc(" + (i % W) + " * (100% + var(--g))), calc(" + Math.floor(i / W) + " * (100% + var(--g))))"; }
+  function paint(el, lv) {
+    el.className = "pm-t " + (lv <= 11 ? "l" + lv : "lx"); el.setAttribute("data-lv", lv);
+    el.innerHTML = '<b class="pm-lv">' + lv + '</b><span class="pm-nm">' + PK.esc(nameOf(lv)) + "</span>";
+    el.setAttribute("aria-label", nameOf(lv) + ", level " + lv);
+  }
+  function addEl(t) { var el = document.createElement("div"); paint(el, t.lv); pos(el, t.i); tilesEl.appendChild(el); els[t.id] = el; }
+  function drawAll() {
+    timers.forEach(clearTimeout); timers = []; tilesEl.innerHTML = ""; els = {};
+    eng.cells.forEach(function (t) { if (t) addEl(t); });
+  }
+  function hud() { $("pmscore").textContent = eng.score.toLocaleString("en-US"); $("pmtop").textContent = nameOf(eng.top); }
+
+  function fresh(replay) {
+    eng = Engine(PK.seeded(SLUG)); over = false; hist = ""; shownGold = false;
+    (replay || "").split("").forEach(function (c) { if (eng.move(+c)) hist += c; });
+    drawAll(); hud();
+    $("pmbank").disabled = false; $("pmrow").hidden = false; $("tip").hidden = false;
+    [].forEach.call(document.querySelectorAll(".pm-mv"), function (b) { b.disabled = false; });
+    $("tip").textContent = hist ? "Picked up where you left off." : "Swipe to slide every tile. Bank your score any time.";
+    if (!eng.canMove()) { over = true; setTimeout(end, 300); }
+  }
+  function go(dir) {
+    if (over || !eng) return false;
+    var topBefore = eng.top;
+    if (!eng.move(dir)) { $("tip").textContent = "Nothing moves that way. Try another direction."; return false; }
+    hist += dir; S.set("run:" + PK.N, hist);
+    eng.dead.forEach(function (t) {
+      var el = els[t.id]; if (!el) return; delete els[t.id]; el.classList.add("dead"); pos(el, t.i);
+      timers.push(setTimeout(function () { el.remove(); }, 110));
+    });
+    eng.cells.forEach(function (t) { if (!t) return; var el = els[t.id]; if (!el) addEl(t); else { if (+el.getAttribute("data-lv") !== t.lv) paint(el, t.lv); pos(el, t.i); } });
+    hud();
+    if (eng.top >= 11 && topBefore < 11 && !shownGold) { shownGold = true; $("tip").textContent = "Golden Jar! Keep going for more, or bank it."; }
+    else if (eng.top > topBefore) $("tip").textContent = "New top pickle: " + nameOf(eng.top) + ".";
+    else if (eng.dead.length) $("tip").textContent = "Merged. Keep sliding.";
+    if (!eng.canMove()) { over = true; $("tip").textContent = "No moves left. The jar is full."; setTimeout(end, 350); }
+    return true;
+  }
+  function end() {
+    over = true; S.set("run:" + PK.N, "");
+    var sc = eng.score, best = S.get("best:" + PK.N, 0); if (sc > best) S.set("best:" + PK.N, sc); showBest();
+    $("pmbank").disabled = true; $("pmrow").hidden = true; $("tip").hidden = true;
+    var top = nameOf(eng.top), scs = sc.toLocaleString("en-US");
+    PK.result({ box: "pmgsb", name: "Pickle Merge", slug: SLUG,
+      head: eng.top >= 11 ? "Golden Jar reached!" : eng.top >= 9 ? "Big pickle energy." : eng.canMove() ? "Banked." : "The jar filled up.",
+      big: scs + " points",
+      sub: "Top pickle: " + top + " (level " + eng.top + "). Best this drop: " + S.get("best:" + PK.N, sc).toLocaleString("en-US") + ".",
+      line: top + " · " + scs, again: "Merge again ▸", againSub: "Same tiles, fresh board", onAgain: function () { fresh(""); } });
+  }
+  function showBest() { var b = S.get("best:" + PK.N, 0); PK.chip(b ? b.toLocaleString("en-US") : "–"); }
+
+  // Keyboard: arrows and WASD, only while a round is on and not typing somewhere.
+  var KEYS = { ArrowLeft: 0, ArrowRight: 1, ArrowUp: 2, ArrowDown: 3, a: 0, d: 1, w: 2, s: 3, A: 0, D: 1, W: 2, S: 3 };
+  document.addEventListener("keydown", function (e) {
+    if (over || e.altKey || e.ctrlKey || e.metaKey || !(e.key in KEYS)) return;
+    var tg = e.target; if (tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable)) return;
+    e.preventDefault(); go(KEYS[e.key]);
+  });
+  // Swipe (touch, pen or mouse drag) on the board. touch-action:none keeps the page still; the touchmove guard covers older iOS.
+  var sw = null, board = $("pmboard");
+  board.addEventListener("pointerdown", function (e) { sw = { x: e.clientX, y: e.clientY, id: e.pointerId }; try { board.setPointerCapture(e.pointerId); } catch (x) {} });
+  board.addEventListener("pointerup", function (e) {
+    if (!sw) return; var dx = e.clientX - sw.x, dy = e.clientY - sw.y; sw = null;
+    var ax = Math.abs(dx), ay = Math.abs(dy); if (Math.max(ax, ay) < 24) return;
+    go(ax > ay ? (dx < 0 ? 0 : 1) : (dy < 0 ? 2 : 3));
+  });
+  board.addEventListener("pointercancel", function () { sw = null; });
+  board.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+  $("pmrow").addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".pm-mv"); if (b) { go(+b.getAttribute("data-d")); return; }
+    if (e.target.closest && e.target.closest("#pmbank") && !over) { over = true; end(); }
+  });
+  var bg = ""; for (var i = 0; i < W * W; i++) bg += "<i></i>"; board.querySelector(".pm-bg").innerHTML = bg;
+
+  fresh(S.get("run:" + PK.N, "")); showBest();
+  window.__pm = { Engine: Engine, go: go, nameOf: nameOf, get eng() { return eng; }, get over() { return over; },
+    bank: function () { if (!over) { over = true; end(); } } };
+})();
+
+</script>
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../brag.js" data-game="pickle-merge" defer></script>
+<script src="../ux.js?v=ux6" defer></script>
+</body>
+</html>

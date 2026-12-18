@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- pickle-head --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><meta name="theme-color" content="#1B0B2E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pickle Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><!-- /pickle-head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Pickle Logic Shelf · Pickle Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Three free daily logic puzzles on one pickle shelf: light the jars, build brine bridges and connect the pipes. Quick brain teasers, new every drop.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Pickle Logic Shelf · Pickle Arcade"><meta property="og:description" content="Three free daily logic puzzles on one pickle shelf: light the jars, build brine bridges and connect the pipes. Quick brain teasers, new every drop."><meta property="og:url" content="https://pickle-arcade.com/logic-shelf/"><meta property="og:image" content="https://pickle-arcade.com/og/logic-shelf.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pickle Logic Shelf on Pickle Arcade: Three tiny puzzles. Fill all three jars."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pickle Logic Shelf · Pickle Arcade"><meta name="twitter:description" content="Three free daily logic puzzles on one pickle shelf: light the jars, build brine bridges and connect the pipes. Quick brain teasers, new every drop."><meta name="twitter:image" content="https://pickle-arcade.com/og/logic-shelf.png"><link rel="canonical" href="https://pickle-arcade.com/logic-shelf/"><!-- /pickle-og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pickle Logic Shelf", "url": "https://pickle-arcade.com/logic-shelf/", "description": "Three free daily logic puzzles on one pickle shelf: light the jars, build brine bridges and connect the pipes. Quick brain teasers, new every drop.", "image": "https://pickle-arcade.com/og/logic-shelf.png", "genre": ["Puzzle", "Logic"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-first column. Pixel masthead, then the drop: a gold-framed question card and two big buttons (lime A, pickle-red B). After a vote both turn into split bars. */
+:root{
+  --bg:#1B0B2E;--paper:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--hi-ink:#1B0B2E;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;white-space:nowrap;text-transform:uppercase}
+.ra-links{display:flex;gap:6px;flex-wrap:wrap}
+.ra-links a{font-family:var(--f-display);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);white-space:nowrap}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Masthead */
+.backrow{margin-top:6px}
+.back{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+.back:hover{border-color:var(--lime)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(19px,6vw,30px);line-height:1.25;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{color:var(--gold);text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:3px 10px;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold)}
+.howto{margin:-4px 0 0;color:var(--muted);font-size:15.5px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:600}
+.filter:hover{border-color:var(--lime)}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+</style>
+
+<style id="pickle-theme">
+/* Pickle Arcade theme for game pages. Overrides each game's own colour and font tokens, so game logic and markup stay untouched. */
+:root:root:root{
+  --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --hi:#FFC83D;--hi-ink:#1B0B2E;--accent:#A3E635;
+  --real:#6EE7A0;--real-soft:#15382A;--fake:#FF8A8A;--fake-soft:#43172C;
+  --ok:#6EE7A0;--ok-soft:#15382A;--no:#FF8A8A;--no-soft:#43172C;--warn:#FFC83D;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;
+  --shadow:4px 4px 0 var(--hard);
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Atkinson Hyperlegible","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 85% -10%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+::selection{background:var(--lime);color:var(--hi-ink)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* Shared Pickle Arcade nav */
+.ra-nav{background:rgba(27,11,46,.94);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-weight:400;font-size:13px;letter-spacing:0;color:var(--lime);text-transform:uppercase}
+.ra-home span{background:none;padding:0}
+.ra-home .pk-icon{width:24px;height:24px;flex:none}
+.ra-links a{font-family:var(--f-display);font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ra-links a:hover{border-color:var(--lime)}
+.ra-links a[aria-current="page"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+
+/* Type */
+.logo{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:clamp(19px,6vw,32px)!important;line-height:1.25!important;letter-spacing:0!important;color:var(--lime);text-shadow:3px 3px 0 var(--lime-deep),5px 5px 0 var(--hard)}
+.logo .mark{background:none!important;color:var(--gold)!important;text-shadow:3px 3px 0 var(--gold-deep),5px 5px 0 var(--hard);padding:0!important}
+.logo .or{font-family:var(--f-display);color:var(--muted);text-shadow:none;font-size:.6em}
+.hl,.q{font-family:var(--f-body)!important;font-weight:800!important;letter-spacing:0!important}
+.verdict,.rank,.showname,.tile .nm,.prompt h2{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:0!important}
+.showname{color:var(--lime)}
+.score{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:46px!important;letter-spacing:0!important;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
+.stat b{font-family:var(--f-display)}
+.howto,.foot{color:var(--muted)}
+
+/* Frames */
+.slip,.opt,.tile,.reveal,.stat,.search,.day,.back{border-width:2px!important;border-radius:8px!important}
+.slip,.opt,.tile{box-shadow:var(--shadow)}
+.slip:hover:not([disabled]),.opt:hover:not([disabled]),.tile:hover{border-color:var(--lime)!important}
+.result{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.reveal{border-color:var(--gold-deep)!important}
+.chip{border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.pip{border-radius:1px!important}
+.stamp{font-family:var(--f-pixel)!important;font-weight:400!important;font-size:14px!important;padding:4px 6px!important;letter-spacing:0!important}
+.revealed .hl{padding-right:92px}
+.opt .k{border-radius:3px}
+
+/* Buttons */
+.btn{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;font-size:20px!important;border-radius:10px!important;
+  box-shadow:inset 0 -5px 0 var(--lime-deep),0 4px 0 var(--hard)!important;transition:transform .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--lime-deep),0 1px 0 var(--hard)!important}
+.btn.alt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--gold)!important;box-shadow:0 4px 0 var(--hard)!important;font-size:17px!important}
+.filter{border-width:2px;border-radius:8px;font-family:var(--f-display);font-size:14px;font-weight:600}
+.filter[aria-pressed="true"]{background:var(--lime);color:var(--hi-ink);border-color:var(--lime)}
+.back{font-family:var(--f-display)}
+.best,.pts{border-radius:3px}
+
+/* Emoji Movie Night */
+.clue{border:4px solid var(--gold)!important;border-radius:10px!important;box-shadow:6px 6px 0 var(--hard)!important}
+.mode,.answer,.hint,.sugs,.guess input{border-width:2px!important;border-radius:8px!important}
+.mode{box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--lime)!important}
+.mode .nm,.answer .t{font-family:var(--f-display)!important;font-weight:700!important}
+.guess input:focus{border-color:var(--lime)!important}
+.go{background:var(--lime)!important;color:var(--hi-ink)!important;font-family:var(--f-display)!important;font-weight:700!important;border-radius:8px!important;box-shadow:inset 0 -4px 0 var(--lime-deep),0 3px 0 var(--hard)}
+.sugs button:hover,.sugs button.on{background:var(--bg)!important;color:var(--lime)}
+.lvl,.tag{border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Readability: content (titles, questions, answers, quotes, numbers) in Atkinson Hyperlegible, where 2/8, 0/O and 1/l are distinct.
+   The pixel fonts stay on the logo, page titles, labels and buttons. Ligatures are off everywhere. */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b,.rank,.qcab{
+  font-family:var(--f-read)!important;letter-spacing:0!important;font-variant-numeric:lining-nums tabular-nums slashed-zero}
+.film,.gross,.opt .who,.hl,.q,.showname,.tile .nm,.answer .t,.verdict,.score,.stat b{font-weight:700!important}
+.gross{font-size:clamp(26px,7vw,36px)!important;line-height:1.15!important}
+.score{font-size:clamp(38px,9vw,48px)!important}
+</style>
+<link rel="stylesheet" href="../acts.css">
+<style>
+/* Pickle picks: shared bits */
+.foot{color:var(--muted);font-size:13.5px}.foot p{margin:6px 0}
+.nres{background:var(--paper);padding:14px;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+.nres-h{margin:0;font-family:var(--f-read,var(--f-display));font-weight:700;font-size:20px;color:var(--gold)}
+.nres-sub{margin:0;color:var(--muted);font-size:15px}
+.nres .score{margin:0;line-height:1.1}
+/* Pickle Logic Shelf: three jar tabs on a wooden shelf, then one puzzle board in a gold frame. */
+.ls{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ls-tabs{width:min(100%,420px);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 8px 10px;background:#5C3216;border:3px solid var(--gold);border-radius:10px;box-shadow:5px 5px 0 var(--hard)}
+.ls-tab{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;border:2px solid var(--line);border-radius:10px 10px 8px 8px;background:var(--paper);color:var(--ink);font-family:var(--f-read,var(--f-body));font-size:13px;line-height:1.15;cursor:pointer}
+.ls-tab .e{font-size:20px;line-height:1}
+.ls-tab .st{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.ls-tab[aria-selected="true"]{border-color:var(--lime);box-shadow:0 0 0 3px var(--lime)}
+.ls-tab.done{background:#2F5A14;border-color:#7BC63A}
+.ls-tab.done .st{color:#E6FFC2}
+.ls-rule{margin:0;max-width:420px;text-align:center;color:var(--muted);font-size:14.5px}
+.ls-stage{width:min(100%,420px);display:flex;justify-content:center}
+.ls-bar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.ls-quiet{min-height:40px;padding:6px 12px;border:2px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
+.ls-next{min-height:40px;margin-left:6px;padding:6px 12px;border:2px solid var(--lime);border-radius:8px;background:var(--paper);color:var(--lime);font:inherit;font-weight:700;cursor:pointer}
+.bw-tip{margin:0;text-align:center;color:var(--muted);font-size:14.5px;min-height:1.4em}
+#act-area{width:min(100%,420px)}
+.ls .nres{box-shadow:6px 6px 0 var(--hard)}
+.ls-frame{width:100%;aspect-ratio:1/1;padding:6px;background:#1E0D36;border:4px solid var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--hard);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.ls-frame.won{border-color:var(--lime)}
+/* Jar Lamps */
+.ls-lu{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:3px;height:100%}
+.ls-c{min-width:0;min-height:0;padding:0;border:0;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size:clamp(18px,5.5vw,24px);color:#F6F1FF}
+.ls-c.wh{background:#3A2366;cursor:pointer}
+.ls-c.wh.lit{background:#6B5A1E}
+.ls-c.bk{background:#0B0414;box-shadow:inset 0 0 0 2px #3E2A60}
+.ls-c.bk.ok{color:var(--lime)}
+.ls-c.bk.over{color:var(--no)}
+.ls-c .lamp{position:relative;width:56%;height:62%;border-radius:22% 22% 30% 30%;background:#FFC83D;box-shadow:0 0 12px 2px rgba(255,200,61,.75)}
+.ls-c .lamp::before{content:"";position:absolute;left:-8%;right:-8%;top:-18%;height:26%;border-radius:3px;background:#A3E635}
+.ls-c.bad .lamp{background:var(--no);box-shadow:0 0 10px 2px rgba(255,138,138,.7)}
+.ls-c .dot{width:16%;height:16%;border-radius:50%;background:var(--muted);opacity:.8}
+/* Brine Bridges */
+.ls-br{position:relative;height:100%;touch-action:none}
+.ls-br svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ls-br .grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr)}
+.ls-isl{margin:auto;width:92%;height:92%;min-width:0;min-height:0;padding:0;border-radius:50%;border:3px solid #7BC63A;background:#2F5A14;color:#F6F1FF;font-family:var(--f-display);font-size:clamp(17px,5vw,22px);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.ls-isl.ok{background:#A3E635;color:#1B0B2E;border-color:#E6FFC2}
+.ls-isl.over{border-color:var(--no);color:var(--no)}
+.ls-isl.sel{box-shadow:0 0 0 4px var(--gold)}
+.ls-isl.can{border-color:var(--gold)}
+.ls-br line{stroke:#7CC4F0;stroke-width:.09;stroke-linecap:round}
+.ls-br line.hint{stroke:var(--gold);stroke-width:.05;stroke-dasharray:.1 .12;opacity:.7}
+/* Pickle Pipes */
+.ls-net{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:3px;height:100%}
+.ls-t{min-width:0;min-height:0;padding:0;border:0;border-radius:6px;background:#3A2366;cursor:pointer;display:block}
+.ls-t svg{width:100%;height:100%;display:block}
+.ls-t path{stroke:#8C7AB8;stroke-width:2.2;stroke-linecap:round;fill:none}
+.ls-t.on path{stroke:#A3E635}
+.ls-t circle{fill:#8C7AB8}
+.ls-t.on circle{fill:#A3E635}
+.ls-t rect{fill:#FFC83D}
+.ls-frame.won .ls-t{background:#2F5A14}
+.ls-c:focus-visible,.ls-isl:focus-visible,.ls-t:focus-visible,.ls-tab:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+
+</style>
+<link rel="stylesheet" href="../ux.css?v=ux5">
+</head>
+<body>
+<div class="wrap">
+  <nav class="ra-nav" aria-label="Pickle Arcade">
+    <a class="ra-home" href="../"><svg class="pk-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1C3A0B" d="M6 0h6v1h-6zM5 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM13 2h1v1h-1zM4 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM6 15h6v1h-6z"/><path fill="#B4EB5A" d="M6 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/><path fill="#7BC63A" d="M7 1h4v1h-4zM6 2h2v1h-2zM9 2h3v1h-3zM6 3h6v1h-6zM6 7h6v1h-6zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM6 11h1v1h-1zM8 11h4v1h-4zM6 12h4v1h-4zM11 12h1v1h-1zM6 13h6v1h-6zM7 14h4v1h-4z"/><path fill="#559A22" d="M11 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM11 14h1v1h-1z"/><path fill="#3E7A16" d="M8 2h1v1h-1zM7 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#121016" d="M4 4h10v1h-10zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h3v1h-3zM5 6h3v1h-3zM9 6h4v1h-4z"/><path fill="#FFFFFF" d="M5 5h1v1h-1zM10 5h1v1h-1z"/><path fill="#3A0D1A" d="M6 8h6v1h-6zM7 9h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2z"/><path fill="#FF7096" d="M8 9h2v1h-2z"/></svg>Pickle <span>Arcade</span></a>
+    <div class="ra-links"><a href="../shop/">Shop</a></div>
+  </nav>
+  <div class="backrow"><a class="back" href="../">← Back to arcade</a></div>
+  <header class="mast">
+    <h1 class="logo">LOGIC <span class="mark">SHELF</span></h1>
+    <div class="chips"><span class="chip" title="Latest drop">🥒 drop #<b id="dayno">1</b></span><span class="chip" title="Jars filled this drop">🫙 jars <b id="bestchip">–</b></span></div>
+  </header>
+  <p class="howto">Three small logic puzzles on today's shelf. Tap a jar to switch puzzles. Fill all three jars to finish.</p>
+  <script src="bank.js"></script>
+  <main id="stage" class="ls">
+    <div class="ls-tabs" id="tabs" role="tablist" aria-label="Today's three puzzles"></div>
+    <p class="ls-rule" id="rule"></p>
+    <div class="ls-stage" id="board"></div>
+    <div class="ls-bar"><span class="chip">⏱ <b id="clock">0:00</b></span><button type="button" class="ls-quiet" id="reset">↺ Reset this puzzle</button></div>
+    <p class="bw-tip" id="tip" role="status"></p>
+    <div id="act-area"></div>
+  </main>
+
+<details class="pa-about" id="how-to-play"><style>.pa-about{max-width:640px;margin:28px auto 8px;padding:0 16px;color:var(--muted,#b8a9cc);font-size:13.5px;line-height:1.55}.pa-about summary{cursor:pointer;list-style:none;text-align:center;opacity:.85}.pa-about summary::-webkit-details-marker{display:none}.pa-about h2{font-size:14px;margin:16px 0 6px;color:inherit}.pa-about h3{font-size:13.5px;margin:12px 0 2px;color:inherit}.pa-about p{margin:0 0 6px}</style><summary>How to play &amp; FAQ</summary><h2>How to play Pickle Logic Shelf</h2><p>Each drop puts three small logic puzzles on the shelf. Jar Lamps: place lamps so every square is lit; lamps shine along rows and columns until a dark block, no lamp may shine on another, and a number says how many lamps touch that block. Brine Bridges: tap two islands in a straight line to build a bridge, tap again for a double; each island needs its number of bridges, bridges can&#x27;t cross and every island must join up. Pickle Pipes: tap tiles to turn them until every pipe joins one network fed from the gold brine tank, with no loose ends. Finish all three to fill the shelf; your total time is the score.</p><h2>FAQ</h2><h3>Does every puzzle have one answer?</h3><p>Yes. Every puzzle was checked by a solver to have exactly one solution, so you never need to guess.</p><h3>Are the puzzles the same for everyone?</h3><p>Yes. Each drop has one Jar Lamps, one Brine Bridges and one Pickle Pipes puzzle, the same for every player.</p><h3>Do I have to finish all three at once?</h3><p>No. Switch between jars any time. Your progress and time are saved on this device for the drop, and the clock only runs on the puzzle you are working on.</p><h3>Where do these puzzle types come from?</h3><p>They follow three classic logic puzzle rules made popular by Simon Tatham&#x27;s free Portable Puzzle Collection. Our versions, puzzles and art are our own.</p><h3>How often is there a new one?</h3><p>Every drop, twice a day at 11:30 AM and 8:30 PM US Eastern, brings a fresh round and fresh points.</p><h3>Is it free?</h3><p>Yes. Every game on Pickle Arcade is free to play in your browser, with no app and no sign-up.</p><h3>Do I earn anything?</h3><p>Finish a round during the current drop to earn 2 Pickle Points, once per drop and up to 20 a day across the arcade. Extra rounds are just for fun. Spend points in the Pickle Shop.</p></details>
+  <footer class="foot">
+    <p>A fresh Pickle Logic Shelf comes with every drop at 11:30 AM and 8:30 PM US Eastern. Fill all three jars once per drop for Pickle Points.</p>
+    <p>Just for fun, made by Pickle Arcade. Puzzle rules after Simon Tatham&#x27;s Portable Puzzle Collection (MIT licence). Not connected to any company or brand.</p>
+  </footer>
+</div>
+<script src="../drops.js?v=ux5"></script>
+<script>
+/* Shared helpers for the Pickle picks games (Dec 16). Every finished round's share box starts "<Game> · #N" (today's drop),
+   so brag.js gives +2 Pickle Points once per drop. Repeat rounds in the same drop are free play. */
+var PK = (function () {
+  "use strict";
+  var D = window.PKDrops, N = D.dropNow();
+  function $(id) { return document.getElementById(id); }
+  function store(pre) {
+    return {
+      get: function (k, d) { try { var v = localStorage.getItem(pre + ":" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set: function (k, v) { try { localStorage.setItem(pre + ":" + k, JSON.stringify(v)); } catch (e) {} }
+    };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function seeded(slug, extra) { return D.rng(D.hash(slug + "#" + N + (extra ? ":" + extra : ""))); }
+  // One flat result card: headline, big number, one line, then Again (primary) / Play other games / Brag. Share text sits in a hidden box.
+  function result(o) {
+    var a = $("act-area");
+    a.innerHTML = '<section class="nres result" aria-label="Result">' +
+      '<p class="nres-h">' + esc(o.head) + '</p><p class="score">' + esc(o.big) + '</p><p class="nres-sub">' + esc(o.sub) + "</p>" +
+      '<div class="pk-acts"><button type="button" class="pk-act pri" id="again"><span class="l">' + esc(o.again || "Play again ▸") + '</span><span class="s">' +
+      esc(o.againSub || "This drop's points count once") + "</span></button>" +
+      '<a class="pk-act" href="../" data-act="games">Play other games</a><button type="button" class="pk-act" data-act="brag">📲 Brag</button></div>' +
+      '<textarea id="' + o.box + '" class="pk-sharebox" readonly rows="3" tabindex="-1" aria-hidden="true"></textarea></section>';
+    $(o.box).value = o.name + " · #" + N + "\n" + o.line + "\n" + (o.url || ("https://pickle-arcade.com/" + o.slug + "/"));
+    $("again").onclick = function () { a.innerHTML = ""; if (o.onAgain) o.onAgain(); };
+  }
+  // Is enough of el on screen to play? need = px from its top that must show above the fixed bottom menu (about 100px).
+  function inView(el, need) {
+    var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+    if (!r.height && !r.width) return true;            // not laid out (tests): treat as visible
+    return r.top >= -10 && r.top + (need || r.height) <= vh - 100;
+  }
+  function chip(v) { var c = $("bestchip"); if (c) c.textContent = v; }
+  var dn = $("dayno"); if (dn) dn.textContent = N;
+  return { D: D, N: N, $: $, store: store, esc: esc, seeded: seeded, result: result, chip: chip, inView: inView };
+})();
+
+/* Pickle Logic Shelf. Three small daily logic puzzles: Jar Lamps (7x7 light-the-shelf), Brine Bridges (7x7 island links)
+   and Pickle Pipes (5x5 rotate-the-tiles). Original code. The three puzzle rules follow Light Up, Bridges and Net from
+   Simon Tatham's Portable Puzzle Collection ("This software is copyright (c) 2004-2014 Simon Tatham", with portions by
+   other contributors; MIT licence, full text in the LICENCE file of https://git.tartarus.org/simon/puzzles.git).
+   No code from that collection is included here; the puzzles in bank.js were made offline by our own generator and
+   each one was checked to have exactly one solution.
+   Each drop: one of each type picked with PK.seeded("logic-shelf"). Progress and time are saved per drop.
+   Finishing all three calls PK.result once; share line 2 looks like "🫙 3/3 jars · 6:20". */
+(function () {
+  "use strict";
+  var $ = PK.$, S = PK.store("logicshelf"), B = window.LSBANK;
+  var NAMES = ["Jar Lamps", "Brine Bridges", "Pickle Pipes"], SHORT = ["Lamps", "Bridges", "Pipes"], ICON = ["💡", "🌉", "🔧"];
+  var RULES = [
+    "Tap a square to place a jar lamp; tap again for a dot, again to clear. Light every square. Lamps shine along rows and columns until a dark block. No lamp may shine on another. A number says how many lamps touch that block.",
+    "Tap an island, then another island in a straight line, to add a bridge. Tap the pair again for a double, once more to remove. Each island needs its number of bridges, bridges can't cross, and all islands must join up.",
+    "Tap a tile to turn it. Connect every pipe into one network fed from the gold brine tank, with no loose ends."
+  ];
+  var st, cur = 0, freeN = 0, timer = null;
+
+  // ---------- puzzle decoding ----------
+  function parseLU(s) { var p = s.split("|"); return { g: p[0], sol: p[1].split(",").map(Number) }; }
+  function parseBR(s) {
+    var p = s.split("|");
+    var isl = p[0].split(";").map(function (t) { return { r: +t[0], c: +t[1], n: +t.slice(2) }; });
+    var sol = p[1].split(";").map(function (t) { var q = t.split("."); return [+q[0], +q[1], +q[2]]; });
+    return { isl: isl, sol: sol, E: brEdges(isl) };
+  }
+  function parseNET(s) { var p = s.split("|"); return { m: p[0].split("").map(function (h) { return parseInt(h, 16); }), r: p[1].split("").map(Number) }; }
+  function pickSet(extra) {
+    var r = PK.seeded("logic-shelf", extra);
+    return [Math.floor(r() * B.lu.length), Math.floor(r() * B.br.length), Math.floor(r() * B.net.length)];
+  }
+  function puzzles(ix) { return [parseLU(B.lu[ix[0]]), parseBR(B.br[ix[1]]), parseNET(B.net[ix[2]])]; }
+
+  // ---------- state ----------
+  function blank(ix, mode) {
+    var P = puzzles(ix);
+    return { mode: mode, ix: ix, P: P, lu: P[0].g.split("").map(function () { return 0; }), br: {}, net: P[2].r.slice(),
+      t: [0, 0, 0], go: [false, false, false], done: [false, false, false], fin: false };
+  }
+  function save() {
+    if (st.mode !== "daily") return;
+    S.set("d:" + PK.N, { ix: st.ix, lu: st.lu, br: st.br, net: st.net, t: st.t, go: st.go, done: st.done, fin: st.fin, cur: cur });
+  }
+  function loadDaily() {
+    var ix = pickSet(), sv = S.get("d:" + PK.N, null);
+    st = blank(ix, "daily"); cur = 0;
+    if (sv && sv.ix && sv.ix.join() === ix.join()) {
+      st.lu = sv.lu; st.br = sv.br || {}; st.net = sv.net; st.t = sv.t; st.go = sv.go; st.done = sv.done; st.fin = sv.fin; cur = sv.cur || 0;
+    }
+  }
+
+  // ---------- Jar Lamps ----------
+  var N7 = 7;
+  function luLight(g, lamps) {
+    var lit = g.split("").map(function () { return 0; }), bad = {};
+    for (var i = 0; i < 49; i++) {
+      if (lamps[i] !== 1) continue;
+      lit[i] = 1;
+      var r = Math.floor(i / N7), c = i % N7;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+        var rr = r + d[0], cc = c + d[1];
+        while (rr >= 0 && cc >= 0 && rr < N7 && cc < N7 && g[rr * N7 + cc] === ".") {
+          var j = rr * N7 + cc; lit[j] = 1; if (lamps[j] === 1) { bad[i] = 1; bad[j] = 1; }
+          rr += d[0]; cc += d[1];
+        }
+      });
+    }
+    return { lit: lit, bad: bad };
+  }
+  function luAround(i, lamps) {
+    var r = Math.floor(i / N7), c = i % N7, k = 0;
+    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var rr = r + d[0], cc = c + d[1]; if (rr >= 0 && cc >= 0 && rr < N7 && cc < N7 && lamps[rr * N7 + cc] === 1) k++; });
+    return k;
+  }
+  function luWon(g, lamps) {
+    var L = luLight(g, lamps);
+    if (Object.keys(L.bad).length) return false;
+    for (var i = 0; i < 49; i++) {
+      var ch = g[i];
+      if (ch === "." && !L.lit[i]) return false;
+      if (ch >= "0" && ch <= "4" && luAround(i, lamps) !== +ch) return false;
+    }
+    return true;
+  }
+  function drawLU(box) {
+    var g = st.P[0].g, L = luLight(g, st.lu), h = "";
+    for (var i = 0; i < 49; i++) {
+      var ch = g[i], lab = "row " + (Math.floor(i / 7) + 1) + ", column " + (i % 7 + 1);
+      if (ch === ".") {
+        var v = st.lu[i];
+        h += '<button type="button" class="ls-c wh' + (L.lit[i] ? " lit" : "") + (L.bad[i] ? " bad" : "") + '" data-i="' + i + '" aria-label="' + lab +
+          (v === 1 ? ", lamp" : v === 2 ? ", marked empty" : L.lit[i] ? ", lit" : "") + '">' + (v === 1 ? '<span class="lamp"></span>' : v === 2 ? '<span class="dot"></span>' : "") + "</button>";
+      } else {
+        var cls = "";
+        if (ch !== "#") { var k = luAround(i, st.lu); cls = k === +ch ? " ok" : k > +ch ? " over" : ""; }
+        h += '<div class="ls-c bk' + cls + '" role="img" aria-label="' + lab + (ch === "#" ? ", dark block" : ", block " + ch) + '">' + (ch === "#" ? "" : ch) + "</div>";
+      }
+    }
+    box.innerHTML = '<div class="ls-lu">' + h + "</div>";
+  }
+  function tapLU(i) {
+    if (st.P[0].g[i] !== ".") return;
+    st.lu[i] = (st.lu[i] + 1) % 3;
+    return luWon(st.P[0].g, st.lu);
+  }
+
+  // ---------- Brine Bridges ----------
+  function brEdges(isl) {
+    var pos = {}, E = [];
+    isl.forEach(function (o, i) { pos[o.r * 7 + o.c] = i; });
+    isl.forEach(function (o, i) {
+      [[0, 1], [1, 0]].forEach(function (d) {
+        var rr = o.r + d[0], cc = o.c + d[1], cells = [];
+        while (rr < 7 && cc < 7 && pos[rr * 7 + cc] === undefined) { cells.push(rr * 7 + cc); rr += d[0]; cc += d[1]; }
+        if (rr < 7 && cc < 7 && cells.length) E.push({ a: i, b: pos[rr * 7 + cc], cells: cells });
+      });
+    });
+    return E;
+  }
+  function brKey(a, b) { return Math.min(a, b) + "-" + Math.max(a, b); }
+  function brEdge(a, b) { var E = st.P[1].E; for (var k = 0; k < E.length; k++) if ((E[k].a === a && E[k].b === b) || (E[k].a === b && E[k].b === a)) return E[k]; return null; }
+  function brCrosses(e) {
+    var set = {}; e.cells.forEach(function (c) { set[c] = 1; });
+    return st.P[1].E.some(function (f) { return f !== e && st.br[brKey(f.a, f.b)] && f.cells.some(function (c) { return set[c]; }); });
+  }
+  function brSums() {
+    var s = st.P[1].isl.map(function () { return 0; });
+    Object.keys(st.br).forEach(function (k) { var v = st.br[k]; if (!v) return; var p = k.split("-"); s[+p[0]] += v; s[+p[1]] += v; });
+    return s;
+  }
+  function brWon() {
+    var isl = st.P[1].isl, s = brSums();
+    if (isl.some(function (o, i) { return s[i] !== o.n; })) return false;
+    var par = isl.map(function (o, i) { return i; });
+    function f(x) { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; }
+    Object.keys(st.br).forEach(function (k) { if (!st.br[k]) return; var p = k.split("-"); par[f(+p[0])] = f(+p[1]); });
+    var root = f(0); return isl.every(function (o, i) { return f(i) === root; });
+  }
+  var brSel = -1, brDrag = -1, brSkipClick = false;
+  function drawBR(box) {
+    var isl = st.P[1].isl, s = brSums(), svg = "", g = "";
+    if (brSel >= 0) st.P[1].E.forEach(function (e) {
+      if ((e.a === brSel || e.b === brSel) && !st.br[brKey(e.a, e.b)] && !brCrosses(e)) {
+        var A = isl[e.a], Bq = isl[e.b]; svg += '<line class="hint" x1="' + (A.c + .5) + '" y1="' + (A.r + .5) + '" x2="' + (Bq.c + .5) + '" y2="' + (Bq.r + .5) + '"/>';
+      }
+    });
+    Object.keys(st.br).forEach(function (k) {
+      var v = st.br[k]; if (!v) return;
+      var p = k.split("-"), A = isl[+p[0]], Bq = isl[+p[1]], hz = A.r === Bq.r;
+      var offs = v === 2 ? [-0.11, 0.11] : [0];
+      offs.forEach(function (o) {
+        svg += '<line x1="' + (A.c + .5 + (hz ? 0 : o)) + '" y1="' + (A.r + .5 + (hz ? o : 0)) + '" x2="' + (Bq.c + .5 + (hz ? 0 : o)) + '" y2="' + (Bq.r + .5 + (hz ? o : 0)) + '"/>';
+      });
+    });
+    var can = {};
+    if (brSel >= 0) st.P[1].E.forEach(function (e) { if (e.a === brSel) can[e.b] = 1; if (e.b === brSel) can[e.a] = 1; });
+    isl.forEach(function (o, i) {
+      var cls = s[i] === o.n ? " ok" : s[i] > o.n ? " over" : "";
+      g += '<button type="button" class="ls-isl' + cls + (brSel === i ? " sel" : can[i] ? " can" : "") + '" data-i="' + i + '" style="grid-row:' + (o.r + 1) + ";grid-column:" + (o.c + 1) +
+        '" aria-label="Island needing ' + o.n + ", has " + s[i] + '" aria-pressed="' + (brSel === i) + '">' + o.n + "</button>";
+    });
+    box.innerHTML = '<div class="ls-br"><svg viewBox="0 0 7 7" aria-hidden="true">' + svg + '</svg><div class="grid">' + g + "</div></div>";
+  }
+  // returns true (won), false, or null (nothing changed)
+  function linkBR(a, b) {
+    var e = brEdge(a, b);
+    if (!e) { tip("Those two islands aren't in a straight, clear line."); return null; }
+    var k = brKey(a, b), v = st.br[k] || 0;
+    if (!v && brCrosses(e)) { tip("That bridge would cross another one."); return null; }
+    v = (v + 1) % 3; if (v) st.br[k] = v; else delete st.br[k];
+    tip(v === 0 ? "Bridge removed." : v === 1 ? "Bridge built. Tap the pair again for a double." : "Double bridge.");
+    return brWon();
+  }
+
+  // ---------- Pickle Pipes ----------
+  var N5 = 5, SRC = 12;
+  function rot(m, k) { for (var j = 0; j < k; j++) m = ((m << 1) | (m >> 3)) & 15; return m; }
+  function netMasks() { return st.P[2].m.map(function (m, i) { return rot(m, st.net[i] % 4); }); }
+  function netReach(M) {
+    var seen = {}, q = [SRC]; seen[SRC] = 1;
+    while (q.length) {
+      var i = q.pop(), r = Math.floor(i / N5), c = i % N5;
+      [[1, -N5, r > 0, 4], [2, 1, c < N5 - 1, 8], [4, N5, r < N5 - 1, 1], [8, -1, c > 0, 2]].forEach(function (d) {
+        if ((M[i] & d[0]) && d[2] && (M[i + d[1]] & d[3]) && !seen[i + d[1]]) { seen[i + d[1]] = 1; q.push(i + d[1]); }
+      });
+    }
+    return seen;
+  }
+  function netWon() {
+    var M = netMasks(), R = netReach(M);
+    for (var i = 0; i < 25; i++) {
+      if (!R[i]) return false;
+      var r = Math.floor(i / N5), c = i % N5;
+      if ((M[i] & 1) && (r === 0 || !(M[i - N5] & 4))) return false;
+      if ((M[i] & 2) && (c === N5 - 1 || !(M[i + 1] & 8))) return false;
+      if ((M[i] & 4) && (r === N5 - 1 || !(M[i + N5] & 1))) return false;
+      if ((M[i] & 8) && (c === 0 || !(M[i - 1] & 2))) return false;
+    }
+    return true;
+  }
+  function tileSVG(m, src) {
+    var d = "";
+    if (m & 1) d += "M10 10V0"; if (m & 2) d += "M10 10H20"; if (m & 4) d += "M10 10V20"; if (m & 8) d += "M10 10H0";
+    var deg = (m & 1 ? 1 : 0) + (m & 2 ? 1 : 0) + (m & 4 ? 1 : 0) + (m & 8 ? 1 : 0);
+    return '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="' + d + '"/>' + (src ? '<rect x="6" y="6" width="8" height="8" rx="1.5"/>' : deg === 1 ? '<circle cx="10" cy="10" r="3.6"/>' : "") + "</svg>";
+  }
+  function drawNET(box) {
+    var M = netMasks(), R = netReach(M), h = "";
+    for (var i = 0; i < 25; i++) {
+      h += '<button type="button" class="ls-t' + (R[i] ? " on" : "") + '" data-i="' + i + '" aria-label="Tile row ' + (Math.floor(i / 5) + 1) + ", column " + (i % 5 + 1) +
+        (i === SRC ? ", brine tank" : "") + (R[i] ? ", connected" : "") + '">' + tileSVG(M[i], i === SRC) + "</button>";
+    }
+    box.innerHTML = '<div class="ls-net">' + h + "</div>";
+  }
+  function tapNET(i) { st.net[i] = (st.net[i] + 1) % 4; return netWon(); }
+
+  // ---------- shell ----------
+  function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
+  function total() { return st.t[0] + st.t[1] + st.t[2]; }
+  function tip(t, next) {
+    var el = $("tip"); el.textContent = t || "";
+    if (next != null) { var b = document.createElement("button"); b.type = "button"; b.className = "ls-next"; b.textContent = "Next jar ▸"; b.onclick = function () { show(next); }; el.appendChild(b); }
+  }
+  function nDone() { return st.done.filter(Boolean).length; }
+  function tabs() {
+    $("tabs").innerHTML = NAMES.map(function (n, i) {
+      return '<button type="button" role="tab" class="ls-tab' + (st.done[i] ? " done" : "") + '" data-p="' + i + '" aria-selected="' + (cur === i) + '"><span class="e">' + (st.done[i] ? "🫙" : ICON[i]) +
+        '</span><span>' + n + '</span><span class="st">' + (st.done[i] ? "✓ " + fmt(st.t[i]) : st.go[i] ? fmt(st.t[i]) : "to do") + "</span></button>";
+    }).join("");
+    if (st.mode === "daily") PK.chip(nDone() + "/3");
+  }
+  function frame() {
+    var box = $("board"), f = box.firstChild;
+    if (!f || !f.classList || !f.classList.contains("ls-frame")) { box.innerHTML = '<div class="ls-frame" id="frame"></div>'; f = box.firstChild; }
+    f.className = "ls-frame" + (st.done[cur] ? " won" : "");
+    return f;
+  }
+  function draw() {
+    var f = frame();
+    if (cur === 0) drawLU(f); else if (cur === 1) drawBR(f); else drawNET(f);
+    $("clock").textContent = fmt(st.t[cur]);
+    $("reset").hidden = st.done[cur] || st.fin;
+  }
+  function show(i) {
+    cur = i; brSel = -1; $("rule").textContent = RULES[i]; tabs(); draw();
+    if (st.done[i]) tip(NAMES[i] + " is done in " + fmt(st.t[i]) + "." + (st.fin ? "" : " " + (3 - nDone()) + " to go."), st.fin ? null : nextOpen());
+    else tip(st.mode === "free" ? "Free play: no points, just puzzles." : "");
+    save();
+  }
+  function nextOpen() { for (var k = 1; k <= 3; k++) { var j = (cur + k) % 3; if (!st.done[j]) return j; } return null; }
+  function moved(won) {
+    if (st.fin || st.done[cur]) return;
+    st.go[cur] = true;
+    if (won) {
+      st.done[cur] = true;
+      if (nDone() === 3) { st.fin = true; save(); tabs(); draw(); finish(); return; }
+      tabs(); draw();
+      tip("🫙 " + NAMES[cur] + " done in " + fmt(st.t[cur]) + ". " + (3 - nDone()) + " jar" + (nDone() === 2 ? "" : "s") + " to go.", nextOpen());
+    } else { draw(); tabs(); }
+    save();
+  }
+  function finish() {
+    var T = total();
+    tip("");
+    PK.result({ box: "lssb", name: "Pickle Logic Shelf", slug: "logic-shelf",
+      head: st.mode === "daily" ? "Shelf cleared! All three jars filled." : "Free-play shelf cleared!", big: fmt(T),
+      sub: SHORT.map(function (n, i) { return n + " " + fmt(st.t[i]); }).join(" · ") + ".",
+      line: "🫙 3/3 jars · " + fmt(T), again: "Free-play shelf ▸", againSub: "Three fresh puzzles, no points", onAgain: freePlay });
+  }
+  function freePlay() {
+    freeN++; st = blank(pickSet("fp" + freeN), "free"); show(0);
+  }
+  function tick() {
+    if (document.hidden || !st || st.fin || st.done[cur] || !st.go[cur]) return;
+    st.t[cur]++; $("clock").textContent = fmt(st.t[cur]);
+    var tb = $("tabs").children[cur]; if (tb) tb.lastChild.lastChild.textContent = fmt(st.t[cur]);
+    if (st.t[cur] % 5 === 0) save();
+  }
+
+  // ---------- input ----------
+  $("tabs").addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".ls-tab"); if (b) show(+b.getAttribute("data-p")); });
+  $("reset").addEventListener("click", function () {
+    if (st.done[cur] || st.fin) return;
+    if (cur === 0) st.lu = st.lu.map(function () { return 0; }); else if (cur === 1) { st.br = {}; brSel = -1; } else st.net = st.P[2].r.slice();
+    draw(); tip("Puzzle reset. The clock keeps running."); save();
+  });
+  var board = $("board");
+  board.addEventListener("pointerdown", function (e) {
+    if (cur !== 1) return; var b = e.target.closest && e.target.closest(".ls-isl"); brDrag = b ? +b.getAttribute("data-i") : -1;
+  });
+  board.addEventListener("pointerup", function (e) {
+    if (cur !== 1 || brDrag < 0) return;
+    var el = document.elementFromPoint ? document.elementFromPoint(e.clientX, e.clientY) : null, b = el && el.closest ? el.closest(".ls-isl") : null;
+    var to = b ? +b.getAttribute("data-i") : -1, from = brDrag; brDrag = -1;
+    if (to >= 0 && to !== from && !st.done[1] && !st.fin) {
+      brSkipClick = true; setTimeout(function () { brSkipClick = false; }, 0);
+      brSel = -1; var w = linkBR(from, to); if (w !== null) moved(w); else draw();
+    }
+  });
+  board.addEventListener("click", function (e) {
+    if (st.fin || st.done[cur]) return;
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    if (cur === 0) { var c = t.closest(".ls-c.wh"); if (c) moved(tapLU(+c.getAttribute("data-i"))); }
+    else if (cur === 1) {
+      if (brSkipClick) return;
+      var b = t.closest(".ls-isl"); if (!b) { brSel = -1; draw(); return; }
+      var i = +b.getAttribute("data-i");
+      if (brSel < 0) { brSel = i; tip("Now tap an island in line with it."); draw(); }
+      else if (brSel === i) { brSel = -1; tip(""); draw(); }
+      else if (brEdge(brSel, i)) { var a = brSel; brSel = -1; var w = linkBR(a, i); if (w !== null) moved(w); else draw(); }
+      else { brSel = i; tip("Now tap an island in line with it."); draw(); }
+    } else { var tl = t.closest(".ls-t"); if (tl) moved(tapNET(+tl.getAttribute("data-i"))); }
+  });
+
+  // ---------- start: board is live on load ----------
+  loadDaily();
+  show(cur);
+  if (st.fin) finish();
+  timer = setInterval(tick, 1000);
+  // test hooks (used by our own jsdom test only)
+  window.__LS = { state: function () { return st; }, cur: function () { return cur; }, pickSet: pickSet, puzzles: puzzles, rot: rot, show: show };
+})();
+
+</script>
+<script src="../points.js" defer></script>
+<script src="../tv-button.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="../push.js" defer></script>
+<script data-goatcounter="https://picklearcade.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../brag.js" data-game="logic-shelf" defer></script>
+<script src="../ux.js?v=ux6" defer></script>
+</body>
+</html>
