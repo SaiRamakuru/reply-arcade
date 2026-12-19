@@ -280,7 +280,7 @@
     game = String(game || "").toLowerCase();
     if (!drop || !/^[a-z0-9-]{2,40}$/.test(game)) return Promise.resolve(null);
     noteFinished(game + "|" + drop);
-    if (earlier) return Promise.resolve({ added: false, earlier: true });
+    if (earlier && !LIVE) return Promise.resolve({ added: false, earlier: true });
     if (!LIVE) {
       var plays = S.get("mock-plays", {}), d = dayKey(), list = plays[d] || [], k = game + "|" + drop, added = false;
       if (list.length < 10 && list.indexOf(k) < 0) { list.push(k); plays[d] = list; S.set("mock-plays", plays); S.set("mock-day", d); added = true; }
