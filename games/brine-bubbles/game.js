@@ -15,10 +15,13 @@
       .bb-pk { position: absolute; bottom: -8px; left: 50%; width: 74px; margin-left: -37px; }`,
     round(R) {
       let seq, ask;
-      if (R.i === 0) { seq = [1, 2, 3, 4, 5, 6]; ask = "Pop the bubbles from 1 to 6."; }
-      if (R.i === 1) { const a = R.int(4, 9); seq = Array.from({ length: 7 }, (_, k) => a + k); ask = `Start at ${a}. What comes next?`; }
-      if (R.i === 2) { const a = R.pick([7, 8, 10]); seq = Array.from({ length: 7 }, (_, k) => a - k); ask = `Count down from ${a}!`; }
-      if (R.i === 3) { const a = R.pick([2, 2, 4]); seq = Array.from({ length: 7 }, (_, k) => a + 2 * k); ask = "Count in twos. Jump one each time!"; }
+      const lv = R.level, run = (a, by, n) => Array.from({ length: n }, (_, k) => a + by * k); let won;
+      if (R.i === 0) { const a = lv === 1 ? R.pick([1, 1, 2, 3]) : R.int(4, 12 * lv); seq = run(a, 1, 6); ask = a === 1 ? "Pop the bubbles from 1 to 6." : `Start at ${a}. What comes next?`; won = a === 1 ? "You counted up to 6." : `From ${a} up to ${a + 5}.`; }
+      if (R.i === 1) { const a = lv === 1 ? R.int(4, 9) : R.int(8, lv === 2 ? 34 : 90); seq = run(a, 1, 7); ask = `Start at ${a}. What comes next?`; won = `From ${a} up to ${a + 6}.`; }
+      if (R.i === 2) { const a = lv === 1 ? R.int(6, 10) : R.int(9, lv === 2 ? 20 : 60), n = a < 7 ? 6 : 7; seq = run(a, -1, n); ask = `Count down from ${a}!`; won = `${seq.join(", ")}. Counting down!`; }
+      if (R.i === 3) { const by = R.pick(lv === 1 ? [2, 2, 10] : lv === 2 ? [2, 5, 10] : [2, 3, 5, 10]), a = by === 10 ? 10 * R.int(1, 3) : by === 5 ? 5 * R.int(1, 6) : by === 3 ? 3 * R.int(1, 5) : R.int(1, lv === 1 ? 4 : 20); seq = run(a, by, 7);
+        ask = by === 2 ? "Count in twos. Jump one each time!" : by === 10 ? "Count in tens!" : by === 5 ? "Count in fives!" : "Count in threes!"; won = `${seq.join(", ")}. ` + (by === 2 ? a % 2 ? "Those are odd numbers." : "Those are even numbers." : by === 10 ? "Counting in tens!" : by === 5 ? "Counting in fives!" : "Counting in threes!"); }
+      R.id = seq.join();
       let at = 0;
       R.stage.innerHTML = `<div class="bb"><div class="bb-row">${seq.map((v, k) => `<span>${k ? "" : v}</span>`).join("")}</div><div class="bb-pk" aria-hidden="true">${BP.pk({ face: "wow" })}</div></div>`;
       const box = R.stage.firstChild, cells = box.querySelectorAll(".bb-row span");
@@ -31,7 +34,7 @@
           if (R.over || !o.b.isConnected) return;
           if (v === seq[at]) {
             at++; BP.tone(420 + at * 55, 0.12, { type: "triangle" }); BP.say(String(v)); b.remove(); paint();
-            if (at === seq.length) R.win(["You counted up to 6.", `From ${seq[0]} up to ${seq[6]}.`, `${seq.join(", ")}. Counting down!`, `${seq.join(", ")}. Those are even numbers.`][R.i]);
+            if (at === seq.length) R.win(won);
           } else { b.classList.add("no"); R.later(() => b.classList.remove("no"), 500); R.oops(at ? `That's ${v}. What comes after ${seq[at - 1]}?` : `That's ${v}. Find ${seq[0]} first.`); }
         });
         box.appendChild(b); return o;

@@ -13,8 +13,9 @@
     return { pts, seen, hit: false };
   }
   function make(R) {
-    const want = [2, 4, 5][R.i];
-    for (let t = 0; t < 5000; t++) {
+    let want = [2, 4, 5][R.i] + (R.level > 1 && R.i < 2 ? 1 : 0) + (R.level > 2 && R.i === 0 ? 1 : 0);
+    for (let t = 1; ; t++) {
+      if (t % 4000 === 0 && want > 2) want--; // no such maze on this board: one mirror fewer
       const sc = { src: [R.int(0, G - 1)], mir: {}, wall: new Set(), gems: [] }; let r = sc.src[0], c = -1, d = 1, turns = 0, bad = false; const used = new Set(), free = [];
       while (!bad) {
         const n = R.int(1, 4), last = turns === want;

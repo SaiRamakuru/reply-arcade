@@ -46,15 +46,21 @@
   ];
   const FLOAT_ICON = '<svg viewBox="0 0 64 64" fill="none" stroke="#3E5C76" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 34V8"/><path d="M22 18l10-10 10 10"/><path d="M6 46q6.5-6 13 0t13 0 13 0 13 0"/><path d="M6 56q6.5-6 13 0t13 0 13 0 13 0"/></svg>';
   const SINK_ICON = '<svg viewBox="0 0 64 64" fill="none" stroke="#3E5C76" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12q6.5-6 13 0t13 0 13 0 13 0"/><path d="M32 22v28"/><path d="M22 40l10 10 10-10"/><path d="M10 58h44"/></svg>';
-  function dropThings(n) { // same picks as before for every splash number
-    const r = BP.rng(n * 7919 + 1234567), out = [];
-    [1, 2, 3].forEach(tier => {
-      const fl = THINGS.filter(x => x.t === tier && x.f), sk = THINGS.filter(x => x.t === tier && !x.f);
-      const pair = [fl[Math.floor(r() * fl.length)], sk[Math.floor(r() * sk.length)]];
-      if (r() < 0.5) pair.reverse();
-      out.push(...pair);
-    });
-    return out;
+  const cap = t => `${t.a[0].toUpperCase() + t.a.slice(1)} ${t.n}.`;
+  function pair(R, top) {
+    const up = R.rnd() < .5, two = R.mix([R.pick(THINGS.filter(x => x.f && x.t <= top)), R.pick(THINGS.filter(x => !x.f && x.t <= top))]), want = two.findIndex(t => t.f === up); let busy = false;
+    R.id = two.map(t => t.n).sort().join("+") + up;
+    R.stage.innerHTML = `<div class="tubby two"><div class="rim"></div><div class="tub"><div class="water"></div></div>${two.map((t, k) => `<div class="thing" style="left:${k ? 72 : 28}%" aria-hidden="true">${t.e}</div>`).join("")}<div class="tub front"><div class="water"></div></div></div>`;
+    R.msg(`${cap(two[0])} ${cap(two[1])} Which one will ${up ? "float" : "sink"}?`);
+    R.ctl.innerHTML = `<div class="choices">${two.map((t, k) => `<button class="choice ${k ? "sink-btn" : "float-btn"}" type="button" data-pick="${k}"><span class="em" aria-hidden="true">${t.e}</span>${t.n}</button>`).join("")}</div>`;
+    const els = [...R.stage.querySelectorAll(".thing")];
+    R.ctl.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
+      if (busy || R.over) return; busy = true; const k = +b.dataset.pick, t = two[want];
+      R.ctl.querySelectorAll("[data-pick]").forEach(x => { x.disabled = true; }); b.classList.add("picked"); BP.sfx.tap(); els.forEach(e => e.classList.add("splash"));
+      R.later(() => { BP.tone(240, 0.2, { type: "triangle" }); els.forEach((e, j) => { e.classList.remove("splash"); e.classList.add(two[j].f ? "float" : "sink"); }); }, 600);
+      R.later(() => R.win(`The ${t.n} ${up ? "floats" : "sinks"}! ${t.w}`, { star: k === want, head: "Good guess!" }), 2300);
+    }));
+    R.sol = String(want);
   }
   BP.run({
     key: "fos", title: "Float or Sink", per: 6, grace: 0,
@@ -82,6 +88,7 @@
   .drip i { position: absolute; top: 10px; width: 14px; height: 14px; border-radius: 50%; background: #BFDDF0; opacity: 0; animation: spray 0.7s ease-out forwards; }
   @keyframes spray { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(var(--dx), -40px); } }
 
+  .two { --size: 66px; } .choice .em { font-size: 48px; line-height: 1.1; }
   .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
   .choices[hidden] { display: none; }
   .choice { border: 0; border-radius: var(--radius); min-height: 110px; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 26px; font-weight: 800; }
@@ -94,7 +101,10 @@
 
 `,
     round(R) {
-      const t = dropThings(R.n)[R.i]; let busy = false;
+      /* first single things, dealt so all of them come by before one comes back; then two at once, which gives hundreds of pairs */
+      const lv = R.level, tier = Math.min(3, 1 + Math.floor(R.i / 2) + (lv > 1 ? 1 : 0)); let busy = false;
+      if (R.i >= (lv === 1 ? 4 : 2) || (lv === 3 && R.i > 0)) return pair(R, lv === 1 ? 2 : 3);
+      const t = R.deal("one", R.rnd() < .5 ? THINGS.filter(x => x.t <= tier && x.f) : THINGS.filter(x => x.t <= tier && !x.f), x => x.n); R.id = t.n;
       R.stage.innerHTML = `<div class="tubby"><div class="rim"></div><div class="tub"><div class="water"></div></div><div class="thing" id="thing" aria-hidden="true">${t.e}</div><div class="tub front"><div class="water"></div></div><div class="fx" id="fx"></div></div>`;
       R.msg(`${t.a[0].toUpperCase() + t.a.slice(1)} ${t.n}. Will it float or sink?`);
       R.ctl.innerHTML = `<div class="choices"><button class="choice float-btn" type="button" data-pick="1">${FLOAT_ICON}Float</button><button class="choice sink-btn" type="button" data-pick="0">${SINK_ICON}Sink</button></div>`;

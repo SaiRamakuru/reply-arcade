@@ -12,7 +12,7 @@
     css: `.cj { padding: 12px; min-height: min(330px, 46vh); display: flex; flex-direction: column; gap: 5px; } .cj .r { display: flex; align-items: center; gap: 5px; } .cj .c { width: 42px; height: 42px; border-radius: 12px; background: #fff; padding: 4px; border: 0; } .cj .c svg { width: 100%; height: 100%; display: block; } .cj .now .c { border: 3px solid var(--navy); } .cj .now .c.nx { background: #FFF6D2; } .cj .k { display: flex; gap: 4px; margin-left: auto; } .cj .k i { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--navy); background: #fff; } .cj .k .g { background: #7FA372; } .cj .k .y { background: #F6DE8D; } .cj .q { margin-top: auto; font-weight: 800; text-align: center; font-size: 17px; }
       .pl2 { display: grid; gap: 8px; margin-bottom: 10px; } .pl2 button { border: 0; border-radius: 14px; background: #fff; height: 58px; padding: 6px; } .pl2 svg { width: 100%; height: 100%; }`,
     round(R) {
-      const n = [4, 6, 6][R.i], len = [3, 3, 4][R.i], max = [6, 7, 8][R.i], all = codes(n, len), code = R.pick(all); let rows = [], cur = [], fit = all.slice();
+      const n = [3 + R.level, 6, 6][R.i], len = [3, 3, 4][R.i], max = [6, 7, 8][R.i], all = codes(n, len), code = R.pick(all); R.id = code.join(""); let rows = [], cur = [], fit = all.slice();
       function paint() {
         R.stage.innerHTML = `<div class="cj">${rows.map(([g, [a, b]]) => `<div class="r" aria-label="${g.map(k => T[k][0]).join(", ")}: ${a} right place, ${b} wrong place">${g.map(k => `<span class="c">${ic(k)}</span>`).join("")}<span class="k">${"<i class='g'></i>".repeat(a)}${"<i class='y'></i>".repeat(b)}${"<i></i>".repeat(len - a - b)}</span></div>`).join("")}${R.over ? "" : `<div class="r now">${Array.from({ length: len }, (_, k) => cur[k] === undefined ? `<span class="c${k === cur.length ? " nx" : ""}"></span>` : `<button type="button" class="c" data-x="${k}" aria-label="${T[cur[k]][0]}, tap to remove">${ic(cur[k])}</button>`).join("")}</div>`}<div class="q">${fit.length} ${fit.length === 1 ? "code still fits" : "codes still fit"}</div></div>`;
         R.stage.querySelectorAll("[data-x]").forEach(b => b.addEventListener("click", () => { if (R.over) return; cur.splice(+b.dataset.x, 1); paint(); }));
@@ -28,7 +28,7 @@
         R.msg(sc[0] + sc[1] === 0 ? "None of those are in it. That's a great clue!" : fit.length === 1 ? "Only one code is left. Can you work it out?" : `That clue ruled out ${was - fit.length} codes.`);
         if (rows.length >= max - 1) R.offer();
       }, "butter");
-      let shown = false; paint(); R.msg([`3 different shapes are hidden. ${max} tries for a star.`, "3 hidden again, but now there are 6 shapes.", "4 hidden shapes. Think before you tap!"][R.i]);
+      let shown = false; paint(); R.msg([`3 different shapes are hidden. ${max} tries for a star.`, "3 shapes are hidden, and there are 6 to pick from.", "4 hidden shapes. Think before you tap!"][R.i]);
       R.helper(() => { shown = true; cur = fit[0].slice(); paint(); R.msg("This code still fits every clue. Try it."); });
       R.sol = () => fit[0];
     }

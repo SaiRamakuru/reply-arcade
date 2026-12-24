@@ -8,7 +8,7 @@
     css: `.pond { position: relative; height: min(410px, 58vh); background: #A8CFE8; overflow: hidden; } .bank { position: absolute; left: 0; right: 0; height: 11%; background: #A9C79A; } .bank.t { top: 0; border-bottom: 5px solid #7FA372; } .bank.b { bottom: 0; border-top: 5px solid #7FA372; } .bank.t b { display: block; text-align: center; font-size: 17px; line-height: 1; padding-top: 10px; }
       .pad { position: absolute; width: 76px; height: 50px; margin-left: -38px; border: 4px solid var(--navy); border-radius: 50%; background: #8DB87A; font: inherit; font-weight: 800; font-size: 22px; color: #22384B; padding: 0; } .pad.next { background: #C4DDB9; } .pad.sunk { opacity: .25; } .hopper { position: absolute; width: 34px; margin-left: -17px; z-index: 5; pointer-events: none; transition: left .22s, top .22s; } .hopper svg { display: block; }`,
     round(R) {
-      const n = [2, R.pick([3, 5]), R.pick([4, 6]), R.pick([7, 8, 9])][R.i], hi = [20, 40, 60, 90][R.i];
+      const n = R.pick([[2, 10], [3, 5], [4, 6], [7, 8, 9]][Math.min(3, R.i + (R.i < 3 && R.level > 1 ? R.int(0, R.level - 1) : 0))]), hi = Math.max(20, n * 10);
       const mult = R.mix(Array.from({ length: 10 }, (_, k) => (k + 1) * n)).slice(0, ROWS + 2);
       const rows = Array.from({ length: ROWS }, (_, r) => { const a = [mult[r]]; if (r % 3 === 1) a.push(mult[ROWS + (r > 3 ? 1 : 0)]); while (a.length < 3) { const v = R.pick([mult[r] + 1, mult[r] - 1, mult[r] + 2, R.int(3, hi), mult[r] + n + 1]); if (v > 0 && v % n && !a.includes(v)) a.push(v); } return R.mix(a); });
       const top = r => 100 - 11 - (r + 1) * 12.6; // percent from the top

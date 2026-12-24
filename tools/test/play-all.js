@@ -23,7 +23,7 @@ function open(slug, hash = "", hook = null) {
 }
 const opt = (g, t) => { const b = g.$$(".opt").find(x => x.textContent.trim() === String(t) || x.getAttribute("aria-label") === String(t)); g.click(b); };
 const D = {
-  "pickle-jar-count": g => { const card = g.$(".jc-card").textContent.replace("−", "-"), goal = eval(card), inn = g.$(".jc-in"), sh = g.$(".jc-shelf"); let k = 0; while (inn.children.length !== goal && k++ < 30) g.click(inn.children.length < goal ? sh.lastChild : inn.lastChild); g.press("Lid on"); },
+  "pickle-jar-count": g => { const id = g.R.id, inn = g.$(".jc-in"), sh = g.$(".jc-shelf"), m = /^two\d+,0,(\d),(\d)/.exec(id), goal = +/^[a-z]+(\d+)/.exec(id)[1]; let k = 0; if (m) [".gr", ".yl"].forEach((c, j) => { while (inn.querySelectorAll(c).length < +m[j + 1]) g.click(sh.querySelector(c)); }); while (inn.children.length !== goal && k++ < 30) g.click(inn.children.length < goal ? sh.lastChild : inn.lastChild); g.press("Lid on"); },
   "brine-bubbles": g => { for (const v of g.R.sol()) { g.advance(90); g.click(g.$$(".bub").find(b => b.textContent === String(v))); } },
   "pickle-paint-lab": g => { const n = { r: "red", y: "yellow", b: "blue", w: "white" }; for (const c of g.R.sol()) opt(g, n[c]); },
   "pickle-pattern-train": g => { for (const v of g.R.sol()) opt(g, v); },
@@ -32,12 +32,12 @@ const D = {
   "dill-dentist": g => { if (g.R.i === 0) { for (let r = 0; r < 4 && !g.R.over; r++) g.$$("svg [data-k]").forEach(t => { if (!g.R.over) g.click(t); }); } else if (g.R.i === 2) { g.R.sol().forEach(g.click); g.press("Eat up"); } else opt(g, g.R.sol); },
   "dress-the-dill": g => { for (let k = 0; k < 4; k++) { g.click(g.R.sol()); g.advance(1200); } },
   "pickle-pizza": g => { const { need, order } = g.R.sol; const b = g.$(`[data-c="${need}"]`); if (!b.disabled) g.click(b); let k = 0; order.forEach(([t, a, d], j) => { const n = { p: "pickles", t: "tomato", c: "corn" }[t]; if (order.length > 1) g.press(n); for (let q = 0; q < a * need / d; q++) g.click(g.$(`.slice[data-k="${k++}"]`)); }); g.press("Serve"); },
-  "gherkin-grand-ramp": g => { if (g.R.sol === "same") { opt(g, "Just as far"); g.advance(6000); return; } const [k, h] = g.R.sol, b = g.$(`[data-g="${k}"]`); if (b) g.click(b); g.slide(g.$("input"), h); g.press("Roll!"); g.advance(6000); },
+  "gherkin-grand-ramp": g => { if (typeof g.R.sol === "string") { opt(g, g.R.sol.slice(6)); g.advance(9000); return; } const [k, h] = g.R.sol, b = g.$(`[data-g="${k}"]`); if (b) g.click(b); g.slide(g.$("input"), h); g.press("Roll!"); g.advance(6000); },
   "bridge-the-brine": g => { g.R.sol.forEach(k => g.click(g.$(`.pl [data-k="${k}"]`))); g.press("Drive!"); g.advance(8000); },
   "gherkin-magnet-pier": g => { let k = 0; while (!g.R.over && k++ < 30) { g.click(g.R.sol()); g.advance(1400); } },
   "gherkin-garden": g => { g.R.sol.forEach(([k, v]) => g.click(g.$(`[data-k="${k}"][data-v="${v}"]`))); for (let k = 0; k < 3; k++) g.press("Next day"); },
   "pickle-patch": g => { const go = () => { const [r, c] = g.R.sol(); g.click(g.$(`.patch [data-k="${(r - 1) * 9 + c - 1}"]`)); g.press("Plant it"); }; go(); if (g.R.i === 0) opt(g, g.R.sol); if (g.R.i === 3) go(); },
-  "pickle-chimes": g => { const s = g.R.sol; if (g.R.i === 0 || g.R.i === 3) { g.click(s.pb); g.advance(5000); s.tune.forEach(t => g.click(s.bs[t])); g.advance(600); } if (g.R.i === 1) { g.click(s.sb); [3, 2, 1, 0].forEach((v, k) => { const at = s.ord.indexOf(v); if (at !== k) { s.tap(k); s.tap(at); } }); g.press("Check"); } if (g.R.i === 2) { g.slide(g.$("input"), s); g.press("They match"); } },
+  "pickle-chimes": g => { const s = g.R.sol; if (g.R.i === 0 || g.R.i === 3) { g.click(s.pb); g.advance(5000); s.tune.forEach(t => g.click(s.bs[t])); g.advance(600); } if (g.R.i === 1) { s.goal.forEach((v, k) => s.swap(k, s.ord.indexOf(v))); g.press("Check"); } if (g.R.i === 2 && s.bs) { g.click(s.bs[s.odd]); g.press("It's this one"); } else if (g.R.i === 2) { g.slide(g.$("input"), s); g.press("They match"); } },
   "stack-a-pickle": g => { let k = 0; while (!g.R.over && k++ < 4000) { const s = g.R.state(); if (s.state === "ask") opt(g, g.R.sol); else if (s.state === "hang") { const top = s.blocks[s.blocks.length - 1] || { x: 170 }; if (Math.abs(s.cur.x - 170) < 6) g.press("Drop it"); } g.advance(17); } },
   "gherkin-hop": g => { let k = 0; while (!g.R.over && k++ < 12) { const p = g.R.sol(); if (p) g.click(p); g.advance(500); } },
   "circuit-pickle": g => { if (g.R.i === 1) g.press("Switch is open"); if (g.R.i === 2) opt(g, g.R.n % 2 ? "pickle" : "copper coin"); const n = g.R.sol.tiles.length; for (let k = 0; k < n && !g.R.over; k++) { for (let t = g.R.sol.need(k); t > 0 && !g.R.over; t--) g.click(g.$(`.tl[data-k="${k}"]`)); } },

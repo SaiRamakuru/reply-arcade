@@ -9,7 +9,7 @@
     round(R) {
       let L, Rt, x;
       const mk = () => {
-        x = R.int(2, 6); const a = R.int(1, 5);
+        x = R.int(2, 4 + R.level * 2); const a = R.int(1, 5);
         if (R.i === 0) { L = { j: 1, u: a + 1 }; Rt = { j: 0, u: x + a + 1 }; }
         if (R.i === 1) { L = { j: 2, u: a }; Rt = { j: 0, u: 2 * x + a }; }
         if (R.i === 2) { L = { j: 2, u: a }; Rt = { j: 1, u: x + a }; }

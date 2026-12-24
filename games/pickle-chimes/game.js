@@ -16,15 +16,15 @@
       const row = R.stage.querySelector(".jars");
       const flash = b => { b.classList.add("hit"); setTimeout(() => b.classList.remove("hit"), 220); };
       if (R.i === 0 || R.i === 3) {
-        const len = R.i ? 5 : 3, tune = Array.from({ length: len }, () => R.int(0, 4)); let at = 0;
+        const len = (R.i ? 5 : 3) + R.level - 1, tune = Array.from({ length: len }, () => R.int(0, 4)); let at = 0;
         for (let k = 1; k < len; k++) if (tune[k] === tune[k - 1]) tune[k] = (tune[k] + 1 + R.int(0, 2)) % 5;
         row.innerHTML = F.map((f, k) => `<button type="button" class="jr" data-k="${k}" aria-label="Jar ${k + 1}">${jarSvg(.2 + k * .2, COL[k])}</button>`).join("");
-        const bs = [...row.children];
+        R.id = tune.join(""); const bs = [...row.children];
         const play = () => { if (busy) return; busy = true; at = 0; tune.forEach((t, k) => R.later(() => { ring(F[t]); flash(bs[t]); if (k === len - 1) R.later(() => { busy = false; R.msg("Your turn!", true); }, 500); }, 350 + k * 560)); };
         bs.forEach((b, k) => b.addEventListener("click", () => {
           if (busy || R.over) return; ring(F[k]); flash(b);
           if (!started) return;
-          if (k === tune[at]) { at++; if (at === len) R.later(() => R.win(R.i ? "Five notes from memory!" : "The jar with the least brine rings highest."), 350); }
+          if (k === tune[at]) { at++; if (at === len) R.later(() => R.win(R.i ? `${["Five", "Six", "Seven"][len - 5]} notes from memory!` : "The jar with the least brine rings highest."), 350); }
           else { R.oops("Not that one. Listen again."); R.later(play, 900); }
         }));
         let started = false; const pb = R.button("Play the tune", () => { started = true; pb.textContent = "Hear it again"; play(); R.msg("Listen and watch...", true); }, "sky");
@@ -33,17 +33,26 @@
         R.sol = { tune, bs, pb };
       }
       if (R.i === 1) {
-        let ord = R.mix([0, 1, 2, 3]); if (ord.join() === "3,2,1,0") ord = [2, 3, 0, 1]; let sel = -1;
-        const paint = () => { row.innerHTML = ord.map((t, k) => `<button type="button" class="jr${sel === k ? " pickd" : ""}" data-k="${k}" aria-label="Jar in place ${k + 1}">${jarSvg(0, COL[t], true)}</button>`).join(""); [...row.children].forEach((b, k) => b.addEventListener("click", () => tap(k))); };
-        const tap = k => { if (R.over) return; ring(F[ord[k]]); if (!swap) { flash(row.children[k]); return; } if (sel < 0) sel = k; else { [ord[sel], ord[k]] = [ord[k], ord[sel]]; sel = -1; } paint(); };
-        let swap = false; const sb = R.button("Swap two jars", () => { swap = !swap; sel = -1; sb.setAttribute("aria-pressed", String(swap)); R.msg(swap ? "Tap the two jars to swap." : "Tap jars to listen.", true); paint(); }, "sky");
-        R.button("Check", () => { if (ord.join() === "3,2,1,0") R.win("Low to high. The lowest jar was hiding the most brine."); else R.oops("Not yet. Low notes go on the left."); }, "butter");
-        paint(); R.msg("The brine is hidden! Put the jars in order, low notes on the left.");
-        R.helper(() => { ord = [3, 2, 1, 0]; paint(); R.msg("This is low to high. Tap Check!"); });
-        R.sol = { get ord() { return ord; }, sb, tap: k => row.children[k].click() };
+        const use = R.mix([0, 1, 2, 3, 4]).slice(0, R.level === 1 ? 4 : 5), goal = use.slice().sort((a, b) => b - a), ok = () => ord.join() === goal.join(); let ord = R.mix(use); while (ok()) ord = R.mix(use); R.id = "o" + ord.join("");
+        /* a tap rings a jar, a drag onto another jar swaps the two */
+        const paint = () => { row.innerHTML = ord.map((t, k) => `<button type="button" class="jr" data-k="${k}" aria-label="Jar in place ${k + 1}">${jarSvg(0, COL[t], true)}</button>`).join(""); [...row.children].forEach((b, k) => BP.piece(b, { spots: ".jars .jr", can: () => !R.over, lift: () => ring(F[ord[k]]), tap: () => { ring(F[ord[k]]); flash(b); return true; }, drop: s => swap(k, +s.dataset.k) })); };
+        const done = () => R.win("Low to high. The lowest jar was hiding the most brine.");
+        const swap = (a, b) => { if (R.over || a === b) return; [ord[a], ord[b]] = [ord[b], ord[a]]; BP.sfx.pop(); paint(); R.settle(ok, done, 1600); };
+        R.button("Check", () => { if (ok()) done(); else R.oops("Not yet. Low notes go on the left."); }, "butter");
+        paint(); R.msg("The brine is hidden! Tap to listen, and drag the jars so the low notes are on the left.");
+        R.helper(() => { ord = goal.slice(); paint(); R.msg("This is low to high. Tap Check!"); });
+        R.sol = { goal, get ord() { return ord; }, swap };
       }
-      if (R.i === 2) {
-        const f = v => 820 - v * 42, goal = R.int(2, 9); let v = goal > 5 ? 1 : 10;
+      if (R.i === 2 && R.rnd() < .6) { // three jars ring the same and one doesn't
+        const f = v => 820 - v * 42, base = R.int(1, 9), gap = [3, 2, 1][R.level - 1], up = base + gap > 10 || (base - gap >= 0 && R.rnd() < .5) ? base - gap : base + gap, odd = R.int(0, 3); let sel = -1;
+        R.id = "x" + base + "," + up + "," + odd;
+        row.innerHTML = [0, 1, 2, 3].map(k => `<button type="button" class="jr" data-k="${k}" aria-label="Jar ${k + 1}">${jarSvg(0, COL[(k + base) % 5], true)}</button>`).join("");
+        const bs = [...row.children]; bs.forEach((b, k) => b.addEventListener("click", () => { if (R.over) return; ring(f(k === odd ? up : base)); flash(b); sel = k; bs.forEach(x => x.classList.toggle("pickd", x === b)); }));
+        R.button("It's this one", () => { if (sel < 0) return R.oops("Tap every jar and listen first."); if (sel !== odd) return R.oops("That one matches the others. Listen again."); R.win(up > base ? "More brine, slower wobbles, a lower note." : "Less brine, faster wobbles, a higher note."); }, "butter");
+        R.msg("One jar has a different amount of brine. Listen to them all, then pick it.");
+        R.helper(() => { bs[odd].click(); R.msg("It's the yellow one."); }); R.sol = { odd, bs };
+      } else if (R.i === 2) {
+        const f = v => 820 - v * 42, goal = R.int(1, 9); let v = goal > 5 ? 1 : 10; R.id = "m" + goal;
         const paint = () => { row.innerHTML = `<button type="button" class="jr" style="flex:0 0 32%" aria-label="Mystery jar">${jarSvg(0, COL[4], true)}</button><button type="button" class="jr" style="flex:0 0 32%;margin-left:auto" aria-label="Your jar">${jarSvg(v / 10, COL[3])}</button>`; row.children[0].addEventListener("click", () => { ring(f(goal)); flash(row.children[0]); }); row.children[1].addEventListener("click", () => { ring(f(v)); flash(row.children[1]); }); };
         const l = document.createElement("label"); l.className = "sld"; l.innerHTML = `<span>Brine</span><input type="range" min="0" max="10" step="1" value="${v}">`; R.ctl.appendChild(l);
         const inp = l.querySelector("input"); inp.addEventListener("input", () => { if (R.over) return; v = +inp.value; paint(); ring(f(v)); });

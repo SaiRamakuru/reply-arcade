@@ -24,7 +24,7 @@
         path = [...new Set(paths.flat())]; const straight = paths[0].length;
         if (tries > 250 || straight >= [8, 10, 6][R.i]) { digs0 = path.length + [8, 5, 6][R.i]; return; }
       } };
-      gen();
+      gen(); R.id = base.map(r => r.join("")).join("/") + base.pool + jars.map(j => j.x);
       function route(b, px, jx) { // fewest digs going down, left or right, from under the pool to above the jar
         const q = [], seen = {}; for (let x = px; x <= px + 4; x++) if (b[2][x] !== ROCK) { q.push([2, x]); seen[2 * G + x] = -1; }
         while (q.length) { const [y, x] = q.shift(); if (y === 9 && (x === jx || x === jx + 1)) { const o = []; let k = y * G + x; while (k !== -1) { o.push(k); k = seen[k]; } return o; } for (const [dy, dx] of [[1, 0], [0, 1], [0, -1]]) { const a = y + dy, c = x + dx, k = a * G + c; if (a > 9 || c < 0 || c >= G || b[a][c] === ROCK || seen[k] !== undefined) continue; seen[k] = y * G + x; q.push([a, c]); } }

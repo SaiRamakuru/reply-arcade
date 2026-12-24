@@ -19,7 +19,7 @@ def frac(m):
 def spoken(s):
     s = re.sub(r"(\d+)/(\d+)", frac, s)
     s = s.replace("−", "take away").replace("×", "times").replace("÷", "divided by").replace(" + ", " plus ").replace(" = ", " is ").replace("°C", " degrees Celsius")
-    s = re.sub(r"\b([CHON][CHON₂-₆]*[₂-₆][CHON₂-₆]*|CO₂)", lambda m: " ".join({"₂": "two", "₃": "three", "₄": "four", "₅": "five", "₆": "six"}.get(c, c) for c in m.group(0)), s)
+    s = re.sub(r"\b((?:Cl|[CHONS₂-₆])*[₂-₆](?:Cl|[CHONS₂-₆])*|HCl|HOCl|COS)", lambda m: " ".join({"₂": "two", "₃": "three", "₄": "four", "₅": "five", "₆": "six"}.get(c, c.upper()) for c in m.group(0)), s)
     return s.replace("Bus stop", "Bus-stop")
 def have():  # clips the app already ships
     out = set()

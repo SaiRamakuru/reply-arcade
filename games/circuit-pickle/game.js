@@ -21,7 +21,7 @@
     how: [["👆", "Tap a tile to turn it."], ["🔁", "Join the wires into one loop, out of the battery and back again."], ["💡", "Every bulb has to be on the loop to light up."]],
     css: `.tl { cursor: pointer; } .tl .w { transition: transform .15s; transform-box: view-box; }`,
     round(R) {
-      const G = [4, 5, 5][R.i], S = 340 / G, L = makeLoop(R, G, [8, 12, 12][R.i], [12, 18, 20][R.i]);
+      const G = R.i || R.level > 1 ? 5 : 4, S = 340 / G; let L; for (let less = 0; !(L = makeLoop(R, G, (G === 4 ? 8 : 10 + R.level * 2) - less, G === 4 ? 12 : 20)); less += 2);
       const kind = {}, st = L.straight; kind[st[0]] = "bat"; kind[st[1]] = "bulb"; if (R.i > 0) kind[st[2]] = "bulb"; if (R.i === 1) kind[st[3]] = "sw"; if (R.i === 2) kind[st[3]] = "gap";
       const tiles = Array.from({ length: G * G }, (_, k) => { const c = L.con[k]; if (c) { const s = (c[0] + 2) % 4 === c[1]; return { on: 1, s, need: s ? c[0] % 2 : [0, 1, 2, 3].find(r => { const q = [r, (r + 1) % 4]; return c.includes(q[0]) && c.includes(q[1]); }), rot: 0 }; } return { s: R.rnd() < .4, rot: 0 }; });
       const conn = t => t.s ? [t.rot % 2, t.rot % 2 + 2] : [t.rot % 4, (t.rot + 1) % 4]; // straight: up-down at 0. corner: up-right at 0

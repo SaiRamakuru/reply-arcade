@@ -26,7 +26,8 @@
         if (R.i === 0) add(R.int(140, 200), R.int(60, 240), R.int(17, 21)); if (R.i === 1) add((sc.x + sc.gx) / 2 + R.int(-10, 10), (sc.y + sc.gy) / 2 + R.int(-8, 8), R.int(27, 32)); if (R.i === 2) { add(R.int(110, 150), R.int(50, 120), R.int(19, 25)); add(R.int(190, 225), R.int(170, 245), R.int(19, 25)); }
         if (sc.pl.some(p => Math.hypot(p.x - sc.gx, p.y - sc.gy) < p.r + 42 || Math.hypot(p.x - sc.x, p.y - sc.y) < p.r + 46) || sc.y > 262) continue;
         wins = []; for (const a of A) for (const p of PW) if (fly(sc, a * Math.PI / 180, p).end === "win") wins.push([a, p]);
-        const n = wins.length; if (n >= [6, 4, 4][R.i] && n <= [40, 24, 24][R.i]) break;
+        const n = wins.length; if (n >= [6, 4, 4][R.i] - (R.level === 3 ? 2 : 0) && n <= [40, 24, 24][R.i] / (R.level > 1 ? 1.5 : 1)) break;
+        if (t > 300 && n) break; if (t === 399) t = 200; // always at least one way there
       }
       let ang = 20, pow = 5, trail = [], busy = false;
       const stars = Array.from({ length: 26 }, () => `<circle cx="${R.int(4, 336)}" cy="${R.int(4, 296)}" r="${R.pick([1.2, 1.8, 2.4])}" fill="#DCEBF5"/>`).join("");

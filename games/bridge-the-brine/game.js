@@ -7,10 +7,10 @@
     how: [["🪵", "Tap planks to lay them from left to right."], ["🪨", "Where two planks meet, there must be a post under them."], ["🚐", "Drive across. A heavy van snaps planks longer than 4."]],
     css: `.pl { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; min-height: 52px; margin-bottom: 10px; } .pl button { height: 46px; border: 3px solid var(--navy); border-radius: 8px; background: #E0C49B; font: inherit; font-weight: 800; font-size: 20px; color: var(--navy); padding: 0; } .pl button[disabled] { opacity: .3; }`,
     round(R) {
-      const heavy = R.i === 2, L = [R.int(6, 7), R.int(8, 9), 10][R.i], big = heavy ? 4 : 5;
+      const heavy = R.i === 2, up = R.level - 1, L = [R.int(5 + up, 7 + up), R.int(7 + up, 9 + up), R.int(9 + up, 10 + up)][R.i], big = heavy ? 4 : 5;
       // build one good answer, then add spare planks
       let parts;
-      do { parts = []; let left = L; while (left > 0) { const p = R.int(2, Math.min(big, left)); if (left - p === 1) continue; parts.push(p); left -= p; } } while (parts.length < 2 + (R.i > 0 ? 1 : 0) || parts.length > 4);
+      do { parts = []; let left = L; while (left > 0) { const p = R.int(2, Math.min(big, left)); if (left - p === 1) continue; parts.push(p); left -= p; } } while (parts.length < 2 + (R.i > 0 ? 1 : 0) || parts.length > 4 + (up ? 1 : 0));
       const joints = []; let acc = 0; parts.slice(0, -1).forEach(p => joints.push(acc += p));
       const posts = R.i === 0 ? Array.from({ length: L - 1 }, (_, k) => k + 1) : joints.slice();
       const spare = R.i === 0 ? [R.int(3, 5), R.int(2, 4)] : heavy ? [R.pick([5, 6]), R.int(2, 4)] : [R.int(2, 5), R.int(2, 5)];

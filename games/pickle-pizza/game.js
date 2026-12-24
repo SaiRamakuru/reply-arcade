@@ -5,17 +5,21 @@
   const TOP = { p: ["pickles", "#8DB87A"], t: ["tomato", "#D9776C"], c: ["corn", "#F0CF6B"] };
   const CUTS = [2, 3, 4, 6, 8];
   const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  /* every order a pizza cut into 2, 3, 4, 6 or 8 can carry */
+  const FR = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 6], [5, 6], [1, 8], [3, 8], [5, 8], [7, 8]], fits = os => CUTS.find(c => os.every(o => o[0] * c % o[1] === 0)), PAIRS = [];
+  FR.forEach(a => FR.forEach(b => { const c = fits([a, b]); if (c && a[0] / a[1] + b[0] / b[1] <= 1.0001) PAIRS.push([...a, ...b, c]); }));
+  const SAME = PAIRS.filter(p => p[4] === Math.max(p[1], p[3]) && p[1] !== p[3]), NEW = PAIRS.filter(p => p[4] > Math.max(p[1], p[3])), BOTH = PAIRS.filter(p => p[1] === p[3]);
   BP.run({
     key: "ppz", title: "Pickle Pizza", per: 4, grace: 1,
-    how: [["🔪", "Pick how many equal slices to cut."], ["👆", "Tap slices to add the topping. Tap again to clear."], ["🛎️", "Match the order, then serve."]],
+    how: [["🔪", "Pick how many equal slices to cut."], ["👆", "Tap slices to add the topping, or drag it on. Tap again to clear."], ["🛎️", "Match the order, then serve."]],
     css: `.cuts { display: flex; gap: 6px; align-items: center; justify-content: center; margin-bottom: 10px; font-weight: 800; } .cuts button { width: 46px; height: 46px; border: 0; border-radius: 14px; background: #fff; font: inherit; font-size: 20px; color: var(--navy); } .cuts button[aria-pressed="true"] { background: var(--butter); outline: 3px solid var(--navy); } .cuts button[disabled] { opacity: .35; } .slice { cursor: pointer; }
       .ord { display: flex; justify-content: center; gap: 22px; padding: 10px 6px 0; font-weight: 800; font-size: 18px; } .ord div { display: flex; align-items: center; gap: 8px; } .fr { display: inline-flex; flex-direction: column; text-align: center; line-height: 1.05; font-size: 22px; } .fr i { font-style: normal; border-top: 3px solid var(--navy); padding: 0 4px; } .ord em { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--navy); }`,
     round(R) {
       const tops = R.mix(["p", "t", "c"]); let order, fixed = 0, cuts = 0, text;
-      if (R.i === 0) { const d = R.pick([3, 4, 6]); order = [[tops[0], R.int(1, d - 1), d]]; const g = gcd(order[0][1], d); order[0][1] /= g; order[0][2] /= g; text = "New order! Cut it, top it, serve it."; }
-      if (R.i === 1) { const o = R.pick([[1, 2, 1, 4], [1, 4, 1, 2], [1, 3, 1, 6], [1, 6, 2, 3], [3, 4, 1, 8], [1, 2, 3, 8]]); order = [[tops[0], o[0], o[1]], [tops[1], o[2], o[3]]]; text = "Two toppings on one pizza! Which cut fits both?"; }
-      if (R.i === 2) { const o = R.pick([[6, 1, 2], [6, 1, 3], [6, 2, 3], [8, 1, 4], [8, 3, 4], [8, 1, 2]]); fixed = cuts = o[0]; order = [[tops[0], o[1], o[2]]]; text = `Already cut into ${o[0]}. How many slices make that fraction?`; }
-      if (R.i === 3) { const o = R.pick([[1, 2, 1, 3], [1, 3, 1, 2], [2, 3, 1, 6], [1, 2, 1, 6]]); order = [[tops[0], o[0], o[1]], [tops[1], o[2], o[3]]]; text = "Tricky order! Find a cut that works for both."; }
+      if (R.i === 0) { const o = R.pick(R.level === 1 ? FR.slice(0, 7) : FR); order = [[tops[0], ...o]]; text = "New order! Cut it, top it, serve it."; }
+      if (R.i === 1) { const o = R.pick(R.level === 1 ? BOTH.concat(SAME) : SAME); order = [[tops[0], o[0], o[1]], [tops[1], o[2], o[3]]]; text = "Two toppings on one pizza! Which cut fits both?"; }
+      if (R.i === 2) { const f = R.pick(FR.filter(q => q[1] < 6)), o = [R.pick(CUTS.filter(c => c > f[1] && c % f[1] === 0)), ...f]; fixed = cuts = o[0]; order = [[tops[0], o[1], o[2]]]; text = `Already cut into ${o[0]}. How many slices make that fraction?`; }
+      if (R.i === 3) { const o = R.pick(R.level === 1 || R.rnd() < .4 ? NEW : SAME.concat(NEW)); order = [[tops[0], o[0], o[1]], [tops[1], o[2], o[3]]]; text = "Tricky order! Find a cut that works for both."; }
       let on = [], cur = order[0][0];
       const head = `<div class="ord">${order.map(o => `<div><em style="background:${TOP[o[0]][1]}"></em>${TOP[o[0]][0]} on <span class="fr"><span>${o[1]}</span><i>${o[2]}</i></span></div>`).join("")}</div>`;
       R.stage.innerHTML = head + `<div id="pz"></div>`;
@@ -38,6 +42,7 @@
       R.ctl.querySelectorAll("[data-c]").forEach(b => b.addEventListener("click", () => { if (R.over || fixed) return; BP.sfx.tap(); setCut(+b.dataset.c); }));
       const tb = order.length > 1 ? order.map(o => R.button(TOP[o[0]][0], b => { cur = o[0]; tb.forEach(x => x.setAttribute("aria-pressed", String(x === b))); BP.sfx.tap(); }, "quiet")) : [];
       if (tb[0]) tb[0].setAttribute("aria-pressed", "true");
+      tb.forEach((b, j) => BP.piece(b, { spots: ".slice", can: () => !R.over, tap: () => true, drop: s => { if (!cuts) { R.msg("Cut the pizza first."); return; } on[+s.dataset.k] = order[j][0]; BP.sfx.pop(); draw(); } })); // a topping can be dragged onto a slice too
       R.button("Serve", () => {
         if (!cuts) return R.oops("Pick how many slices first.");
         for (const [t, a, d] of order) {

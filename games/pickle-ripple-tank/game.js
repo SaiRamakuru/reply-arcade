@@ -11,6 +11,7 @@
     css: `.rk { height: 14px; border-radius: 8px; background: #fff; overflow: hidden; margin: 0 0 8px; } .rk i { display: block; height: 100%; border-radius: 8px; } .stage canvas { max-height: 46vh; object-fit: contain; }`,
     round(R) {
       let P, L; for (;;) { P = { x: R.int(30, 210), y: R.int(120, 215) }; if (gap(P) < 12 || !calm(P).length) continue; L = R.int(LO * 2, HI * 2) / 2; if (rock(P, L) > .75) break; }
+      R.id = P.x + "," + P.y;
       const cv = document.createElement("canvas"); cv.width = cv.height = W * 2; cv.setAttribute("aria-label", "A pond with two droppers making ripples"); R.stage.appendChild(cv);
       const c = cv.getContext("2d"), off = document.createElement("canvas"); off.width = off.height = 120; const oc = off.getContext("2d"), img = oc && oc.createImageData(120, 120); if (c) c.scale(2, 2);
       R.ctl.innerHTML = `<div class="rk" aria-hidden="true"><i></i></div><label class="sld"><span>Wave size</span><input type="range" min="${LO}" max="${HI}" step="0.5" value="${L}"></label>`;

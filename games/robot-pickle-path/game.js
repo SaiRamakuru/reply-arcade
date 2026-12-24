@@ -7,7 +7,8 @@
   var TIERS = [
     { n: 4, rocks: 2, min: 3, max: 5, name: "Easy" },
     { n: 5, rocks: 5, min: 5, max: 7, name: "Medium" },
-    { n: 6, rocks: 9, min: 7, max: 10, name: "Brain stretch" }
+    { n: 6, rocks: 9, min: 7, max: 10, name: "Brain stretch" },
+    { n: 6, rocks: 13, min: 8, max: 12, name: "Maze" }
   ];
   var DIRS = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] };
   var ORDER = ["up", "left", "right", "down"];
@@ -102,7 +103,7 @@
   }
  .stage.rp { background: transparent; overflow: visible; padding: 2px; }`, cls: "rp",
     round(R) {
-      const lvl = makeLevel(R.n, R.i), n = lvl.n; let prog = [], running = false, pos = lvl.start.slice(), tries = 0, cells = "";
+      const lvl = makeLevel(R.int(1, 1e6), [[0, 1, 2], [1, 2, 2], [1, 2, 3]][R.level - 1][R.i]), n = lvl.n; let prog = [], running = false, pos = lvl.start.slice(), tries = 0, cells = "";
       for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { const k = r * n + c; cells += `<div class="cell${(r + c) % 2 ? " alt" : ""}" data-c="${k}">${lvl.rocks[k] ? ROCK : r === lvl.goal[0] && c === lvl.goal[1] ? JAR : ""}</div>`; }
       R.stage.innerHTML = `<div class="board" style="--n:${n}" aria-hidden="true">${cells}<div class="bot"><div class="bot-in">${ROBOT}</div></div></div>`;
       R.ctl.innerHTML = `<div class="program" aria-label="Your arrows"></div><div class="pad">${["up", "left", "down", "right"].map(d => `<button class="arrow ${d}" type="button" data-dir="${d}" aria-label="${d}">${arrow(d)}</button>`).join("")}</div><div class="acts"></div>`;

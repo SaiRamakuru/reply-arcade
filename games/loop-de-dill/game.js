@@ -16,11 +16,20 @@
     css: `.pg { display: flex; gap: 8px; margin-bottom: 10px; align-items: stretch; } .bx { flex: 1 1 0; background: #fff; border: 3px solid var(--sky); border-radius: 16px; padding: 6px; font-weight: 800; font-size: 14px; min-width: 0; } .bx.cur { border-color: var(--navy); background: #FFF9E5; } .bx .hd { display: flex; align-items: center; justify-content: space-between; min-height: 34px; gap: 6px; } .bx .st { display: flex; align-items: center; gap: 4px; } .bx .st button { width: 32px; height: 34px; border: 0; border-radius: 10px; background: var(--sky-soft); font: inherit; font-size: 20px; color: var(--navy); padding: 0; } .sl { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; } .sl button, .sl i { width: 36px; height: 36px; border-radius: 10px; border: 2px dashed var(--sky); background: transparent; padding: 4px; } .sl button { border: 0; background: var(--sky); } .sl button.on { background: var(--butter); } .sl svg { width: 100%; height: 100%; display: block; }
       .pal { display: grid; grid-template-columns: repeat(3, 1fr) 1.4fr; gap: 8px; } .pal .act { padding: 8px; } .pal svg { width: 30px; height: 30px; }`,
     round(R) {
-      const [body, k0, tail] = BP.shuffle(SETS[R.i], R.setRnd)[0]; let start, stones, jars, dir0;
-      for (;;) { // drop the path somewhere it fits
+      let body, k0, tail, start, stones, jars, dir0;
+      /* a program made up on the spot: a few steps with a turn in them, run 2 to 5 times, sometimes with a tail */
+      const made = () => {
+        const some = (n, end) => { for (;;) { const o = Array.from({ length: n }, () => R.pick(["F", "F", "L", "R"])); if (o.includes("F") && o.some(c => c !== "F") && !/[LR]{2}/.test(o.join("")) && (!end || o[n - 1] === "F")) return o; } };
+        if (R.i === 0) return [Array(R.int(1, 1 + R.level)).fill("F"), R.int(2, 5), []];
+        const n = R.int(3, 3 + Math.min(2, R.level)), b = some(n); if (b[0] !== "F" && b[n - 1] !== "F") b[0] = "F";
+        return [b, R.int(2, n > 4 ? 3 : 4), R.i === 3 ? some(R.int(2, 3), true) : []];
+      };
+      for (let tries = 0; ; tries++) {
+        [body, k0, tail] = tries % 40 < 36 && R.rnd() < .8 ? made() : R.pick(SETS[R.i]);
+        const plan = unroll(body, k0, tail), hops = plan.filter(q => q[0] === "F").length; if (hops < 3 || plan.length > 26) continue; // drop the path somewhere it fits
         dir0 = R.int(0, 3); let r = R.int(0, G - 1), c = R.int(0, G - 1), d = dir0, ok = true; start = [r, c]; stones = new Set([r * G + c]); jars = new Set();
         const all = unroll(body, k0, tail); all.forEach(([x], j) => { if (x === "F") { r += D[d][0]; c += D[d][1]; if (r < 0 || c < 0 || r >= G || c >= G) ok = false; stones.add(r * G + c); const nx = all.slice(j + 1).find(z => 1); if (!nx || nx[0] !== "F") jars.add(r * G + c); } else d = (d + (x === "R" ? 1 : 3)) % 4; });
-        if (ok) { jars.delete(start[0] * G + start[1]); break; }
+        if (ok && stones.size >= Math.max(4, hops * .7) && jars.size - (jars.has(start[0] * G + start[1]) ? 1 : 0) > 0) { jars.delete(start[0] * G + start[1]); break; }
       }
       const maxB = body.length + (R.i ? 1 : 0), maxT = tail.length; let B = [], T = [], reps = 2, box = "b", busy = false, got = new Set(), pos = start.slice(), dir = dir0, ang = dir0 * 90;
       const svg = R.svg(340, 340, ""); svg.style.maxHeight = "42vh";
@@ -58,7 +67,7 @@
         scene(); R.later(step, 200);
       }
       q("#go").addEventListener("click", go);
-      scene(); paint(); R.msg(["Only room for a step or two. Repeat it!", "Stairs! Find the bit that repeats.", "Go all the way round. What happens at each corner?", "Loop first, then the last few steps on their own."][R.i]);
+      scene(); paint(); R.msg(["Only room for a step or two. Repeat it!", "Find the bit that repeats.", "What repeats? Watch what happens at each corner.", "Loop first, then the last few steps on their own."][R.i]);
       R.helper(() => { B = body.slice(); T = tail.slice(); reps = k0; paint(); R.msg("This program works. Press Go!"); });
       R.sol = { body, k0, tail };
     }

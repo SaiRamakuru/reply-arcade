@@ -15,14 +15,27 @@
     ["What makes a shadow?", "Blocked light", "Cold air", "Loud sound"], ["Which sense uses your tongue?", "Taste", "Smell", "Sight"], ["Where do polar bears live?", "The Arctic", "Antarctica", "The desert"], ["Where do most penguins live?", "The south", "The north", "The jungle"],
     ["What covers most of Earth?", "Water", "Sand", "Forest"], ["What comes out of a volcano?", "Lava", "Honey", "Snow"], ["Which animal sleeps through winter?", "Hedgehog", "Horse", "Goldfish"], ["What do we call a group of stars that makes a picture?", "Constellation", "Rainbow", "Tornado"],
     ["What do your bones make together?", "Skeleton", "Muscle", "Skin"], ["Which force slows a sliding sock?", "Friction", "Magnetism", "Sunlight"], ["What do we call a baby plant?", "Seedling", "Acorn", "Pebble"], ["Which tool makes tiny things look bigger?", "Microscope", "Thermometer", "Compass"],
-    ["Which tool tells you how hot it is?", "Thermometer", "Ruler", "Scale"], ["Which tool points north?", "Compass", "Clock", "Magnifier"], ["A cucumber in salty water becomes a...", "Pickle", "Melon", "Pea"], ["Which one can you recycle?", "Glass jar", "Banana peel", "Snowman"]
+    ["Which tool tells you how hot it is?", "Thermometer", "Ruler", "Scale"], ["Which tool points north?", "Compass", "Clock", "Magnifier"], ["A cucumber in salty water becomes a...", "Pickle", "Melon", "Pea"], ["Which one can you recycle?", "Glass jar", "Banana peel", "Snowman"],
+    ["Which planet is closest to the Sun?", "Mercury", "Neptune", "Earth"], ["Which planet looks red?", "Mars", "Neptune", "Saturn"], ["What does a thirsty plant do?", "It droops", "It sings", "It jumps"], ["Which animal breathes with gills?", "Fish", "Whale", "Duck"],
+    ["What is steam made of?", "Water", "Smoke", "Sand"], ["Which one is a reptile?", "Snake", "Frog", "Mouse"], ["Which one is an amphibian?", "Frog", "Lizard", "Penguin"], ["What protects your brain?", "Skull", "Ribs", "Knee"],
+    ["What protects your heart and lungs?", "Ribs", "Skull", "Toes"], ["What do we call animals that hunt other animals?", "Predators", "Prey", "Plants"], ["Which material sticks to a magnet?", "Iron", "Wood", "Plastic"], ["What do seeds need to start growing?", "Water", "Paint", "Noise"],
+    ["What carries pollen from flower to flower?", "Bees", "Snails", "Moles"], ["Which season comes after winter?", "Spring", "Autumn", "Summer"], ["What melts when it gets warm?", "Ice", "Rock", "Wood"], ["Which one floats?", "Cork", "Coin", "Stone"],
+    ["What do we call a scientist who studies stars?", "Astronomer", "Baker", "Botanist"], ["Which bird can't fly?", "Ostrich", "Robin", "Eagle"], ["What is the center of an atom called?", "Nucleus", "Shell", "Crust"], ["Which travels faster?", "Light", "Sound", "A racing car"],
+    ["What do we call water falling from clouds?", "Rain", "Lava", "Steam"], ["Which animal makes silk?", "Silkworm", "Ladybug", "Snail"], ["What is the hard outside of an insect for?", "Protection", "Singing", "Eating"], ["What does a barometer measure?", "Air pressure", "Weight", "Length"]
   ];
+  /* and some made from numbers, so the pile of questions stays high */
+  const add = (q, a, x) => { const w = [...new Set([a + x, a - x, a + 1, a - 1])].filter(v => v > 0 && v !== a); Q.push([q, String(a), String(w[0]), String(w[1])]); };
+  [["ants", 6], ["spiders", 8], ["dogs", 4], ["owls", 2], ["cows", 4]].forEach(([n, l]) => [2, 3, 4, 5].forEach(k => add(`How many legs do ${k} ${n} have?`, k * l, l)));
+  [["triangles", 3], ["squares", 4], ["hexagons", 6]].forEach(([n, l]) => [2, 3, 4].forEach(k => add(`How many corners do ${k} ${n} have?`, k * l, l)));
+  [2, 3, 4].forEach(k => { add(`How many days are in ${k} weeks?`, k * 7, 7); add(`How many wheels do ${k} tricycles have?`, k * 3, 3); });
+  [[1, 60], [2, 120], [3, 180]].forEach(([k, a]) => Q.push([`How many minutes are in ${k} ${k > 1 ? "hours" : "hour"}?`, String(a), String(a + 40), String(a / 2)]));
+  [[1, 100], [2, 200], [3, 300]].forEach(([k, a]) => Q.push([`How many centimeters are in ${k} ${k > 1 ? "meters" : "meter"}?`, String(a), String(a / 10), String(a * 10)]));
   const BASE = 262, CW = 340, BH = 34;
   BP.run({
     key: "sap", title: "Stack-a-Pickle", per: 3, grace: 2,
     how: [["❓", "Answer right for a wide crate. Miss it and the crate is narrow."], ["👇", "Tap the scene to drop the crate."], ["⚖️", "Keep the weight over the middle, or it topples."]],
     round(R) {
-      const goal = 3 + R.i, qs = BP.shuffle(Q, R.setRnd); let qi = R.i * 12, blocks = [], cur = null, t = 0, falling = [], state = "ask";
+      const goal = 3 + R.i, qs = Array.from({ length: 12 }, () => R.deal("q", Q, x => x[0])); let qi = 0, blocks = [], cur = null, t = 0, falling = [], state = "ask";
       const colors = ["#F2B8A0", "#A8CFE8", "#F6DE8D", "#A9C79A", "#CCBFDD"];
       const svg = R.svg(CW, 300, `<rect width="340" height="300" fill="#E9F3F8"/><path d="M0 ${BASE + 14}h340v40H0z" fill="#A9C79A" stroke="${N}" stroke-width="4"/><rect x="110" y="${BASE}" width="120" height="16" rx="4" fill="#C9A98A" stroke="${N}" stroke-width="4"/><path d="M14 ${BASE - goal * BH + 4}h312" stroke="#D9776C" stroke-width="4" stroke-dasharray="10 8"/><text x="20" y="${BASE - goal * BH - 6}" font-size="15" font-weight="800" fill="${N}">Reach this line</text><g id="g"></g>`, `style="cursor:pointer"`);
       const g = svg.querySelector("#g");
