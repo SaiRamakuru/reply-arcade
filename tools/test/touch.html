@@ -65,7 +65,7 @@ async function special() {
   return l.join("\n");
 }
 (async function () {
-  if (q[1] === "show") { out.remove(); for (var g of q[2].split(",")) { var m = /^([\w-]+)(?::(\d)(l\d)?(w?)(?:@(\d+))?(?:!(\d))?)?$/.exec(g), f = await frame(m[1], m[2] ? "#s" + (m[5] || 5) + "r" + m[2] + (m[3] || "") : ""); if (m[6]) await visit(f, +m[6]); if (m[4]) { await wait(200); f.contentWindow.BPR.win("Two things take turns, so the ball comes next."); } } document.title = "shown"; return; }
+  if (q[1] === "show") { out.remove(); for (var g of q[2].split(",")) { var m = /^([\w-]+)(?::(\d)(l\d)?(w?)(?:@(\d+))?(?:!(\d))?)?$/.exec(g), f = await frame(m[1], m[2] ? "#s" + (m[5] || 5) + "r" + m[2] + (m[3] || "") + (m[4] ? "p" : "") : ""); if (m[6]) await visit(f, +m[6]); if (m[4]) { await wait(200); f.contentWindow.BPR.win("Two things take turns, so the ball comes next."); } } document.title = "shown"; return; }
   out.textContent = W + " x " + H + "\n"; localStorage.clear();
   if (q[1] === "special" || q[1] === "all") out.textContent += await special() + "\n";
   if (q[1] !== "special") { var list = q[1] === "all" ? ALL : q[1].split(","); for (var i = 0; i < list.length; i += 4) out.textContent += (await Promise.all(list.slice(i, i + 4).map(check))).join("\n") + "\n"; }

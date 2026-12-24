@@ -303,7 +303,7 @@ def icons():
 if __name__ == "__main__":
     if "--icons" in sys.argv: icons()
     put("app/hills.svg", scene.hills())
-    put("app/path.js", "/* Written by tools/build.py: the order of the journey for each age. */\nwindow.BPPath = " + json.dumps({k: [[s, BY[s][2]] for s in v] for k, v in PATH.items()}, ensure_ascii=False) + ";\n")
+    put("app/path.js", "/* Written by tools/build.py: the order of the journey for each age. */\nwindow.BPPath = " + json.dumps({k: [[s, BY[s][2]] for s in v] for k, v in PATH.items()}, ensure_ascii=False) + ";\n/* the puppy, feet on 0,0, about 100 tall: tools/art.py */\nwindow.BPPup = " + json.dumps(art.puppy()) + ";\n")
     code = sorted([f for f in glob.glob(f"{ROOT}/app/*") if os.path.isfile(f)] + glob.glob(f"{ROOT}/games/*/*.js") + glob.glob(f"{ROOT}/tools/*.py") + [f"{ROOT}/tools/sw.src.js"])
     puppy_css()
     V = hashlib.sha256(b"".join(open(f, "rb").read() for f in code)).hexdigest()[:10]

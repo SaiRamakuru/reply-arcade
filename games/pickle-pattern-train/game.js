@@ -24,9 +24,9 @@
     ["abac", "Four wagons, " + AGAIN], ["abcb", "Four wagons, " + AGAIN], ["abbc", "Four wagons, " + AGAIN], ["aabc", "Four wagons, " + AGAIN]
   ];
   const GROUP = [[0, 1, 2], [1, 2, 3, 4], [3, 4, 5, 6, 7, 8]];
-  const ENGINE = `<svg viewBox="0 0 78 84"><g class="puffs" fill="#fff" stroke="${N}" stroke-width="2.500"><circle cx="20" cy="8" r="5"/><circle cx="20" cy="8" r="5"/><circle cx="20" cy="8" r="5"/></g><path d="M14 18h13l-3 18h-7z" fill="#A8CFE8" ${s}/><rect x="8" y="34" width="48" height="30" rx="9" fill="#A9C79A" ${s}/><rect x="46" y="12" width="28" height="52" rx="5" fill="#F2B8A0" ${s}/><rect x="52" y="20" width="16" height="15" rx="3" fill="#fff" ${s}/><circle cx="17" cy="47" r="4.500" fill="#F6DE8D" ${s}/><path d="M42 8h36" ${s}/><path d="M8 62l-7 9h12z" fill="#CCBFDD" ${s}/></svg><i class="wl big" style="left:15%"></i><i class="wl big" style="left:60%"></i>`;
+  const ENGINE = `<svg viewBox="0 0 78 84"><g class="puffs" fill="#fff" stroke="${N}" stroke-width="2.500"><circle cx="20" cy="8" r="5"/><circle cx="20" cy="8" r="5"/><circle cx="20" cy="8" r="5"/></g><path d="M14 18h13l-3 18h-7z" fill="#A8CFE8" ${s}/><rect x="8" y="34" width="48" height="30" rx="9" fill="#A9C79A" ${s}/><rect x="46" y="12" width="28" height="52" rx="5" fill="#F2B8A0" ${s}/><rect x="52" y="20" width="16" height="15" rx="3" fill="#fff" ${s}/><circle cx="17" cy="47" r="4.500" fill="#F6DE8D" ${s}/><g id="pal" class="peek">${BP.pupAt(53, 57, 34, "ride")}</g><path d="M42 8h36" ${s}/><path d="M8 62l-7 9h12z" fill="#CCBFDD" ${s}/></svg><i class="wl big" style="left:15%"></i><i class="wl big" style="left:60%"></i>`;
   BP.run({
-    key: "ppt", title: "Pickle Pattern Train", per: 5, grace: 1,
+    key: "ppt", title: "Pickle Pattern Train", pup: "ride", per: 5, grace: 1,
     how: [["🚂", "Say the wagons out loud from left to right."], ["🔁", "Find the part that repeats."], ["👆", "Tap what goes in the empty wagon. Then off it rolls, and the next train comes."]],
     css: `.ptw { position: relative; overflow: hidden; padding: 44px 6px 42px; background: linear-gradient(#DCEBF5 0 62%, #C4DDB9 62%); }
       .ptw::after { content: ""; position: absolute; left: 0; right: 0; bottom: 18px; height: 6px; background: var(--navy); opacity: .5; }
@@ -60,7 +60,8 @@
       const pt = R.stage.querySelector(".pt"), wag = k => R.stage.querySelector(`.wag[data-w="${k}"]`), wheels = [...R.stage.querySelectorAll(".wl")];
       /* the whole train moves, wheels and all: from is where it starts, to is where it ends, in train lengths */
       const roll = (from, to, ms, ease) => { let t = 0, toot = 0; pt.classList.add("go"); const W = (R.stage.clientWidth || 340) + 40; R.loop(dt => { t += dt * 1000; const p = Math.min(1, t / ms), x = (from + (to - from) * ease(p)) * W; pt.style.transform = p < 1 || to ? `translateX(${x.toFixed(1)}px)` : ""; wheels.forEach(o => { o.style.transform = `rotate(${(x / 10 * 57.3).toFixed(0)}deg)`; }); if ((toot += dt) > .22 && p < .9) { toot = 0; BP.tone(150, .06, { type: "triangle", vol: .05 }); BP.tone(110, .06, { type: "triangle", vol: .04, at: .08 }); } if (p === 1) { if (!to) pt.classList.remove("go"); return false; } }); };
-      R.leave = () => { BP.tone(520, .22, { vol: .05 }); BP.tone(660, .3, { vol: .05, at: .05 }); roll(0, -1, 1400, p => p * p); R.trip.come = true; return 1400; };
+      R.leave = () => { R.trip.pup = R.pup; pal.classList.toggle("up", R.pup); BP.tone(520, .22, { vol: .05 }); BP.tone(660, .3, { vol: .05, at: .05 }); roll(0, -1, 1400, p => p * p); R.trip.come = true; return 1400; };
+      const pal = R.stage.querySelector("#pal"); if (R.trip.pup) { pal.classList.add("up"); R.trip.pup = false; R.later(() => pal.classList.remove("up"), 1700); }
       if (R.trip.come && !R.calm) { pt.style.transform = "translateX(110%)"; roll(1, 0, 1300, p => 1 - (1 - p) * (1 - p)); }
       let g = 0; wag(gaps[0]).classList.add("now");
       const spoken = () => cars.map((v, k) => gaps.includes(k) && k >= gaps[g] ? "what?" : v).join(", ");

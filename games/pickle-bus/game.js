@@ -9,7 +9,7 @@
   const road = `<path d="M10 240h46M95 240h46M180 240h46M265 240h46" stroke="#fff" stroke-width="5"/>`;
   const wheel = x => `<g transform="translate(${x} 206)"><circle r="22" fill="#6E879C" ${s}/><g class="wh"><circle r="13" fill="#FBF7EE" ${t}/><path d="M0-12V12M-12 0H12M-8.500-8.500L8.500 8.500M8.500-8.500L-8.500 8.500" stroke="${N}" stroke-width="2.600"/><circle r="4" fill="#F2B8A0" stroke="${N}" stroke-width="2.400"/></g></g>`;
   BP.run({
-    key: "pbus", title: "Pickle Bus", per: 4, grace: 1,
+    key: "pbus", title: "Pickle Bus", pup: "ride", per: 4, grace: 1,
     how: [["🚏", "Tap the pickles to help them on or off the bus."], ["🔢", "Then tell the driver how many are on board."], ["🚌", "The bus drives to the next stop by itself. It has 10 seats: 5 on top, 5 below."]],
     css: `.rider { cursor: pointer; } .rider.hop > g { transform-box: fill-box; transform-origin: 50% 100%; animation: bushop .42s ease-out; } @keyframes bushop { 0% { transform: translateY(-16px) scale(.8, 1.15); } 60% { transform: translateY(0) scale(1.12, .9); } }`,
     round(R) {
@@ -29,7 +29,7 @@
       const g = (x, y, k, h, hop) => `<g class="rider${hop ? " hop" : ""}" data-c="${k}" tabindex="0" role="button" aria-label="Pickle"><rect x="${x - 19}" y="${y - h - 6}" width="38" height="${h + 12}" fill="transparent"/><g>${BP.pkAt(x, y, h, { c: COL[k] })}</g></g>`;
       const seats = Array.from({ length: 10 }, (_, k) => { const [x, y] = seat(k); return `<rect x="${x - 19}" y="${y - 44}" width="38" height="50" rx="8" fill="#fff" stroke="${N}" stroke-width="3"/>`; }).join("");
       const svg = R.svg(340, 290, `<rect width="340" height="290" fill="#DCEBF5"/><g id="far">${tile}<g transform="translate(${TILE} 0)">${tile}</g></g><path d="M0 222h340v68H0z" fill="#C3CDD5"/><g id="near">${road}<g transform="translate(${TILE} 0)">${road}</g></g>` +
-        `<g id="bus"><rect x="34" y="28" width="282" height="176" rx="24" fill="#F6DE8D" ${s}/><path d="M34 158h282" ${s}/><rect x="278" y="58" width="38" height="50" rx="6" fill="#fff" ${s}/><path d="M316 170h8v14h-8" fill="#F2B8A0" ${t}/><path d="M34 182h-9" ${s}/>${seats}<g id="on"></g>${wheel(92)}${wheel(256)}</g>` +
+        `<g id="bus"><rect x="34" y="28" width="282" height="176" rx="24" fill="#F6DE8D" ${s}/><path d="M34 158h282" ${s}/><rect x="278" y="58" width="38" height="50" rx="6" fill="#fff" ${s}/><clipPath id="win"><rect x="280" y="60" width="34" height="46" rx="4"/></clipPath><g clip-path="url(#win)"><g id="pal" class="peek${R.trip.pup ? " up" : ""}">${R.trip.pup || !R.calm ? BP.pupAt(290, 118, 40, "ride") : ""}</g></g><path d="M316 170h8v14h-8" fill="#F2B8A0" ${t}/><path d="M34 182h-9" ${s}/>${seats}<g id="on"></g>${wheel(92)}${wheel(256)}</g>` +
         `<g id="post"><path d="M34 284V226" stroke="${N}" stroke-width="6" stroke-linecap="round"/><rect x="10" y="190" width="48" height="40" rx="10" fill="#6FA3CF" ${t}/><path d="M22 200h24v15H22zM22 207h24" fill="none" stroke="#fff" stroke-width="3"/><circle cx="28" cy="219" r="3" fill="#fff"/><circle cx="41" cy="219" r="3" fill="#fff"/></g>` + `<g id="stop"></g>`);
       const q = x => svg.querySelector(x), on = q("#on"), stop = q("#stop"), wh = svg.querySelectorAll(".wh"); let gone = R.trip.at || 0;
       const at = d => { const m = ((gone + d) % TILE + TILE) % TILE; q("#near").setAttribute("transform", `translate(${-m.toFixed(1)} 0)`); const f = (((gone + d) * .4) % TILE + TILE) % TILE; q("#far").setAttribute("transform", `translate(${-f.toFixed(1)} 0)`); wh.forEach(w => w.setAttribute("transform", `rotate(${((gone + d) * 2.6 % 360).toFixed(1)})`)); };
@@ -66,9 +66,9 @@
         R.sol = want;
       }
       /* off to the next stop: this one slides away behind, the next one comes in from the front */
-      R.leave = () => { roll(420, 1300, p => p * p, 0, () => { R.trip.at = gone; }); R.trip.come = true; return 1300; };
+      R.leave = () => { R.trip.pup = R.pup; q("#pal").classList.toggle("up", R.pup); roll(420, 1300, p => p * p, 0, () => { R.trip.at = gone; }); R.trip.come = true; return 1300; };
       crowd(); paint(); at(0);
-      if (R.trip.come && !R.calm) { roll(420, 1300, p => 1 - (1 - p) * (1 - p), 420, () => { R.trip.at = gone; R.trip.come = false; }); people(420); }
+      if (R.trip.come && !R.calm) { roll(420, 1300, p => 1 - (1 - p) * (1 - p), 420, () => { R.trip.at = gone; R.trip.come = false; R.trip.pup = false; q("#pal").classList.remove("up"); }); people(420); }
       if (!steps.length) ask(); else { R.sol = null; call(); }
     }
   });

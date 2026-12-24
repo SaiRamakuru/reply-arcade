@@ -305,3 +305,8 @@ footer > b { font-family: var(--f-pixel); font-weight: 400; font-size: 10px; col
 .pup-tail { transform-origin: -47px -42px; animation: pup-tail 0.32s ease-in-out infinite alternate; }
 @keyframes pup-tail { from { transform: rotate(9deg); } to { transform: rotate(-9deg); } }
 /* end of the puppy */
+/* the puppy in a game: on the Next button, or riding along */
+.go-on .pal { position: absolute; left: 14px; bottom: 0; width: auto; height: 100%; }
+.ride .pup-hop, .ride .pup-back, .ride .pup-front, .ride .pup-head { animation: none; }
+.ride .pup-earl, .ride .pup-earr { animation-duration: 1.6s; }
+.peek { transition: transform .3s ease-out; transform: translateY(110%) scale(.4); transform-box: fill-box; transform-origin: 50% 100%; } .peek.up { transform: none; }

@@ -49,6 +49,10 @@
   const pk = o => `<svg viewBox="12 2 40 62" aria-hidden="true">${pkG(o)}</svg>`;
   const pkAt = (x, y, h, o) => { const s = h / 62; return `<g transform="translate(${x - 32 * s} ${y - 62 * s}) scale(${s})">${pkG(o)}</g>`; }; // feet at x,y
 
+  /* the puppy, about h tall, feet at x,y. cls "ride": only its head, looking out of a window */
+  const head = () => { const s = window.BPPup || ""; return s.slice(s.indexOf('<g class="pup-head"')); };
+  const pupAt = (x, y, h, cls) => `<g transform="translate(${x} ${y}) scale(${(h / 100).toFixed(3)})"><g class="pup ${cls || ""}"><g class="pup-hop">${cls === "ride" ? head() : window.BPPup || ""}</g></g></g>`;
+
   /* ---------- pieces you can drag, or tap and then tap a spot ---------- */
   let held = null;
   function hold(el) { if (held) held.classList.remove("held"); held = el; if (el) el.classList.add("held"); }
@@ -153,7 +157,7 @@
     let fixed = 0, set = 0, i = 0, marks = [], clean = [], R = null, trip = {}, going = null;
     /* how hard: 0 to 14, kept per child and game. Up one after a clean round, down after a hard one. R.level is 1, 2 or 3 of it */
     let skill = BP.get(cfg.key + ".lv"); skill = skill === null || skill === "" || isNaN(+skill) ? ((window.BPGo ? window.BPGo.level() : 1) - 1) * 5 : +skill;
-    let ease = false;
+    let ease = false, alone = 1; // alone: rounds since the puppy last came by
     const level = () => fixed || Math.max(1, Math.min(3, 1 + Math.floor(skill / 5)) - (ease ? 1 : 0));
     /* the last puzzles this child saw in this game, so none comes back while there are others */
     let seen = String(BP.get(cfg.key + ".seen") || "").split(" ").filter(Boolean);
@@ -231,6 +235,7 @@
       R = {
         n: set, i, per: cfg.per, level: level(), trip, calm: calm(), first: [""], rnd: BP.rng((hash(cfg.key) ^ Math.imul(set, 7919) ^ Math.imul(i + 1, 104729) ^ Math.imul(salt, 15485863)) >>> 0),
         setRnd: BP.rng((hash(cfg.key) ^ Math.imul(set, 7919)) >>> 0),
+        pup: false, // true when the puppy comes along this time. cfg.pup: the game shows it itself (like riding the bus), else it stands on the Next button
         stage, ctl, get over() { return over; }, get misses() { return misses; },
         int(a, b) { return a + Math.floor(this.rnd() * (b - a + 1)); },
         pick(a) { return a[Math.floor(this.rnd() * a.length)]; },
@@ -275,6 +280,7 @@
         win(line, o) {
           if (over) return;
           over = true; hold(null);
+          R.pup = alone < 0 || (alone > 0 && Math.random() < .4); alone = alone < 0 ? alone : R.pup ? 0 : alone + 1;
           const star = !helped && misses <= (cfg.grace === undefined ? 2 : cfg.grace) && !(o && o.star === false);
           marks.push(star); dots(); sfx.good();
           const last = i === cfg.per - 1, total = marks.filter(Boolean).length;
@@ -295,7 +301,7 @@
           const stars = last ? ` <span class="score" aria-label="${total} of ${cfg.per} stars"><i class="st"></i>${total}/${cfg.per}</span>` : "";
           res.innerHTML = up
             ? `<section class="nres" aria-label="Result"><p class="nres-h">${head}${stars}</p><p class="nres-sub line">${BP.esc(line)}</p><div class="nap small" aria-hidden="true">${pk({ face: "sleep" })}</div><p class="nres-sub">Time for a rest. Your games will wait for you.</p><div class="pk-acts one"><a class="pk-act" href="${HOME}">Done</a></div></section>`
-            : `<section class="nres on" aria-label="Result" data-tap><p class="nres-sub line"><b>${head}${stars}</b> <span>${BP.esc(line)}</span></p>${lead ? `<p class="nres-sub">Next game: <b>${BP.esc(lead.title)}</b></p>` : ""}<button class="go-on" id="next" type="button"><i></i><span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M11 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></section>${lead ? `<button class="act quiet stay" id="stay" type="button">Stay in this game</button>` : ""}`;
+            : `<section class="nres on" aria-label="Result" data-tap><p class="nres-sub line"><b>${head}${stars}</b> <span>${BP.esc(line)}</span></p>${lead ? `<p class="nres-sub">Next game: <b>${BP.esc(lead.title)}</b></p>` : ""}<button class="go-on" id="next" type="button"><i></i>${R.pup && !cfg.pup ? `<svg class="pal" viewBox="-70 -136 136 142" aria-hidden="true">${pupAt(0, 0, 100)}</svg>` : ""}<span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M11 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></section>${lead ? `<button class="act quiet stay" id="stay" type="button">Stay in this game</button>` : ""}`;
           let left = 1e9; // ms until the next puzzle starts by itself
           if (up) document.body.classList.add("resting");
           else {
@@ -356,8 +362,8 @@
     /* a set that play time cut short picks up where it stopped */
     try { const p = JSON.parse(BP.get(cfg.key + ".part")); if (p && p.n === set && p.m.length < cfg.per) { marks = p.m; i = marks.length; } } catch (e) {}
     BP.set(cfg.key + ".part", "");
-    const q = /^#s(\d+)r(\d)(?:l([123]))?$/.exec(location.hash || ""); // a direct link to one round, for checking
-    if (q) { set = +q[1]; i = Math.min(cfg.per - 1, +q[2] - 1); fixed = +q[3] || 1; }
+    const q = /^#s(\d+)r(\d)(?:l([123]))?(p)?$/.exec(location.hash || ""); // a direct link to one round, for checking
+    if (q) { set = +q[1]; i = Math.min(cfg.per - 1, +q[2] - 1); fixed = +q[3] || 1; if (q[4]) alone = -1; }
     BP.wireVoice();
     if (Go && Go.resting()) { rest(); return; }
     go();
@@ -365,5 +371,5 @@
   }
 
   const an = w => (/^[aeiou]/i.test(w) ? "an " : "a ") + w;
-  Object.assign(BP, { an, run, tone, sfx, pk, pkG, pkAt, piece, hold, NAVY });
+  Object.assign(BP, { an, run, tone, sfx, pk, pkG, pkAt, pupAt, piece, hold, NAVY });
 })();
