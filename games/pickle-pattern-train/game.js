@@ -28,26 +28,26 @@
   BP.run({
     key: "ppt", title: "Pickle Pattern Train", per: 5, grace: 1,
     how: [["🚂", "Say the wagons out loud from left to right."], ["🔁", "Find the part that repeats."], ["👆", "Tap what goes in the empty wagon. Then off it rolls, and the next train comes."]],
-    css: `.ptw { position: relative; overflow: hidden; padding: 34px 8px 40px; background: linear-gradient(#DCEBF5 0 62%, #C4DDB9 62%); }
+    css: `.ptw { position: relative; overflow: hidden; padding: 44px 6px 42px; background: linear-gradient(#DCEBF5 0 62%, #C4DDB9 62%); }
       .ptw::after { content: ""; position: absolute; left: 0; right: 0; bottom: 18px; height: 6px; background: var(--navy); opacity: .5; }
       .ptw .hl { position: absolute; left: 0; right: 0; bottom: 36%; height: 44px; opacity: .7; }
-      .pt { position: relative; display: flex; gap: 4px; align-items: flex-end; z-index: 1; } .pt.go { will-change: transform; }
-      .pt-eng { flex: 0 0 62px; position: relative; } .pt-eng svg { display: block; width: 100%; overflow: visible; }
-      .wag { flex: 1 1 0; min-width: 0; height: 58px; border: 4px solid var(--navy); border-top: 0; border-radius: 0 0 12px 12px; background: #fff; display: flex; align-items: center; justify-content: center; position: relative; font-size: 20px; font-weight: 800; }
-      .wag svg { width: 88%; height: 46px; } .wag.gap { background: #FFF6D2; border-style: dashed; border-top: 4px dashed var(--navy); border-radius: 12px; } .wag.now { background: var(--butter); }
+      .pt { position: relative; display: flex; gap: 3px; align-items: flex-end; z-index: 1; } .pt.go { will-change: transform; }
+      .pt-eng { flex: 0 0 66px; position: relative; } .pt-eng svg { display: block; width: 100%; overflow: visible; }
+      .wag { flex: 1 1 0; min-width: 0; height: 74px; border: 4px solid var(--navy); border-top: 0; border-radius: 0 0 12px 12px; background: #fff; display: flex; align-items: center; justify-content: center; position: relative; font-size: 24px; font-weight: 800; }
+      .wag svg { width: 94%; height: 58px; } .wag.gap { background: #FFF6D2; border-style: dashed; border-top: 4px dashed var(--navy); border-radius: 12px; } .wag.now { background: var(--butter); }
       .wag.in svg, .wag.in span { animation: ptin .4s ease-out; } @keyframes ptin { 0% { transform: translateY(-26px) scale(1.25); } 70% { transform: scale(1.12, .9); } }
       .wl { position: absolute; bottom: -18px; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--navy); background: linear-gradient(var(--navy), var(--navy)) center / 2px 100% no-repeat, linear-gradient(var(--navy), var(--navy)) center / 100% 2px no-repeat, #F6DE8D; } .wag .wl { left: 2px; } .wag .wl + .wl { left: auto; right: 2px; } .wl.big { width: 24px; height: 24px; bottom: -16px; }
       .puffs circle { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; } .go .puffs circle { animation: ptpuff 1s ease-out infinite; } .go .puffs circle:nth-child(2) { animation-delay: .33s; } .go .puffs circle:nth-child(3) { animation-delay: .66s; } @keyframes ptpuff { 0% { opacity: .95; transform: translate(0, 0) scale(.6); } 100% { opacity: 0; transform: translate(26px, -20px) scale(1.9); } }`,
     round(R) {
       let u, cars, gaps, text, fact, opts; const nums = R.i === 4, lv = R.level;
       if (nums) {
-        const up = R.pick(lv === 1 ? [1, 2, 2, 3] : lv === 2 ? [2, 3, 4, 5, 10] : [3, 4, 5, 6, 10]), down = lv > 1 && R.rnd() < .4, n = 6;
+        const up = R.pick(lv === 1 ? [1, 2, 2, 3] : lv === 2 ? [2, 3, 4, 5, 10] : [3, 4, 5, 6, 10]), down = lv > 1 && R.rnd() < .4, n = 5;
         const st = up === 10 ? 10 * R.int(1, 3) : up === 5 ? 5 * R.int(1, 5) : R.int(1, lv === 1 ? 6 : 12); cars = Array.from({ length: n }, (_, k) => st + up * k); if (down) cars.reverse();
-        gaps = [R.int(lv === 1 ? 3 : 1, 5)]; text = down ? "The numbers shrink. Which one is missing?" : "The numbers grow. Which one is missing?"; fact = `It goes ${down ? "down" : "up"} by ${up} each time.`;
+        gaps = [R.int(lv === 1 ? 3 : 1, 4)]; text = down ? "The numbers shrink. Which one is missing?" : "The numbers grow. Which one is missing?"; fact = `It goes ${down ? "down" : "up"} by ${up} each time.`;
         const v = cars[gaps[0]]; opts = R.mix([v, v + 1, v - 1]);
       } else {
         const abc = R.mix(KEYS).slice(0, 4), pool = GROUP[Math.min(2, lv - 1 + (R.i === 3 ? 1 : 0))]; u = UNITS[R.pick(pool)]; fact = u[1];
-        const p = u[0], n = p.length === 4 && lv > 1 ? 7 : 6; cars = Array.from({ length: n }, (_, k) => abc["abc".indexOf(p[k % p.length])]);
+        const p = u[0], n = p.length === 4 && lv > 1 ? 7 : p.length === 2 || (p.length === 3 && lv === 1 && R.i < 2) ? 5 : 6; cars = Array.from({ length: n }, (_, k) => abc["abc".indexOf(p[k % p.length])]);
         const ok = cars.map((_, k) => k).filter(k => k > 0 && (k - p.length >= 0 || (k + p.length < n && k > 1))); // the same place in another go-round has to be on show
         gaps = R.i < 2 && lv === 1 ? [n - 1] : [R.pick(ok)];
         if (R.i === 3) { const more = ok.filter(k => Math.abs(k - gaps[0]) > 1 && Math.abs(k - gaps[0]) !== p.length); if (more.length) gaps = [gaps[0], R.pick(more)].sort((a, b) => a - b); }
