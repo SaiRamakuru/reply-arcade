@@ -64,8 +64,17 @@ async function special() {
   l.push((!before && w.BPR.over ? "ok   " : "FAIL ") + "the lid goes on by itself at " + goal); f.remove();
   return l.join("\n");
 }
+/* play a round that is answered with big buttons, the right way */
+async function answer(f) {
+  var w = f.contentWindow, R = w.BPR, d = w.document;
+  for (var n = 0; n < 24 && !R.over; n++) {
+    var a = typeof R.sol === "function" ? R.sol() : R.sol; if (Array.isArray(a)) a = a[Math.min(a.length - 1, d.querySelectorAll(".wag.in").length)];
+    var b = [].find.call(d.querySelectorAll(".opt"), function (o) { return a !== null && a !== undefined && (o.getAttribute("aria-label") === String(a) || o.textContent.trim() === String(a)); }) || (a === null && d.querySelector(R.ch > 0 ? "#stop .rider" : "#on .rider"));
+    if (!b) return; b.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); await wait(R.over ? 0 : 1000);
+  }
+}
 (async function () {
-  if (q[1] === "show") { out.remove(); for (var g of q[2].split(",")) { var m = /^([\w-]+)(?::(\d)(l\d)?(w?~?)(?:@(\d+))?(?:!(\d))?)?$/.exec(g), f = await frame(m[1], m[2] ? "#s" + (m[5] || 5) + "r" + m[2] + (m[3] || "") + (m[4] ? "p" : "") : ""); if (m[6]) await visit(f, +m[6]); if (m[4]) { await wait(200); f.contentWindow.BPR.win("Two things take turns, so the ball comes next."); if (m[4] === "w~") { var w = f.contentWindow, x = w.document.createElement("i"); x.className = "pa-scrim"; x.style.display = "none"; w.document.body.appendChild(x); w.BPR.leave(); await wait(420); w.requestAnimationFrame = function () { return 0; }; } } } document.title = "shown"; return; }
+  if (q[1] === "show") { out.remove(); for (var g of q[2].split(",")) { var m = /^([\w-]+)(?::(\d)(l\d)?(w?~?)(?:@(\d+))?(?:!(\d))?)?$/.exec(g), f = await frame(m[1], m[2] ? "#s" + (m[5] || 5) + "r" + m[2] + (m[3] || "") + (m[4] ? "p" : "") : ""); if (m[6]) await visit(f, +m[6]); if (m[4]) { await wait(200); await answer(f); if (!f.contentWindow.BPR.over) f.contentWindow.BPR.win("Two things take turns, so the ball comes next."); if (m[4] === "w~") { var w = f.contentWindow, x = w.document.createElement("i"); x.className = "pa-scrim"; x.style.display = "none"; w.document.body.appendChild(x); w.BPR.leave(); await wait(420); w.requestAnimationFrame = function () { return 0; }; } } } document.title = "shown"; return; }
   out.textContent = W + " x " + H + "\n"; localStorage.clear();
   if (q[1] === "special" || q[1] === "all") out.textContent += await special() + "\n";
   if (q[1] !== "special") { var list = q[1] === "all" ? ALL : q[1].split(","); for (var i = 0; i < list.length; i += 4) out.textContent += (await Promise.all(list.slice(i, i + 4).map(check))).join("\n") + "\n"; }
