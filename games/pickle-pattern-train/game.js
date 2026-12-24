@@ -33,7 +33,7 @@
       .ptw .hl { position: absolute; left: 0; right: 0; bottom: 36%; height: 44px; opacity: .7; }
       .pt { position: relative; display: flex; gap: 3px; align-items: flex-end; z-index: 1; } .pt.go { will-change: transform; }
       .pt-eng { flex: 0 0 66px; position: relative; } .pt-eng svg { display: block; width: 100%; overflow: visible; }
-      .wag { flex: 1 1 0; min-width: 0; height: 74px; border: 4px solid var(--navy); border-top: 0; border-radius: 0 0 12px 12px; background: #fff; display: flex; align-items: center; justify-content: center; position: relative; font-size: 24px; font-weight: 800; }
+      .wag { flex: 1 1 0; min-width: 0; height: 74px; border: 4px solid var(--navy); border-radius: 9px 9px 12px 12px; background: #fff; display: flex; align-items: center; justify-content: center; position: relative; font-size: 24px; font-weight: 800; }
       .wag svg { width: 94%; height: 58px; } .wag.gap { background: #FFF6D2; border-style: dashed; border-top: 4px dashed var(--navy); border-radius: 12px; } .wag.now { background: var(--butter); }
       .wag.in svg, .wag.in span { animation: ptin .4s ease-out; } @keyframes ptin { 0% { transform: translateY(-26px) scale(1.25); } 70% { transform: scale(1.12, .9); } }
       .wl { position: absolute; bottom: -18px; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--navy); background: linear-gradient(var(--navy), var(--navy)) center / 2px 100% no-repeat, linear-gradient(var(--navy), var(--navy)) center / 100% 2px no-repeat, #F6DE8D; } .wag .wl { left: 2px; } .wag .wl + .wl { left: auto; right: 2px; } .wl.big { width: 24px; height: 24px; bottom: -16px; }
