@@ -285,6 +285,10 @@ def lost():
 <style>body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#D3E3EA;color:#3E5C76;font:700 20px/1.4 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;text-align:center}}svg{{width:120px;height:120px}}a{{display:inline-block;background:#A9C79A;color:#3E5C76;border-radius:18px;padding:14px 22px;text-decoration:none}}</style></head>
 <body><main>{FACE}<p>This jar is empty.</p><p><a href="/">Back to the games</a></p></main></body></html>
 '''
+def puppy_css():  # the puppy's hop is written once, in tools/art.py
+    a, b = "/* The puppy: made by css() in tools/art.py */\n", "/* end of the puppy */"; f = f"{ROOT}/app/look.css"; t = open(f).read(); i, j = t.index(a) + len(a), t.index(b)
+    n = t[:i] + art.css() + "\n" + t[j:]
+    if n != t: open(f, "w").write(n)
 def mark(f): return hashlib.sha256(open(f"{ROOT}/{f}", "rb").read()).hexdigest()[:10]  # a fingerprint: a recording is only fetched again when it changed
 def put(path, text, mode="w"):
     os.makedirs(os.path.dirname(f"{ROOT}/{path}") or ".", exist_ok=True)
@@ -301,6 +305,7 @@ if __name__ == "__main__":
     put("app/hills.svg", scene.hills())
     put("app/path.js", "/* Written by tools/build.py: the order of the journey for each age. */\nwindow.BPPath = " + json.dumps({k: [[s, BY[s][2]] for s in v] for k, v in PATH.items()}, ensure_ascii=False) + ";\n")
     code = sorted([f for f in glob.glob(f"{ROOT}/app/*") if os.path.isfile(f)] + glob.glob(f"{ROOT}/games/*/*.js") + glob.glob(f"{ROOT}/tools/*.py") + [f"{ROOT}/tools/sw.src.js"])
+    puppy_css()
     V = hashlib.sha256(b"".join(open(f, "rb").read() for f in code)).hexdigest()[:10]
     assert {g[0] for g in ALL} == set(art.ART) == {os.path.basename(os.path.dirname(f)) for f in glob.glob(f"{ROOT}/games/*/game.js")}
     for s, k, t, tag, d in ALL: put(f"games/{s}/index.html", game(s, t, d))

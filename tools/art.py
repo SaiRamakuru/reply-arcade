@@ -49,7 +49,9 @@ def tile(slug):
 BABY = f'''<path d="M32 8q-2-8 5-10 8-1 9 5-6 6-14 5z" fill="{DEEP}" stroke="{N}" stroke-width="2.6" stroke-linejoin="round"/><path d="M31 8c11-.7 18.500 6 20.300 17 1.500 9.500 1.200 17-.6 23.500C48.500 57.500 42 62 32 62s-17-5-19-14c-1.700-8-1.500-17 .2-25C15 13.500 21.500 8.600 31 8z" fill="{SAGE}" stroke="{N}" stroke-width="3" stroke-linejoin="round"/><path d="M18 24c-1.800 7-1.600 14 0 20" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="29" r="4" fill="{N}"/><circle cx="40" cy="29" r="4" fill="{N}"/><circle cx="25.500" cy="27.500" r="1.300" fill="#fff"/><circle cx="41.500" cy="27.500" r="1.300" fill="#fff"/><path d="M26 38q6 6.500 12 0" fill="none" stroke="{N}" stroke-width="3" stroke-linecap="round"/><circle cx="18.500" cy="36.500" r="3.200" fill="{COR}"/><circle cx="45.500" cy="36.500" r="3.200" fill="{COR}"/><circle cx="26" cy="52" r="1.700" fill="{DEEP}"/><circle cx="37" cy="54" r="1.700" fill="{DEEP}"/><circle cx="21" cy="17" r="1.700" fill="{DEEP}"/>'''
 def face(): return f'<svg viewBox="4 -6 56 72" aria-hidden="true">{BABY}</svg>'
 def star(cls): return f'<svg class="spark {cls}" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.400 6.600L19 10l-6.600 2.400L10 19l-2.400-6.600L1 10l6.600-2.400z" fill="{BUT}"/></svg>'
-GOLD, CREAM, EAR = "#E8C48A", "#F7E6C6", "#D2A264"  # the puppy's coat
+GOLD, CREAM, EAR, RED = "#E8C48A", "#F7E6C6", "#D2A264", "#C4544A"  # the puppy's coat, and the leash
+_i = lambda w: f'stroke="{N}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"'
+_CU = f'fill="none" stroke="{EAR}" stroke-width="3" stroke-linecap="round"'
 def curls(cx, cy, rx, ry, n, bump, rot=0, a0=0):  # a fluffy outline: n soft bumps round an oval
     p=[]; 
     for k in range(n+1):
@@ -58,24 +60,76 @@ def curls(cx, cy, rx, ry, n, bump, rot=0, a0=0):  # a fluffy outline: n soft bum
     for a,b in zip(p,p[1:]):
         L=math.hypot(b[0]-a[0],b[1]-a[1]); d+=f"A{L*bump:.1f} {L*bump:.1f} 0 0 1 {b[0]:.1f} {b[1]:.1f}"
     return d+"z"
-def puppy():  # a small goldendoodle, as (behind the arm, in front of the arm)
-    i = lambda w: f'stroke="{N}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"'
-    cu = f'fill="none" stroke="{EAR}" stroke-width="3.200" stroke-linecap="round"'
-    back = (f'<g class="tail"><path d="{curls(207, 150, 10, 19, 9, .6, 32)}" fill="{GOLD}" {i(5.5)}/></g><path d="{curls(165, 184, 39, 24, 13, .6)}" fill="{GOLD}" {i(5.5)}/>'
-      f'<path d="M172 168q6-5 11 0t9 4M168 188q5 5 11 1" {cu}/>')
-    head = (f'<path d="{curls(120, 170, 34, 29, 12, .6, 0, .2)}" fill="{GOLD}" {i(5.5)}/><path d="{curls(84, 180, 12, 21, 9, .62, 14)}" fill="{EAR}" {i(5.5)}/><path d="{curls(156, 180, 12, 21, 9, .62, -14)}" fill="{EAR}" {i(5.5)}/>'
-      f'<path d="M107 149q4-6 9-2 4-6 9 0 6-3 7 3" {cu}/><ellipse cx="120" cy="183" rx="17.500" ry="13" fill="{CREAM}"/>'
-      f'<circle cx="108" cy="168" r="5" fill="{N}"/><circle cx="132" cy="168" r="5" fill="{N}"/><circle cx="109.700" cy="166.200" r="1.800" fill="#fff"/><circle cx="133.700" cy="166.200" r="1.800" fill="#fff"/>'
-      f'<path d="M113 175.500q7-3.500 14 0 0 6.500-7 8-7-1.500-7-8z" fill="{N}"/><path d="M120 183v4M120 187q-5 5-10 1M120 187q5 5 10 1" fill="none" {i(3)}/><path d="M116.300 190q3.700 2 7.400 0 .5 7-3.700 7t-3.700-7z" fill="#E08E7C" {i(2)}/>')
-    return back, head
-def hero():  # Baby Pickle on a soft blue cushion, holding a small goldendoodle, in the same spot as Pickle Arcade's mascot
-    arm = lambda d: f'<path d="{d}" fill="none" stroke="{N}" stroke-width="22" stroke-linecap="round"/><path d="{d}" fill="none" stroke="{SAGE}" stroke-width="13" stroke-linecap="round"/>'
-    back, head = puppy(); i = lambda w: f'stroke="{N}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"'
-    return f'''<svg class="mascot" viewBox="0 -6 240 268" role="img" aria-label="Baby Pickle, holding a small goldendoodle puppy">
-<path d="M34 216Q22 202 12 212q5 8 2 18-2 12-4 18 12 8 24-2 86 12 172 0 12 10 24 2-2-6-4-18-3-10 2-18-10-10-22 4-86-14-172 0z" fill="{SKY}" {i(6)}/><path d="M46 234q74 9 148 0" fill="none" stroke="#DCEBF5" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 11"/>
-<g transform="translate(140 107) scale(3.05) translate(-32 -33)">{BABY.replace('stroke-width="3" stroke-linejoin', 'stroke-width="2.1" stroke-linejoin')}</g>
-<rect x="98" y="204" width="32" height="17" rx="8.500" fill="{BUT}" {i(5)}/><rect x="152" y="204" width="32" height="17" rx="8.500" fill="{BUT}" {i(5)}/>
-{back}{arm("M86 148q-14 34 20 55 8 3 14 3")}{head}{arm("M196 142q26 36-14 58-6 3-14 3")}</svg>''' + "".join(star(c) for c in "abcd")
+def puppy(P=None):  # feet on y=0, the middle at x=0, looking out, body to the left
+    P = P or {}
+    r = lambda k, ox, oy: f' transform="rotate({P[k]:.2f} {ox} {oy})"' if k in P else ""
+    leg = lambda x, y, h, k, far: f'<g transform="translate({x} {y})"><g class="pup-{k}"{r(k, 0, 0)}><path d="M0 0v{h}" fill="none" stroke="{N}" stroke-width="21" stroke-linecap="round"/><path d="M0 0v{h}" fill="none" stroke="{EAR if far else GOLD}" stroke-width="11" stroke-linecap="round"/></g></g>'
+    ear = lambda x, k, a: f'<g class="pup-{k}"{r(k, x, -82)}><path d="{curls(x + (-9 if a > 0 else 9), -66, 11, 20, 9, .62, a)}" fill="{EAR}" {_i(5)}/></g>'
+    return (f'<g class="pup-tail"{r("tail", -47, -42)}><path d="{curls(-54, -58, 9, 17, 9, .6, -28)}" fill="{GOLD}" {_i(5)}/></g>'
+      + leg(-26, -28, 17, "back", 1) + leg(12, -28, 17, "front", 1)
+      + f'<path d="{curls(-14, -38, 38, 21, 13, .6)}" fill="{GOLD}" {_i(5)}/><path d="M-34 -48q5-5 10 0t9 3M-32 -31q5 4 10 0" {_CU}/>'
+      + leg(-38, -26, 15, "back", 0) + leg(2, -26, 15, "front", 0)
+      + f'<path d="M2 -42Q22 -26 44 -42" fill="none" stroke="{N}" stroke-width="14" stroke-linecap="round"/><path d="M2 -42Q22 -26 44 -42" fill="none" stroke="{RED}" stroke-width="6.500" stroke-linecap="round"/>'
+      + f'<g class="pup-head"{r("head", 22, -44)}><path d="{curls(22, -70, 32, 27, 12, .6, 0, .2)}" fill="{GOLD}" {_i(5)}/>' + ear(-4, "earl", 14) + ear(48, "earr", -14)
+      + f'<path d="M10 -90q4-6 9-2 4-6 9 0 6-3 7 3" {_CU}/><ellipse cx="22" cy="-58" rx="16" ry="12" fill="{CREAM}"/>'
+      f'<circle cx="11" cy="-72" r="4.800" fill="{N}"/><circle cx="33" cy="-72" r="4.800" fill="{N}"/><circle cx="12.600" cy="-73.700" r="1.700" fill="#fff"/><circle cx="34.600" cy="-73.700" r="1.700" fill="#fff"/>'
+      f'<path d="M15.500 -65q6.500-3.300 13 0 0 6-6.500 7.500-6.500-1.500-6.500-7.500z" fill="{N}"/><path d="M22 -58v3M22 -55q-5 5-9 1M22 -55q5 5 9 1" fill="none" {_i(2.8)}/><path d="M18.500 -52q3.500 2 7 0 .5 7-3.500 7t-3.500-7z" fill="#E08E7C" {_i(2)}/></g>')
+GX, GY, HX, HY, CX, CY = -2, 222, 98, 152, 36, 181  # the puppy's spot, the hand, the ring on the collar
+def hero(P=None):  # Baby Pickle walking a small goldendoodle. P is one moment of the hop, for a picture; on the site look.css moves it
+    P = P or {}
+    lift, sq = P.get("lift", 0), P.get("sq", 1)
+    pup = f' transform="translate(0 {-lift:.2f}) scale({2 - sq:.4f} {sq:.4f})"'
+    dy = -(lift + (GY - CY) * (sq - 1)); a = math.atan(dy / (CX - HX))
+    lea = f' transform="skewY({math.degrees(a):.3f})"'
+    sh = 1 - lift / 60
+    limb = lambda d, w=22, v=13, c=SAGE: f'<path d="{d}" fill="none" stroke="{N}" stroke-width="{w}" stroke-linecap="round"/><path d="{d}" fill="none" stroke="{c}" stroke-width="{v}" stroke-linecap="round"/>'
+    LEA = f"M{HX} {HY}C{HX - 6} {HY + 34} {CX + 22} {CY + 16} {CX} {CY}"
+    return f'''<svg class="mascot" viewBox="-78 -6 344 244" role="img" aria-label="Baby Pickle, walking a small goldendoodle puppy on a red leash">
+<ellipse cx="168" cy="224" rx="62" ry="8" fill="{N}" opacity=".16"/><g transform="translate({GX - 6} 224)"><g class="pup-shade" transform="scale({sh:.3f} 1)"><ellipse rx="52" ry="7" fill="{N}" opacity=".16"/></g></g>
+{limb("M148 188v22")}{limb("M188 188v22")}<path d="M133 222q-3-15 13-15t16 15zM174 222q0-15 16-15t13 15z" fill="{BUT}" {_i(5)}/>
+{limb("M212 148q30-2 34-36")}
+<g transform="translate(168 107) scale(3.05) translate(-32 -33)">{BABY.replace('stroke-width="3" stroke-linejoin', 'stroke-width="2.1" stroke-linejoin')}</g>
+<g transform="translate({GX} {GY})"><g class="pup-hop"{pup}>{puppy(P)}</g></g>
+<g transform="translate({HX} {HY})"><g class="pup-leash"{lea}><g transform="translate({-HX} {-HY})"><path d="{LEA}" fill="none" stroke="{N}" stroke-width="10.500" stroke-linecap="round"/><path d="{LEA}" fill="none" stroke="{RED}" stroke-width="5" stroke-linecap="round"/></g></g></g>
+{limb(f"M124 138q-6 14-{124 - HX - 2} {HY - 138}")}</svg>''' + "".join(star(c) for c in "abcd")
+def bez(x1,y1,x2,y2):
+    def f(t):
+        lo,hi=0,1
+        for _ in range(30):
+            m=(lo+hi)/2; x=3*m*(1-m)**2*x1+3*m*m*(1-m)*x2+m**3
+            if x<t: lo=m
+            else: hi=m
+        return 3*m*(1-m)**2*y1+3*m*m*(1-m)*y2+m**3
+    return f
+EASE={"io":(.45,0,.55,1),"up":(.2,.6,.4,1),"down":(.6,0,.8,.4)}
+LEN=3.2
+# two happy hops, then a rest. Each step: seconds, the ease into it, then the pose: lift, squash, ears out, legs, head
+UP=dict(lift=30,sq=1.04,ear=24,leg=28,head=-3); DOWN=dict(lift=0,sq=.9,ear=-3,leg=0,head=2); REST=dict(lift=0,sq=1,ear=0,leg=0,head=0)
+HOP=[(0,"io",REST),(.16,"io",DOWN),(.40,"up",UP),(.62,"down",DOWN),(.86,"up",{**UP,"lift":24,"ear":20,"leg":24}),(1.06,"down",{**DOWN,"sq":.92}),(1.30,"io",REST),(LEN,"io",REST)]
+WAG=.32
+def pose(t):
+    t%=LEN
+    for (a,_,p),(b,e,q) in zip(HOP,HOP[1:]):
+        if t<=b:
+            k=bez(*EASE[e])((t-a)/(b-a)); v={n:p[n]+(q[n]-p[n])*k for n in p}; break
+    w=t/WAG; k=abs((w%2)-1); k=bez(*EASE["io"])(k); tail=-9+18*k
+    return dict(lift=v["lift"],sq=v["sq"],earl=v["ear"],earr=-v["ear"],front=-v["leg"],back=v["leg"],head=v["head"],tail=tail)
+def css():  # the same hop for look.css
+    y = lambda v: -(v["lift"] + (GY - CY) * (v["sq"] - 1))
+    def keys(name, f):
+        out = []
+        for k, (t, _, v) in enumerate(HOP):
+            e = EASE[HOP[k + 1][1]] if k + 1 < len(HOP) else None
+            out.append(f"{t / LEN * 100:.2f}% {{ transform: {f(v)};" + (f" animation-timing-function: cubic-bezier({', '.join(map(str, e))});" if e else "") + " }")
+        return f"@keyframes {name} {{ " + " ".join(out) + " }"
+    parts = [("pup-hop", "0 0", lambda v: f"translateY({-v['lift']}px) scale({2 - v['sq']:.3g}, {v['sq']})"), ("pup-leash", "0 0", lambda v: f"skewY({math.degrees(math.atan(y(v) / (CX - HX))):.2f}deg)"),
+      ("pup-shade", "0 0", lambda v: f"scaleX({1 - v['lift'] / 60:.3g})"), ("pup-earl", "-4px -82px", lambda v: f"rotate({v['ear']}deg)"), ("pup-earr", "48px -82px", lambda v: f"rotate({-v['ear']}deg)"),
+      ("pup-head", "22px -44px", lambda v: f"rotate({v['head']}deg)")]
+    o = [f".{n} {{ transform-origin: {at}; animation: {n} {LEN}s infinite; }}\n" + keys(n, f) for n, at, f in parts]
+    for n, sg in (("back", 1), ("front", -1)): o.append(keys("pup-" + n, lambda v: f"rotate({sg * v['leg']}deg)"))
+    o.append("".join(f".pup-{n} {{ animation: pup-{n} {LEN}s infinite; }} " for n in ("back", "front")).strip())
+    o.append(f".pup-tail {{ transform-origin: -47px -42px; animation: pup-tail {WAG}s ease-in-out infinite alternate; }}\n@keyframes pup-tail {{ from {{ transform: rotate(9deg); }} to {{ transform: rotate(-9deg); }} }}")
+    return "\n".join(o)
 def age(k):  # a small drawing for each age: a sprout, a gherkin, a head of dill
     return '<svg class="age" viewBox="0 0 32 32" aria-hidden="true">' + {
       "sprout": f'<path d="M16 29c-1-8 0-12 .5-17" fill="none" stroke="{DEEP}" stroke-width="3" stroke-linecap="round"/><path d="M16 14C6 15 3 8 3 3c8-1 13 3 13 11zM17 12c0-7 5-10 12-9 0 6-4 10-12 9z" fill="{SAGE}"/>',
