@@ -1,0 +1,65 @@
+/* Baby Pickle pages: Home, All games and My stars. Fills in this child's stars, "Welcome back" and Help me pick.
+   Reads what family.js saved on this device. Nothing is sent anywhere. */
+(function () {
+  "use strict";
+  var F = window.BPFam, S, me = F.now();
+  S = F.stats(me && me.id);
+  function $(id) { return document.getElementById(id); }
+  function $$(s) { return [].slice.call(document.querySelectorAll(s)); }
+  function many(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  $$("[data-key]").forEach(function (a) {
+    var n = S.games[a.getAttribute("data-key")], t = a.querySelector(".t-star");
+    if (t && n) t.textContent = "⭐ " + n;
+  });
+
+  /* ---------- Home ---------- */
+  if ($("ph-start")) {
+    if (S.stars) { $("all-stars").hidden = false; $("all-stars-n").textContent = "⭐ " + many(S.stars, "star") + " so far: My stars"; }
+    var last = S.last;
+    if (last && /^[a-z0-9-]+$/.test(last.s) && Date.now() - (last.t || 0) < 30 * 864e5) {
+      $("ph-start").hidden = true; $("ph-back").hidden = false;
+      if (me) $("back-h").textContent = "Welcome back, " + me.name;
+      $("ph-cont").href = "games/" + last.s + "/index.html"; $("ph-cont-t").textContent = last.n;
+      $("ph-cont-d").textContent = S.today ? "You\u2019ve played " + many(S.today, "game") + " today." : "Ready when you are.";
+      if (S.row >= 2) { $("ph-streak").textContent = S.row + " days in a row"; $("ph-streak").hidden = false; }
+      var tried = {}; Object.keys(S.days).forEach(function (d) { S.days[d].forEach(function (g) { tried[g] = 1; }); });
+      /* something new from the same age first */
+      var card = $$("#games-all [data-slug]").filter(function (a) { return a.getAttribute("data-slug") === last.s; })[0], lane = card && card.closest("section");
+      var next = (lane ? $$("#" + lane.id + " [data-slug]") : []).concat($$("#games-all [data-slug]")).filter(function (a) { return !tried[a.getAttribute("data-slug")]; })[0];
+      if (next) { $("ph-try-a").href = next.getAttribute("href"); $("ph-try-a").textContent = next.querySelector("h3").textContent; $("ph-try").hidden = false; }
+    }
+  }
+
+  /* ---------- All games: two taps bring up one game, "Surprise me" opens one ---------- */
+  if ($("pick")) {
+    var lastPick = "", cards = $$(".ph-all a.ph-card");
+    var val = function (c) { return document.querySelector("." + c + " .ph-chip[aria-pressed=true]").getAttribute("data-v"); };
+    var any = function (l) { return l[Math.floor(Math.random() * l.length)]; };
+    var pick = function () {
+      var age = cards.filter(function (a) { return a.getAttribute("data-age") === val("ph-pa"); }), like = val("ph-pi");
+      var m = age.filter(function (a) { return like === "any" || a.getAttribute("data-like") === like; });
+      var other = m.filter(function (a) { return a.getAttribute("data-slug") !== lastPick; });
+      var a = any(other.length ? other : m); lastPick = a.getAttribute("data-slug");
+      $("ph-again").hidden = m.length < 2;
+      $("ph-res-card").innerHTML = ""; $("ph-res-card").className = a.closest("ul").className.replace("ph-cards", ""); $("ph-res-card").appendChild(a.cloneNode(true));
+    };
+    ["ph-pa", "ph-pi"].forEach(function (c) {
+      var bs = $$("." + c + " .ph-chip");
+      bs.forEach(function (b) { b.addEventListener("click", function () { bs.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); pick(); }); });
+    });
+    $("ph-again").addEventListener("click", pick);
+    $("gd-rand").addEventListener("click", function () { location.href = any(cards).href; });
+    /* open on the age this child played last */
+    var was = S.last && cards.filter(function (a) { return a.getAttribute("data-slug") === S.last.s; })[0];
+    if (was) $$(".ph-pa .ph-chip").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === was.getAttribute("data-age"))); });
+    pick();
+  }
+
+  /* ---------- My stars ---------- */
+  if ($("st-n")) {
+    if (me) $("st-h").textContent = me.name + "\u2019s stars";
+    $("st-n").textContent = S.stars; $("st-w").textContent = S.stars === 1 ? "star" : "stars";
+    $("st-g").textContent = Object.keys(S.games).length + " of " + $$("[data-key]").length; $("st-s").textContent = S.sets;
+    $$("[data-key]").forEach(function (a) { var n = S.games[a.getAttribute("data-key")]; if (n) a.querySelector(".ph-time").textContent = "⭐ " + many(n, "star"); });
+  }
+})();

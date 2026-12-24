@@ -1,6 +1,6 @@
 /* Baby Pickle play kit (Dec 24). Every kids' game runs on this:
    - a tap on a game lands straight in round 1, with no start screen
-   - the result, Back and a quiet Next sit in the same box the buttons were in, so nothing jumps
+   - the result card, with Back and a quiet Next, sits in the same box the buttons were in, so nothing jumps
    - one set a day, 3 to 5 rounds, and every earlier set stays playable
    - drag or tap-then-tap for every piece, sounds made on the device, stars kept on the device
    Nothing here talks to a server. Load after kit.js. */
@@ -8,7 +8,7 @@
   "use strict";
   const BP = window.BP;
   const $ = id => document.getElementById(id);
-  const NAVY = "#3E5C76", HOME = (document.querySelector(".brand") || { getAttribute: () => "../" }).getAttribute("href");
+  const NAVY = "#3E5C76", HOME = (document.querySelector(".ra-home") || { getAttribute: () => "../" }).getAttribute("href");
 
   /* ---------- sound: short tones made on the device ---------- */
   function tone(f, dur, o) {
@@ -117,12 +117,15 @@
     }
 
     app.innerHTML =
-      `<div class="top-line"><h1 class="gname">${BP.esc(cfg.title)}</h1><span class="dots" id="dots"></span></div>` +
       `<p class="msg" id="msg" aria-live="polite"></p>` +
       `<div class="stage" id="stage"></div>` +
-      `<div class="dock" id="dock"><div class="ctl" id="ctl"></div><div class="help" id="help"></div><div class="res" id="res" hidden></div></div>` +
-      `<details class="how" id="how"><summary>How to play</summary><ol>${cfg.how.map(h => `<li><span aria-hidden="true">${h[0]}</span><span>${BP.esc(h[1])}</span></li>`).join("")}</ol></details>`;
-    if (BP.get(cfg.key + ".seen") === null) $("how").open = true;
+      `<div class="dock" id="dock"><div class="ctl" id="ctl"></div><div class="help" id="help"></div><div class="res" id="res" hidden></div></div>`;
+    /* How to play: folded into a button beside the name, so a tap on a game always lands in the game itself */
+    $("how-list").innerHTML = cfg.how.map(h => `<li><span aria-hidden="true">${h[0]}</span><span>${BP.esc(h[1])}</span></li>`).join("");
+    const showHow = on => { $("how").hidden = !on; $("how-pill").hidden = on; $("how-pill").setAttribute("aria-expanded", String(on)); };
+    $("how-pill").addEventListener("click", () => { showHow(true); $("how-x").focus({ preventScroll: true }); });
+    $("how-x").addEventListener("click", () => { showHow(false); $("how-pill").focus({ preventScroll: true }); });
+    window.BPFam.played(document.body.dataset.slug, cfg.title);
 
     function dots() {
       let h = "";
@@ -177,21 +180,22 @@
           const last = i === cfg.per - 1, total = marks.filter(Boolean).length;
           const head = star ? ["You got it!", "Nice thinking!", "Spot on!"][(set + i) % 3] : (o && o.head) || "You did it!";
           if (last && !done(set)) {
-            BP.set(cfg.key + ".seen", "1");
             BP.set(cfg.key + ".d" + set, String(total));
             BP.set(cfg.key + ".total", String((+BP.get(cfg.key + ".total") || 0) + total));
           }
-          $("msg").textContent = head;
+          $("msg").textContent = last ? `All ${cfg.per} rounds done.` : `Round ${i + 1} of ${cfg.per} done.`;
           dock.style.minHeight = dock.offsetHeight + "px";
           ctl.hidden = true; $("help").innerHTML = "";
           res.hidden = false;
-          res.innerHTML = `<p class="line">${BP.esc(line)}${last ? ` <b>${total} of ${cfg.per} stars.</b>` : ""}</p><div class="acts"><a class="act quiet" href="${HOME}">Back</a><button class="act quiet" id="next" type="button">Next</button></div>`;
+          res.innerHTML = `<section class="nres" aria-label="Result"><p class="nres-h">${head}</p>${last ? `<p class="score" aria-label="${total} of ${cfg.per} stars">⭐ ${total}/${cfg.per}</p>` : ""}<p class="nres-sub line">${BP.esc(line)}</p><div class="pk-acts"><a class="pk-act" href="${HOME}">Back</a><button class="pk-act" id="next" type="button">Next</button></div></section>`;
           $("next").addEventListener("click", next);
+          if (res.scrollIntoView && res.getBoundingClientRect().bottom > innerHeight - 84) res.scrollIntoView({ block: "nearest" });
           BP.say(head + " " + line + (last ? ` ${total} ${total === 1 ? "star" : "stars"}.` : ""), 0.4);
         }
       };
       let gone = false; clean.push(() => { gone = true; });
       dots();
+      $("setno").innerHTML = set < 1000 ? "set #<b>" + set + "</b>" : "<b>extra set</b>";
       cfg.round(R);
       dock.style.minHeight = "";
       window.BPR = R;

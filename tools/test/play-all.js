@@ -12,7 +12,7 @@ function open(slug, hash = "", hook = null) {
   w.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, { get: (t, k) => k === "createImageData" ? (a, b) => ({ data: new Uint8ClampedArray(a * b * 4) }) : k in t ? t[k] : () => {}, set: (t, k, v) => { t[k] = v; return true; } });
   w.matchMedia = () => ({ matches: false }); w.scrollTo = () => {}; w.document.elementsFromPoint = () => [];
   w.addEventListener("error", e => errs.push(e.message));
-  for (const f of ["app/gate.js", "app/kit.js", "app/play.js", "games/" + slug + "/game.js"]) { w.eval(read(f)); if (hook && f === "app/kit.js") w.BP.say = hook; }
+  for (const f of ["app/family.js", "app/gate.js", "app/kit.js", "app/play.js", "games/" + slug + "/game.js"]) { w.eval(read(f)); if (hook && f === "app/kit.js") w.BP.say = hook; }
   const d = w.document, $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
   const click = el => { if (!el) throw new Error("nothing to click"); if (el.disabled) throw new Error("disabled: " + el.outerHTML.slice(0, 80)); el.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true })); };
   const btn = t => $$("#ctl button, #help button").find(b => (b.textContent.trim() === t || b.getAttribute("aria-label") === t) && !b.disabled), press = t => { const b = btn(t); if (!b) throw new Error("no button " + t + " in " + $("#ctl").textContent); click(b); };

@@ -1,6 +1,6 @@
 /* Baby Pickle kit: the shared pieces every kids' game uses.
    One drop a day at 11:30 AM US Eastern (drop #1 was Nov 21, 2026), seeded picks,
-   device-only storage under "bp." keys, and our own recorded read-aloud voice.
+   device-only storage, one set per child (family.js), and our own recorded read-aloud voice.
    Nothing here talks to a server. */
 (function () {
   "use strict";
@@ -26,9 +26,9 @@
   }
   function shuffle(arr, r) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
 
-  /* ---------- device-only storage ---------- */
-  function get(k) { try { return localStorage.getItem("bp." + k); } catch (e) { return null; } }
-  function set(k, v) { try { localStorage.setItem("bp." + k, v); } catch (e) {} }
+  /* ---------- device-only storage, for the child who is playing (see family.js) ---------- */
+  function get(k) { return window.BPFam.get(k); }
+  function set(k, v) { window.BPFam.set(k, v); }
 
   /* ---------- read-aloud: our own recorded voice, shipped inside the app ----------
      Clips live in app/voice.js (shared) and games/<name>/voice.js, keyed by the words they say.

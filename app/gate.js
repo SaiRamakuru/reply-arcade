@@ -11,7 +11,43 @@
   var HOME = document.currentScript ? new URL("../", document.currentScript.src).href : "./"; // works in any folder
   var ARCADE = "https://pickle-arcade.com/"; // a separate site, for grown-ups
 
+  var Fam = window.BPFam, editing = null, pic = 0, changed = false;
+
   function el(id) { return document.getElementById(id); }
+
+  /* a button that deletes asks once more, in place */
+  function sure(b, ask, go) {
+    var first = b.textContent, t = 0;
+    b.addEventListener("click", function () {
+      if (!t) { b.textContent = ask; t = setTimeout(function () { t = 0; b.textContent = first; }, 5000); return; }
+      clearTimeout(t); t = 0; b.textContent = first; go();
+    });
+  }
+  function when(t) { try { return new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" }); } catch (e) { return ""; } }
+  function many(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  /* each child, and everything saved for them */
+  function kids() {
+    var box = el("g-kids"), l = Fam.kids(); box.innerHTML = "";
+    l.forEach(function (k) {
+      var s = Fam.stats(k.id), d = document.createElement("div"), n = Object.keys(s.games).length; d.className = "g-kid";
+      d.innerHTML = Fam.face(k.pic) + '<span><b></b><span></span></span><button type="button" data-edit="' + k.id + '">Change</button><button type="button" class="g-del">Delete</button>';
+      d.querySelector("b").textContent = k.name;
+      d.querySelector("span span").textContent = many(s.stars, "star") + ", " + many(n, "game") + (s.last && s.last.t ? ". Last played " + when(s.last.t) : "");
+      sure(d.querySelector(".g-del"), "Sure?", function () { Fam.remove(k.id); changed = true; kids(); Fam.paint(); });
+      box.appendChild(d);
+    });
+    if (!l.length) { var p = document.createElement("p"), g = Fam.stats(null); p.textContent = g.stars ? "No child added yet. The " + many(g.stars, "star") + " earned so far will go to the first one you add." : "No child added yet. Add each one, so everybody keeps their own stars."; box.appendChild(p); }
+    el("g-add").hidden = l.length >= Fam.MAX;
+  }
+  function pics() { el("g-pics").innerHTML = Fam.PICS.map(function (p, i) { return '<button type="button" data-pic="' + i + '" aria-label="' + p[2] + ' pickle" aria-pressed="' + (i === pic) + '">' + Fam.face(i) + "</button>"; }).join(""); }
+  /* id: change that child. null: a new one. false: close the form */
+  function form(id) {
+    var k = Fam.kids().filter(function (x) { return x.id === id; })[0];
+    editing = k ? k.id : null; pic = k ? k.pic : Fam.kids().length % Fam.PICS.length;
+    el("g-form").hidden = id === false; el("g-add").hidden = id !== false || Fam.kids().length >= Fam.MAX;
+    el("g-name").value = k ? k.name : ""; el("g-msg").textContent = ""; pics();
+    if (id !== false) el("g-name").focus();
+  }
 
   function build() {
     var g = document.createElement("div");
@@ -33,22 +69,29 @@
           '</div>' +
         '</div>' +
         '<div id="bp-gate-in-panel" hidden>' +
-          '<h2>For grown-ups</h2>' +
-          '<ul>' +
-            '<li><strong>We collect nothing.</strong> No accounts, no names, no ads, no tracking.</li>' +
-            '<li>Stars live only in this browser, on this device.</li>' +
-            '<li>The reading voice is recorded and lives in the app. Turn it off with the speaker button.</li>' +
-            '<li>Each game has a fresh set every day, and earlier sets stay open.</li>' +
-          '</ul>' +
-          '<div class="row" id="bp-install" style="margin-bottom:10px" hidden><button class="big-btn sage" id="bp-install-go" type="button">Add to home screen</button></div>' +
-          '<p id="bp-ios" hidden>To add Baby Pickle to an iPhone or iPad: tap <b>Share</b>, then <b>Add to Home Screen</b>.</p>' +
-          '<p style="margin:0 0 8px;font-weight:800">Your turn? Pickle Arcade is our games site for grown-ups.</p>' +
+          '<div class="g-top"><h2>For grown-ups</h2><button class="pa-x" id="bp-gate-close" type="button" aria-label="Close">\u2715</button></div>' +
+          '<h3>Children on this device</h3>' +
+          '<div id="g-kids"></div>' +
+          '<form id="g-form" hidden>' +
+            '<label for="g-name" id="g-label">Nickname</label><input id="g-name" type="text" maxlength="12" autocomplete="off" autocapitalize="words">' +
+            '<p class="g-small">A nickname is best, not a full name. It stays on this device.</p>' +
+            '<div class="g-pics" id="g-pics" role="group" aria-label="Pick a pickle"></div>' +
+            '<p class="msg" id="g-msg" aria-live="polite"></p>' +
+            '<div class="row"><button class="big-btn sage" type="submit">Save</button><button class="big-btn ghost" id="g-cancel" type="button">Cancel</button></div>' +
+          '</form>' +
+          '<button class="big-btn sage" id="g-add" type="button">Add a child</button>' +
+          '<h3>What is saved</h3>' +
+          '<p>For each child: the nickname and pickle, stars, finished sets, the last game and the days they played. For the device: sound on or off.</p>' +
+          '<p>All of it stays on this device. We never see it. There are no ads and no tracking.</p>' +
+          '<div id="bp-install" hidden><h3>Keep it on this device</h3><button class="big-btn sage" id="bp-install-go" type="button">Add to home screen</button></div>' +
+          '<div id="bp-ios" hidden><h3>On iPhone and iPad, do this first</h3><p>Tap <b>Share</b>, then <b>Add to Home Screen</b>, and add your children there. Safari can clear saved stars after a week without a visit. The home screen app keeps them.</p></div>' +
+          '<h3>More</h3>' +
           '<div class="row">' +
             '<a class="big-btn sky" href="' + ARCADE + '" rel="noopener">Pickle Arcade</a>' +
             '<a class="big-btn ghost" href="' + HOME + 'privacy.html">Privacy</a>' +
-            '<button class="big-btn coral" id="bp-gate-reset" type="button">Reset stars</button>' +
-            '<button class="big-btn ghost" id="bp-gate-close" type="button">Back to games</button>' +
+            '<button class="big-btn coral" id="bp-gate-reset" type="button">Delete everything</button>' +
           '</div>' +
+          '<p class="g-small">Pickle Arcade is our games site for grown-ups.</p>' +
           '<p class="msg" id="bp-gate-done" aria-live="polite"></p>' +
         '</div>' +
       '</div>';
@@ -58,15 +101,17 @@
     el("bp-gate-in").addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
     el("bp-gate-x").addEventListener("click", close);
     el("bp-gate-close").addEventListener("click", close);
-    el("bp-gate-reset").addEventListener("click", function () {
-      try {
-        for (var i = localStorage.length - 1; i >= 0; i--) {
-          var k = localStorage.key(i);
-          if (k && k.indexOf("bp.") === 0) localStorage.removeItem(k);
-        }
-        el("bp-gate-done").textContent = "Stars cleared on this device.";
-      } catch (e) { el("bp-gate-done").textContent = "Nothing was saved here."; }
+    sure(el("bp-gate-reset"), "Tap again to delete everything", function () { Fam.wipe(); changed = true; kids(); Fam.paint(); el("bp-gate-done").textContent = "Deleted. Nothing is saved on this device now."; });
+    el("g-add").addEventListener("click", function () { form(null); });
+    el("g-cancel").addEventListener("click", function () { form(false); });
+    el("g-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var n = el("g-name").value, ok = editing ? Fam.edit(editing, n, pic) : Fam.add(n, pic);
+      if (!ok) { el("g-msg").textContent = n.trim() ? "That didn\u2019t save. This browser may be blocking storage." : "Type a nickname first."; return; }
+      changed = true; form(false); kids(); Fam.paint();
     });
+    el("g-pics").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { pic = +b.getAttribute("data-pic"); pics(); } });
+    el("g-kids").addEventListener("click", function (e) { var b = e.target.closest("[data-edit]"); if (b) form(b.getAttribute("data-edit")); });
     g.addEventListener("click", function (e) { if (e.target === g) close(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && g.classList.contains("open")) close(); });
   }
@@ -102,14 +147,14 @@
     if (+v === answer) {
       el("bp-gate-ask").hidden = true;
       el("bp-gate-in-panel").hidden = false;
-      installRow();
+      installRow(); form(false); kids();
     } else {
       el("bp-gate-msg").textContent = "Not quite. Ask a grown-up to help.";
       el("bp-gate-in").value = "";
     }
   }
 
-  function close() { var g = el("bp-gate"); if (g) g.classList.remove("open"); }
+  function close() { var g = el("bp-gate"); if (!g || !g.classList.contains("open")) return; g.classList.remove("open"); if (changed) location.reload(); }
 
   window.BPGate = { open: open, close: close };
   document.addEventListener("click", function (e) {

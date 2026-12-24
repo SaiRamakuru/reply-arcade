@@ -8,7 +8,7 @@ function page(slug, state, early) {
     createBufferSource() { const s = { connect() {}, start(t) { s.at = t; on.add(s); log.push(s); }, stop() { on.delete(s); } }; return s; }
     createGain() { return { connect() {}, gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} } }; } createOscillator() { return { connect() {}, start() {}, stop() {}, frequency: {} }; } };
   w.matchMedia = () => ({ matches: false }); w.scrollTo = () => {}; const run = f => w.eval(read(f));
-  ["app/gate.js", "app/kit.js", "app/play.js", `games/${slug}/game.js`].forEach(run); const voices = () => ["app/voice.js", `games/${slug}/voice.js`].forEach(run); if (!early) voices();
+  ["app/family.js", "app/gate.js", "app/kit.js", "app/play.js", `games/${slug}/game.js`].forEach(run); const voices = () => ["app/voice.js", `games/${slug}/voice.js`].forEach(run); if (!early) voices();
   return { w, B: w.BP, on, log, voices, get ctx() { return ctx; } };
 }
 (async () => {
@@ -25,6 +25,6 @@ function page(slug, state, early) {
   p.ctx.allowed = true; p.w.document.dispatchEvent(new p.w.Event("pointerup", { bubbles: true })); await tick(120); ok("the first tap brings the waiting question", p.on.size > 0);
   p = page("pickle-bus", "running", true); await tick(20); const q = p.on.size; p.voices(); await tick(20); ok("a question asked before the recordings load plays when they land", q === 0 && p.on.size > 0);
   p = page("crack-the-jar", "running"); ok("a number line plays in two parts", p.B.pieces("That clue ruled out 57 codes.").map(x => x.k).join("|") === "that clue ruled out|57 codes");
-  ok("no game talks through the phone's own voice", !fs.readdirSync(R + "games").some(g => /speechSynthesis/.test(read(`games/${g}/game.js`))) && !/speechSynthesis/.test(read("app/kit.js") + read("app/play.js")));
+  ok("no game talks through the phone's own voice", !fs.readdirSync(R + "games").filter(g => !/html$/.test(g)).some(g => /speechSynthesis/.test(read(`games/${g}/game.js`))) && !/speechSynthesis/.test(read("app/kit.js") + read("app/play.js")));
   process.exit(bad ? 1 : 0);
 })();

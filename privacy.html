@@ -2,36 +2,47 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Privacy · Baby Pickle</title>
-<meta name="description" content="What Baby Pickle keeps about your child: nothing.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Baby Pickle"><meta property="og:title" content="Privacy · Baby Pickle"><meta property="og:description" content="What Baby Pickle keeps about your child: nothing."><meta name="twitter:card" content="summary">
+<meta name="description" content="What Baby Pickle saves for your child, where, and how to delete it.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Baby Pickle"><meta property="og:title" content="Privacy · Baby Pickle"><meta property="og:description" content="What Baby Pickle saves for your child, where, and how to delete it."><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#FBF7EE">
 <meta name="apple-mobile-web-app-title" content="Baby Pickle">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="app/baby.css?v=206dc509f4">
-<link rel="stylesheet" href="app/home.css?v=206dc509f4">
+<link rel="preload" href="app/fonts/press-start-2p-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="app/fonts/atkinson-hyperlegible-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app/baby.css?v=9cbef6591d"><link rel="stylesheet" href="app/look.css?v=9cbef6591d">
 </head>
 <body>
-<header class="bar"><a class="brand" href="index.html" aria-label="Baby Pickle home"><svg viewBox="4 -6 56 72" aria-hidden="true"><path d="M32 8q-2-8 5-10 8-1 9 5-6 6-14 5z" fill="#7FA372" stroke="#3E5C76" stroke-width="2.6" stroke-linejoin="round"/><rect x="12" y="8" width="40" height="54" rx="20" fill="#A9C79A" stroke="#3E5C76" stroke-width="3"/><circle cx="24" cy="29" r="4" fill="#3E5C76"/><circle cx="40" cy="29" r="4" fill="#3E5C76"/><circle cx="25.500" cy="27.500" r="1.300" fill="#fff"/><circle cx="41.500" cy="27.500" r="1.300" fill="#fff"/><path d="M26 38q6 6.500 12 0" fill="none" stroke="#3E5C76" stroke-width="3" stroke-linecap="round"/><circle cx="18.500" cy="36.500" r="3.200" fill="#F2B8A0"/><circle cx="45.500" cy="36.500" r="3.200" fill="#F2B8A0"/><circle cx="26" cy="52" r="1.700" fill="#7FA372"/><circle cx="37" cy="54" r="1.700" fill="#7FA372"/><circle cx="21" cy="17" r="1.700" fill="#7FA372"/></svg>Baby Pickle</a></header>
-<main class="wrap plain">
-  <h1>Privacy, for grown-ups</h1>
-  <p><b>Baby Pickle does not collect anything about your child.</b> There are no accounts, names, ads, chat, purchases or tracking.</p>
-  <h2>What stays on your device</h2>
-  <p>Stars, finished sets and the sound setting are saved in this browser, on this device. They are never sent to us. Grown-ups, then Reset stars, clears the stars and settings.</p>
-  <p>The app also saves a copy of its own games on the device, so they work with no internet.</p>
+<main class="plain">
+  <nav class="ra-nav" aria-label="Baby Pickle">
+    <a class="ra-home" href="index.html"><svg viewBox="4 -6 56 72" aria-hidden="true"><path d="M32 8q-2-8 5-10 8-1 9 5-6 6-14 5z" fill="#7FA372" stroke="#3E5C76" stroke-width="2.6" stroke-linejoin="round"/><rect x="12" y="8" width="40" height="54" rx="20" fill="#A9C79A" stroke="#3E5C76" stroke-width="3"/><circle cx="24" cy="29" r="4" fill="#3E5C76"/><circle cx="40" cy="29" r="4" fill="#3E5C76"/><circle cx="25.500" cy="27.500" r="1.300" fill="#fff"/><circle cx="41.500" cy="27.500" r="1.300" fill="#fff"/><path d="M26 38q6 6.500 12 0" fill="none" stroke="#3E5C76" stroke-width="3" stroke-linecap="round"/><circle cx="18.500" cy="36.500" r="3.200" fill="#F2B8A0"/><circle cx="45.500" cy="36.500" r="3.200" fill="#F2B8A0"/><circle cx="26" cy="52" r="1.700" fill="#7FA372"/><circle cx="37" cy="54" r="1.700" fill="#7FA372"/><circle cx="21" cy="17" r="1.700" fill="#7FA372"/></svg>Baby Pickle</a>
+    <div class="ra-links"><button id="me" type="button" aria-label="Who&#8217;s playing?"></button><button type="button" data-grownups>Grown-ups</button></div>
+  </nav>
+  <header class="gd-head"><h1>Privacy</h1><p class="gd-sub">For grown-ups. What is saved, where it is, and how to delete it.</p></header>
+  <h2>The short version</h2>
+  <p>Baby Pickle saves your child's progress <b>on this device only</b>. None of it is sent to us or to anyone else. There are no accounts, ads, chat, purchases or tracking.</p>
+  <h2>What is saved for each child</h2>
+  <p>The nickname and pickle a grown-up picks, the stars earned, the sets finished, the last game opened, and which days they played in the last 40. A nickname is best, not a full name. We never ask for an age, a birthday, a photo or a location.</p>
+  <h2>What is saved for the device</h2>
+  <p>Whether sound is on, who is playing now, and a copy of the games so they work with no internet.</p>
+  <h2>See it or delete it</h2>
+  <p>Tap <button class="ph-link" style="border:0;background:none;padding:0" type="button" data-grownups>Grown-ups</button>. After a quick check you can see each child, change or delete one, or delete everything. Clearing this site's data in your browser deletes it too. We hold no copy, so we can't bring it back.</p>
+  <h2>If you change phones</h2>
+  <p>Progress does not move to a new phone. On an iPhone or iPad, add Baby Pickle to the Home Screen first: Safari can clear saved progress after a week without a visit.</p>
   <h2>Sound</h2>
   <p>The reading voice is recorded ahead of time and comes with the app. It is made by a computer. The app never uses the microphone or the camera.</p>
   <h2>The website itself</h2>
   <p>As with any website, the company that hosts these pages may keep ordinary server records, such as an internet address and the time of a visit. We do not use them to follow anyone.</p>
   <h2>Links out</h2>
-  <p>The only link that leaves Baby Pickle goes to Pickle Arcade, our separate games site for grown-ups. It sits behind a grown-up check. That site has its own accounts and rules.</p>
-  <p style="margin-top:24px"><a class="act quiet" href="index.html">Back to games</a></p>
+  <p>The only link that leaves Baby Pickle goes to Pickle Arcade, our separate games site for grown-ups. It sits behind the grown-up check. That site has its own accounts and rules.</p>
+  <footer><div class="pa-social"><span class="pa-social-label">Grown-ups</span><button type="button" data-grownups>Children and settings</button><a href="privacy.html">Privacy</a></div><b>Baby Pickle</b> Small science and math games. No ads. Progress is saved on this device only.</footer>
 </main>
-<script src="app/gate.js?v=206dc509f4"></script>
+<nav class="pa-dock" aria-label="Main menu"><a href="index.html"><span aria-hidden="true">🏠</span>Home</a><a href="games/index.html"><span aria-hidden="true">🎮</span>All games</a><a href="stars/index.html"><span aria-hidden="true">⭐</span>My stars</a></nav>
+<script src="app/family.js?v=9cbef6591d"></script>
+<script src="app/gate.js?v=9cbef6591d"></script>
 </body>
 </html>

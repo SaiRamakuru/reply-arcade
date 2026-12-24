@@ -47,6 +47,17 @@ def tile(slug):
     return f'<svg viewBox="0 0 120 72" aria-hidden="true">{ART[slug]}</svg>'
 BABY = f'''<path d="M32 8q-2-8 5-10 8-1 9 5-6 6-14 5z" fill="{DEEP}" stroke="{N}" stroke-width="2.6" stroke-linejoin="round"/><rect x="12" y="8" width="40" height="54" rx="20" fill="{SAGE}" stroke="{N}" stroke-width="3"/><circle cx="24" cy="29" r="4" fill="{N}"/><circle cx="40" cy="29" r="4" fill="{N}"/><circle cx="25.500" cy="27.500" r="1.300" fill="#fff"/><circle cx="41.500" cy="27.500" r="1.300" fill="#fff"/><path d="M26 38q6 6.500 12 0" fill="none" stroke="{N}" stroke-width="3" stroke-linecap="round"/><circle cx="18.500" cy="36.500" r="3.200" fill="{COR}"/><circle cx="45.500" cy="36.500" r="3.200" fill="{COR}"/><circle cx="26" cy="52" r="1.700" fill="{DEEP}"/><circle cx="37" cy="54" r="1.700" fill="{DEEP}"/><circle cx="21" cy="17" r="1.700" fill="{DEEP}"/>'''
 def face(): return f'<svg viewBox="4 -6 56 72" aria-hidden="true">{BABY}</svg>'
+def star(cls): return f'<svg class="spark {cls}" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.400 6.600L19 10l-6.600 2.400L10 19l-2.400-6.600L1 10l6.600-2.400z" fill="{BUT}"/></svg>'
+def hero():  # Baby Pickle at a soft arcade desk, in the same spot and pose as Pickle Arcade's mascot
+    arm = lambda d: f'<path d="{d}" fill="none" stroke="{N}" stroke-width="22" stroke-linecap="round"/><path d="{d}" fill="none" stroke="{SAGE}" stroke-width="15" stroke-linecap="round"/>'
+    return f'''<svg class="mascot" viewBox="0 0 240 262" role="img" aria-label="Baby Pickle, smiling at a soft blue arcade desk">
+<path d="M58 196v-58" stroke="{N}" stroke-width="13" stroke-linecap="round"/><path d="M58 194v-56" stroke="#DCEBF5" stroke-width="7" stroke-linecap="round"/>
+<g transform="translate(140 113) scale(3.05) translate(-32 -33)">{BABY}</g>
+{arm("M84 142q-8-8-14-12")}{arm("M196 140q22 18 14 48")}
+<circle cx="56" cy="122" r="21" fill="{COR}" stroke="{N}" stroke-width="7"/><path d="M46 114q4-6 11-6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<rect x="6" y="190" width="228" height="20" rx="8" fill="#DCEBF5" stroke="{N}" stroke-width="6"/><rect x="14" y="209" width="212" height="46" rx="9" fill="{SKY}" stroke="{N}" stroke-width="6"/>
+<rect x="104" y="183" width="26" height="10" rx="5" fill="{BUT}" stroke="{N}" stroke-width="4"/><rect x="140" y="183" width="26" height="10" rx="5" fill="{BUT}" stroke="{N}" stroke-width="4"/>
+<path d="M32 230h22M186 230h22" stroke="#DCEBF5" stroke-width="6" stroke-linecap="round"/></svg>''' + "".join(star(c) for c in "abcd")
 def icon(pad=0):  # the app icon: Baby Pickle with a leaf curl. pad makes room for a phone's own icon shape
     s = 1 - pad
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="{SKY}"/><circle cx="256" cy="620" r="250" fill="#DCEBF5"/><g transform="translate(256 268) rotate(-7) scale({6.7*s:.2f}) translate(-32 -33)">{BABY}</g></svg>'''
