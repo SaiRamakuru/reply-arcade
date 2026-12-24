@@ -1,4 +1,5 @@
 """Our own little drawings: one per game tile, plus the app icon. All on a 120 x 72 board."""
+import math
 N = "#3E5C76"; SAGE = "#A9C79A"; DEEP = "#7FA372"; SKY = "#A8CFE8"; BUT = "#F6DE8D"; COR = "#F2B8A0"; RED = "#D9776C"; LIL = "#CCBFDD"; TAN = "#C9A98A"; W = "#fff"; GR = "#A7B1B8"
 def st(w=3): return f'stroke="{N}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"'
 def pk(x, y, h, rot=0, c=SAGE, mouth="smile"):  # a pickle with its middle at x,y

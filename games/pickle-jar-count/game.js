@@ -13,7 +13,7 @@
       .jc-lid.on { background: var(--coral); height: 22px; top: -18px; border: 4px solid var(--navy); }
       .jc-card { position: absolute; right: 12px; top: 10px; width: calc(50% - 18px); text-align: center; font-size: 40px; font-weight: 800; line-height: 56px; }
       .jc-card .g { color: #4F7A45; } .jc-card .y { color: #A9751F; margin-left: 14px; }
-      .pkl { width: 44px; height: 62px; border: 0; background: transparent; padding: 2px; } .pkl svg { width: 100%; height: 100%; display: block; }`,
+      .pkl { width: 44px; height: 62px; border: 0; background: transparent; padding: 2px; } .pkl svg { width: 100%; height: 100%; display: block; } .jc.many .pkl { width: 36px; height: 51px; }`,
     round(R) {
       /* what to do with the jar: fill it, add, take out, fill it up to 10, one more or one less, or two colors of pickle */
       const lv = R.level, kind = R.pick([["fill", "fill", "add"], lv === 1 ? ["fill", "add"] : ["two", "one"], lv === 1 ? ["fill", "one"] : ["two", "ten"], ["add", "add", "ten"], ["out"]][R.i]);
@@ -26,7 +26,7 @@
       if (kind === "two") { const a = R.int(1, 5), b = R.int(1, 5); two = [a, b]; goal = a + b; text = `Put in ${a} green and ${b} yellow.`; card = `<b class="g">${a}</b> <b class="y">${b}</b>`; won = `${a} green and ${b} yellow makes ${goal}.`; }
       R.id = kind + goal + "," + start + "," + two;
       const all = kind === "out" ? start : two ? goal + 3 : Math.max(goal, start) + 2;
-      R.stage.innerHTML = `<div class="jc"><div class="jc-shelf" aria-label="Shelf"></div><div class="jc-jar" aria-label="Jar"><span class="jc-lid"></span><div class="jc-in"></div></div></div><div class="jc-card" aria-hidden="true">${card}</div>`;
+      R.stage.innerHTML = `<div class="jc${all > 9 ? " many" : ""}"><div class="jc-shelf" aria-label="Shelf"></div><div class="jc-jar" aria-label="Jar"><span class="jc-lid"></span><div class="jc-in"></div></div></div><div class="jc-card" aria-hidden="true">${card}</div>`;
       const shelf = R.stage.querySelector(".jc-shelf"), jar = R.stage.querySelector(".jc-jar"), inn = R.stage.querySelector(".jc-in");
       const n = () => inn.children.length, right = () => n() === goal && (!two || inn.querySelectorAll(".yl").length === two[1]);
       const move = (el, toJar) => {

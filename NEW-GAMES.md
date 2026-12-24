@@ -40,15 +40,25 @@ Then run `python3 tools/build.py`. It writes the game's page, its cards on Home,
 })();
 ```
 What a round gets:
-- `R.i` round (from 0), `R.per`, `R.n` set number, `R.level` 1, 2 or 3 (which trip round the path; make 2 and 3 harder).
-- `R.rnd()`, `R.int(a, b)`, `R.pick(list)`, `R.mix(list)`: use only these for chance, so everyone gets the same daily set. `R.setRnd` is the same for all rounds of one set.
+- `R.i` round (from 0), `R.per`, `R.n` set number, `R.level` 1, 2 or 3: how hard to make it. It climbs after clean rounds and eases after misses.
+- `R.rnd()`, `R.int(a, b)`, `R.pick(list)`, `R.mix(list)`: use only these for chance. The kit rolls again when a puzzle comes up that this child just had. `R.setRnd` is the same for all rounds of one set.
 - `R.msg(text)` shows and says a line. `R.svg(w, h, inner)` puts a drawing in `R.stage`. `R.ctl` is the space for buttons under it.
 - `R.choices([{ v, html, label }], (v, button) => {})` big answers. `R.button(label, fn, "butter")` one button.
 - `R.oops("Why it's not that.")` a miss, always with the reason. `R.helper(fn)`: after three misses the child can tap Show me.
-- `R.win("One short line that teaches.")` ends the round. Stars, Next, the path and play time are all handled for you.
+- `R.win("One short line that teaches.")` ends the round. The next puzzle starts by itself after the line is read. A big Next is there for a child who can't wait. Stars, the path and play time are all handled for you.
 - `R.loop((dt, t) => {})`, `R.later(fn, ms)`, `R.clean(fn)`: they stop by themselves when the round ends. Don't use bare timers.
-- `BP.piece(el, { spots: ".slot", drop(spot, el) {} })` something to drag, or tap and then tap a spot. `BP.sfx.tap/pop/no/good()`, `BP.tone()`, `BP.pk({ face, c })` a pickle, `BP.pkAt(x, y, h)` one inside an svg, `BP.an(word)`.
+- `BP.piece(el, { spots: ".slot", drop(spot, el) {}, fits(spot, el) {}, tap(el) {}, can() {} })` something to drag, or tap and then tap a spot. It grows and makes a sound when picked, and snaps to a spot nearby. `BP.sfx.tap/pop/no/good()`, `BP.tone()`, `BP.pk({ face, c })` a pickle, `BP.pkAt(x, y, h)` one inside an svg, `BP.an(word)`.
 - `R.sol`: set it to the answer, for the test.
+
+
+## The shared pattern: a game that never stops
+Every game follows this. Arya's first play test is where it comes from.
+- **It carries on by itself.** Never wait for a Next, a Check or a Done. When the answer can be seen, use `R.settle(isRight, done, ms)`: it calls `done` once the child has stopped at the right answer for `ms`. A button may stay for a child who likes to press.
+- **Puzzles are made, not listed.** Build each one from `R.rnd` and check that it can be solved before you show it. Set `R.id` to the plain facts of the puzzle ("add 3 4"), so the kit can tell a repeat: it won't show one of the last 160 again while there is another. When the things must be picked from a list, use `R.deal(name, list, idOf)`: it goes through the whole list before anything comes back. Aim for 100 or more different puzzles. `node tools/test/variety.js <slug>` counts them.
+- **It is one trip.** Keep the same bus, train or patient queue in `R.trip`, an object that lives on from round to round. Give the old scene a way out: set `R.leave = () => { start it; return ms; }`, and let the new scene come in from the other side. About a second each way. Skip it when `R.calm` is true (reduced motion).
+- **Fingers rub and drag.** Rubbing counts the distance the finger moves, never taps. Anything to place can be dragged, with a near drop good enough.
+- **A pick shows.** The picked thing grows, makes a sound and says its name. Big pictures, two or three at a time for ages 4 to 6, that differ in shape and not only in color.
+- **The screen stays still.** One phone screen, no scrolling, nothing under the game and no other games on the page. The kit does this; don't add links or cards of your own.
 
 Shared pieces for a family of games (finger tracing, a map board, rule cards) go in `app/<name>.js`. Add `"uses": ["trace"]` to game.json and the page loads it before the game.
 
@@ -80,10 +90,12 @@ Read what it heard. Any line heard wrong gets another reading in `fixes.json`. S
 python3 tools/build.py
 npm install --no-save jsdom
 node tools/test/play-all.js <slug> 20
-node tools/test/listen.js <slug> 20 1
+AUTO=1 node tools/test/play-all.js <slug> 10     never presses Next: the game has to carry on by itself
+node tools/test/variety.js <slug>                100 or more different puzzles
+MISS=/tmp/miss.json node tools/test/listen.js <slug> 40 1     no line without a recording, at all three levels
 node tools/test/check-app.js
 node tools/test/voice.js
 ```
-And look at it at 390 x 664 and on a computer screen.
+And open `tools/test/touch.html#360,560|<slug>` and `#384,750|<slug>` in a browser: it plays pretend fingers, and checks that nothing scrolls or hides. `#384,750|show|<slug>:1,<slug>:2l3` shows rounds side by side to look at.
 
 Work on a branch of this repo named `games/<batch>`. Don't push to `main`: once the app is live, `main` is what children see.

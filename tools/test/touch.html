@@ -49,8 +49,8 @@ async function special() {
   f = await frame("dress-the-dill", "#s5r1"); w = f.contentWindow; d = w.document; await wait(100);
   for (c = 0; c < 4; c++) { var e = w.BPR.sol(); await drag(w, e, mid(d.querySelector(".dill-spot"))); await wait(1200); } await wait(200);
   l.push((w.BPR.over && !w.BPR.misses ? "ok   " : "FAIL ") + "Dill dressed by dragging"); f.remove();
-  f = await frame("pickle-jar-count", "#s5r1"); w = f.contentWindow; d = w.document; await wait(100); var goal = +d.querySelector(".jc-card").textContent;
-  for (c = 0; c < goal; c++) { await drag(w, d.querySelector(".jc-shelf").lastChild, mid(d.querySelector(".jc-jar"))); await wait(60); } var before = w.BPR.over; await wait(2300);
+  f = await frame("pickle-jar-count", "#s5r1"); w = f.contentWindow; d = w.document; await wait(100); var goal = +/^[a-z]+(\d+)/.exec(w.BPR.id)[1];
+  for (c = d.querySelector(".jc-in").children.length; c < goal; c++) { await drag(w, d.querySelector(".jc-shelf").lastChild, mid(d.querySelector(".jc-jar"))); await wait(60); } var before = w.BPR.over; await wait(2300);
   l.push((!before && w.BPR.over ? "ok   " : "FAIL ") + "the lid goes on by itself at " + goal); f.remove();
   return l.join("\n");
 }
