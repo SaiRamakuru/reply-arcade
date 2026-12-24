@@ -184,7 +184,7 @@
       $("dots").innerHTML = h;
       $("dots").setAttribute("aria-label", `Round ${Math.min(i + 1, cfg.per)} of ${cfg.per}`);
     }
-    /* one game on one phone screen: when the buttons would sit under the bottom bar, draw the picture smaller (never under half) */
+    /* one game on one phone screen: when the buttons would sit under the bottom bar, draw the picture smaller (never under 4 tenths) */
     let size = 1; const CARD = innerHeight < 691 ? 106 : 128;
     function fit(fresh) {
       const stage = $("stage"), ctl = $("ctl"), bar = document.querySelector(".pa-dock");
@@ -193,9 +193,9 @@
       const top = $("dock").getBoundingClientRect().top, h = stage.offsetHeight; // room for the result card is always kept, so a win moves nothing
       const end = Math.max(stage.getBoundingClientRect().bottom, top + CARD, ctl.getBoundingClientRect().bottom) + (window.scrollY || 0);
       const over = end + 8 - (bar ? bar.getBoundingClientRect().top : innerHeight);
-      if (over > 0 && h) size = Math.max(0.5, size - over / h);
+      if (over > 0 && h) size = Math.max(0.42, size - over / h);
       /* every game page stands still: no scrolling and no bounce. Only a phone held sideways, too short for any game, may scroll */
-      document.documentElement.classList.toggle("still", size > 0.5 || over <= 0);
+      document.documentElement.classList.toggle("still", size > 0.42 || over <= 0);
       if (!(over > 0)) return;
       stage.style.transform = `scale(${size.toFixed(3)})`;
       stage.style.marginBottom = `${Math.round(h * (size - 1))}px`;
