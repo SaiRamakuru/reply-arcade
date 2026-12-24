@@ -40,9 +40,9 @@
     round(R) {
       const bank = [EASY, MID, HARD][R.i], name = R.pick(Object.keys(bank)), parts = bank[name], label = { icecream: "ice cream" }[name] || name;
       const st = `stroke="${N}" stroke-width="3.5" stroke-linejoin="round"`;
-      const order = R.mix(parts.map((p, k) => k)), per = parts.length > 6 ? Math.ceil(parts.length / 2) : parts.length, rows = parts.length > 6 ? 2 : 1, cell = 330 / per;
-      const thumb = (k, j) => { const [t, , , w, h, c, d] = parts[k], m = Math.min((cell - 12) / w, 50 / h, 1), W = w * m, H = h * m, cx = 5 + cell * (j % per + .5), cy = 256 + Math.floor(j / per) * 58; return `<g class="pc" data-t="${t}" tabindex="0" role="button" aria-label="${NAME[t]} piece"><rect x="${cx - cell / 2 + 1}" y="${cy - 28}" width="${cell - 2}" height="56" fill="transparent"/><path d="${path(t, cx - W / 2, cy - H / 2, W, H, d)}" fill="${c}" ${st}/></g>`; };
-      const svg = R.svg(340, 230 + rows * 58, `<rect x="0" y="224" width="340" height="${rows * 58 + 6}" fill="#fff"/>` +
+      const order = R.mix(parts.map((p, k) => k)), per = parts.length > 4 ? Math.ceil(parts.length / 2) : parts.length, rows = parts.length > 4 ? 2 : 1, cell = 330 / per, tall = 72; // big pieces, two rows when there are many
+      const thumb = (k, j) => { const [t, , , w, h, c, d] = parts[k], m = Math.min((cell - 14) / w, 60 / h, 1.4), W = w * m, H = h * m, cx = 5 + cell * (j % per + .5), cy = 264 + Math.floor(j / per) * tall; return `<g class="pc" data-t="${t}" tabindex="0" role="button" aria-label="${NAME[t]} piece"><rect x="${cx - cell / 2 + 1}" y="${cy - tall / 2}" width="${cell - 2}" height="${tall}" fill="transparent"/><path d="${path(t, cx - W / 2, cy - H / 2, W, H, d)}" fill="${c}" ${st}/></g>`; };
+      const svg = R.svg(340, 230 + rows * tall, `<rect x="0" y="224" width="340" height="${rows * tall + 6}" fill="#fff"/>` +
         parts.map(([t, x, y, w, h, , d], k) => `<path class="slot" data-k="${k}" tabindex="0" role="button" aria-label="empty ${NAME[t]} spot" d="${path(t, x, y, w, h, d)}" fill="#EEF6FA" stroke="${N}" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/>`).join("") +
         order.map(thumb).join(""));
       let left = parts.length;
