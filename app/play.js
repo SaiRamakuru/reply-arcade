@@ -133,7 +133,7 @@
       $("dots").innerHTML = h;
       $("dots").setAttribute("aria-label", `Round ${Math.min(i + 1, cfg.per)} of ${cfg.per}`);
     }
-    /* one game on one phone screen: when the buttons would sit under the bottom bar, draw the picture smaller (never under 7 tenths) */
+    /* one game on one phone screen: when the buttons would sit under the bottom bar, draw the picture smaller (never under 6 tenths) */
     let size = 1;
     function fit(fresh) {
       const stage = $("stage"), ctl = $("ctl"), bar = document.querySelector(".pa-dock");
@@ -141,8 +141,8 @@
       if (fresh) { size = 1; stage.style.transform = ""; stage.style.marginBottom = ""; }
       const h = stage.offsetHeight, end = Math.max(stage.getBoundingClientRect().bottom, ctl.getBoundingClientRect().bottom) + (window.scrollY || 0);
       const over = end + 8 - (bar ? bar.getBoundingClientRect().top : innerHeight);
-      if (!(over > 0) || !h || size <= 0.7) return;
-      size = Math.max(0.7, size - over / h);
+      if (!(over > 0) || !h || size <= 0.6) return;
+      size = Math.max(0.6, size - over / h);
       stage.style.transform = `scale(${size.toFixed(3)})`;
       stage.style.marginBottom = `${Math.round(h * (size - 1))}px`;
     }

@@ -104,4 +104,4 @@ svg .held { outline: none; filter: drop-shadow(0 0 3px var(--navy)); }
 button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 4px solid var(--navy); outline-offset: 2px; }
 @media (max-width: 400px) { .opt { min-height: 64px; } .msg { font-size: 18px; } }
 @media (max-width: 440px) { .chip.dots { gap: 4px; padding: 3px 8px; } .dot { width: 11px; height: 11px; } }
-@media (max-height: 760px) { .msg { min-height: 1.3em; } .act { min-height: 48px; } }
+@media (max-height: 760px) { .msg { min-height: 1.3em; } .act { min-height: 48px; } .sld { margin: 0 0 4px; } .sld input { height: 38px; } }
