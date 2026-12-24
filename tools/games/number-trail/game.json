@@ -1,0 +1,14 @@
+{
+ "age": "sprout",
+ "key": "nut",
+ "title": "Number Trail",
+ "skill": "Writing numbers",
+ "about": "Trace a number from 0 to 9, then count out that many. For ages 4 to 6.",
+ "line": "Trace a number, then count out that many.",
+ "verb": "Trace",
+ "kind": "letters",
+ "uses": [
+  "trace",
+  "pics"
+ ]
+}

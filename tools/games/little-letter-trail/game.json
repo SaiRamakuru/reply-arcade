@@ -1,0 +1,15 @@
+{
+ "age": "sprout",
+ "key": "llt",
+ "title": "Little Letter Trail",
+ "skill": "Small letters",
+ "about": "Trace a small letter, then find a science word that starts with it. For ages 4 to 6.",
+ "line": "Trace small letters and meet new words.",
+ "verb": "Trace",
+ "kind": "letters",
+ "uses": [
+  "trace",
+  "pics",
+  "trail"
+ ]
+}

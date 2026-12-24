@@ -1,0 +1,16 @@
+{
+ "a is for apple": [
+  "/ˈeɪ ɪz fɔːɹ ˈæpəl./",
+  0.92
+ ],
+ "e is for egg": [
+  "/nˈaʊ lˈɪsən tə ðɪs wˈɜːd. ˈiː ɪz fɔːɹ ˈɛɡ./",
+  0.88,
+  -1
+ ],
+ "n is for nut": [
+  "/nˈaʊ lˈɪsən tə ðɪs wˈɜːd. ˈɛn ɪz fɔːɹ nˈʌt./",
+  0.88,
+  -1
+ ]
+}

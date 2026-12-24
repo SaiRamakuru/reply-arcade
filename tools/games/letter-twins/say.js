@@ -1,0 +1,2 @@
+module.exports = () => ["Put each small letter on its capital twin.", "Tricky ones! Look at each letter carefully.", "Capital and small letters make the same sound.", "Some twins look a lot alike.", "Some twins look very different.", "You looked so carefully at every letter.",
+  ...[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].flatMap(c => [`Capital ${c}, small ${c.toLowerCase()}.|Capital ${c}, small ${c}.`, `That's small ${c.toLowerCase()}.|That's small ${c}.`, `This jar is capital ${c}.`])];

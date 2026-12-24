@@ -1,0 +1,10 @@
+{
+ "age": "dill",
+ "key": "esp",
+ "title": "Element Speller",
+ "skill": "Periodic table",
+ "about": "Spell real words using only element symbols from the periodic table. For ages 10 to 12.",
+ "line": "Spell words with element symbols.",
+ "verb": "Spell",
+ "kind": "letters"
+}

@@ -1,0 +1,2 @@
+const F = [["cat", "hat", "bat", "mat"], ["bee", "tree", "key"], ["star", "car", "jar"], ["cake", "snake", "rake"], ["dog", "frog", "log"], ["clock", "sock", "rock"], ["can", "van", "fan", "pan"], ["bear", "pear", "chair"], ["snail", "whale", "pail"]], L = ["sun", "moon", "fish", "leaf", "egg", "duck", "nest", "pig", "bed", "kite", "goat"];
+module.exports = () => ["They rhyme!", "They all rhyme!", "Those don't rhyme.", ...F.flat().map(w => `What rhymes with ${w}?`), ...[...F.flat(), ...L]];

@@ -1,0 +1,13 @@
+{
+ "age": "gherkin",
+ "key": "sps",
+ "title": "Spell the Specimen",
+ "skill": "Science spelling",
+ "about": "Read the clue and build the science word from letter tiles. For ages 7 to 9.",
+ "line": "Build a science word from letter tiles.",
+ "verb": "Spell",
+ "kind": "letters",
+ "uses": [
+  "pics"
+ ]
+}

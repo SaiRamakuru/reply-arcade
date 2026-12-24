@@ -1,0 +1,2 @@
+module.exports = () => ["Slide the pickle down the straight path.", "Zigzag! Go slowly at each corner.", "Ride the waves, up and down.", "Loop the loop! Up, over and round.", "Slide back to the pickle.", "Watch the pickle go.",
+  "Straight lines make letters like L and T.", "Slanted lines make letters like V and W.", "Curvy lines make letters like S and U.", "Round lines make letters like O and e.|Round lines make letters like O and E."];
