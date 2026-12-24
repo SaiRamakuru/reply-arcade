@@ -28,10 +28,10 @@ def rows():  # a planted patch, running down the hill
 def scene(hero=True):
     s = f'<rect width="1440" height="460" fill="{P["sky"]}"/>' + c(1246, 226, 62, "sun") + at(120, 26, 1.25, cloud()) + at(640, 44, .95, cloud()) + at(1300, 60, 1.05, cloud())
     s += p("M0 330c90-44 190-52 290-26 96-40 210-50 320-16 110-42 250-46 350-6 130-46 300-52 480 6v180H0z", "far")
-    s += at(205, 292, .5, tree(dark="near")) + at(232, 294, .4, tree(dark="near")) + at(742, 272, .52, mill()) + at(1010, 280, .5, tree(dark="near")) + at(1120, 268, .42, tree(dark="near"))
+    s += at(205, 292, .5, tree(dark="near")) + at(232, 294, .4, tree(dark="near")) + at(1010, 280, .5, tree(dark="near")) + at(1120, 268, .42, tree(dark="near"))
     s += p("M0 372c120-40 240-34 372-8 130-30 262-34 398 2 120-32 236-32 356-4 110-24 212-24 314 2v96H0z", "mid")
     s += at(92, 356, .86, house("brick", "glass", "glass2")) + at(158, 356, .66, house("sand", "glass", "glass2")) + at(238, 362, .74, tree())
-    s += at(392, 372, .72, house("plum", "glass", "glass2")) + at(446, 374, .62, fence(4)) + at(616, 366, .6, scope()) + at(1352, 358, .92, house("brick", "glass", "glass2")) + at(1286, 362, .7, house("plum", "glass", "glass2")) + at(1410, 366, .8, tree())
+    s += at(392, 372, .72, house("plum", "glass", "glass2")) + at(446, 374, .62, fence(4)) + at(626, 368, .56, scope()) + at(552, 366, .5, mill()) + at(872, 362, .62, tree()) + at(1004, 366, .7, house("sand", "glass", "glass2")) + at(1352, 358, .92, house("brick", "glass", "glass2")) + at(1286, 362, .7, house("plum", "glass", "glass2")) + at(1410, 366, .8, tree())
     s += p("M0 408c150-26 300-22 460-4 160-20 330-18 500 2 170-18 330-16 480 2v52H0z", "near")
     s += at(560, 396, 1, rows()) + at(30, 414, .8, flower()) + at(56, 420, .62, flower("brick", "wood", 40)) + at(330, 410, .66, flower("sand", "wood", 42)) + at(352, 412, .54, flower("plum", "sand", 38)) + at(716, 412, .66, flower()) + at(738, 416, .5, flower("brick", "wood", 40)) + at(1186, 412, .82, flower()) + at(1212, 416, .62, flower("plum", "sand", 42))
     s += p("M0 446c40-7 88-10 130-5 70 9 120 4 190-1 86-6 150 7 236 5 82-2 146-13 230-7 90 7 150 9 236 3 84-6 160-8 240 0 64 6 120 6 178 1v18H0z", "ground")
