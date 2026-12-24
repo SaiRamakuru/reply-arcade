@@ -57,6 +57,7 @@ body:not(.at-home) .ra-nav::after { content: ""; position: absolute; left: 50%; 
   .hero .patch.patch { height: 230px; }
   .art { width: 164px; margin: 6px 0 -50px -52px; align-self: end; }
   .hero h1 { font-size: clamp(24px, 7.6vw, 40px); }
+  .spark.b { left: 24%; top: 20%; }
   .tag { font-size: 17px; margin-top: 10px; }
 }
 

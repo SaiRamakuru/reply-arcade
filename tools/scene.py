@@ -34,7 +34,7 @@ def scene():  # Home. Drawn at one size and centered (x is measured from the mid
     s += g(-640, 316, .5, tree(dark="near")) + g(-612, 318, .4, tree(dark="near")) + g(560, 298, .5, tree(dark="near")) + g(980, 290, .52, mill()) + g(-900, 300, .56, mill())
     s += p("M0 372c160-34 320-36 480-12 170-14 330-12 480 6 160-18 330-18 490-2 170-26 330-32 490-8 220-32 440-28 660 4v60H0z", "mid")
     s += g(-590, 392, .8, house("brick", "glass", "glass2")) + g(-524, 394, .56, tree()) + g(-452, 396, .74, house("plum", "glass", "glass2")) + g(-402, 398, .58, fence(4))
-    s += g(-262, 398, .62, tree()) + g(-196, 396, .66, house("sand", "glass", "glass2")) + g(-104, 394, .6, mill()) + g(40, 396, .58, scope())
+    s += g(-262, 398, .62, tree()) + g(-196, 396, .66, house("sand", "glass", "glass2")) + g(-104, 394, .6, mill()) + g(-22, 396, .58, scope())
     s += g(586, 372, .86, house("brick", "glass", "glass2")) + g(652, 376, .74, tree()) + g(760, 384, .7, house("plum", "glass", "glass2")) + g(1080, 384, .8, house("sand", "glass", "glass2")) + g(1150, 384, .7, tree()) + g(-820, 392, .7, house("sand", "glass", "glass2")) + g(-1100, 384, .8, tree())
     s += p("M0 412c260-24 520-20 800-2 280-18 560-16 860 0 310-18 620-14 940 2v36H0z", "near")
     s += g(-90, 400, 1, rows())
