@@ -38,11 +38,21 @@ async function check(slug) {
   }
   f.remove(); return (bad.length ? "FAIL " : "ok   ") + slug + "  picture at " + Math.round(small * 100) + "%, result " + card + " px" + (bad.length ? "\n       " + bad.filter(function (x, i, a) { return a.indexOf(x) === i; }).join("\n       ") : "");
 }
+/* one finger through a dentist visit, up to step n: spray, rinse, toothpaste, pea, brush, spit, mirror */
+async function visit(f, n) {
+  var w = f.contentWindow, d = w.document, did = [], svg = d.querySelector("svg.dd"), $$ = function (s) { return [].slice.call(d.querySelectorAll(s)); }, idle = 0;
+  while (!w.BPR.over && did.length < n && idle < 80) {
+    var todo = w.BPR.sol(), a; if (!todo.length) { idle++; await wait(100); continue; } idle = 0;
+    if (todo[0].tagName === "BUTTON") { a = mid(todo[0]); ev(w, todo[0], "pointerdown", a[0], a[1]); ev(w, todo[0], "pointerup", a[0], a[1]); did.push("tap"); await wait(300); continue; }
+    a = mid(todo[0]); var jet = !!todo[0].dataset.b, g = 0; ev(w, svg, "pointerdown", a[0], a[1]);
+    while (g++ < 200 && !w.BPR.over) { todo = w.BPR.sol(); if (!todo.length || todo[0].tagName === "BUTTON") break; a = mid(todo[0]); for (var k = 0; k < 8; k++) { ev(w, svg, "pointermove", a[0] + (k % 2 ? 14 : -14), a[1] + (k % 4) * 6 - 9); await wait(12); } if (n < 9 && did.length === n - 1 && g > 1) { did.push("stop"); return did.join(" "); } }
+    ev(w, svg, "pointerup", a[0], a[1]); did.push(jet ? "spray" : "rub"); await wait(200);
+  }
+  return did.join(" ");
+}
 async function special() {
-  var l = [], f = await frame("dill-dentist", "#s5r1"), w = f.contentWindow, d = w.document, svg = d.querySelector("svg.dd"); await wait(100);
-  if (!svg) l.push("FAIL the mouth lost its finger setting"); var r = svg.getBoundingClientRect(), y = [0.44, 0.7], x0 = r.left + r.width * .2, x1 = r.left + r.width * .82, t = at(w, x0, r.top + r.height * y[0]); ev(w, t, "pointerdown", x0, r.top + r.height * y[0]); var n = 0;
-  for (var s = 0; s < 10 && !w.BPR.over; s++) for (var k = 0; k <= 20; k++) { var u = s % 2 ? 1 - k / 20 : k / 20; ev(w, svg, "pointermove", x0 + (x1 - x0) * u, r.top + r.height * (y[Math.floor(s / 2) % 2] + (k % 2 ? .04 : -.04))); await wait(6); n++; }
-  l.push((w.BPR.over ? "ok   " : "FAIL ") + "one long rub cleans the whole mouth, " + s + " strokes, foam " + d.querySelectorAll(".fm").length); f.remove();
+  var l = [], f = await frame("dill-dentist", "#s5r1"), w = f.contentWindow, d = w.document, t0 = Date.now(), got = await visit(f, 9);
+  l.push((w.BPR.over && !w.BPR.misses ? "ok   " : "FAIL ") + "a whole dentist visit with one finger: " + got + ", " + Math.round((Date.now() - t0) / 1000) + " s"); f.remove();
   for (var rd = 1; rd < 4; rd++) { f = await frame("pickle-shape-builder", "#s5r" + rd); w = f.contentWindow; d = w.document; await wait(100); var c = 0;
     while (!w.BPR.over && c++ < 12) { var p = d.querySelector(".pc"), nm = p.getAttribute("aria-label").replace(" piece", ""), sl = [].find.call(d.querySelectorAll(".slot"), function (e) { return !e.dataset.done && e.getAttribute("aria-label") === "empty " + nm + " spot"; }), g = mid(sl); await drag(w, p, [g[0] + 18, g[1] + 60]); await wait(20); }
     l.push((w.BPR.over && !w.BPR.misses ? "ok   " : "FAIL ") + "picture " + rd + " built by dragging near each spot, " + c + " drags, " + w.BPR.misses + " misses"); f.remove(); }
@@ -55,7 +65,7 @@ async function special() {
   return l.join("\n");
 }
 (async function () {
-  if (q[1] === "show") { out.remove(); for (var g of q[2].split(",")) { var m = /^([\w-]+)(?::(\d)(l\d)?(w?)(?:@(\d+))?)?$/.exec(g), f = await frame(m[1], m[2] ? "#s" + (m[5] || 5) + "r" + m[2] + (m[3] || "") : ""); if (m[4]) { await wait(200); f.contentWindow.BPR.win("Two things take turns, so the ball comes next."); } } document.title = "shown"; return; }
+  if (q[1] === "show") { out.remove(); for (var g of q[2].split(",")) { var m = /^([\w-]+)(?::(\d)(l\d)?(w?)(?:@(\d+))?(?:!(\d))?)?$/.exec(g), f = await frame(m[1], m[2] ? "#s" + (m[5] || 5) + "r" + m[2] + (m[3] || "") : ""); if (m[6]) await visit(f, +m[6]); if (m[4]) { await wait(200); f.contentWindow.BPR.win("Two things take turns, so the ball comes next."); } } document.title = "shown"; return; }
   out.textContent = W + " x " + H + "\n"; localStorage.clear();
   if (q[1] === "special" || q[1] === "all") out.textContent += await special() + "\n";
   if (q[1] !== "special") { var list = q[1] === "all" ? ALL : q[1].split(","); for (var i = 0; i < list.length; i += 4) out.textContent += (await Promise.all(list.slice(i, i + 4).map(check))).join("\n") + "\n"; }
