@@ -302,7 +302,7 @@
             res.firstChild.addEventListener("click", () => { fresh = Date.now(); next(); });
             if (lead) $("stay").addEventListener("click", () => { onPath = false; next(); });
           }
-          if (up) slide(); else { const by = res.getBoundingClientRect().bottom + 8 - (document.querySelector(".pa-dock") || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top; res.style.marginTop = by > 1 && !lead ? -Math.min(60, Math.round(by)) + "px" : ""; } // a long line lies over the edge of the picture: nothing moves
+          if (up) slide(); else { const by = res.getBoundingClientRect().bottom + 8 - (document.querySelector(".pa-dock") || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top; res.style.marginTop = by > 1 ? -Math.min(110, Math.round(by)) + "px" : ""; } // a long line lies over the edge of the picture: nothing moves
           const read = Math.min(6500, 1500 + 55 * (head + line).length);
           const soon = ms => { if (up || left < 1e8) return; left = ms + (lead ? 1800 : 0); const b = $("next"); if (b) { b.style.setProperty("--wait", left + "ms"); b.classList.add("fill"); } };
           BP.say(head + " " + line + (last ? ` ${total} ${total === 1 ? "star" : "stars"}.` : "") + (up ? " Time for a rest. Your games will wait for you." : ""), 0.4, ok => { if (!gone) soon(ok ? AFTER : read + AFTER - 900); });
