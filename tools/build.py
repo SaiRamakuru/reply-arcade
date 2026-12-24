@@ -101,7 +101,7 @@ for lid, _, _, games in LANES:
     assert sorted(PATH[lid]) == sorted(g[0] for g in games), f"tools/path.txt and the {lid} games differ: {set(PATH[lid]) ^ {g[0] for g in games}}"
 
 def head(title, desc, path, up, extra=""):
-    share = f'<link rel="canonical" href="{SITE}{path}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}icons/icon-512.png">\n' if SITE else ""
+    share = f'<link rel="canonical" href="{SITE}{path}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n' if SITE else ""
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -111,7 +111,7 @@ def head(title, desc, path, up, extra=""):
 <meta name="referrer" content="no-referrer">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Baby Pickle"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta name="twitter:card" content="summary">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Baby Pickle"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta name="twitter:card" content="summary_large_image">
 {share}<meta name="theme-color" content="#D3E3EA">
 <meta name="apple-mobile-web-app-title" content="Baby Pickle">
 <link rel="manifest" href="{up}manifest.webmanifest">
@@ -320,7 +320,7 @@ if __name__ == "__main__":
     if SITE: put("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{p}</loc></url>\n" for p in ["", "games/index.html"] + [f"games/{g[0]}/index.html" for g in ALL]) + "</urlset>\n")
     put("manifest.webmanifest", json.dumps({"name": "Baby Pickle", "short_name": "Baby Pickle", "description": f"{len(ALL)} gentle science and math games for kids 4 to 12. No ads, no accounts. Progress stays on the device.", "id": "./index.html", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#D3E3EA", "theme_color": "#D3E3EA", "lang": "en", "categories": ["kids", "education", "games"],
         "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
-    files = ["index.html", "privacy.html", "games/index.html", "stars/index.html", "manifest.webmanifest"] + sorted(os.path.relpath(f, ROOT) for p in ("app/*", "app/fonts/*", "icons/*", "games/*/*") for f in glob.glob(f"{ROOT}/{p}") if os.path.isfile(f))
+    files = ["index.html", "privacy.html", "games/index.html", "stars/index.html", "manifest.webmanifest"] + sorted(os.path.relpath(f, ROOT) for p in ("app/*", "app/fonts/*", "icons/*", "games/*/*") for f in glob.glob(f"{ROOT}/{p}") if os.path.isfile(f) and not f.endswith("og.png"))
     talk = [f for f in files if f.endswith("/voice.js")]; files = [f for f in files if f not in talk]
     vv = hashlib.sha256(b"".join(open(f"{ROOT}/{f}", "rb").read() for f in talk)).hexdigest()[:10]
     put("sw.js", open(f"{ROOT}/tools/sw.src.js").read().replace("__VV__", vv).replace("__V__", V).replace("__FILES__", json.dumps(files)).replace("__TALK__", json.dumps(talk)))
