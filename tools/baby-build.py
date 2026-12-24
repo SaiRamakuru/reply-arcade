@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Builds every Baby Pickle page from one list. Run from the repo root: python3 tools/baby-build.py
 Each game is baby-pickle/<slug>/game.js; this writes its index.html and the kids' home page."""
-import html, os
+import html, os, sys
 V = "bp1"
+IX = "index.html" if "--preview" in sys.argv else ""  # some preview hosts don't open folders
 LANES = [
  ("sprout", "Sprout", "ages 4 to 6", "🌱", [
   ("pickle-jar-count", "pjc", "Pickle Jar Count", "🫙", "Counting", "Move the right number of pickles into the jar. Counting, adding and taking away for ages 4 to 6."),
@@ -67,10 +68,10 @@ def game(slug, name, desc):
     return head(f"{name} · Baby Pickle", desc + " No ads, no data.", f"https://pickle-arcade.com/baby-pickle/{slug}/", "../") + f'''</head>
 <body class="playing">
 <header class="bar">
-  <a class="brand" href="../" aria-label="Baby Pickle home">{FACE}Baby Pickle</a>
+  <a class="brand" href="../{IX}" aria-label="Baby Pickle home">{FACE}Baby Pickle</a>
   <div class="bar-right">
     <button class="icon-btn" id="voice" type="button" aria-label="Sound and read-aloud are on" aria-pressed="true"></button>
-    <a class="icon-btn" href="../" aria-label="All games"><svg viewBox="0 0 24 24" fill="none" stroke="#3E5C76" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+    <a class="icon-btn" href="../{IX}" aria-label="All games"><svg viewBox="0 0 24 24" fill="none" stroke="#3E5C76" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
   </div>
 </header>
 <main class="wrap" id="app"></main>
@@ -86,7 +87,7 @@ def home():
     n = sum(len(l[4]) for l in LANES)
     lanes = ""
     for lid, name, age, emo, games in LANES:
-        tiles = "\n".join(f'      <a class="tile" href="{s}/" data-key="{k}"><span class="t-ico" aria-hidden="true">{e}</span><span class="t-name">{html.escape(t)}</span><span class="t-tag">{html.escape(tag)}</span><span class="t-star"></span></a>' for s, k, t, e, tag, d in games)
+        tiles = "\n".join(f'      <a class="tile" href="{s}/{IX}" data-key="{k}"><span class="t-ico" aria-hidden="true">{e}</span><span class="t-name">{html.escape(t)}</span><span class="t-tag">{html.escape(tag)}</span><span class="t-star"></span></a>' for s, k, t, e, tag, d in games)
         lanes += f'''  <section class="lane-box {lid}" id="{lid}" aria-labelledby="{lid}-h">
     <div class="lane-head"><div class="badge" aria-hidden="true">{emo}</div><div><h2 id="{lid}-h">{name}</h2><div class="age">{age} · {len(games)} games</div></div></div>
     <div class="tiles">

@@ -8,7 +8,7 @@
   "use strict";
   const BP = window.BP;
   const $ = id => document.getElementById(id);
-  const NAVY = "#3E5C76";
+  const NAVY = "#3E5C76", HOME = (document.querySelector(".brand") || { getAttribute: () => "../" }).getAttribute("href");
 
   /* ---------- sound: short tones made on the device ---------- */
   let ac = null;
@@ -186,7 +186,7 @@
           dock.style.minHeight = dock.offsetHeight + "px";
           ctl.hidden = true; $("help").innerHTML = "";
           res.hidden = false;
-          res.innerHTML = `<p class="line">${BP.esc(line)}${last ? ` <b>${total} of ${cfg.per} stars.</b>` : ""}</p><div class="acts"><a class="act quiet" href="../">Back</a><button class="act quiet" id="next" type="button">Next</button></div>`;
+          res.innerHTML = `<p class="line">${BP.esc(line)}${last ? ` <b>${total} of ${cfg.per} stars.</b>` : ""}</p><div class="acts"><a class="act quiet" href="${HOME}">Back</a><button class="act quiet" id="next" type="button">Next</button></div>`;
           $("next").addEventListener("click", next);
           BP.say(head + " " + line + (last ? ` ${total} ${total === 1 ? "star" : "stars"}.` : ""));
         }
