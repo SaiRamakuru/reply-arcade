@@ -8,6 +8,7 @@
   };
   var keys = Object.keys(WORDS);
   var answer = 0;
+  var ROOT = document.currentScript ? new URL("../", document.currentScript.src).href : "/"; // the arcade next door
 
   function el(id) { return document.getElementById(id); }
 
@@ -36,10 +37,14 @@
             '<li><strong>We collect nothing.</strong> No accounts, no names, no ads, no tracking.</li>' +
             '<li>Stars live only in this browser, on this device.</li>' +
             '<li>Read-aloud uses your device\'s own voice.</li>' +
-            '<li>One new puzzle a day in each game, about five minutes.</li>' +
+            '<li>Each game has a fresh set every day, and earlier sets stay open.</li>' +
           '</ul>' +
+          '<p style="margin:0 0 8px;font-weight:800">Your turn? Try Pickle Arcade, our site for grown-ups.</p>' +
+          '<div class="row" style="margin-bottom:10px">' +
+            '<a class="act sky" href="' + ROOT + 'su-dill-ku/">Su-Dill-Ku</a><a class="act sky" href="' + ROOT + 'brinesweeper/">Brinesweeper</a><a class="act sky" href="' + ROOT + 'pickle-merge/">Pickle Merge</a>' +
+          '</div>' +
           '<div class="row">' +
-            '<a class="big-btn sky" href="/" id="bp-gate-arcade">Pickle Arcade (grown-up games)</a>' +
+            '<a class="big-btn sky" href="' + ROOT + '" id="bp-gate-arcade">All of Pickle Arcade</a>' +
             '<button class="big-btn coral" id="bp-gate-reset" type="button">Reset stars</button>' +
             '<button class="big-btn ghost" id="bp-gate-close" type="button">Back to games</button>' +
           '</div>' +

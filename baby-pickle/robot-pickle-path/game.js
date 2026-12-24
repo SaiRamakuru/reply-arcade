@@ -1,11 +1,9 @@
-/* Robot Pickle Path (Baby Pickle, Gherkin lane, ages 7 to 9).
-   Line up arrow cards, press Go, and the robot pickle follows them to the jar.
-   One new path a day: 3 rounds (easy 4x4, medium 5x5, brain stretch 6x6).
-   Every puzzle is built from the day's number and checked for a route before it is shown. */
+/* Robot Pickle Path (Gherkin, ages 7 to 9).
+   Line up arrow cards, press Go, and the robot pickle follows them to the jar. Every puzzle is checked for a route.
+   First built Nov 28; moved onto the play kit on Dec 24 (same puzzles and storage keys). */
 (function () {
   "use strict";
-  var BP = window.BP;
-  var PER = 3;
+  const BP = window.BP;
   var TIERS = [
     { n: 4, rocks: 2, min: 3, max: 5, name: "Easy" },
     { n: 5, rocks: 5, min: 5, max: 7, name: "Medium" },
@@ -17,13 +15,11 @@
 
   /* ---------- art ---------- */
   var ROBOT = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4v8" stroke="#3E5C76" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="5" r="4" fill="#F2B8A0" stroke="#3E5C76" stroke-width="2.5"/><rect x="16" y="12" width="32" height="44" rx="16" fill="#A9C79A" stroke="#3E5C76" stroke-width="3"/><rect x="19" y="20" width="26" height="11" rx="5.5" fill="#DCEBF5" stroke="#3E5C76" stroke-width="2.5"/><circle cx="27" cy="25.5" r="2.6" fill="#3E5C76"/><circle cx="37" cy="25.5" r="2.6" fill="#3E5C76"/><path d="M27 38q5 4 10 0" fill="none" stroke="#3E5C76" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="52" r="5" fill="#F6DE8D" stroke="#3E5C76" stroke-width="2.5"/><circle cx="52" cy="52" r="5" fill="#F6DE8D" stroke="#3E5C76" stroke-width="2.5"/><path d="M17 52h-5M47 52h5" stroke="#3E5C76" stroke-width="2.5"/></svg>';
-  var BIG_ROBOT = ROBOT.replace('viewBox="0 0 64 64"', 'viewBox="-8 -4 80 72"');
   var JAR = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="28" height="9" rx="3" fill="#F2B8A0" stroke="#3E5C76" stroke-width="3"/><path d="M16 15h32v36a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="#DCEBF5" stroke="#3E5C76" stroke-width="3"/><rect x="25" y="26" width="14" height="26" rx="7" fill="#A9C79A" stroke="#3E5C76" stroke-width="2.5"/></svg>';
   var ROCK = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 48c-4-10 2-22 12-26 4-10 18-12 26-4 10 2 14 14 10 24-2 8-10 12-20 12H22c-6 0-10-2-12-6z" fill="#C3CDD5" stroke="#3E5C76" stroke-width="3"/><path d="M26 30q6-4 12 0" fill="none" stroke="#8FA1B0" stroke-width="2.5" stroke-linecap="round"/></svg>';
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="#3E5C76" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(DEGdeg)"><path d="M12 20V4"/><path d="M5 11l7-7 7 7"/></svg>';
   var DEG = { up: 0, right: 90, down: 180, left: 270 };
   function arrow(d) { return ARROW.replace("DEG", DEG[d]); }
-  var SAY_DIR = { up: "up", down: "down", left: "left", right: "right" };
 
   /* ---------- puzzles ---------- */
   function bfs(n, rocks, s, g) {
@@ -63,174 +59,72 @@
     return { n: n, rocks: {}, start: [n - 1, 0], goal: [0, n - 1], path: p, max: Math.min(p.length + 4, 14), name: T.name };
   }
 
-  /* ---------- game ---------- */
-  var app = document.getElementById("app");
-  var drop = 0, round = 0, marks = [], lvl = null, prog = [], tries = 0, hinted = false, running = false, pos = null;
 
-  var G = BP.game({
-    key: "rpp", title: "Robot Pickle Path", noun: "path", per: PER,
-    blurb: "Line up the arrows to steer the robot to the jar!",
-    art: BIG_ROBOT, endTitle: "Great driving!",
-    play: function (n) { drop = n; round = 0; marks = []; ask(); }
-  });
+  BP.run({
+    key: "rpp", title: "Robot Pickle Path", per: 3, grace: 9,
+    how: [["⬆️", "Tap arrows to line up the robot's steps."], ["▶️", "Press Go and watch it follow them."], ["🪨", "Steer round the rocks to the jar."]],
+    css: `  .board { position: relative; width: 100%; max-width: min(360px, 44vh); margin: 0 auto; aspect-ratio: 1 / 1; display: grid; grid-template-columns: repeat(var(--n), 1fr); grid-template-rows: repeat(var(--n), 1fr); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: var(--white); border: 4px solid var(--navy); }
+  .cell { display: flex; align-items: center; justify-content: center; background: var(--white); border: 1px solid var(--sky-soft); }
+  .cell.alt { background: #F4F9FC; }
+  .cell svg { width: 78%; height: 78%; }
+  .cell.trail { background: #FBF1C9; }
+  .bot { position: absolute; left: 0; top: 0; width: calc(100% / var(--n)); height: calc(100% / var(--n)); transition: transform 0.38s ease-in-out; z-index: 2; pointer-events: none; }
+  .bot-in { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .bot-in svg { width: 84%; height: 84%; transition: transform 0.2s; }
+  .bot.left .bot-in svg { transform: scaleX(-1); }
+  .bot.bonk .bot-in { animation: bonk 0.5s ease-in-out; }
+  @keyframes bonk { 0%, 100% { transform: translate(0, 0); } 40% { transform: translate(var(--bx), var(--by)); } }
+  .bot.happy .bot-in { animation: hop 0.6s ease-in-out 2; }
+  @keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14%); } }
 
-  function $(id) { return document.getElementById(id); }
-  function dotsHtml() {
-    var h = "";
-    for (var i = 0; i < PER; i++) {
-      var c = i < marks.length ? (marks[i] ? "star" : "try") : (i === round ? "now" : "");
-      h += '<span class="dot ' + c + '"></span>';
-    }
-    return h;
+  .program { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-height: 52px; padding: 8px; border-radius: 18px; background: var(--sky-soft); margin: 0 auto 12px; max-width: 420px; }
+  .slot { width: 40px; height: 40px; border-radius: 10px; border: 2px dashed var(--sky); background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; }
+  .slot.full { border: 0; background: var(--white); box-shadow: 0 3px 0 rgba(62, 92, 118, 0.16); }
+  .slot.on { background: var(--butter); }
+  .slot svg { width: 26px; height: 26px; }
+  .pad { display: grid; grid-template-columns: repeat(3, 70px); grid-template-rows: repeat(2, 64px); gap: 8px; justify-content: center; margin: 0 auto 10px; }
+  .arrow { border: 0; border-radius: 20px; background: var(--sky); box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; }
+  .arrow svg { width: 40px; height: 40px; }
+  .arrow:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(62, 92, 118, 0.16); }
+  .arrow[disabled] { opacity: 0.5; }
+  .arrow.up { grid-column: 2; grid-row: 1; }
+  .arrow.left { grid-column: 1; grid-row: 2; }
+  .arrow.down { grid-column: 2; grid-row: 2; }
+  .arrow.right { grid-column: 3; grid-row: 2; }
+  @media (max-width: 420px) {
+    .pad { grid-template-columns: repeat(3, 66px); grid-template-rows: repeat(2, 60px); }
+    .slot { width: 34px; height: 34px; }
+    .slot svg { width: 22px; height: 22px; }
   }
-
-  function ask() {
-    lvl = makeLevel(drop, round);
-    prog = []; tries = 0; hinted = false; running = false; pos = lvl.start.slice();
-    var n = lvl.n, cells = "";
-    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
-      var k = r * n + c, inner = "";
-      if (lvl.rocks[k]) inner = ROCK;
-      else if (r === lvl.goal[0] && c === lvl.goal[1]) inner = JAR;
-      cells += '<div class="cell' + ((r + c) % 2 ? " alt" : "") + '" id="c' + k + '">' + inner + '</div>';
-    }
-    var pad = "";
-    ["up", "left", "down", "right"].forEach(function (d) {
-      pad += '<button class="arrow ' + d + '" type="button" data-dir="' + d + '" aria-label="' + d + '">' + arrow(d) + '</button>';
-    });
-    app.innerHTML =
-      '<div class="top-line"><span>Path #' + drop + ' · <span class="round-name">' + lvl.name + '</span></span><span class="dots" aria-label="Round ' + (round + 1) + ' of ' + PER + '">' + dotsHtml() + '</span></div>' +
-      '<div class="board" id="board" style="--n:' + n + '" aria-hidden="true">' + cells + '<div class="bot" id="bot"><div class="bot-in">' + ROBOT + '</div></div></div>' +
-      '<p class="msg" id="msg">Get the robot to the jar!</p>' +
-      '<div class="program" id="prog" aria-label="Your arrows"></div>' +
-      '<div class="pad" id="pad">' + pad + '</div>' +
-      '<div class="acts" id="acts">' +
-        '<button class="big-btn ghost" id="back" type="button" aria-label="Take back the last arrow">⌫ Back</button>' +
-        '<button class="big-btn butter" id="go" type="button">Go ▶</button>' +
-        '<button class="big-btn coral" id="hint" type="button" hidden>Show me</button>' +
-      '</div>' +
-      '<div class="result" id="result"></div>';
-    placeBot(pos, true);
-    paintProg(-1);
-    Array.prototype.forEach.call(app.querySelectorAll("[data-dir]"), function (b) {
-      b.addEventListener("click", function () { add(b.getAttribute("data-dir")); });
-    });
-    $("back").addEventListener("click", function () { if (running) return; prog.pop(); paintProg(-1); });
-    $("go").addEventListener("click", run);
-    $("hint").addEventListener("click", hint);
-    BP.say("Round " + (round + 1) + ". Get the robot to the jar!");
-  }
-
-  function placeBot(p, instant) {
-    var b = $("bot");
-    if (!b) return;
-    if (instant) b.style.transition = "none";
-    b.style.transform = "translate(" + (p[1] * 100) + "%, " + (p[0] * 100) + "%)";
-    if (instant) { void b.offsetWidth; b.style.transition = ""; }
-  }
-
-  function paintProg(on) {
-    var h = "";
-    for (var i = 0; i < lvl.max; i++) {
-      if (i < prog.length) h += '<button class="slot full' + (i === on ? " on" : "") + '" type="button" data-slot="' + i + '" aria-label="' + prog[i] + ', tap to remove">' + arrow(prog[i]) + '</button>';
-      else h += '<span class="slot" aria-hidden="true"></span>';
-    }
-    var box = $("prog");
-    box.innerHTML = h;
-    Array.prototype.forEach.call(box.querySelectorAll("[data-slot]"), function (s) {
-      s.addEventListener("click", function () {
-        if (running) return;
-        prog.splice(+s.getAttribute("data-slot"), 1);
-        paintProg(-1);
-      });
-    });
-  }
-
-  function say(text) { $("msg").textContent = text; BP.say(text); }
-
-  function add(d) {
-    if (running) return;
-    if (prog.length >= lvl.max) { say("No more room. Press Go!"); return; }
-    prog.push(d);
-    paintProg(-1);
-  }
-
-  function lock(on) {
-    Array.prototype.forEach.call(app.querySelectorAll("[data-dir], #back, #go, #hint"), function (b) { b.disabled = on; });
-  }
-
-  function clearTrail() { Array.prototype.forEach.call(app.querySelectorAll(".cell.trail"), function (c) { c.classList.remove("trail"); }); }
-
-  function run() {
-    if (running) return;
-    if (!prog.length) { say("Tap the arrows first, then press Go."); return; }
-    running = true; lock(true); clearTrail();
-    pos = lvl.start.slice(); placeBot(pos, true);
-    var b = $("bot"), n = lvl.n, i = 0;
-    b.classList.remove("left", "bonk", "happy");
-    $("msg").textContent = "Go, robot, go!";
-    function step() {
-      if (!$("bot")) return;
-      if (i >= prog.length) { oops("The robot stopped before the jar. Add more arrows!"); return; }
-      paintProg(i);
-      var d = prog[i], v = DIRS[d], nr = pos[0] + v[0], nc = pos[1] + v[1];
-      if (d === "left") b.classList.add("left"); else if (d === "right") b.classList.remove("left");
-      if (nr < 0 || nc < 0 || nr >= n || nc >= n || lvl.rocks[nr * n + nc]) {
-        b.style.setProperty("--bx", (v[1] * 30) + "%"); b.style.setProperty("--by", (v[0] * 30) + "%");
-        b.classList.add("bonk");
-        oops(nr < 0 || nc < 0 || nr >= n || nc >= n ? "Bonk! That's the edge. Try again!" : "Bonk! A rock is in the way. Try again!");
-        return;
+ .stage.rp { background: transparent; overflow: visible; padding: 2px; }`, cls: "rp",
+    round(R) {
+      const lvl = makeLevel(R.n, R.i), n = lvl.n; let prog = [], running = false, pos = lvl.start.slice(), tries = 0, cells = "";
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { const k = r * n + c; cells += `<div class="cell${(r + c) % 2 ? " alt" : ""}" data-c="${k}">${lvl.rocks[k] ? ROCK : r === lvl.goal[0] && c === lvl.goal[1] ? JAR : ""}</div>`; }
+      R.stage.innerHTML = `<div class="board" style="--n:${n}" aria-hidden="true">${cells}<div class="bot"><div class="bot-in">${ROBOT}</div></div></div>`;
+      R.ctl.innerHTML = `<div class="program" aria-label="Your arrows"></div><div class="pad">${["up", "left", "down", "right"].map(d => `<button class="arrow ${d}" type="button" data-dir="${d}" aria-label="${d}">${arrow(d)}</button>`).join("")}</div><div class="acts"></div>`;
+      const bot = R.stage.querySelector(".bot"), box = R.ctl.querySelector(".program");
+      const place = (p, instant) => { if (instant) bot.style.transition = "none"; bot.style.transform = `translate(${p[1] * 100}%, ${p[0] * 100}%)`; if (instant) { void bot.offsetWidth; bot.style.transition = ""; } };
+      const paint = on => { box.innerHTML = Array.from({ length: lvl.max }, (_, i) => i < prog.length ? `<button class="slot full${i === on ? " on" : ""}" type="button" data-slot="${i}" aria-label="${prog[i]}, tap to remove">${arrow(prog[i])}</button>` : '<span class="slot" aria-hidden="true"></span>').join(""); box.querySelectorAll("[data-slot]").forEach(s => s.addEventListener("click", () => { if (running || R.over) return; prog.splice(+s.dataset.slot, 1); paint(-1); })); };
+      R.ctl.querySelectorAll("[data-dir]").forEach(b => b.addEventListener("click", () => { if (running || R.over) return; if (prog.length >= lvl.max) return R.msg("No more room. Press Go!"); prog.push(b.dataset.dir); BP.sfx.tap(); paint(-1); }));
+      R.button("Back one", () => { if (running) return; prog.pop(); paint(-1); }, "quiet");
+      R.button("Go", run, "butter");
+      function miss(text) { tries++; R.oops(text); R.later(() => { bot.classList.remove("bonk"); pos = lvl.start.slice(); place(pos, false); running = false; paint(-1); }, 1100); }
+      function run() {
+        if (running) return; if (!prog.length) return R.msg("Tap the arrows first, then press Go.");
+        running = true; R.stage.querySelectorAll(".trail").forEach(c => c.classList.remove("trail")); pos = lvl.start.slice(); place(pos, true); bot.classList.remove("left", "bonk", "happy"); R.msg("Go, robot, go!", true); let i = 0;
+        const step = () => {
+          if (i >= prog.length) return miss("The robot stopped before the jar. Add more arrows!");
+          paint(i); const d = prog[i], v = DIRS[d], nr = pos[0] + v[0], nc = pos[1] + v[1], edge = nr < 0 || nc < 0 || nr >= n || nc >= n;
+          if (d === "left") bot.classList.add("left"); else if (d === "right") bot.classList.remove("left");
+          if (edge || lvl.rocks[nr * n + nc]) { bot.style.setProperty("--bx", v[1] * 30 + "%"); bot.style.setProperty("--by", v[0] * 30 + "%"); bot.classList.add("bonk"); return miss(edge ? "Bonk! That's the edge. Try again!" : "Bonk! A rock is in the way. Try again!"); }
+          R.stage.querySelector(`[data-c="${pos[0] * n + pos[1]}"]`).classList.add("trail"); pos = [nr, nc]; place(pos, false); BP.tone(300 + i * 25, 0.08, { type: "triangle", vol: .07 }); i++;
+          if (nr === lvl.goal[0] && nc === lvl.goal[1]) R.later(() => R.win(tries ? "The robot made it to the jar. Fixing a plan is what coders do." : "First try! Your plan worked."), STEP_MS + 80); else R.later(step, STEP_MS);
+        };
+        R.later(step, 120);
       }
-      var cell = $("c" + (pos[0] * n + pos[1])); if (cell) cell.classList.add("trail");
-      pos = [nr, nc]; placeBot(pos, false); i++;
-      if (nr === lvl.goal[0] && nc === lvl.goal[1]) setTimeout(win, STEP_MS + 80);
-      else setTimeout(step, STEP_MS);
+      place(pos, true); paint(-1); R.msg("Get the robot to the jar!");
+      R.helper(() => { prog = lvl.path.slice(); paint(-1); R.msg("Here's one way: " + prog.join(", ") + ". Press Go!"); });
+      R.sol = lvl.path;
     }
-    setTimeout(step, 120);
-  }
-
-  function oops(text) {
-    tries++;
-    say(text);
-    setTimeout(function () {
-      var b = $("bot");
-      if (!b) return;
-      b.classList.remove("bonk");
-      pos = lvl.start.slice(); placeBot(pos, false);
-      running = false; lock(false); paintProg(-1);
-      if (tries >= 3 && !hinted) $("hint").hidden = false;
-    }, 1100);
-  }
-
-  function hint() {
-    if (running) return;
-    hinted = true;
-    prog = lvl.path.slice();
-    paintProg(-1);
-    $("hint").hidden = true;
-    say("Here's one way: " + prog.map(function (d) { return SAY_DIR[d]; }).join(", ") + ". Press Go!");
-  }
-
-  function win() {
-    running = false;
-    var star = !hinted;
-    marks.push(star);
-    var b = $("bot"); if (b) b.classList.add("happy");
-    var last = round === PER - 1;
-    $("pad").hidden = true; $("acts").hidden = true; $("prog").hidden = true;
-    $("msg").textContent = "";
-    var head = star ? (tries === 0 ? "First try!" : "You got it!") : "Nice driving!";
-    var line = star ? "The robot made it to the jar." : "Next time you'll find the way yourself.";
-    $("result").innerHTML = (star ? '<span class="star-pop" aria-hidden="true">⭐</span>' : '') +
-      '<h2>' + head + '</h2><p>' + line + '</p>' +
-      '<button class="big-btn butter" id="next" type="button">' + (last ? "Finish ▶" : "Next ▶") + '</button>';
-    var dots = app.querySelector(".dots"); if (dots) dots.innerHTML = dotsHtml();
-    $("next").addEventListener("click", function () {
-      if (last) G.finish(drop, marks.filter(Boolean).length);
-      else { round++; ask(); try { window.scrollTo(0, 0); } catch (e) {} }
-    });
-    BP.say(head + " " + line);
-  }
-
-  G.boot();
+  });
 })();

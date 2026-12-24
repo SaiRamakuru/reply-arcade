@@ -56,11 +56,11 @@
     function paint() {
       b.innerHTML = voiceOn ? SPEAKER_ON : SPEAKER_OFF;
       b.setAttribute("aria-pressed", voiceOn ? "true" : "false");
-      b.setAttribute("aria-label", voiceOn ? "Read aloud is on" : "Read aloud is off");
+      b.setAttribute("aria-label", voiceOn ? "Sound and read-aloud are on" : "Sound and read-aloud are off");
     }
     b.addEventListener("click", function () {
       voiceOn = !voiceOn; set("voice", voiceOn ? "1" : "0"); paint();
-      if (!voiceOn && "speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} } else say("Read aloud is on.");
+      if (!voiceOn && "speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} } else say("Sound is on.");
     });
     paint();
   }
@@ -127,5 +127,5 @@
     return { boot: boot, finish: finish, start: start };
   }
 
-  window.BP = { todayDrop: todayDrop, rng: rng, shuffle: shuffle, get: get, set: set, say: say, esc: esc, MASCOT: MASCOT, game: game };
+  window.BP = { todayDrop: todayDrop, rng: rng, shuffle: shuffle, get: get, set: set, say: say, esc: esc, MASCOT: MASCOT, game: game, wireVoice: wireVoice, soundOn: function () { return voiceOn; } };
 })();

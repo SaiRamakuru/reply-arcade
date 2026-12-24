@@ -5,91 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Baby Pickle: tiny science games for kids</title>
-<meta name="description" content="Baby Pickle: gentle, ad-free STEM games for kids 4 to 12. One new splash a day. We collect nothing.">
-<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Pickle Arcade"><meta property="og:title" content="Baby Pickle: tiny science games for kids"><meta property="og:description" content="Baby Pickle: gentle, ad-free STEM games for kids 4 to 12. One new splash a day. We collect nothing."><meta property="og:url" content="https://pickle-arcade.com/baby-pickle/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Baby Pickle: tiny science games for kids"><meta name="twitter:description" content="Baby Pickle: gentle, ad-free STEM games for kids 4 to 12. One new splash a day. We collect nothing."><link rel="canonical" href="https://pickle-arcade.com/baby-pickle/"><!-- /pickle-og -->
+<title>Baby Pickle: STEM games for kids 4 to 12</title>
+<meta name="description" content="Baby Pickle: 28 gentle, ad-free STEM games for kids 4 to 12. Counting, coding, magnets, circuits and more. We collect nothing.">
+<!-- pickle-og --><meta property="og:type" content="website"><meta property="og:site_name" content="Baby Pickle"><meta property="og:title" content="Baby Pickle: STEM games for kids 4 to 12"><meta property="og:description" content="Baby Pickle: 28 gentle, ad-free STEM games for kids 4 to 12. Counting, coding, magnets, circuits and more. We collect nothing."><meta property="og:url" content="https://pickle-arcade.com/baby-pickle/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Baby Pickle: STEM games for kids 4 to 12"><meta name="twitter:description" content="Baby Pickle: 28 gentle, ad-free STEM games for kids 4 to 12. Counting, coding, magnets, circuits and more. We collect nothing."><link rel="canonical" href="https://pickle-arcade.com/baby-pickle/"><!-- /pickle-og -->
 <meta name="theme-color" content="#FBF7EE">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='14' y='6' width='36' height='54' rx='18' fill='%23A9C79A' stroke='%233E5C76' stroke-width='3'/%3E%3Ccircle cx='25' cy='22' r='7' fill='%23A8CFE8' stroke='%233E5C76' stroke-width='3'/%3E%3Ccircle cx='39' cy='22' r='7' fill='%23A8CFE8' stroke='%233E5C76' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="baby.css">
+<link rel="stylesheet" href="baby.css?v=bp1">
 <style>
-  .hero { text-align: center; padding: 8px 0 18px; }
-  .hero svg { width: 140px; height: 140px; }
-  .hero h1 { margin: 6px 0 4px; font-size: 40px; letter-spacing: 0.5px; }
-  .hero p { margin: 0; font-size: 20px; color: var(--navy-soft); }
-  .lanes { display: grid; gap: 16px; margin-top: 8px; }
-  .lane-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
-  .badge { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 32px; }
-  .lane-head h2 { margin: 0; font-size: 26px; }
-  .age { font-size: 16px; color: var(--navy-soft); font-weight: 700; }
-  .game { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: var(--cream); text-decoration: none; color: var(--navy); margin-top: 10px; min-height: 64px; }
-  .game:active { transform: translateY(2px); }
-  .g-emoji { font-size: 30px; }
-  .g-name { flex: 1 1 auto; font-weight: 800; font-size: 20px; }
-  .g-go { flex: 0 0 auto; border-radius: 14px; padding: 10px 16px; font-weight: 800; }
-  .soon { margin: 12px 0 0; color: var(--navy-soft); font-weight: 700; font-size: 16px; }
-  .sprout .badge, .sprout .g-go { background: var(--sage); }
-  .gherkin .badge, .gherkin .g-go { background: var(--sky); }
-  .dill .badge, .dill .g-go { background: var(--butter); }
+  .hero { display: flex; align-items: center; gap: 14px; padding: 2px 0 12px; }
+  .hero svg { width: 92px; height: 92px; flex: 0 0 auto; }
+  .hero h1 { margin: 0; font-size: 34px; line-height: 1.1; }
+  .hero p { margin: 4px 0 0; font-size: 18px; }
+  .ages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .ages a { text-decoration: none; text-align: center; font-weight: 800; border-radius: 18px; padding: 12px 4px; min-height: 60px; box-shadow: var(--shadow); font-size: 18px; line-height: 1.2; }
+  .ages small { display: block; font-size: 15px; font-weight: 700; }
+  .lane-box { margin-bottom: 28px; scroll-margin-top: 10px; }
+  .lane-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .badge { width: 52px; height: 52px; border-radius: 17px; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+  .lane-head h2 { margin: 0; font-size: 26px; line-height: 1.1; }
+  .age { font-size: 16px; font-weight: 700; }
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .tile { position: relative; background: var(--white); border-radius: 22px; box-shadow: var(--shadow); padding: 12px; text-decoration: none; color: var(--navy); display: flex; flex-direction: column; gap: 3px; min-height: 146px; }
+  .tile:active { transform: translateY(2px); }
+  .t-ico { height: 62px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 36px; margin-bottom: 5px; }
+  .t-name { font-weight: 800; font-size: 18px; line-height: 1.15; }
+  .t-tag { font-size: 15px; font-weight: 600; color: #55708A; }
+  .t-star { position: absolute; right: 16px; top: 16px; background: var(--white); border-radius: 999px; font-size: 14px; font-weight: 800; padding: 1px 8px; }
+  .t-star:empty { display: none; }
+  .sprout .t-ico, .sprout .badge, .ages .a1 { background: #C9DDBE; }
+  .gherkin .t-ico, .gherkin .badge, .ages .a2 { background: #C5DFF0; }
+  .dill .t-ico, .dill .badge, .ages .a3 { background: #F8E8B3; }
+  .next-door { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .next-door p { margin: 0; font-size: 17px; }
+  @media (min-width: 620px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
 </style>
-<link rel="stylesheet" href="../ux.css?v=ux5">
 </head>
 <body>
-<header class="bar">
-  <a class="brand" href="./" aria-label="Baby Pickle home">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="8" width="36" height="52" rx="18" fill="#A9C79A" stroke="#3E5C76" stroke-width="3"/><circle cx="25" cy="22" r="7" fill="#A8CFE8" stroke="#3E5C76" stroke-width="3"/><circle cx="39" cy="22" r="7" fill="#A8CFE8" stroke="#3E5C76" stroke-width="3"/><path d="M32 22h0" stroke="#3E5C76" stroke-width="3"/><path d="M25 40q7 6 14 0" fill="none" stroke="#3E5C76" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="36" r="3" fill="#F2B8A0"/><circle cx="43" cy="36" r="3" fill="#F2B8A0"/></svg>
-    Baby Pickle
-  </a>
-</header>
-
 <main class="wrap">
-  <section class="hero">
-    <svg viewBox="0 0 160 160" aria-hidden="true">
-      <ellipse cx="80" cy="146" rx="44" ry="8" fill="#DCEBF5"/>
-      <rect x="44" y="26" width="72" height="116" rx="36" fill="#A9C79A" stroke="#3E5C76" stroke-width="5"/>
-      <circle cx="64" cy="84" r="3.5" fill="#7FA372"/><circle cx="98" cy="102" r="3.5" fill="#7FA372"/><circle cx="72" cy="118" r="3" fill="#7FA372"/>
-      <path d="M48 56h64" stroke="#3E5C76" stroke-width="5"/>
-      <circle cx="66" cy="56" r="13" fill="#DCEBF5" stroke="#3E5C76" stroke-width="5"/>
-      <circle cx="94" cy="56" r="13" fill="#DCEBF5" stroke="#3E5C76" stroke-width="5"/>
-      <circle cx="69" cy="58" r="4" fill="#3E5C76"/><circle cx="97" cy="58" r="4" fill="#3E5C76"/>
-      <path d="M66 86q14 12 28 0" fill="none" stroke="#3E5C76" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="58" cy="80" r="6" fill="#F2B8A0"/><circle cx="102" cy="80" r="6" fill="#F2B8A0"/>
-    </svg>
-    <h1>Baby Pickle</h1>
-    <p>Tiny science games. A new puzzle every day.</p>
-  </section>
-
-  <section class="lanes" aria-label="Games by age">
-    <div class="card lane-box sprout">
-      <div class="lane-head">
-        <div class="badge" aria-hidden="true">🌱</div>
-        <div><h2>Sprout</h2><div class="age">ages 4 to 6</div></div>
-      </div>
-      <a class="game" href="float-or-sink/"><span class="g-emoji" aria-hidden="true">🛁</span><span class="g-name">Float or Sink</span><span class="g-go">Play ▶</span></a>
-      <p class="soon">More games coming soon</p>
-    </div>
-    <div class="card lane-box gherkin">
-      <div class="lane-head">
-        <div class="badge" aria-hidden="true">🤖</div>
-        <div><h2>Gherkin</h2><div class="age">ages 7 to 9</div></div>
-      </div>
-      <a class="game" href="robot-pickle-path/"><span class="g-emoji" aria-hidden="true">🤖</span><span class="g-name">Robot Pickle Path</span><span class="g-go">Play ▶</span></a>
-      <p class="soon">More games coming soon</p>
-    </div>
-    <div class="card lane-box dill">
-      <div class="lane-head">
-        <div class="badge" aria-hidden="true">💡</div>
-        <div><h2>Dill</h2><div class="age">ages 10 to 12</div></div>
-      </div>
-      <p class="soon">Games coming soon</p>
+  <section class="hero"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="8" width="36" height="52" rx="18" fill="#A9C79A" stroke="#3E5C76" stroke-width="3"/><circle cx="25" cy="22" r="7" fill="#A8CFE8" stroke="#3E5C76" stroke-width="3"/><circle cx="39" cy="22" r="7" fill="#A8CFE8" stroke="#3E5C76" stroke-width="3"/><path d="M25 40q7 6 14 0" fill="none" stroke="#3E5C76" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="36" r="3" fill="#F2B8A0"/><circle cx="43" cy="36" r="3" fill="#F2B8A0"/></svg><div><h1>Baby Pickle</h1><p>28 tiny science and math games. No ads.</p><p id="all-stars" style="font-weight:800"></p></div></section>
+  <nav class="ages" aria-label="Pick an age"><a class="a1" href="#sprout">4 to 6<small>Sprout</small></a><a class="a2" href="#gherkin">7 to 9<small>Gherkin</small></a><a class="a3" href="#dill">10 to 12<small>Dill</small></a></nav>
+  <section class="lane-box sprout" id="sprout" aria-labelledby="sprout-h">
+    <div class="lane-head"><div class="badge" aria-hidden="true">🌱</div><div><h2 id="sprout-h">Sprout</h2><div class="age">ages 4 to 6 · 9 games</div></div></div>
+    <div class="tiles">
+      <a class="tile" href="pickle-jar-count/" data-key="pjc"><span class="t-ico" aria-hidden="true">🫙</span><span class="t-name">Pickle Jar Count</span><span class="t-tag">Counting</span><span class="t-star"></span></a>
+      <a class="tile" href="brine-bubbles/" data-key="bbl"><span class="t-ico" aria-hidden="true">🫧</span><span class="t-name">Brine Bubbles</span><span class="t-tag">Number order</span><span class="t-star"></span></a>
+      <a class="tile" href="pickle-paint-lab/" data-key="ppl"><span class="t-ico" aria-hidden="true">🎨</span><span class="t-name">Pickle Paint Lab</span><span class="t-tag">Color mixing</span><span class="t-star"></span></a>
+      <a class="tile" href="pickle-bus/" data-key="pbus"><span class="t-ico" aria-hidden="true">🚌</span><span class="t-name">Pickle Bus</span><span class="t-tag">Adding up</span><span class="t-star"></span></a>
+      <a class="tile" href="dill-dentist/" data-key="dden"><span class="t-ico" aria-hidden="true">🦷</span><span class="t-name">Dill Dentist</span><span class="t-tag">Healthy teeth</span><span class="t-star"></span></a>
+      <a class="tile" href="pickle-shape-builder/" data-key="psb"><span class="t-ico" aria-hidden="true">🔺</span><span class="t-name">Pickle Shape Builder</span><span class="t-tag">Shapes</span><span class="t-star"></span></a>
+      <a class="tile" href="dress-the-dill/" data-key="dtd"><span class="t-ico" aria-hidden="true">🌦️</span><span class="t-name">Dress the Dill</span><span class="t-tag">Weather</span><span class="t-star"></span></a>
+      <a class="tile" href="pickle-pattern-train/" data-key="ppt"><span class="t-ico" aria-hidden="true">🚂</span><span class="t-name">Pickle Pattern Train</span><span class="t-tag">Patterns</span><span class="t-star"></span></a>
+      <a class="tile" href="float-or-sink/" data-key="fos"><span class="t-ico" aria-hidden="true">🛁</span><span class="t-name">Float or Sink</span><span class="t-tag">Water science</span><span class="t-star"></span></a>
     </div>
   </section>
+  <section class="lane-box gherkin" id="gherkin" aria-labelledby="gherkin-h">
+    <div class="lane-head"><div class="badge" aria-hidden="true">🔬</div><div><h2 id="gherkin-h">Gherkin</h2><div class="age">ages 7 to 9 · 10 games</div></div></div>
+    <div class="tiles">
+      <a class="tile" href="pickle-pizza/" data-key="ppz"><span class="t-ico" aria-hidden="true">🍕</span><span class="t-name">Pickle Pizza</span><span class="t-tag">Fractions</span><span class="t-star"></span></a>
+      <a class="tile" href="gherkin-grand-ramp/" data-key="ggr"><span class="t-ico" aria-hidden="true">🛷</span><span class="t-name">Gherkin Grand Ramp</span><span class="t-tag">Forces</span><span class="t-star"></span></a>
+      <a class="tile" href="stack-a-pickle/" data-key="sap"><span class="t-ico" aria-hidden="true">🧱</span><span class="t-name">Stack-a-Pickle</span><span class="t-tag">Balance</span><span class="t-star"></span></a>
+      <a class="tile" href="bridge-the-brine/" data-key="btb"><span class="t-ico" aria-hidden="true">🌉</span><span class="t-name">Bridge the Brine</span><span class="t-tag">Engineering</span><span class="t-star"></span></a>
+      <a class="tile" href="robot-pickle-path/" data-key="rpp"><span class="t-ico" aria-hidden="true">🤖</span><span class="t-name">Robot Pickle Path</span><span class="t-tag">Coding</span><span class="t-star"></span></a>
+      <a class="tile" href="gherkin-hop/" data-key="ghp"><span class="t-ico" aria-hidden="true">🐸</span><span class="t-name">Gherkin Hop</span><span class="t-tag">Times tables</span><span class="t-star"></span></a>
+      <a class="tile" href="gherkin-magnet-pier/" data-key="gmp"><span class="t-ico" aria-hidden="true">🧲</span><span class="t-name">Gherkin Magnet Pier</span><span class="t-tag">Magnets</span><span class="t-star"></span></a>
+      <a class="tile" href="gherkin-garden/" data-key="ggd"><span class="t-ico" aria-hidden="true">🌻</span><span class="t-name">Gherkin Garden</span><span class="t-tag">Living things</span><span class="t-star"></span></a>
+      <a class="tile" href="pickle-chimes/" data-key="pch"><span class="t-ico" aria-hidden="true">🎵</span><span class="t-name">Pickle Chimes</span><span class="t-tag">Sound</span><span class="t-star"></span></a>
+      <a class="tile" href="pickle-patch/" data-key="ppa"><span class="t-ico" aria-hidden="true">🥒</span><span class="t-name">Pickle Patch</span><span class="t-tag">Multiplying</span><span class="t-star"></span></a>
+    </div>
+  </section>
+  <section class="lane-box dill" id="dill" aria-labelledby="dill-h">
+    <div class="lane-head"><div class="badge" aria-hidden="true">💡</div><div><h2 id="dill-h">Dill</h2><div class="age">ages 10 to 12 · 9 games</div></div></div>
+    <div class="tiles">
+      <a class="tile" href="circuit-pickle/" data-key="cpk"><span class="t-ico" aria-hidden="true">🔋</span><span class="t-name">Circuit Pickle</span><span class="t-tag">Electricity</span><span class="t-star"></span></a>
+      <a class="tile" href="pickle-orbit/" data-key="pob"><span class="t-ico" aria-hidden="true">🚀</span><span class="t-name">Pickle Orbit</span><span class="t-tag">Gravity</span><span class="t-star"></span></a>
+      <a class="tile" href="brine-flow/" data-key="bfl"><span class="t-ico" aria-hidden="true">⛏️</span><span class="t-name">Brine Flow</span><span class="t-tag">Water and gravity</span><span class="t-star"></span></a>
+      <a class="tile" href="laser-jar/" data-key="ljr"><span class="t-ico" aria-hidden="true">🔦</span><span class="t-name">Laser Jar</span><span class="t-tag">Light</span><span class="t-star"></span></a>
+      <a class="tile" href="loop-de-dill/" data-key="ldd"><span class="t-ico" aria-hidden="true">🔁</span><span class="t-name">Loop-de-Dill</span><span class="t-tag">Coding loops</span><span class="t-star"></span></a>
+      <a class="tile" href="pickle-molecules/" data-key="pml"><span class="t-ico" aria-hidden="true">⚛️</span><span class="t-name">Pickle Molecules</span><span class="t-tag">Chemistry</span><span class="t-star"></span></a>
+      <a class="tile" href="mystery-jar/" data-key="mjr"><span class="t-ico" aria-hidden="true">⚖️</span><span class="t-name">Mystery Jar</span><span class="t-tag">Algebra</span><span class="t-star"></span></a>
+      <a class="tile" href="crack-the-jar/" data-key="ctj"><span class="t-ico" aria-hidden="true">🔐</span><span class="t-name">Crack the Jar</span><span class="t-tag">Logic</span><span class="t-star"></span></a>
+      <a class="tile" href="pickle-ripple-tank/" data-key="ripple-tank"><span class="t-ico" aria-hidden="true">🌊</span><span class="t-name">Pickle Ripple Tank</span><span class="t-tag">Waves</span><span class="t-star"></span></a>
+    </div>
+  </section>
+  <section class="card next-door"><p><b>Grown-ups:</b> there are puzzles for you next door at Pickle Arcade.</p><button class="act quiet" type="button" data-grownups>Go</button></section>
 </main>
-
 <footer class="foot">
   <p>We collect nothing. Stars stay on this device.</p>
   <p><button class="grownup-btn" type="button" data-grownups>Grown-ups</button></p>
 </footer>
-<script src="gate.js"></script>
-<script src="../ux.js?v=ux6" defer></script>
+<script src="gate.js?v=bp1"></script>
+<script src="home.js?v=bp1"></script>
 </body>
 </html>
