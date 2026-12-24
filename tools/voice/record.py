@@ -80,11 +80,14 @@ if __name__ == "__main__" and sys.argv[1] == "hear":
         s = r.create_stream(); s.accept_waveform(16000, a); r.decode_stream(s); open(f + (".txt2" if again else ".txt"), "w").write(s.result.text.strip())
 if __name__ == "__main__" and sys.argv[1] == "pack":
     work = sys.argv[2]; tot = 0
+    pool = {}  # every clip already shipped: a line that moves to another file takes its clip along
+    for f in glob.glob(ROOT + "/games/*/voice.js") + [ROOT + "/app/voice.js"]:
+        m = re.search(r"BP\.clips\((\{.*\})\);", open(f, encoding="utf8").read()); pool.update(json.loads(m.group(1)) if m else {})
     for g, l in LINES.items():
         p = f"{ROOT}/app/voice.js" if g == "common" else f"{ROOT}/games/{g}/voice.js"
         m = re.search(r"BP\.clips\((\{.*\})\);", open(p, encoding="utf8").read()) if os.path.exists(p) else None; had = json.loads(m.group(1)) if m else {}
         clip = lambda k, v: f"{work}/{cid(k, v)}.mp3"  # a line not recorded in this work folder keeps the clip it already had
-        d = {k: base64.b64encode(open(clip(k, v), "rb").read()).decode() if os.path.exists(clip(k, v)) else had[k] for k, v in l.items()}
+        d = {k: base64.b64encode(open(clip(k, v), "rb").read()).decode() if os.path.exists(clip(k, v)) else had.get(k) or pool[k] for k, v in l.items()}
         t = f"/* Recorded lines{'' if g == 'common' else ' for this game'}. Made by tools/voice/record.py. */\nBP.clips({json.dumps(d, ensure_ascii=False, separators=(',', ':'))});\n"
         open(p, "w", encoding="utf8").write(t); tot += len(t.encode()); print(g, len(d), round(len(t) / 1024), "KB")
     print("total", round(tot / 1048576, 1), "MB")

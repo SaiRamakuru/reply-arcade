@@ -181,5 +181,25 @@
 "you built a truck from 6 shapes": [
 "You built a truck from six shapes.",
 0.8
+],
+"we need 6": [
+"/wˌiː nˈiːd sˈɪːks./",
+0.9
+],
+"hot sun up high puddles down low": [
+"Hot sun, up high. Puddles, down low.",
+0.9
+],
+"it grows best in cool weather with damp soil": [
+"It grows best in cool weather, with damp soil.",
+0.82
+],
+"this lettuce grows best in cool weather with damp soil": [
+"This lettuce grows best in cool weather, with damp soil.",
+0.82
+],
+"the lettuce grows best in cool weather with damp soil": [
+"The lettuce grows best in cool weather, with damp soil.",
+0.82
 ]
 }
