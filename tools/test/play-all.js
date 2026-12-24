@@ -2,6 +2,7 @@
 const { JSDOM, VirtualConsole } = require("jsdom"), fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "../.."), only = process.argv[2] && process.argv[2] !== "all" ? process.argv[2].split(",") : null, SETS = +(process.argv[3] || 40);
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
+const uses = slug => { const f = path.join(ROOT, "tools/games", slug, "game.json"); return fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, "utf8")).uses || []).map(n => "app/" + n + ".js") : []; };
 function open(slug, hash = "", hook = null) {
   const errs = [], vc = new VirtualConsole(); vc.on("jsdomError", e => { if (!/Not implemented/.test(e.message)) errs.push(e.message + (e.detail ? " " + (e.detail.stack || e.detail) : "")); });
   const dom = new JSDOM(read("games/" + slug + "/index.html").replace(/<script[^>]*><\/script>/g, ""), { runScripts: "outside-only", url: "https://baby.test/games/" + slug + "/index.html" + hash, virtualConsole: vc });
@@ -12,7 +13,7 @@ function open(slug, hash = "", hook = null) {
   w.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, { get: (t, k) => k === "createImageData" ? (a, b) => ({ data: new Uint8ClampedArray(a * b * 4) }) : k in t ? t[k] : () => {}, set: (t, k, v) => { t[k] = v; return true; } });
   w.matchMedia = () => ({ matches: false }); w.scrollTo = () => {}; w.document.elementsFromPoint = () => [];
   w.addEventListener("error", e => errs.push(e.message));
-  for (const f of ["app/family.js", "app/gate.js", "app/kit.js", "app/play.js", "games/" + slug + "/game.js"]) { w.eval(read(f)); if (hook && f === "app/kit.js") w.BP.say = hook; }
+  for (const f of ["app/family.js", "app/path.js", "app/journey.js", "app/gate.js", "app/kit.js", "app/play.js", ...uses(slug), "games/" + slug + "/game.js"]) { w.eval(read(f)); if (hook && f === "app/kit.js") w.BP.say = hook; }
   const d = w.document, $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
   const click = el => { if (!el) throw new Error("nothing to click"); if (el.disabled) throw new Error("disabled: " + el.outerHTML.slice(0, 80)); el.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true })); };
   const btn = t => $$("#ctl button, #help button").find(b => (b.textContent.trim() === t || b.getAttribute("aria-label") === t) && !b.disabled), press = t => { const b = btn(t); if (!b) throw new Error("no button " + t + " in " + $("#ctl").textContent); click(b); };
@@ -50,6 +51,7 @@ const D = {
   "float-or-sink": g => { g.click(g.$(`[data-pick="${g.R.sol}"]`)); g.advance(3000); },
   "robot-pickle-path": g => { g.R.sol.forEach(d => g.click(g.$(`[data-dir="${d}"]`))); g.press("Go"); g.advance(9000); }
 };
+const NEW = path.join(ROOT, "tools/games"); if (fs.existsSync(NEW)) for (const g of fs.readdirSync(NEW)) if (fs.existsSync(path.join(NEW, g, "play.js"))) D[g] = require(path.join(NEW, g, "play.js"))({ opt }); // newer games bring their own player
 module.exports = { open, D };
 if (require.main === module) {
   let bad = 0;

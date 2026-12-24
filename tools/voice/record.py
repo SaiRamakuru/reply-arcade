@@ -7,7 +7,10 @@ import base64, glob, hashlib, json, os, re, subprocess, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = HERE + "/../.."
 LINES = json.load(open(HERE + "/lines.json"))
+for f in glob.glob(HERE + "/../games/*/lines.json"): LINES[os.path.basename(os.path.dirname(f))] = json.load(open(f))  # newer games keep their own lines
 FIX = json.load(open(HERE + "/fixes.json")) if os.path.exists(HERE + "/fixes.json") else {}  # key -> [words to read (or /sounds/), speed, which piece to keep]
+for f in glob.glob(HERE + "/../games/*/fixes.json"): FIX.update(json.load(open(f)))
+if os.environ.get("ONLY"): LINES = {g: LINES[g] for g in os.environ["ONLY"].split(",")}  # ONLY=my-game,common works on just those
 FR = {"2": "half", "3": "third", "4": "quarter", "6": "sixth", "8": "eighth"}
 NUM = "zero one two three four five six seven eight nine ten".split()
 def frac(m):
@@ -72,8 +75,10 @@ if __name__ == "__main__" and sys.argv[1] == "hear":
 if __name__ == "__main__" and sys.argv[1] == "pack":
     work = sys.argv[2]; tot = 0
     for g, l in LINES.items():
-        d = {k: base64.b64encode(open(f"{work}/{cid(k, v)}.mp3", "rb").read()).decode() for k, v in l.items()}
         p = f"{ROOT}/app/voice.js" if g == "common" else f"{ROOT}/games/{g}/voice.js"
+        m = re.search(r"BP\.clips\((\{.*\})\);", open(p, encoding="utf8").read()) if os.path.exists(p) else None; had = json.loads(m.group(1)) if m else {}
+        clip = lambda k, v: f"{work}/{cid(k, v)}.mp3"  # a line not recorded in this work folder keeps the clip it already had
+        d = {k: base64.b64encode(open(clip(k, v), "rb").read()).decode() if os.path.exists(clip(k, v)) else had[k] for k, v in l.items()}
         t = f"/* Recorded lines{'' if g == 'common' else ' for this game'}. Made by tools/voice/record.py. */\nBP.clips({json.dumps(d, ensure_ascii=False, separators=(',', ':'))});\n"
         open(p, "w", encoding="utf8").write(t); tot += len(t.encode()); print(g, len(d), round(len(t) / 1024), "KB")
     print("total", round(tot / 1048576, 1), "MB")

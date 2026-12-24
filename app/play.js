@@ -107,8 +107,9 @@
   function hash(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
 
   function run(cfg) {
-    const app = $("app"), today = BP.todayDrop();
-    let set = 0, i = 0, marks = [], clean = [], R = null;
+    const app = $("app"), today = BP.todayDrop(), Go = window.BPGo;
+    let onPath = location.hash === "#path"; // came from Keep going: Next leads to the next game on the path
+    let lvl = window.BPGo ? window.BPGo.level() : 1, set = 0, i = 0, marks = [], clean = [], R = null;
     if (cfg.css) { const st = document.createElement("style"); st.textContent = cfg.css; document.head.appendChild(st); }
     const done = n => BP.get(cfg.key + ".d" + n) !== null;
     function pickSet() {
@@ -157,7 +158,7 @@
       stage.innerHTML = ""; stage.className = "stage " + (cfg.cls || ""); ctl.innerHTML = ""; ctl.hidden = false; res.hidden = true; res.innerHTML = ""; $("help").innerHTML = "";
       let misses = 0, helped = false, over = false, helpFn = null;
       R = {
-        n: set, i, per: cfg.per, rnd: BP.rng((hash(cfg.key) ^ Math.imul(set, 7919) ^ Math.imul(i + 1, 104729)) >>> 0),
+        n: set, i, per: cfg.per, level: lvl, rnd: BP.rng((hash(cfg.key) ^ Math.imul(set, 7919) ^ Math.imul(i + 1, 104729)) >>> 0),
         setRnd: BP.rng((hash(cfg.key) ^ Math.imul(set, 7919)) >>> 0),
         stage, ctl, get over() { return over; }, get misses() { return misses; },
         int(a, b) { return a + Math.floor(this.rnd() * (b - a + 1)); },
@@ -199,14 +200,17 @@
             BP.set(cfg.key + ".d" + set, String(total));
             BP.set(cfg.key + ".total", String((+BP.get(cfg.key + ".total") || 0) + total));
           }
+          if (last && Go) Go.done(document.body.dataset.slug, total, cfg.per);
+          const up = Go && Go.up(), lead = last && onPath && Go && Go.next();
+          if (up) stop();
           $("msg").textContent = last ? `All ${cfg.per} rounds done.` : `Round ${i + 1} of ${cfg.per} done.`;
           dock.style.minHeight = dock.offsetHeight + "px";
           ctl.hidden = true; $("help").innerHTML = "";
           res.hidden = false;
-          res.innerHTML = `<section class="nres" aria-label="Result"><p class="nres-h">${head}</p>${last ? `<p class="score" aria-label="${total} of ${cfg.per} stars">⭐ ${total}/${cfg.per}</p>` : ""}<p class="nres-sub line">${BP.esc(line)}</p><div class="pk-acts"><a class="pk-act" href="${HOME}">Back</a><button class="pk-act" id="next" type="button">Next</button></div></section>`;
-          $("next").addEventListener("click", next);
+          res.innerHTML = `<section class="nres" aria-label="Result"><p class="nres-h">${head}</p>${last ? `<p class="score" aria-label="${total} of ${cfg.per} stars">⭐ ${total}/${cfg.per}</p>` : ""}<p class="nres-sub line">${BP.esc(line)}</p>${up ? `<div class="nap small" aria-hidden="true">${pk({ face: "sleep" })}</div><p class="nres-sub">Time for a rest. Your games will wait for you.</p><div class="pk-acts one"><a class="pk-act" href="${HOME}">Done</a></div>` : `${lead ? `<p class="nres-sub">Next on your path: <b>${BP.esc(lead.title)}</b></p>` : ""}<div class="pk-acts"><a class="pk-act" href="${HOME}">Back</a><button class="pk-act" id="next" type="button">Next</button></div>`}</section>`;
+          if (up) document.body.classList.add("resting"); else $("next").addEventListener("click", next);
           slide(); setTimeout(slide, 350); // Back and Next always end up above the bottom bar
-          BP.say(head + " " + line + (last ? ` ${total} ${total === 1 ? "star" : "stars"}.` : ""), 0.4);
+          BP.say(head + " " + line + (last ? ` ${total} ${total === 1 ? "star" : "stars"}.` : "") + (up ? " Time for a rest. Your games will wait for you." : ""), 0.4);
         }
       };
       let gone = false; clean.push(() => { gone = true; });
@@ -222,16 +226,32 @@
       const by = res.hidden ? 0 : res.getBoundingClientRect().bottom + 10 - (bar ? bar.getBoundingClientRect().top : innerHeight);
       if (by > 1) window.scrollTo(0, (window.scrollY || 0) + by);
     }
+    /* play time is up: keep the rounds done so far, and rest until a grown-up says more */
+    function stop() { if (marks.length && marks.length < cfg.per) BP.set(cfg.key + ".part", JSON.stringify({ n: set, m: marks })); Go.rest(); }
+    function rest() {
+      const t = Go.play() || { g: 0, s: 0 }, n = (x, w) => `${x} ${w}${x === 1 ? "" : "s"}`;
+      wipe(); BP.hush(); document.body.classList.add("resting");
+      app.innerHTML = `<div class="nap" aria-hidden="true">${pk({ face: "sleep" })}</div><section class="nres" aria-label="Time for a rest"><p class="nres-h">Time for a rest</p><p class="nres-sub">${t.g ? `You finished ${n(t.g, "game")} and earned ${n(t.s, "star")} today.` : "You played well today."} Your games will wait for you.</p><div class="pk-acts one"><a class="pk-act" href="${HOME}">Done</a></div></section><p class="ph-cta2"><button class="ph-link su-link" type="button" data-setup>Grown-ups: more time</button></p>`;
+      window.scrollTo(0, 0);
+      BP.say("Time for a rest. Your games will wait for you.", 0.3);
+    }
     function next() {
+      const to = onPath && i === cfg.per - 1 && Go && Go.next();
+      if (to && to.slug !== document.body.dataset.slug) { location.href = `../${to.slug}/index.html#path`; return; }
       if (window.scrollY > 0) window.scrollTo(0, 0);
       if (i === cfg.per - 1) { set = pickSet(); i = 0; marks = []; } else i++;
       go();
     }
     set = pickSet();
-    const q = /^#s(\d+)r(\d)$/.exec(location.hash || ""); // a direct link to one round, for checking
-    if (q) { set = +q[1]; i = Math.min(cfg.per - 1, +q[2] - 1); }
+    /* a set that play time cut short picks up where it stopped */
+    try { const p = JSON.parse(BP.get(cfg.key + ".part")); if (p && p.n === set && p.m.length < cfg.per) { marks = p.m; i = marks.length; } } catch (e) {}
+    BP.set(cfg.key + ".part", "");
+    const q = /^#s(\d+)r(\d)(?:l([123]))?$/.exec(location.hash || ""); // a direct link to one round, for checking
+    if (q) { set = +q[1]; i = Math.min(cfg.per - 1, +q[2] - 1); lvl = +q[3] || 1; }
     BP.wireVoice();
+    if (Go && Go.resting()) { rest(); return; }
     go();
+    if (Go) Go.clock(() => { if (R && !R.over) { stop(); rest(); } });
   }
 
   const an = w => (/^[aeiou]/i.test(w) ? "an " : "a ") + w;

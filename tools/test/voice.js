@@ -8,7 +8,7 @@ function page(slug, state, early) {
     createBufferSource() { const s = { connect() {}, start(t) { s.at = t; on.add(s); log.push(s); }, stop() { on.delete(s); } }; return s; }
     createGain() { return { connect() {}, gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} } }; } createOscillator() { return { connect() {}, start() {}, stop() {}, frequency: {} }; } };
   w.matchMedia = () => ({ matches: false }); w.scrollTo = () => {}; const run = f => w.eval(read(f));
-  ["app/family.js", "app/gate.js", "app/kit.js", "app/play.js", `games/${slug}/game.js`].forEach(run); const voices = () => ["app/voice.js", `games/${slug}/voice.js`].forEach(run); if (!early) voices();
+  ["app/family.js", "app/path.js", "app/journey.js", "app/gate.js", "app/kit.js", "app/play.js", `games/${slug}/game.js`].forEach(run); const voices = () => ["app/voice.js", `games/${slug}/voice.js`].forEach(run); if (!early) voices();
   return { w, B: w.BP, on, log, voices, get ctx() { return ctx; } };
 }
 (async () => {

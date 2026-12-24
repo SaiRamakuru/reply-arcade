@@ -43,7 +43,14 @@ LANES = [
   ("crack-the-jar", "ctj", "Crack the Jar", "Logic", "Use the clues to work out the hidden row. For ages 10 to 12."),
   ("pickle-ripple-tank", "ripple-tank", "Pickle Ripple Tank", "Waves", "Find the wave size that lets the sleeping pickle rest. For ages 10 to 12."),
  ])]
+# newer games describe themselves in tools/games/<folder name>/game.json, so nobody has to edit this file to add one
+NEW = {}
+for f in sorted(glob.glob(f"{ROOT}/tools/games/*/game.json")):
+    slug = os.path.basename(os.path.dirname(f)); m = NEW[slug] = json.load(open(f))
+    next(l for l in LANES if l[0] == m["age"])[3].append((slug, m["key"], m["title"], m["skill"], m["about"]))
+    art.ART[slug] = open(os.path.dirname(f) + "/art.svg").read().strip()
 ALL = [g for l in LANES for g in l[3]]
+assert len({g[1] for g in ALL}) == len(ALL), "two games share a key"
 AGE = {g[0]: l[0] for l in LANES for g in l[3]}
 AGES = {l[0]: l[2].replace("ages ", "") for l in LANES}
 E = html.escape
@@ -78,10 +85,20 @@ CARD = {
  "crack-the-jar": ("Use the clues to find the hidden row.", "Crack", "puzzles"),
  "pickle-ripple-tank": ("Find the waves that let a pickle sleep.", "Ripple", "science"),
 }
-LIKE = [("any", "Anything"), ("numbers", "Numbers"), ("science", "Science"), ("building", "Building"), ("puzzles", "Puzzles and coding")]
+CARD.update({s: (m["line"], m["verb"], m["kind"]) for s, m in NEW.items()})
+LIKE = [("any", "Anything"), ("numbers", "Numbers"), ("science", "Science"), ("building", "Building"), ("puzzles", "Puzzles and coding"), ("letters", "Letters"), ("maps", "Maps"), ("trivia", "Trivia")]
+LIKE = [x for x in LIKE if x[0] == "any" or any(CARD[g[0]][2] == x[0] for g in ALL)]
 START = [("pickle-jar-count", "Count pickles into a jar"), ("pickle-pizza", "Cut pizza into fractions"), ("circuit-pickle", "Light the bulbs")]
 TOP = ["pickle-jar-count", "robot-pickle-path", "circuit-pickle", "pickle-paint-lab", "pickle-pizza", "pickle-orbit"]  # our own picks: the app doesn't track what children play
 BY = {g[0]: g for g in ALL}
+# the order of the journey comes from tools/path.txt; games not built yet are skipped
+PATH, lid = {}, None
+for line in open(f"{ROOT}/tools/path.txt"):
+    line = line.split("#")[0].strip()
+    if line.startswith("["): lid = line[1:-1]; PATH[lid] = []
+    elif line and line in BY: PATH[lid].append(line)
+for lid, _, _, games in LANES:
+    assert sorted(PATH[lid]) == sorted(g[0] for g in games), f"tools/path.txt and the {lid} games differ: {set(PATH[lid]) ^ {g[0] for g in games}}"
 
 def head(title, desc, path, up, extra=""):
     share = f'<link rel="canonical" href="{SITE}{path}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}icons/icon-512.png">\n' if SITE else ""
@@ -138,7 +155,7 @@ def game(slug, name, desc):
     <p>{E(desc)} Stars are saved on this device only.</p>
   </footer>
 </div>
-{dock("../../")}{js("../../", "family", "gate", "kit", "play")}<script src="game.js?v={V}"></script>
+{dock("../../")}{js("../../", "family", "path", "journey", "gate", "setup", "kit", "play", *NEW.get(slug, {}).get("uses", []))}<script src="game.js?v={V}"></script>
 <script defer src="../../app/more.js?v={V}"></script>
 <script defer src="../../app/voice.js?v={V}"></script>
 <script defer src="voice.js?v={V}"></script>
@@ -171,6 +188,7 @@ def home():
     <div class="copy"><h1><span>Baby</span> <span>Pickle</span></h1><p class="tag">Little science and math games.</p></div>
     <div class="art">{art.hero()}</div>
   </section>
+  <button class="pa-bell" type="button" data-setup>{FACE}<span><b id="setup-t">Grown-ups: set up play time</b><span>Who&#8217;s playing, how old, how long today. We pick the games.</span></span></button>
   <section class="ph-start" id="ph-start" aria-labelledby="start-h">
   <h2 class="ph-h" id="start-h">New here? Start here</h2>
   <p class="ph-sub">Three short games, easiest first.</p>
@@ -180,10 +198,10 @@ def home():
 </section>
 <section class="ph-back" id="ph-back" aria-labelledby="back-h" hidden>
   <div class="ph-back-top"><h2 class="ph-h" id="back-h">Welcome back</h2><span class="ph-streak" id="ph-streak" hidden></span></div>
-  <a class="ph-cont" id="ph-cont" href="index.html"><span class="ph-cont-k">Pick up where you left off</span><span class="ph-cont-t" id="ph-cont-t">Your last game</span><span class="ph-cont-d" id="ph-cont-d"></span><span class="ph-cont-go">Continue ▸</span></a>
+  <a class="ph-cont" id="ph-cont" href="index.html"><span class="ph-cont-k" id="ph-cont-k">Pick up where you left off</span><span class="ph-cont-t" id="ph-cont-t">Your last game</span><span class="ph-cont-d" id="ph-cont-d"></span><span class="ph-cont-go" id="ph-cont-go">Continue ▸</span></a>
   <p class="ph-try" id="ph-try" hidden>Or try something new: <a class="ph-link" id="ph-try-a" href="index.html"></a></p>
 </section>
-<p class="ph-drops">A fresh set in every game, each day at 11:30 AM ET. Earlier sets stay open.</p>
+<p class="ph-drops" id="ph-drops">A fresh set in every game, each day at 11:30 AM ET. Earlier sets stay open.</p>
 <section class="cat shelf" id="top" aria-labelledby="top-h">
   <div class="sec"><h2 id="top-h">Top games</h2><a class="count" href="games/index.html">All games</a></div>
   <p class="cat-sub">Our favorites, two for each age.</p>
@@ -191,12 +209,11 @@ def home():
 </section>
 <div id="games-all">
 {shelves}</div>
-<button class="pa-bell" type="button" data-grownups>{FACE}<span><b>Grown-ups: add your children</b><span>Each child gets their own pickle and stars. Saved on this device only.</span></span></button>
 <p class="ph-hot" id="all-stars" hidden><a class="ph-link" id="all-stars-n" href="stars/index.html"></a></p>
 <a class="ph-allbtn" href="games/index.html"><span><b>See all {n} games</b><span>Pick an age or browse the full list</span></span><span class="ph-allgo" aria-hidden="true">▸</span></a>
-<p class="ph-cta2"><a class="ph-link" href="games/index.html#pick">Not sure? Help me pick</a></p>
+<p class="ph-cta2 ph-pick"><a class="ph-link" href="games/index.html#pick">Not sure? Help me pick</a></p>
 {foot("")}</main>
-{dock("", "home")}{js("", "family", "gate", "pages")}</body>
+{dock("", "home")}{js("", "family", "path", "journey", "gate", "setup", "pages")}</body>
 </html>
 '''
 def games_page():
@@ -219,7 +236,7 @@ def games_page():
 {lists}
   </section>
 {foot("../")}</main>
-{dock("../", "games")}{js("../", "family", "gate", "pages")}</body>
+{dock("../", "games")}{js("../", "family", "path", "journey", "gate", "setup", "pages")}</body>
 </html>
 '''
 def stars_page():
@@ -234,7 +251,7 @@ def stars_page():
     <p class="pp-note">💾 These stars live on this device.</p></section>
 {lists}
 {foot("../")}</main>
-{dock("../", "stars")}{js("../", "family", "gate", "pages")}</body>
+{dock("../", "stars")}{js("../", "family", "path", "journey", "gate", "setup", "pages")}</body>
 </html>
 '''
 def more():  # the "Play another" strip under every game: the other games for the same age
@@ -256,9 +273,9 @@ def privacy():
   <h2>The short version</h2>
   <p>Baby Pickle saves your child's progress <b>on this device only</b>. None of it is sent to us or to anyone else. There are no accounts, ads, chat, purchases or tracking.</p>
   <h2>What is saved for each child</h2>
-  <p>The nickname and pickle a grown-up picks, the stars earned, the sets finished, the last game opened, and which days they played in the last 40. A nickname is best, not a full name. We never ask for an age, a birthday, a photo or a location.</p>
+  <p>The nickname and pickle a grown-up picks, the age a grown-up taps, boy or girl if a grown-up says so, the stars earned, the sets finished, the games done on their path, the last game opened, and which days they played in the last 40. The age picks the games. Boy or girl changes nothing about them, and you can skip it. A nickname is best, not a full name. We never ask for a birthday, a photo or a location.</p>
   <h2>What is saved for the device</h2>
-  <p>Whether sound is on, who is playing now, and a copy of the games so they work with no internet.</p>
+  <p>Whether sound is on, who is playing now, today's play time, and a copy of the games so they work with no internet.</p>
   <h2>See it or delete it</h2>
   <p>Tap <button class="ph-link" style="border:0;background:none;padding:0" type="button" data-grownups>Grown-ups</button>. After a quick check you can see each child, change or delete one, or delete everything. Clearing this site's data in your browser deletes it too. We hold no copy, so we can't bring it back.</p>
   <h2>If you change phones</h2>
@@ -270,7 +287,7 @@ def privacy():
   <h2>Links out</h2>
   <p>The only link that leaves Baby Pickle goes to Pickle Arcade, our separate games site for grown-ups. It sits behind the grown-up check. That site has its own accounts and rules.</p>
 {foot("")}</main>
-{dock("")}{js("", "family", "gate")}</body>
+{dock("")}{js("", "family", "path", "journey", "gate", "setup")}</body>
 </html>
 '''
 def lost():
@@ -292,6 +309,7 @@ def icons():
 if __name__ == "__main__":
     if "--icons" in sys.argv: icons()
     put("app/more.js", more())
+    put("app/path.js", "/* Written by tools/build.py: the order of the journey for each age. */\nwindow.BPPath = " + json.dumps({k: [[s, BY[s][2]] for s in v] for k, v in PATH.items()}, ensure_ascii=False) + ";\n")
     code = sorted([f for f in glob.glob(f"{ROOT}/app/*") if os.path.isfile(f)] + glob.glob(f"{ROOT}/games/*/*.js") + glob.glob(f"{ROOT}/tools/*.py"))
     V = hashlib.sha256(b"".join(open(f, "rb").read() for f in code)).hexdigest()[:10]
     assert {g[0] for g in ALL} == set(art.ART) == {os.path.basename(os.path.dirname(f)) for f in glob.glob(f"{ROOT}/games/*/game.js")}

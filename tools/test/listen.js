@@ -2,6 +2,7 @@
 //   node tools/test/listen.js <game> <seconds> <seed> [folder]     with a folder, also saves what was heard, for tools/voice/heard.json
 const { open, D } = require("./play-all.js"), fs = require("fs"), path = require("path");
 const slugs = process.argv[2].split(","), T = +process.argv[3] * 1000, out = {}, L = JSON.parse(fs.readFileSync(path.join(__dirname, "../voice/lines.json"), "utf8")); let bad = 0;
+const NEW = path.join(__dirname, "../games"); if (fs.existsSync(NEW)) for (const g of fs.readdirSync(NEW)) if (fs.existsSync(path.join(NEW, g, "lines.json"))) L[g] = JSON.parse(fs.readFileSync(path.join(NEW, g, "lines.json"), "utf8"));
 let sd = (+process.argv[4] || 1) * 7919;
 const rnd = () => { sd = (sd + 0x6D2B79F5) | 0; let t = Math.imul(sd ^ (sd >>> 15), sd | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 for (const slug of slugs) {

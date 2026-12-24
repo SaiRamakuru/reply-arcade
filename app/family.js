@@ -2,13 +2,14 @@
    Kids play on a grown-up's phone, so one phone can hold up to six children. A grown-up adds, changes and deletes
    them behind the grown-up check. A child only taps their own pickle to switch.
    Everything here stays in this browser, on this device. Nothing is sent anywhere.
-     bp.kids = [{ id, name, pic }], bp.kid = who is playing now, bp.voice = sound on or off
+     bp.kids = [{ id, name, pic, age, sex }] (3 = "2 or 3", sex only if a grown-up said), bp.kid = who is playing now,
+     bp.voice = sound on or off, bp.mins = the play time picked last, bp.play = today's play time (journey.js)
      bp.k.<id>.<key> = one child's stars, finished sets, last game and days played. Anything new saved with
                           BPFam.set (a place on a journey, say) lands here too, and goes when the child is deleted
      bp.<key> = the same, for play before any child is added. It moves to the first child who is added. */
 (function () {
   "use strict";
-  var P = "bp.", MAX = 6, DEVICE = { voice: 1, kids: 1, kid: 1 };
+  var P = "bp.", MAX = 6, DEVICE = { voice: 1, kids: 1, kid: 1, mins: 1, play: 1 };
   var PICS = [["#A9C79A", "#7FA372", "Green"], ["#A8CFE8", "#7DAAC8", "Blue"], ["#F6DE8D", "#D9BC5F", "Yellow"], ["#F2B8A0", "#D9937A", "Peach"], ["#CCBFDD", "#A594BD", "Lilac"], ["#D8C0A6", "#B4977A", "Tan"]];
   function raw(k) { try { return localStorage.getItem(P + k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(P + k, v); return true; } catch (e) { return false; } }
@@ -26,22 +27,25 @@
   function own(id) { var p = pre(id); return names().filter(function (k) { return id ? k.indexOf(p) === 0 : k.indexOf("k.") !== 0 && !DEVICE[k]; }); }
 
   function clean(n) { return String(n || "").replace(/[<>&"\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, 12); }
-  function add(name, pic) {
+  function one(id, name, pic, o) { var k = { id: id, name: name, pic: +pic || 0 }; o = o || {}; if (+o.age) k.age = +o.age; if (o.sex) k.sex = o.sex; return k; }
+  function pick(id) { put("kid", id); }
+  function add(name, pic, o) {
     var l = kids(); name = clean(name);
     if (!name || l.length >= MAX) return null;
     var id; do { id = Math.random().toString(36).slice(2, 8); } while (!id || l.some(function (k) { return k.id === id; }));
-    var kid = { id: id, name: name, pic: +pic || 0 };
+    var kid = one(id, name, pic, o);
     if (!l.length) own(null).forEach(function (k) { if (put(pre(id) + k, raw(k))) drop(k); }); // stars earned so far go to the first child
     if (!put("kids", JSON.stringify(l.concat(kid)))) return null;
     put("kid", id);
     try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(function () {}); } catch (e) {} // ask the browser not to tidy this away
     return kid;
   }
-  function edit(id, name, pic) { name = clean(name); if (!name) return false; return put("kids", JSON.stringify(kids().map(function (k) { return k.id === id ? { id: id, name: name, pic: +pic || 0 } : k; }))); }
+  function edit(id, name, pic, o) { name = clean(name); if (!name) return false; return put("kids", JSON.stringify(kids().map(function (k) { return k.id === id ? one(id, name, pic, o || k) : k; }))); }
   function remove(id) {
     own(id).forEach(drop);
     var l = kids().filter(function (k) { return k.id !== id; });
     if (l.length) put("kids", JSON.stringify(l)); else drop("kids");
+    if (json("play", {}).k === id) drop("play");
     if (raw("kid") === id) { if (l.length) put("kid", l[0].id); else drop("kid"); }
   }
   function wipe() { names().forEach(drop); }
@@ -78,12 +82,13 @@
   /* ---------- "Who's playing?" sheet, opened from the pickle in the top bar ---------- */
   function sheet() {
     var old = document.getElementById("who"); if (old) old.remove();
-    var l = kids(), n = now(), s = document.createElement("div");
+    var l = kids(), n = now(), s = document.createElement("div"), timed = window.BPGo && window.BPGo.play();
     s.id = "who"; s.className = "pa-scrim"; s.setAttribute("role", "dialog"); s.setAttribute("aria-modal", "true"); s.setAttribute("aria-labelledby", "who-h");
+    if (timed && timed.m) l = [n]; // play time was set for one child: only a grown-up changes it
     s.innerHTML = '<div class="pa-sheet"><div class="pa-head"><h2 id="who-h">Who\u2019s playing?</h2><button class="pa-x" type="button" aria-label="Close">\u2715</button></div>' +
       (l.length ? '<div class="who-row">' + l.map(function (k) { return '<button class="who" type="button" data-kid="' + k.id + '" aria-pressed="' + (n && n.id === k.id) + '">' + face(k.pic) + "<b></b></button>"; }).join("") + "</div>"
-        : '<p class="who-p">Each child can have their own pickle, with their own stars. Ask a grown-up to add you.</p>') +
-      '<button class="ph-cta" type="button" data-grownups>' + (l.length ? "Grown-ups: add or change" : "Grown-ups: add a child") + "</button></div>";
+        : '<p class="who-p">Each child can have their own pickle, with their own stars. A grown-up can add you.</p>') +
+      '<button class="ph-cta" type="button" data-setup>' + (l.length ? "Grown-ups: change play time" : "Grown-ups: set up play time") + "</button></div>";
     document.body.appendChild(s);
     l.forEach(function (k, i) { s.querySelectorAll(".who b")[i].textContent = k.name; });
     var from = document.activeElement;
@@ -93,7 +98,7 @@
     s.addEventListener("click", function (e) {
       var b = e.target.closest("[data-kid]");
       if (b) { put("kid", b.getAttribute("data-kid")); location.reload(); return; }
-      if (e.target === s || e.target.closest(".pa-x") || e.target.closest("[data-grownups]")) close();
+      if (e.target === s || e.target.closest(".pa-x") || e.target.closest("[data-setup]")) close();
     });
     s.querySelector(l.length ? ".who" : ".pa-x").focus({ preventScroll: true });
   }
@@ -105,5 +110,5 @@
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#me")) sheet(); });
   paint();
 
-  window.BPFam = { MAX: MAX, PICS: PICS, get: get, set: set, kids: kids, now: now, add: add, edit: edit, remove: remove, wipe: wipe, played: played, stats: stats, face: face, paint: paint, sheet: sheet };
+  window.BPFam = { MAX: MAX, PICS: PICS, get: get, set: set, kids: kids, now: now, json: json, put: put, ymd: ymd, pick: pick, add: add, edit: edit, remove: remove, wipe: wipe, played: played, stats: stats, face: face, paint: paint, sheet: sheet };
 })();
