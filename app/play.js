@@ -187,14 +187,13 @@
     /* one game on one phone screen: when the buttons would sit under the bottom bar, draw the picture smaller (never under half) */
     let size = 1; const CARD = 128;
     function fit(fresh) {
-      const stage = $("stage"), ctl = $("ctl"), res = $("res"), bar = document.querySelector(".pa-dock");
-      if (ctl.hidden && res.hidden && !fresh) return;
+      const stage = $("stage"), ctl = $("ctl"), bar = document.querySelector(".pa-dock");
+      if (ctl.hidden && !fresh) return;
       if (fresh) { size = 1; stage.style.transform = ""; stage.style.marginBottom = ""; }
       const top = $("dock").getBoundingClientRect().top, h = stage.offsetHeight; // room for the result card is always kept, so a win moves nothing
-      const end = Math.max(stage.getBoundingClientRect().bottom, top + CARD, (res.hidden ? ctl : res).getBoundingClientRect().bottom) + (window.scrollY || 0);
+      const end = Math.max(stage.getBoundingClientRect().bottom, top + CARD, ctl.getBoundingClientRect().bottom) + (window.scrollY || 0);
       const over = end + 8 - (bar ? bar.getBoundingClientRect().top : innerHeight);
-      if (!h) return;
-      if (over > 0) size = Math.max(0.5, size - over / h);
+      if (over > 0 && h) size = Math.max(0.5, size - over / h);
       /* every game page stands still: no scrolling and no bounce. Only a phone held sideways, too short for any game, may scroll */
       document.documentElement.classList.toggle("still", size > 0.5 || over <= 0);
       if (!(over > 0)) return;
@@ -227,7 +226,7 @@
     function build(salt) {
       wipe();
       const dock = $("dock"), stage = $("stage"), ctl = $("ctl"), res = $("res");
-      stage.innerHTML = ""; stage.className = "stage " + (cfg.cls || ""); ctl.innerHTML = ""; ctl.hidden = false; res.hidden = true; res.innerHTML = ""; $("help").innerHTML = "";
+      stage.innerHTML = ""; stage.className = "stage " + (cfg.cls || ""); ctl.innerHTML = ""; ctl.hidden = false; res.hidden = true; res.innerHTML = ""; res.style.marginTop = ""; $("msg").style.minHeight = ""; $("help").innerHTML = "";
       let misses = 0, helped = false, over = false, helpFn = null;
       R = {
         n: set, i, per: cfg.per, level: level(), trip, calm: calm(), first: [""], rnd: BP.rng((hash(cfg.key) ^ Math.imul(set, 7919) ^ Math.imul(i + 1, 104729) ^ Math.imul(salt, 15485863)) >>> 0),
@@ -289,7 +288,7 @@
           if (!fixed) BP.set(cfg.key + ".lv", String(skill));
           const up = Go && Go.up(), to = last && onPath && Go && Go.next(), lead = to && to.slug !== document.body.dataset.slug ? to : null;
           if (up) stop();
-          $("msg").textContent = last ? `All ${cfg.per} rounds done.` : `Round ${i + 1} of ${cfg.per} done.`;
+          $("msg").style.minHeight = $("msg").offsetHeight + "px"; $("msg").textContent = last ? `All ${cfg.per} rounds done.` : `Round ${i + 1} of ${cfg.per} done.`;
           dock.style.minHeight = dock.offsetHeight + "px";
           ctl.hidden = true; $("help").innerHTML = "";
           res.hidden = false;
@@ -303,7 +302,7 @@
             res.firstChild.addEventListener("click", () => { fresh = Date.now(); next(); });
             if (lead) $("stay").addEventListener("click", () => { onPath = false; next(); });
           }
-          fit(false); if (up) slide();
+          if (up) slide(); else { const by = res.getBoundingClientRect().bottom + 8 - (document.querySelector(".pa-dock") || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top; res.style.marginTop = by > 1 && !lead ? -Math.min(60, Math.round(by)) + "px" : ""; } // a long line lies over the edge of the picture: nothing moves
           const read = Math.min(6500, 1500 + 55 * (head + line).length);
           const soon = ms => { if (up || left < 1e8) return; left = ms + (lead ? 1800 : 0); const b = $("next"); if (b) { b.style.setProperty("--wait", left + "ms"); b.classList.add("fill"); } };
           BP.say(head + " " + line + (last ? ` ${total} ${total === 1 ? "star" : "stars"}.` : "") + (up ? " Time for a rest. Your games will wait for you." : ""), 0.4, ok => { if (!gone) soon(ok ? AFTER : read + AFTER - 900); });

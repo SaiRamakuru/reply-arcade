@@ -41,9 +41,9 @@
       const key = [...base, tw][R.i], w = W[key], on = [null, null, null, null], many = R.level > 1 || R.i === 3 ? 3 : 2;
       const c = w.c + R.int(-2, 2), lvl = (c + 15) / 55, ground = key === "snow" || key === "bright" ? "#fff" : key === "hot" ? "#F3E3B8" : "#A9C79A";
       let step = 0, busy = false; R.id = key;
-      const draw = (face, cls) => R.svg(340, 228, `<rect width="340" height="228" fill="${w.sky}"/>${w.art}<path d="M0 196q170-22 340 0v32H0z" fill="${ground}" ${w2}/>` +
+      const draw = (face, cls) => R.svg(340, 268, `<rect width="340" height="268" fill="${w.sky}"/>${w.art}<path d="M0 230q170-22 340 0v40H0z" fill="${ground}" ${w2}/>` +
         `<g><rect x="302" y="18" width="16" height="112" rx="8" fill="#fff" ${w2}/><circle cx="310" cy="140" r="15" fill="#D9776C" ${w2}/><rect x="306" y="${(126 - lvl * 100).toFixed(1)}" width="8" height="${(lvl * 100 + 8).toFixed(1)}" fill="#D9776C"/><text x="310" y="172" text-anchor="middle" font-size="15" font-weight="800" fill="${N}">${c}°C</text><text x="310" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="${N}">${Math.round(c * 9 / 5 + 32)}°F</text></g>` +
-        `<g class="dill-spot"><ellipse class="halo" cx="169" cy="116" rx="92" ry="108" fill="#FFF6D2"/><rect x="84" y="4" width="170" height="216" fill="transparent"/><g transform="translate(76 24) scale(2.900)"><g class="dl ${cls || ""}">${BP.pkG({ face })}${worn(on[2])}${worn(on[1])}${worn(on[3])}${worn(on[0])}</g></g></g>`, `role="img" aria-label="${w.t} ${c} degrees"`);
+        `<g class="dill-spot"><ellipse class="halo" cx="169" cy="140" rx="96" ry="120" fill="#FFF6D2"/><rect x="84" y="4" width="170" height="256" fill="transparent"/><g transform="translate(79 62) scale(2.800)"><g class="dl ${cls || ""}">${BP.pkG({ face })}${worn(on[2])}${worn(on[1])}${worn(on[3])}${worn(on[0])}</g></g></g>`, `role="img" aria-label="${w.t} ${c} degrees"`);
       const good = () => SLOTS[step].filter(k => w.wear[k])[0];
       function choose(k, b) {
         if (busy || R.over) return; busy = true;
