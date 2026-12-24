@@ -20,8 +20,9 @@ $("#bp-gate-in").value=Object.keys(W).find(k=>$("#bp-gate-q").textContent.includ
 console.log("open",!$("#bp-gate-in-panel").hidden,"install shown",!$("#bp-install").hidden,"ios line hidden",$("#bp-ios").hidden,[...w.document.querySelectorAll("#bp-gate a")].map(a=>a.href));
 $("#bp-install-go").click();console.log("asked",asked);$("#bp-gate-reset").click();console.log("reset",w.localStorage.length);
 // worker
-(async()=>{const h={},store={};let fetched=[];const cache={addAll:async rs=>rs.forEach(r=>store[new URL(r.url,"https://baby.test/").href]="saved"),match:async u=>store[u]};
-new Function("self","caches","Request","fetch","location","URL",sw)({addEventListener:(t,f)=>h[t]=f,clients:{claim(){}}},{open:async()=>cache,keys:async()=>["baby-pickle-old","other"],delete:async k=>console.log("cleared",k)},class{constructor(u){this.url=u}},u=>(fetched.push(u.url),"net"),{origin:"https://baby.test"},URL);
+(async()=>{const h={},store={};let fetched=[];const cache={addAll:async rs=>rs.forEach(r=>store[new URL(r.url,"https://baby.test/").href]="saved"),match:async u=>store[new URL(u,"https://baby.test/").href],add:async r=>{store[new URL(r.url,"https://baby.test/").href]="voice saved"},put:async(u,r)=>{store[u]="kept"}};
+new Function("self","caches","Request","fetch","location","URL",sw)({addEventListener:(t,f)=>h[t]=f,clients:{claim(){}}},{open:async()=>cache,keys:async()=>["baby-pickle-old","other"],delete:async k=>console.log("cleared",k)},class{constructor(u){this.url=u}},async u=>(fetched.push(u.url),{ok:true,clone:()=>1,toString:()=>"net"}),{origin:"https://baby.test"},URL);
 const run=async(t,e)=>{let p;await h[t]({...e,waitUntil:x=>p=x,respondWith:x=>p=x});return p&&await p};
 await run("install",{});await run("activate",{});
+console.log("voice before",Object.keys(store).filter(k=>/voice\.js$/.test(k)).length);await run("message",{data:"save-voice"});console.log("voice after",Object.keys(store).filter(k=>/voice\.js$/.test(k)).length);
 for(const u of["https://baby.test/","https://baby.test/games/pickle-bus/game.js?v=1","https://baby.test/none"])console.log(u,await run("fetch",{request:{url:u,method:"GET"}}));console.log("outside untouched",await run("fetch",{request:{url:"https://pickle-arcade.com/",method:"GET"}}))})();

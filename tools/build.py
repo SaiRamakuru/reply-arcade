@@ -85,6 +85,8 @@ def game(slug, name, desc):
 <main class="wrap" id="app"></main>
 <noscript><p class="wrap">This game needs JavaScript to run.</p></noscript>
 {FOOT}{js("../../", "gate", "kit", "play")}<script src="game.js?v={V}"></script>
+<script defer src="../../app/voice.js?v={V}"></script>
+<script defer src="voice.js?v={V}"></script>
 </body>
 </html>
 '''
@@ -118,7 +120,7 @@ def privacy():
   <p>Stars, finished sets and the sound setting are saved in this browser, on this device. They are never sent to us. Grown-ups, then Reset stars, clears the stars and settings.</p>
   <p>The app also saves a copy of its own games on the device, so they work with no internet.</p>
   <h2>Sound</h2>
-  <p>Read-aloud uses a voice that is already on your device. The app never uses the microphone or the camera.</p>
+  <p>The reading voice is recorded ahead of time and comes with the app. It is made by a computer. The app never uses the microphone or the camera.</p>
   <h2>The website itself</h2>
   <p>As with any website, the company that hosts these pages may keep ordinary server records, such as an internet address and the time of a visit. We do not use them to follow anyone.</p>
   <h2>Links out</h2>
@@ -147,7 +149,7 @@ def icons():
 
 if __name__ == "__main__":
     if "--icons" in sys.argv: icons()
-    code = sorted(glob.glob(f"{ROOT}/app/*") + glob.glob(f"{ROOT}/games/*/game.js") + glob.glob(f"{ROOT}/tools/*.py"))
+    code = sorted(glob.glob(f"{ROOT}/app/*") + glob.glob(f"{ROOT}/games/*/*.js") + glob.glob(f"{ROOT}/tools/*.py"))
     V = hashlib.sha256(b"".join(open(f, "rb").read() for f in code)).hexdigest()[:10]
     assert {g[0] for g in ALL} == set(art.ART) == {os.path.basename(os.path.dirname(f)) for f in glob.glob(f"{ROOT}/games/*/game.js")}
     for s, k, t, tag, d in ALL: put(f"games/{s}/index.html", game(s, t, d))
@@ -157,5 +159,8 @@ if __name__ == "__main__":
     put("manifest.webmanifest", json.dumps({"name": "Baby Pickle", "short_name": "Baby Pickle", "description": f"{len(ALL)} gentle science and math games for kids 4 to 12. No ads, no accounts, nothing collected.", "id": "./index.html", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#FBF7EE", "theme_color": "#FBF7EE", "lang": "en", "categories": ["kids", "education", "games"],
         "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
     files = ["index.html", "privacy.html", "manifest.webmanifest"] + sorted(os.path.relpath(f, ROOT) for p in ("app/*", "icons/*", "games/*/*") for f in glob.glob(f"{ROOT}/{p}"))
-    put("sw.js", open(f"{ROOT}/tools/sw.src.js").read().replace("__V__", V).replace("__FILES__", json.dumps(files)))
-    print(len(ALL), "games,", len(files), "files saved for offline play, version", V)
+    talk = [f for f in files if f.endswith("/voice.js")]; files = [f for f in files if f not in talk]
+    vv = hashlib.sha256(b"".join(open(f"{ROOT}/{f}", "rb").read() for f in talk)).hexdigest()[:10]
+    put("sw.js", open(f"{ROOT}/tools/sw.src.js").read().replace("__VV__", vv).replace("__V__", V).replace("__FILES__", json.dumps(files)).replace("__TALK__", json.dumps(talk)))
+    mb = lambda l: round(sum(os.path.getsize(f"{ROOT}/{f}") for f in l) / 1048576, 1)
+    print(len(ALL), "games, version", V, "| saved for offline play:", len(files), "files", mb(files), "MB, then voice", len(talk), "files", mb(talk), "MB")

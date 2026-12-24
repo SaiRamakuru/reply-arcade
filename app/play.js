@@ -11,11 +11,10 @@
   const NAVY = "#3E5C76", HOME = (document.querySelector(".brand") || { getAttribute: () => "../" }).getAttribute("href");
 
   /* ---------- sound: short tones made on the device ---------- */
-  let ac = null;
   function tone(f, dur, o) {
     if (!BP.soundOn()) return;
     try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const ac = BP.audio();
       if (ac.state === "suspended") ac.resume();
       o = o || {};
       const t = ac.currentTime + (o.at || 0), g = ac.createGain(), s = ac.createOscillator();
@@ -145,7 +144,7 @@
         int(a, b) { return a + Math.floor(this.rnd() * (b - a + 1)); },
         pick(a) { return a[Math.floor(this.rnd() * a.length)]; },
         mix(a) { return BP.shuffle(a, this.rnd); },
-        msg(t, quiet) { $("msg").textContent = t; if (!quiet) BP.say(t); },
+        msg(t, quiet, wait) { $("msg").textContent = t; if (!quiet) BP.say(t, wait); },
         svg(w, h, inner, attr) { stage.innerHTML = `<svg class="scene" viewBox="0 0 ${w} ${h}" ${attr || ""}>${inner}</svg>`; return stage.firstChild; },
         later(f, ms) { const t = setTimeout(() => { if (!gone) f(); }, ms); clean.push(() => clearTimeout(t)); return t; },
         loop(f) { let id = 0, last = 0, stop = false; const step = t => { if (stop) return; const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t; if (f(dt, t / 1000) === false) { stop = true; return; } id = requestAnimationFrame(step); }; id = requestAnimationFrame(step); const off = () => { stop = true; cancelAnimationFrame(id); }; clean.push(off); return off; },
@@ -162,7 +161,7 @@
           return b;
         },
         /* a miss: say why, never a dead end. After 3 the Show me button appears. */
-        oops(t) { if (over) return; misses++; sfx.no(); this.msg(t); if (misses >= 3 && helpFn && !helped) this.offer(); },
+        oops(t) { if (over) return; misses++; sfx.no(); this.msg(t, false, 0.15); if (misses >= 3 && helpFn && !helped) this.offer(); },
         helper(f) { helpFn = f; },
         offer() {
           if (helped || !helpFn || $("help").firstChild) return;
@@ -188,7 +187,7 @@
           res.hidden = false;
           res.innerHTML = `<p class="line">${BP.esc(line)}${last ? ` <b>${total} of ${cfg.per} stars.</b>` : ""}</p><div class="acts"><a class="act quiet" href="${HOME}">Back</a><button class="act quiet" id="next" type="button">Next</button></div>`;
           $("next").addEventListener("click", next);
-          BP.say(head + " " + line + (last ? ` ${total} ${total === 1 ? "star" : "stars"}.` : ""));
+          BP.say(head + " " + line + (last ? ` ${total} ${total === 1 ? "star" : "stars"}.` : ""), 0.4);
         }
       };
       let gone = false; clean.push(() => { gone = true; });

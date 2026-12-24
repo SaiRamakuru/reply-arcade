@@ -2,9 +2,9 @@
 const { JSDOM, VirtualConsole } = require("jsdom"), fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "../.."), only = process.argv[2] && process.argv[2] !== "all" ? process.argv[2].split(",") : null, SETS = +(process.argv[3] || 40);
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
-function open(slug) {
+function open(slug, hash = "", hook = null) {
   const errs = [], vc = new VirtualConsole(); vc.on("jsdomError", e => { if (!/Not implemented/.test(e.message)) errs.push(e.message + (e.detail ? " " + (e.detail.stack || e.detail) : "")); });
-  const dom = new JSDOM(read("games/" + slug + "/index.html").replace(/<script[^>]*><\/script>/g, ""), { runScripts: "outside-only", url: "https://baby.test/games/" + slug + "/index.html", virtualConsole: vc });
+  const dom = new JSDOM(read("games/" + slug + "/index.html").replace(/<script[^>]*><\/script>/g, ""), { runScripts: "outside-only", url: "https://baby.test/games/" + slug + "/index.html" + hash, virtualConsole: vc });
   const w = dom.window; let now = 0, seq = 1; const q = new Map();
   w.setTimeout = (f, ms) => { q.set(seq, { t: now + (ms || 0), f }); return seq++; }; w.clearTimeout = i => q.delete(i);
   w.requestAnimationFrame = f => { q.set(seq, { t: now + 16.7, f: () => f(now) }); return seq++; }; w.cancelAnimationFrame = i => q.delete(i);
@@ -12,7 +12,7 @@ function open(slug) {
   w.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, { get: (t, k) => k === "createImageData" ? (a, b) => ({ data: new Uint8ClampedArray(a * b * 4) }) : k in t ? t[k] : () => {}, set: (t, k, v) => { t[k] = v; return true; } });
   w.matchMedia = () => ({ matches: false }); w.scrollTo = () => {}; w.document.elementsFromPoint = () => [];
   w.addEventListener("error", e => errs.push(e.message));
-  for (const f of ["app/gate.js", "app/kit.js", "app/play.js", "games/" + slug + "/game.js"]) w.eval(read(f));
+  for (const f of ["app/gate.js", "app/kit.js", "app/play.js", "games/" + slug + "/game.js"]) { w.eval(read(f)); if (hook && f === "app/kit.js") w.BP.say = hook; }
   const d = w.document, $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
   const click = el => { if (!el) throw new Error("nothing to click"); if (el.disabled) throw new Error("disabled: " + el.outerHTML.slice(0, 80)); el.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true })); };
   const btn = t => $$("#ctl button, #help button").find(b => (b.textContent.trim() === t || b.getAttribute("aria-label") === t) && !b.disabled), press = t => { const b = btn(t); if (!b) throw new Error("no button " + t + " in " + $("#ctl").textContent); click(b); };

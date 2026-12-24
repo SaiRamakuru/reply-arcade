@@ -53,7 +53,7 @@
       }, "sky");
       paint(); R.msg(["How much does the jar weigh? Get it alone.", "Two jars this time. Clear the loose weights, then share.", "Jars on both sides! What can come off both?", "The big one. Take it step by step."][R.i]);
       R.helper(() => { // do the next right step on both sides
-        [L, Rt] = JSON.parse(first); const m = Math.min(L.u, Rt.u), k = Math.min(L.j, Rt.j); L.u -= m; Rt.u -= m; L.j -= k; Rt.j -= k; hist = []; paint(); R.msg(`I took the same off both sides: ${m} weights${k ? ` and ${k} ${k > 1 ? "jars" : "jar"}` : ""}.`); ready();
+        [L, Rt] = JSON.parse(first); const m = Math.min(L.u, Rt.u), k = Math.min(L.j, Rt.j); L.u -= m; Rt.u -= m; L.j -= k; Rt.j -= k; hist = []; paint(); R.msg(`I took the same off both sides: ${m} ${m === 1 ? "weight" : "weights"}${k ? ` and ${k} ${k > 1 ? "jars" : "jar"}` : ""}.`); ready();
       });
       R.sol = { get L() { return L; }, get R() { return Rt; }, x }; if (alone()) ask();
     }

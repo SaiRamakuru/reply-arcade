@@ -30,7 +30,7 @@
         if (R.i === 0) {
           if (r === T.c && c === T.r) return R.oops(`That's ${r} by ${c}. Turn it round: ${T.r} rows.`);
           if (r !== T.r || c !== T.c) return R.oops(`That's ${r} by ${c}. We need ${T.r} rows of ${T.c}.`);
-          step = 1; R.msg(`${T.r} by ${T.c}. How many pickles is that?`);
+          step = 1; R.msg(`That's ${T.r} by ${T.c}. How many pickles is that?`);
           const w = r * c; R.choices(R.mix([w, w + T.c, w - T.r]).map(v => ({ v, html: String(v) })), v => v === w ? R.win(`${T.r} × ${T.c} = ${w}.`) : R.oops(`Count by ${T.c}s: ${Array.from({ length: T.r }, (_, k) => (k + 1) * T.c).slice(0, -1).join(", ")}, ...`));
           R.helper(() => R.msg(`It's ${w}.`)); R.sol = w; return;
         }

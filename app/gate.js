@@ -37,7 +37,7 @@
           '<ul>' +
             '<li><strong>We collect nothing.</strong> No accounts, no names, no ads, no tracking.</li>' +
             '<li>Stars live only in this browser, on this device.</li>' +
-            '<li>Read-aloud uses your device\'s own voice.</li>' +
+            '<li>The reading voice is recorded and lives in the app. Turn it off with the speaker button.</li>' +
             '<li>Each game has a fresh set every day, and earlier sets stay open.</li>' +
           '</ul>' +
           '<div class="row" id="bp-install" style="margin-bottom:10px" hidden><button class="big-btn sage" id="bp-install-go" type="button">Add to home screen</button></div>' +
@@ -93,7 +93,9 @@
     el("bp-ios").hidden = !ios || !!app;
     el("bp-install-go").onclick = function () { if (ask) { ask.prompt(); ask = null; el("bp-install").hidden = true; } };
   }
-  if ("serviceWorker" in navigator && /^https:/.test(location.protocol)) window.addEventListener("load", function () { navigator.serviceWorker.register(HOME + "sw.js").catch(function () {}); });
+  if ("serviceWorker" in navigator && /^https:/.test(location.protocol)) window.addEventListener("load", function () { navigator.serviceWorker.register(HOME + "sw.js").then(function () { return navigator.serviceWorker.ready; }).then(function (r) {
+    if (r && r.active && !(navigator.connection && navigator.connection.saveData)) setTimeout(function () { r.active.postMessage("save-voice"); }, 4000);
+  }).catch(function () {}); });
 
   function check() {
     var v = (el("bp-gate-in").value || "").replace(/\D/g, "");

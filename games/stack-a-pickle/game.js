@@ -31,7 +31,7 @@
       function ask() {
         state = "ask"; cur = null; const [q, a, b, c] = qs[qi++ % qs.length];
         R.msg(q); paint();
-        R.choices(R.mix([a, b, c]).map(v => ({ v, html: v })), v => { const ok = v === a; if (ok) BP.sfx.good(); else BP.sfx.no(); R.ctl.innerHTML = ""; R.button("Drop it", drop, "butter"); hang(ok ? 92 : 50, ok ? "Yes! A wide crate. Drop it on the tower." : `It's ${a}. You get a narrow crate this time.`); }, "words");
+        R.choices(R.mix([a, b, c]).map(v => ({ v, html: v })), v => { const ok = v === a; if (ok) BP.sfx.good(); else BP.sfx.no(); R.ctl.innerHTML = ""; R.button("Drop it", drop, "butter"); hang(ok ? 92 : 50, ok ? "Yes! A wide crate. Drop it on the tower." : `The answer is ${a}. You get a narrow crate this time.`); }, "words");
         R.sol = a;
       }
       function hang(w, line) { cur = { x: 170, y: 52, w, c: colors[blocks.length % 5] }; t = R.rnd() * 6; state = "hang"; R.msg(line); R.sol = null; }
