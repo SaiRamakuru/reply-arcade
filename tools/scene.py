@@ -30,7 +30,7 @@ def scene(hero=True):
     s += p("M0 330c90-44 190-52 290-26 96-40 210-50 320-16 110-42 250-46 350-6 130-46 300-52 480 6v110H0z", "far")
     s += at(205, 292, .5, tree(dark="near")) + at(232, 294, .4, tree(dark="near")) + at(1010, 280, .5, tree(dark="near")) + at(1120, 268, .42, tree(dark="near"))
     s += p("M0 372c120-40 240-34 372-8 130-30 262-34 398 2 120-32 236-32 356-4 110-24 212-24 314 2v60H0z", "mid")
-    s += at(92, 356, .86, house("brick", "glass", "glass2")) + at(158, 356, .66, house("sand", "glass", "glass2")) + at(238, 362, .74, tree())
+    s += at(92, 356, .86, house("brick", "glass", "glass2")) + at(302, 366, .62, house("sand", "glass", "glass2")) + at(238, 362, .74, tree())
     s += at(392, 372, .72, house("plum", "glass", "glass2")) + at(446, 374, .62, fence(4)) + at(626, 368, .56, scope()) + at(552, 366, .5, mill()) + at(872, 362, .62, tree()) + at(1004, 366, .7, house("sand", "glass", "glass2")) + at(1352, 358, .92, house("brick", "glass", "glass2")) + at(1286, 362, .7, house("plum", "glass", "glass2")) + at(1410, 366, .8, tree())
     s += p("M0 408c150-26 300-22 460-4 160-20 330-18 500 2 170-18 330-16 480 2v36H0z", "near")
     s += at(560, 396, 1, rows()) + at(30, 414, .8, flower()) + at(56, 420, .62, flower("brick", "wood", 40)) + at(330, 410, .66, flower("sand", "wood", 42)) + at(352, 412, .54, flower("plum", "sand", 38)) + at(716, 412, .66, flower()) + at(738, 416, .5, flower("brick", "wood", 40)) + at(1186, 412, .82, flower()) + at(1212, 416, .62, flower("plum", "sand", 42))
