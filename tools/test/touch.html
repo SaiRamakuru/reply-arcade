@@ -4,7 +4,7 @@
 <script>
 /* Opens games at a phone's size in a real browser, plays pretend fingers on them and measures.
    #384,680|all            check every game at 384 x 680
-   #384,680|show|a,b       just show those games side by side (add :2 for round 2, :2w for its result) */
+   #384,680|show|a,b       just show those games side by side (add :2 for round 2, :2w for its result, :2l3 for its hardest level, :2@9 for set 9) */
 var out = document.getElementById("out"), q = decodeURIComponent(location.hash.slice(1)).split("|"), W = +q[0].split(",")[0] || 384, H = +q[0].split(",")[1] || 680;
 var ALL = "pickle-jar-count brine-bubbles pickle-paint-lab pickle-pattern-train pickle-shape-builder pickle-bus dill-dentist dress-the-dill float-or-sink pickle-pizza gherkin-grand-ramp bridge-the-brine gherkin-magnet-pier gherkin-garden pickle-patch pickle-chimes stack-a-pickle gherkin-hop robot-pickle-path circuit-pickle brine-flow laser-jar pickle-orbit pickle-molecules mystery-jar loop-de-dill crack-the-jar pickle-ripple-tank".split(" ");
 var wait = function (ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); };
@@ -55,7 +55,7 @@ async function special() {
   return l.join("\n");
 }
 (async function () {
-  if (q[1] === "show") { out.remove(); for (var g of q[2].split(",")) { var m = /^([\w-]+)(?::(\d)(l\d)?(w?))?$/.exec(g), f = await frame(m[1], m[2] ? "#s5r" + m[2] + (m[3] || "") : ""); if (m[4]) { await wait(200); f.contentWindow.BPR.win("Two things take turns, so the ball comes next."); } } document.title = "shown"; return; }
+  if (q[1] === "show") { out.remove(); for (var g of q[2].split(",")) { var m = /^([\w-]+)(?::(\d)(l\d)?(w?)(?:@(\d+))?)?$/.exec(g), f = await frame(m[1], m[2] ? "#s" + (m[5] || 5) + "r" + m[2] + (m[3] || "") : ""); if (m[4]) { await wait(200); f.contentWindow.BPR.win("Two things take turns, so the ball comes next."); } } document.title = "shown"; return; }
   out.textContent = W + " x " + H + "\n"; localStorage.clear();
   if (q[1] === "special" || q[1] === "all") out.textContent += await special() + "\n";
   if (q[1] !== "special") { var list = q[1] === "all" ? ALL : q[1].split(","); for (var i = 0; i < list.length; i += 4) out.textContent += (await Promise.all(list.slice(i, i + 4).map(check))).join("\n") + "\n"; }
