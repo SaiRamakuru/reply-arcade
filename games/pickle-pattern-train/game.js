@@ -47,7 +47,7 @@
         const v = cars[gaps[0]]; opts = R.mix([v, v + 1, v - 1]);
       } else {
         const abc = R.mix(KEYS).slice(0, 4), pool = GROUP[Math.min(2, lv - 1 + (R.i === 3 ? 1 : 0))]; u = UNITS[R.pick(pool)]; fact = u[1];
-        const p = u[0], n = p.length === 4 && lv > 1 ? 7 : p.length === 2 || (p.length === 3 && lv === 1 && R.i < 2) ? 5 : 6; cars = Array.from({ length: n }, (_, k) => abc["abc".indexOf(p[k % p.length])]);
+        const p = u[0], n = p.length === 4 && lv > 1 ? 7 : p.length === 2 ? 5 : 6; cars = Array.from({ length: n }, (_, k) => abc["abc".indexOf(p[k % p.length])]);
         const ok = cars.map((_, k) => k).filter(k => k > 0 && (k - p.length >= 0 || (k + p.length < n && k > 1))); // the same place in another go-round has to be on show
         gaps = R.i < 2 && lv === 1 ? [n - 1] : [R.pick(ok)];
         if (R.i === 3) { const more = ok.filter(k => Math.abs(k - gaps[0]) > 1 && Math.abs(k - gaps[0]) !== p.length); if (more.length) gaps = [gaps[0], R.pick(more)].sort((a, b) => a - b); }
