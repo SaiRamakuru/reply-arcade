@@ -185,7 +185,7 @@ def home():
 <main>
   {nav("", here=True)}
   <section class="hero">
-    <svg class="patch" viewBox="0 0 1440 460" preserveAspectRatio="xMinYMax slice" aria-hidden="true">{scene.scene()}</svg>
+    <svg class="patch" viewBox="0 0 2600 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{scene.scene()}</svg>
     <div class="copy"><h1><span>Baby</span> <span>Pickle</span></h1><p class="tag">Little science and math games.</p><p class="free">Always free. No ads.</p></div>
     <div class="art">{art.hero()}</div>
   </section>

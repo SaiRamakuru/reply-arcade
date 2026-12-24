@@ -25,17 +25,22 @@ def fence(n): return "".join(p(f"M{i*24}-30l6-6 6 6 1 31h-13z", "cream") for i i
 def kite(): return line("M0 0c-14 22 12 38-4 62-8 14 4 26-4 40", "cream", 2) + p("M0-34L22-6 2 24-20-4z", "brick") + p("M0-34L22-6 1-5z", "sand") + p("M1-5l1 29-22-28z", "plum")
 def rows():  # a planted patch, running down the hill
     return "".join(line(f"M{-60+i*30} 0c{(i-2)*5} 16 {(i-2)*11} 30 {(i-2)*18} 48", "leaf", 5, ' opacity=".5"') for i in range(5)) + "".join(at(-60 + i*30 + (i-2)*(4 + r*8), 8 + r*18, .5 + r*.12, p("M0 2c-12 0-14-9-13-13 8-1 13 4 13 13zM0 2c11 0 14-8 14-13-9-1-14 4-14 13z", "leaf")) for i in range(5) for r in range(2))
-def scene(hero=True):
-    s = f'<rect width="1440" height="430" fill="{P["sky"]}"/>' + c(1246, 226, 62, "sun") + at(120, 26, 1.25, cloud()) + at(640, 44, .95, cloud()) + at(1300, 60, 1.05, cloud())
-    s += p("M0 330c90-44 190-52 290-26 96-40 210-50 320-16 110-42 250-46 350-6 130-46 300-52 480 6v110H0z", "far")
-    s += at(205, 292, .5, tree(dark="near")) + at(232, 294, .4, tree(dark="near")) + at(1010, 280, .5, tree(dark="near")) + at(1120, 268, .42, tree(dark="near"))
-    s += p("M0 372c120-40 240-34 372-8 130-30 262-34 398 2 120-32 236-32 356-4 110-24 212-24 314 2v60H0z", "mid")
-    s += at(92, 356, .86, house("brick", "glass", "glass2")) + at(302, 366, .62, house("sand", "glass", "glass2")) + at(238, 362, .74, tree())
-    s += at(392, 372, .72, house("plum", "glass", "glass2")) + at(446, 374, .62, fence(4)) + at(626, 368, .56, scope()) + at(552, 366, .5, mill()) + at(872, 362, .62, tree()) + at(1004, 366, .7, house("sand", "glass", "glass2")) + at(1352, 358, .92, house("brick", "glass", "glass2")) + at(1286, 362, .7, house("plum", "glass", "glass2")) + at(1410, 366, .8, tree())
-    s += p("M0 408c150-26 300-22 460-4 160-20 330-18 500 2 170-18 330-16 480 2v36H0z", "near")
-    s += at(560, 396, 1, rows()) + at(30, 414, .8, flower()) + at(56, 420, .62, flower("brick", "wood", 40)) + at(330, 410, .66, flower("sand", "wood", 42)) + at(352, 412, .54, flower("plum", "sand", 38)) + at(716, 412, .66, flower()) + at(738, 416, .5, flower("brick", "wood", 40)) + at(1186, 412, .82, flower()) + at(1212, 416, .62, flower("plum", "sand", 42))
-    s += p("M0 446c40-7 88-10 130-5 70 9 120 4 190-1 86-6 150 7 236 5 82-2 146-13 230-7 90 7 150 9 236 3 84-6 160-8 240 0 64 6 120 6 178 1v18H0z", "ground")
-    return s
+def scene():  # Home. Drawn at one size and centered (x is measured from the middle), so what stands behind the words never depends on the screen.
+    # The words sit left of the middle, in the sky: nothing between -520 and 140 may rise above y = 318.
+    W = 1300
+    g = lambda x, y, s, b: at(W + x, y, s, b)
+    s = c(W + 690, 262, 62, "sun") + g(150, 34, 1.0, cloud()) + g(570, 78, .95, cloud()) + g(-700, 60, 1.2, cloud()) + g(-1060, 130, .9, cloud()) + g(960, 40, 1.2, cloud())
+    s += p("M0 330c150-60 330-70 480-20 90 14 180 26 280 30 130-22 270-24 420-6 130-14 260-12 380-22 160-50 330-58 480-18 180-40 380-36 560 10v110H0z", "far")
+    s += g(-640, 316, .5, tree(dark="near")) + g(-612, 318, .4, tree(dark="near")) + g(560, 298, .5, tree(dark="near")) + g(980, 290, .52, mill()) + g(-900, 300, .56, mill())
+    s += p("M0 372c160-34 320-36 480-12 170-14 330-12 480 6 160-18 330-18 490-2 170-26 330-32 490-8 220-32 440-28 660 4v60H0z", "mid")
+    s += g(-590, 392, .8, house("brick", "glass", "glass2")) + g(-524, 394, .56, tree()) + g(-452, 396, .74, house("plum", "glass", "glass2")) + g(-402, 398, .58, fence(4))
+    s += g(-262, 398, .62, tree()) + g(-196, 396, .66, house("sand", "glass", "glass2")) + g(-104, 394, .6, mill()) + g(40, 396, .58, scope())
+    s += g(586, 372, .86, house("brick", "glass", "glass2")) + g(652, 376, .74, tree()) + g(760, 384, .7, house("plum", "glass", "glass2")) + g(1080, 384, .8, house("sand", "glass", "glass2")) + g(1150, 384, .7, tree()) + g(-820, 392, .7, house("sand", "glass", "glass2")) + g(-1100, 384, .8, tree())
+    s += p("M0 412c260-24 520-20 800-2 280-18 560-16 860 0 310-18 620-14 940 2v36H0z", "near")
+    s += g(-90, 400, 1, rows())
+    for x, y, k, a in ((-640, 420, .72, ("sand", "wood", 46)), (-618, 424, .56, ("brick", "wood", 40)), (-330, 420, .62, ("sand", "wood", 42)), (-310, 422, .5, ("plum", "sand", 38)), (100, 420, .6, ("sand", "wood", 46)), (122, 423, .48, ("brick", "wood", 40)), (534, 418, .8, ("sand", "wood", 46)), (560, 421, .6, ("plum", "sand", 42)), (880, 420, .7, ("brick", "wood", 44)), (-960, 420, .7, ("sand", "wood", 46)), (1120, 420, .6, ("sand", "wood", 46))):
+        s += g(x, y, k, flower(*a))
+    return s + p("M0 446c80-9 170-11 260-5 120 9 230 4 350-1 150-7 280 7 420 5 160-2 290-13 430-7 170 7 290 9 430 3 170-7 320-8 470 0 90 5 160 6 240 1v18H0z", "ground")
 def hills():  # the foot of every page: the same patch, further down the road
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 190">' + p("M0 78c120-40 240-34 372-8 130-30 262-34 398 2 120-32 236-32 356-4 110-24 212-24 314 10v112H0z", "far")
         + at(110, 84, .62, tree(dark="near")) + at(1236, 74, .5, tree(dark="near")) + at(860, 78, .72, house("sand", "glass", "glass2")) + at(914, 82, .56, house("plum", "glass", "glass2")) + at(330, 74, .56, mill())
