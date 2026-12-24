@@ -4,10 +4,10 @@ const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?
 const all=walk(R).filter(f=>!/^(tools|node_modules|\.git)/.test(f)&&!/README|LICENSE/.test(f)),bad=[];let links=0;
 for(const f of all.filter(f=>/\.html$/.test(f))){const d=new JSDOM(fs.readFileSync(R+f,"utf8")).window.document;
  const ids=new Set([...d.querySelectorAll("[id]")].map(e=>e.id));
- d.querySelectorAll("[href],[src]").forEach(e=>{const h=e.getAttribute("href")||e.getAttribute("src");if(f==="404.html"&&h==="/")return;links++;if(h[0]==="#"){if(!ids.has(h.slice(1)))bad.push(f+" "+h);return}if(/^https?:/.test(h)){bad.push("outside link "+f+" "+h);return}const t=path.normalize(path.join(path.dirname(f),h.split(/[?#]/)[0]));if(!fs.existsSync(R+t))bad.push(f+" -> "+t);else if(h.includes("#")&&!fs.readFileSync(R+t,"utf8").includes('id="'+h.split("#")[1]+'"'))bad.push(f+" no spot "+h)})}
+ d.querySelectorAll("[href],[src]").forEach(e=>{const h=e.getAttribute("href")||e.getAttribute("src");if(f==="404.html"&&h==="/")return;links++;if(h[0]==="#"){if(!ids.has(h.slice(1)))bad.push(f+" "+h);return}if(e.rel==="canonical"&&h==="https://baby.pickle-arcade.com/"+f.replace(/^index\.html$/,""))return;if(/^https?:/.test(h)){bad.push("outside link "+f+" "+h);return}const t=path.normalize(path.join(path.dirname(f),h.split(/[?#]/)[0]));if(!fs.existsSync(R+t))bad.push(f+" -> "+t);else if(h.includes("#")&&!fs.readFileSync(R+t,"utf8").includes('id="'+h.split("#")[1]+'"'))bad.push(f+" no spot "+h)})}
 const sw=fs.readFileSync(R+"sw.js","utf8"),F=JSON.parse(sw.match(/FILES = (\[.*?\]);/)[1]);
 F.push(...JSON.parse(sw.match(/TALK = (\[.*?\]);/)[1])); // the voice is saved too, a little later
-all.filter(f=>!["sw.js","404.html","robots.txt"].includes(f)&&!F.includes(f)).forEach(f=>bad.push("not saved offline: "+f));F.filter(f=>!all.includes(f)).forEach(f=>bad.push("listed but missing: "+f));
+all.filter(f=>!["sw.js","404.html","robots.txt","sitemap.xml","icons/og.png","NEW-GAMES.md"].includes(f)&&!F.includes(f)).forEach(f=>bad.push("not saved offline: "+f));F.filter(f=>!all.includes(f)).forEach(f=>bad.push("listed but missing: "+f));
 if(bad.length)process.exitCode=1;console.log("files",all.length,"links",links,"offline list",F.length,bad.length?bad:"all good");
 // child profiles, the grown-ups panel, and each page with something saved
 const W={21:"twenty-one",32:"thirty-two",43:"forty-three",54:"fifty-four",65:"sixty-five",76:"seventy-six",87:"eighty-seven",98:"ninety-eight",39:"thirty-nine",57:"fifty-seven"};
