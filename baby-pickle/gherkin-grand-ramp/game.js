@@ -3,7 +3,7 @@
   "use strict";
   const BP = window.BP, N = BP.NAVY;
   const G = { ice: ["ice", 1.6, "#D6E9F4"], wood: ["wood", 1, "#D9B98C"], grass: ["grass", .6, "#A9C79A"] };
-  const X0 = 92, U = 24; // ramp ends at X0, one track unit is 24 px, 10 units long
+  const X0 = 92, U = 23; // ramp ends at X0, one track unit is 23 px, 10 units long
   BP.run({
     key: "ggr", title: "Gherkin Grand Ramp", per: 4, grace: 4,
     how: [["⛰️", "Slide to make the ramp taller or shorter."], ["🧊", "Slippery ground lets the cart roll farther."], ["🚩", "Stop on the flag. The marks show your last tries."]],
@@ -18,8 +18,8 @@
       function draw(cx, cy, ang) {
         const y = rampTop();
         let s = `<rect width="340" height="230" fill="#E9F3F8"/><path d="M0 176h340v54H0z" fill="${G[g][2]}" stroke="${N}" stroke-width="4"/>` +
-          (g === "grass" ? Array.from({ length: 16 }, (_, k) => `<path d="M${100 + k * 15} 176l3-9 3 9" fill="none" stroke="#7FA372" stroke-width="2.5"/>`).join("") : g === "ice" ? `<path d="M120 190h40M210 198h50M160 212h36" stroke="#fff" stroke-width="5" stroke-linecap="round"/>` : `<path d="M100 194h70M190 206h90M130 218h60" stroke="#B9966A" stroke-width="3" stroke-linecap="round"/>`) +
-          Array.from({ length: 11 }, (_, k) => `<path d="M${X0 + k * U} 176v8" stroke="${N}" stroke-width="2.5"/><text x="${X0 + k * U}" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="${N}">${k}</text>`).join("") +
+          (g === "grass" ? Array.from({ length: 16 }, (_, k) => `<path d="M${100 + k * 15} 176l3-9 3 9" fill="none" stroke="#7FA372" stroke-width="2.5"/>`).join("") : g === "ice" ? `<path d="M120 212h40M210 218h50M170 210h30" stroke="#fff" stroke-width="5" stroke-linecap="round"/>` : `<path d="M100 212h70M200 210h90M130 220h60" stroke="#B9966A" stroke-width="3" stroke-linecap="round"/>`) +
+          Array.from({ length: 11 }, (_, k) => `<path d="M${X0 + k * U} 176v8" stroke="${N}" stroke-width="2.5"/><text x="${X0 + k * U}" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="${N}">${k}</text>`).join("") +
           `<path d="M10 176V${y}L${X0} 176z" fill="#F2B8A0" stroke="${N}" stroke-width="4" stroke-linejoin="round"/>` +
           marks.map(m => `<circle cx="${X0 + m * U}" cy="176" r="5" fill="#fff" stroke="${N}" stroke-width="2.5"/>`).join("") +
           `<g><path d="M${X0 + target * U} 174v-58" stroke="${N}" stroke-width="4"/><path d="M${X0 + target * U} 116l28 11-28 11z" fill="#F6DE8D" stroke="${N}" stroke-width="3"/><rect x="${X0 + target * U - 10}" y="172" width="20" height="8" rx="4" fill="#F6DE8D" stroke="${N}" stroke-width="2.5"/></g>`;
@@ -41,7 +41,7 @@
       draw();
       if (guess) {
         marks.big = true; draw();
-        R.msg("A heavy melon takes a turn. Same ramp, same ground. A light pickle reached the flag. How far will the melon roll?");
+        R.msg("The pickle stopped on the flag. How far will a heavy melon roll?");
         R.choices([{ v: "far", html: "Farther" }, { v: "same", html: "Just as far" }, { v: "near", html: "Not as far" }], v => {
           if (busy) return; R.ctl.querySelectorAll(".opt").forEach(b => { b.disabled = true; });
           roll(() => { if (v === "same") R.win("Heavy or light, they stop at the same spot. The melon gets more push, but more rubbing too."); else { R.oops("Look! It stopped on the flag, just like the pickle."); R.later(() => R.win("More weight gives more push, but more rubbing too. They cancel out.", { star: false, head: "Good guess!" }), 1800); } });
