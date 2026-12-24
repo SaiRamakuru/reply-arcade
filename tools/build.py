@@ -79,7 +79,7 @@ CARD = {
  "pickle-ripple-tank": ("Find the waves that let a pickle sleep.", "Ripple", "science"),
 }
 LIKE = [("any", "Anything"), ("numbers", "Numbers"), ("science", "Science"), ("building", "Building"), ("puzzles", "Puzzles and coding")]
-START = [("pickle-jar-count", "Count pickles into a jar"), ("pickle-pizza", "Slice a pizza into fractions"), ("circuit-pickle", "Light the bulbs")]
+START = [("pickle-jar-count", "Count pickles into a jar"), ("pickle-pizza", "Cut pizza into fractions"), ("circuit-pickle", "Light the bulbs")]
 TOP = ["pickle-jar-count", "robot-pickle-path", "circuit-pickle", "pickle-paint-lab", "pickle-pizza", "pickle-orbit"]  # our own picks: the app doesn't track what children play
 BY = {g[0]: g for g in ALL}
 

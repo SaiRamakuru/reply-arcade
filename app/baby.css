@@ -69,7 +69,7 @@
 
 /* ---------- play kit (Dec 24): one screen per game, straight into round 1 ---------- */
 .msg { color: var(--navy); text-align: center; font-size: 19px; line-height: 1.3; font-weight: 700; min-height: 2.6em; margin: 4px 0 8px; display: flex; align-items: center; justify-content: center; }
-.stage { position: relative; border-radius: var(--radius); background: var(--sky-soft); overflow: hidden; user-select: none; -webkit-user-select: none; }
+.stage { position: relative; border-radius: var(--radius); background: var(--sky-soft); overflow: hidden; transform-origin: 50% 0; user-select: none; -webkit-user-select: none; }
 .stage .scene, .stage canvas { display: block; width: 100%; height: auto; }
 .stage.open { overflow: visible; }
 .dock { margin-top: 12px; min-height: 104px; }
@@ -103,3 +103,5 @@ svg .held { outline: none; filter: drop-shadow(0 0 3px var(--navy)); }
 .sld input::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: var(--sage); border: 3px solid var(--navy); }
 button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 4px solid var(--navy); outline-offset: 2px; }
 @media (max-width: 400px) { .opt { min-height: 64px; } .msg { font-size: 18px; } }
+@media (max-width: 440px) { .chip.dots { gap: 4px; padding: 3px 8px; } .dot { width: 11px; height: 11px; } }
+@media (max-height: 760px) { .msg { min-height: 1.3em; } .act { min-height: 48px; } }

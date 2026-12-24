@@ -56,7 +56,7 @@
     el.addEventListener("pointerdown", e => {
       if (el.disabled || (o.can && !o.can())) return;
       on = true; moved = false; sx = e.clientX; sy = e.clientY; id = e.pointerId;
-      const svg = el.ownerSVGElement; k = svg ? svg.viewBox.baseVal.width / svg.getBoundingClientRect().width : 1;
+      const svg = el.ownerSVGElement; k = svg ? svg.viewBox.baseVal.width / svg.getBoundingClientRect().width : (el.offsetWidth / el.getBoundingClientRect().width) || 1; // the picture can be drawn smaller to fit the screen
       try { el.setPointerCapture(id); } catch (x) {}
     });
     el.addEventListener("pointermove", e => {
@@ -65,7 +65,7 @@
       if (!moved && Math.hypot(dx, dy) < 7) return;
       if (!moved) { moved = true; hold(null); el.classList.add("dragging"); }
       if (el.ownerSVGElement) el.setAttribute("transform", `translate(${dx * k} ${dy * k})`);
-      else el.style.transform = `translate(${dx}px, ${dy}px) scale(1.06)`;
+      else el.style.transform = `translate(${dx * k}px, ${dy * k}px) scale(1.06)`;
     });
     const up = e => {
       if (!on) return;
@@ -133,6 +133,22 @@
       $("dots").innerHTML = h;
       $("dots").setAttribute("aria-label", `Round ${Math.min(i + 1, cfg.per)} of ${cfg.per}`);
     }
+    /* one game on one phone screen: when the buttons would sit under the bottom bar, draw the picture smaller (never under 7 tenths) */
+    let size = 1;
+    function fit(fresh) {
+      const stage = $("stage"), ctl = $("ctl"), bar = document.querySelector(".pa-dock");
+      if (ctl.hidden && !fresh) return;
+      if (fresh) { size = 1; stage.style.transform = ""; stage.style.marginBottom = ""; }
+      const h = stage.offsetHeight, end = Math.max(stage.getBoundingClientRect().bottom, ctl.getBoundingClientRect().bottom) + (window.scrollY || 0);
+      const over = end + 8 - (bar ? bar.getBoundingClientRect().top : innerHeight);
+      if (!(over > 0) || !h || size <= 0.7) return;
+      size = Math.max(0.7, size - over / h);
+      stage.style.transform = `scale(${size.toFixed(3)})`;
+      stage.style.marginBottom = `${Math.round(h * (size - 1))}px`;
+    }
+    if (window.ResizeObserver) { new ResizeObserver(() => fit(false)).observe($("ctl")); }
+    let wide = innerWidth;
+    window.addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; fit(true); } });
     function wipe() { clean.forEach(f => { try { f(); } catch (e) {} }); clean = []; hold(null); }
 
     function go() {
@@ -198,6 +214,7 @@
       $("setno").innerHTML = set < 1000 ? "set #<b>" + set + "</b>" : "<b>extra set</b>";
       cfg.round(R);
       dock.style.minHeight = "";
+      fit(true);
       window.BPR = R;
     }
     function next() {

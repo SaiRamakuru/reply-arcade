@@ -96,6 +96,10 @@
     .slot { width: 34px; height: 34px; }
     .slot svg { width: 22px; height: 22px; }
   }
+  @media (max-width: 500px) and (max-height: 860px) {
+    .pad { grid-template-columns: repeat(4, 62px); grid-template-rows: 54px; }
+    .arrow.left { grid-area: 1 / 1; } .arrow.up { grid-area: 1 / 2; } .arrow.down { grid-area: 1 / 3; } .arrow.right { grid-area: 1 / 4; }
+  }
  .stage.rp { background: transparent; overflow: visible; padding: 2px; }`, cls: "rp",
     round(R) {
       const lvl = makeLevel(R.n, R.i), n = lvl.n; let prog = [], running = false, pos = lvl.start.slice(), tries = 0, cells = "";
