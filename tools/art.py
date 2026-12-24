@@ -49,16 +49,33 @@ def tile(slug):
 BABY = f'''<path d="M32 8q-2-8 5-10 8-1 9 5-6 6-14 5z" fill="{DEEP}" stroke="{N}" stroke-width="2.6" stroke-linejoin="round"/><path d="M31 8c11-.7 18.500 6 20.300 17 1.500 9.500 1.200 17-.6 23.500C48.500 57.500 42 62 32 62s-17-5-19-14c-1.700-8-1.500-17 .2-25C15 13.500 21.500 8.600 31 8z" fill="{SAGE}" stroke="{N}" stroke-width="3" stroke-linejoin="round"/><path d="M18 24c-1.800 7-1.600 14 0 20" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="29" r="4" fill="{N}"/><circle cx="40" cy="29" r="4" fill="{N}"/><circle cx="25.500" cy="27.500" r="1.300" fill="#fff"/><circle cx="41.500" cy="27.500" r="1.300" fill="#fff"/><path d="M26 38q6 6.500 12 0" fill="none" stroke="{N}" stroke-width="3" stroke-linecap="round"/><circle cx="18.500" cy="36.500" r="3.200" fill="{COR}"/><circle cx="45.500" cy="36.500" r="3.200" fill="{COR}"/><circle cx="26" cy="52" r="1.700" fill="{DEEP}"/><circle cx="37" cy="54" r="1.700" fill="{DEEP}"/><circle cx="21" cy="17" r="1.700" fill="{DEEP}"/>'''
 def face(): return f'<svg viewBox="4 -6 56 72" aria-hidden="true">{BABY}</svg>'
 def star(cls): return f'<svg class="spark {cls}" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.400 6.600L19 10l-6.600 2.400L10 19l-2.400-6.600L1 10l6.600-2.400z" fill="{BUT}"/></svg>'
-def hero():  # Baby Pickle at a soft arcade desk, in the same spot and pose as Pickle Arcade's mascot
-    arm = lambda d: f'<path d="{d}" fill="none" stroke="{N}" stroke-width="22" stroke-linecap="round"/><path d="{d}" fill="none" stroke="{SAGE}" stroke-width="16" stroke-linecap="round"/>'
-    return f'''<svg class="mascot" viewBox="0 0 240 262" role="img" aria-label="Baby Pickle, smiling at a soft blue arcade desk">
-<path d="M58 196v-58" stroke="{N}" stroke-width="13" stroke-linecap="round"/><path d="M58 194v-56" stroke="#DCEBF5" stroke-width="7" stroke-linecap="round"/>
-<g transform="translate(140 113) scale(3.05) translate(-32 -33)">{BABY.replace('stroke-width="3" stroke-linejoin', 'stroke-width="2.1" stroke-linejoin')}</g>
-{arm("M84 142q-8-8-14-12")}{arm("M196 140q22 18 14 48")}
-<circle cx="56" cy="122" r="21" fill="{COR}" stroke="{N}" stroke-width="7"/><path d="M46 114q4-6 11-6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-<rect x="6" y="190" width="228" height="20" rx="8" fill="#DCEBF5" stroke="{N}" stroke-width="6"/><rect x="14" y="209" width="212" height="46" rx="9" fill="{SKY}" stroke="{N}" stroke-width="6"/>
-<rect x="104" y="183" width="26" height="10" rx="5" fill="{BUT}" stroke="{N}" stroke-width="4"/><rect x="140" y="183" width="26" height="10" rx="5" fill="{BUT}" stroke="{N}" stroke-width="4"/>
-<path d="M32 230h22M186 230h22" stroke="#DCEBF5" stroke-width="6" stroke-linecap="round"/></svg>''' + "".join(star(c) for c in "abcd")
+GOLD, CREAM, EAR = "#E8C48A", "#F7E6C6", "#D2A264"  # the puppy's coat
+def curls(cx, cy, rx, ry, n, bump, rot=0, a0=0):  # a fluffy outline: n soft bumps round an oval
+    p=[]; 
+    for k in range(n+1):
+        a=a0+2*math.pi*k/n; x=rx*math.cos(a); y=ry*math.sin(a); r=math.radians(rot); p.append((cx+x*math.cos(r)-y*math.sin(r), cy+x*math.sin(r)+y*math.cos(r)))
+    d=f"M{p[0][0]:.1f} {p[0][1]:.1f}"
+    for a,b in zip(p,p[1:]):
+        L=math.hypot(b[0]-a[0],b[1]-a[1]); d+=f"A{L*bump:.1f} {L*bump:.1f} 0 0 1 {b[0]:.1f} {b[1]:.1f}"
+    return d+"z"
+def puppy():  # a small goldendoodle, as (behind the arm, in front of the arm)
+    i = lambda w: f'stroke="{N}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"'
+    cu = f'fill="none" stroke="{EAR}" stroke-width="3.200" stroke-linecap="round"'
+    back = (f'<g class="tail"><path d="{curls(207, 150, 10, 19, 9, .6, 32)}" fill="{GOLD}" {i(5.5)}/></g><path d="{curls(165, 184, 39, 24, 13, .6)}" fill="{GOLD}" {i(5.5)}/>'
+      f'<path d="M172 168q6-5 11 0t9 4M168 188q5 5 11 1" {cu}/>')
+    head = (f'<path d="{curls(120, 170, 34, 29, 12, .6, 0, .2)}" fill="{GOLD}" {i(5.5)}/><path d="{curls(84, 180, 12, 21, 9, .62, 14)}" fill="{EAR}" {i(5.5)}/><path d="{curls(156, 180, 12, 21, 9, .62, -14)}" fill="{EAR}" {i(5.5)}/>'
+      f'<path d="M107 149q4-6 9-2 4-6 9 0 6-3 7 3" {cu}/><ellipse cx="120" cy="183" rx="17.500" ry="13" fill="{CREAM}"/>'
+      f'<circle cx="108" cy="168" r="5" fill="{N}"/><circle cx="132" cy="168" r="5" fill="{N}"/><circle cx="109.700" cy="166.200" r="1.800" fill="#fff"/><circle cx="133.700" cy="166.200" r="1.800" fill="#fff"/>'
+      f'<path d="M113 175.500q7-3.500 14 0 0 6.500-7 8-7-1.500-7-8z" fill="{N}"/><path d="M120 183v4M120 187q-5 5-10 1M120 187q5 5 10 1" fill="none" {i(3)}/><path d="M116.300 190q3.700 2 7.400 0 .5 7-3.700 7t-3.700-7z" fill="#E08E7C" {i(2)}/>')
+    return back, head
+def hero():  # Baby Pickle on a soft blue cushion, holding a small goldendoodle, in the same spot as Pickle Arcade's mascot
+    arm = lambda d: f'<path d="{d}" fill="none" stroke="{N}" stroke-width="22" stroke-linecap="round"/><path d="{d}" fill="none" stroke="{SAGE}" stroke-width="13" stroke-linecap="round"/>'
+    back, head = puppy(); i = lambda w: f'stroke="{N}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"'
+    return f'''<svg class="mascot" viewBox="0 -6 240 268" role="img" aria-label="Baby Pickle, holding a small goldendoodle puppy">
+<path d="M34 216Q22 202 12 212q5 8 2 18-2 12-4 18 12 8 24-2 86 12 172 0 12 10 24 2-2-6-4-18-3-10 2-18-10-10-22 4-86-14-172 0z" fill="{SKY}" {i(6)}/><path d="M46 234q74 9 148 0" fill="none" stroke="#DCEBF5" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 11"/>
+<g transform="translate(140 107) scale(3.05) translate(-32 -33)">{BABY.replace('stroke-width="3" stroke-linejoin', 'stroke-width="2.1" stroke-linejoin')}</g>
+<rect x="98" y="204" width="32" height="17" rx="8.500" fill="{BUT}" {i(5)}/><rect x="152" y="204" width="32" height="17" rx="8.500" fill="{BUT}" {i(5)}/>
+{back}{arm("M86 148q-14 34 20 55 8 3 14 3")}{head}{arm("M196 142q26 36-14 58-6 3-14 3")}</svg>''' + "".join(star(c) for c in "abcd")
 def age(k):  # a small drawing for each age: a sprout, a gherkin, a head of dill
     return '<svg class="age" viewBox="0 0 32 32" aria-hidden="true">' + {
       "sprout": f'<path d="M16 29c-1-8 0-12 .5-17" fill="none" stroke="{DEEP}" stroke-width="3" stroke-linecap="round"/><path d="M16 14C6 15 3 8 3 3c8-1 13 3 13 11zM17 12c0-7 5-10 12-9 0 6-4 10-12 9z" fill="{SAGE}"/>',
@@ -67,7 +84,7 @@ def age(k):  # a small drawing for each age: a sprout, a gherkin, a head of dill
 def dock(k):  # the three pictures in the bottom bar
     return '<svg viewBox="0 0 32 28" aria-hidden="true">' + {
       "home": f'<path d="M7 10c0-2 1-3 3-3h12c2 0 3 1 3 3 1 5 1 9 0 14 0 2-1 3-3 3H10c-2 0-3-1-3-3-1-5-1-9 0-14z" fill="{SKY}"/><path d="M7 3.500C7 2 8 1.500 9 1.500c5-.5 9-.5 14 0 1 0 2 .5 2 2V7c-6 1-12 1-18 0z" fill="{COR}"/><path d="M13 27c-.5-4-.5-7 0-9 .5-3 5.500-3 6 0 .5 2 .5 5 0 9z" fill="{N}"/>',
-      "games": f'<path d="M4 19c0-1.500 1-2.500 2.500-2.500 6-.6 13-.6 19 0 1.500 0 2.500 1 2.500 2.500v5c0 1.600-1 2.500-2.500 2.500-6 .6-13 .6-19 0C5 26.500 4 25.600 4 24z" fill="{SKY}"/><path d="M12 17V9" stroke="{N}" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="6.500" r="5" fill="{COR}"/><circle cx="21" cy="21.500" r="2.300" fill="{BUT}"/>',
+      "games": f'<path d="M4.500 3.500c0-1.200.8-2 2-2 2.300-.3 4.700-.3 7 0 1.200 0 2 .8 2 2 .3 2 .3 5 0 7 0 1.200-.8 2-2 2-2.300.3-4.700.3-7 0-1.200 0-2-.8-2-2-.3-2-.3-5 0-7z" fill="{SKY}"/><circle cx="23" cy="7" r="5.800" fill="{COR}"/><path d="M9.200 15.800c.6-1 1.800-1 2.400 0 1.800 2.700 3.200 5.400 4.300 8.200.5 1.300-.2 2.300-1.500 2.400-2.700.3-5.300.3-8 0-1.300-.1-2-1.100-1.500-2.400 1.100-2.800 2.500-5.500 4.300-8.200z" fill="{BUT}"/><path d="M18 17.500c0-1.200.8-2 2-2 2-.3 4.300-.3 6.300 0 1.200 0 2 .8 2 2 .3 2 .3 4.700 0 6.700 0 1.200-.8 2-2 2-2 .3-4.300.3-6.300 0-1.200 0-2-.8-2-2-.3-2-.3-4.700 0-6.700z" fill="{SAGE}"/>',
       "stars": f'<path d="M16 1.500c1.500 2.600 2.600 5 3.400 7.200 2.700.1 5.300.4 8.100 1-1.700 2.300-3.600 4.300-5.600 6 .7 2.700 1.200 5.400 1.300 8.300-2.600-.9-5-2.100-7.200-3.600-2.200 1.500-4.600 2.700-7.200 3.600.1-2.900.6-5.600 1.300-8.300-2-1.700-3.900-3.700-5.600-6 2.800-.6 5.400-.9 8.100-1 .8-2.200 1.900-4.600 3.400-7.200z" fill="#F0CF72" stroke="#D3AE4C" stroke-width="1.600" stroke-linejoin="round"/>'}[k] + "</svg>"
 def icon(pad=0):  # the app icon: Baby Pickle with a leaf curl. pad makes room for a phone's own icon shape
     s = 1 - pad

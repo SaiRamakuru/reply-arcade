@@ -284,3 +284,7 @@ footer > b { font-family: var(--f-pixel); font-weight: 400; font-size: 10px; col
 .plain h2 { font-size: 18px; margin: 20px 0 4px; color: var(--lime-text); }
 .plain p { margin: 6px 0; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* The puppy on Home wags its tail a few times, then rests */
+.mascot .tail { transform-box: fill-box; transform-origin: 20% 95%; animation: wag .9s ease-in-out 1.2s 6 alternate; }
+@keyframes wag { from { transform: rotate(-5deg); } to { transform: rotate(9deg); } }
