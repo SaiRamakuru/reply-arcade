@@ -30,7 +30,7 @@
       if (S.row >= 2) { $("ph-streak").textContent = S.row + " days in a row"; $("ph-streak").hidden = false; }
       if (today && today.r) {
         $("back-h").textContent = "Time for a rest, " + me.name; $("ph-cont").removeAttribute("href"); $("ph-cont-go").hidden = true;
-        $("ph-cont-k").textContent = "Today"; $("ph-cont-t").textContent = many(today.g, "game") + " finished"; $("ph-cont-d").innerHTML = STAR + many(today.s, "star") + " earned. Your path will wait for you.";
+        $("ph-cont-k").textContent = "Today"; $("ph-cont-t").textContent = today.g ? many(today.g, "game") + " finished" : "You played well"; $("ph-cont-d").innerHTML = (today.s ? STAR + many(today.s, "star") + " earned. " : "") + "Your games will wait for you.";
         $("ph-try").innerHTML = '<button class="ph-link su-link" type="button" data-setup>Grown-ups: more time</button>';
       }
     } else if (last && /^[a-z0-9-]+$/.test(last.s) && Date.now() - (last.t || 0) < 30 * 864e5) {
