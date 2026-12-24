@@ -6,8 +6,8 @@
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
- "background_color": "#FBF7EE",
- "theme_color": "#FBF7EE",
+ "background_color": "#D3E3EA",
+ "theme_color": "#D3E3EA",
  "lang": "en",
  "categories": [
   "kids",

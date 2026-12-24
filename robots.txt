@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://baby.pickle-arcade.com/sitemap.xml

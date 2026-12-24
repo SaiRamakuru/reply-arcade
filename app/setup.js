@@ -12,15 +12,15 @@
     var kids = F.kids(), me = F.now(), who = o.child ? o.id || "new" : me ? me.id : kids.length ? kids[0].id : "new";
     var was = F.json("mins", 20), v = { age: 0, sex: "", pic: kids.length % F.PICS.length, m: MINS.some(function (x) { return x[0] === was; }) ? was : 20 };
     s = document.createElement("div"); s.id = "setup"; s.className = "pa-scrim su"; s.setAttribute("role", "dialog"); s.setAttribute("aria-modal", "true"); s.setAttribute("aria-labelledby", "su-h");
-    s.innerHTML = '<form class="pa-sheet" novalidate><div class="pa-head"><h2 id="su-h"></h2><button class="pa-x" type="button" aria-label="Close">\u2715</button></div>' +
+    s.innerHTML = '<div class="pa-sheet"><div class="pa-head"><h2 id="su-h"></h2><button class="pa-x" type="button" aria-label="Close">\u2715</button></div>' +
       '<div id="su-who" class="su-row" role="group" aria-label="Who is playing"></div>' +
       '<div id="su-kid"><label class="su-k" for="su-name">Who\u2019s playing?</label><input id="su-name" type="text" maxlength="12" autocomplete="off" autocapitalize="words" placeholder="Nickname">' +
         '<div class="g-pics" id="su-pics" role="group" aria-label="Pick a pickle"></div>' +
         '<p class="su-k" id="su-a">How old?</p><div id="su-age" class="su-row five" role="group" aria-labelledby="su-a"></div><p class="su-note" id="su-little" hidden>The games are made for 4 and up. With a 2 or 3 year old, sit together and tap together. We\u2019ll pick the three gentlest.</p>' +
         '<p class="su-k" id="su-s">Boy or girl? <span>You can skip this. The games are the same.</span></p><div id="su-sex" class="su-row" role="group" aria-labelledby="su-s"></div></div>' +
       '<div id="su-time"><p class="su-k" id="su-t">How long today?</p><div id="su-min" class="su-row" role="group" aria-labelledby="su-t"></div></div>' +
-      '<p class="su-msg" id="su-msg" aria-live="polite"></p><button class="ph-cta" type="submit" id="su-go"></button>' +
-      '<p class="su-foot" id="su-foot"></p></form>';
+      '<p class="su-msg" id="su-msg" aria-live="polite"></p><button class="ph-cta" type="button" id="su-go"></button>' +
+      '<p class="su-foot" id="su-foot"></p></div>';
     document.body.appendChild(s);
     var $ = function (id) { return s.querySelector("#" + id); };
     function chips(id, list, on) { $(id).innerHTML = list.map(function (x) { return '<button type="button" class="ph-chip" data-v="' + x[0] + '" aria-pressed="' + (x[0] === on) + '">' + x[1] + "</button>"; }).join(""); }
@@ -46,14 +46,14 @@
     load(); paint();
     s.addEventListener("click", function (e) {
       if (e.target === s || e.target.closest(".pa-x")) { shut(); return; }
+      if (e.target.closest("#su-go")) { go(); return; }
       var b = e.target.closest("[data-v]"), box = b && b.parentNode.id, x = b && b.getAttribute("data-v"); if (!b) return;
       if (box === "su-who") { who = x; load(); } else if (box === "su-age") v.age = +x; else if (box === "su-sex") v.sex = v.sex === x ? "" : x; else if (box === "su-min") v.m = +x; else v.pic = +x;
       $("su-msg").textContent = ""; paint();
       var again = $(box).querySelector('[data-v="' + x + '"]'); if (again) again.focus({ preventScroll: true });
       if (box === "su-who" && x === "new") $("su-name").focus();
     });
-    s.addEventListener("submit", function (e) {
-      e.preventDefault();
+    function go() { // a plain button, not a form: some pages that show this app inside a frame switch forms off
       var n = $("su-name").value, more = { age: v.age, sex: v.sex }, id = who;
       if (!$("su-kid").hidden) {
         if (!n.trim()) { $("su-msg").textContent = "Type a nickname first."; $("su-name").focus(); return; }
@@ -65,8 +65,8 @@
       F.pick(id); F.put("mins", v.m); G.start(v.m);
       var to = new URL("games/" + G.next().slug + "/index.html#path", HOME), here = to.pathname === location.pathname;
       location.href = to.href; if (here) location.reload(); // the first game may be the page we are on
-    });
-    s.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); shut(); } });
+    }
+    s.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "su-name") { e.preventDefault(); go(); } if (e.key === "Escape") { e.stopPropagation(); shut(); } });
     ($("su-kid").hidden ? $("su-go") : $("su-name")).focus({ preventScroll: true });
   }
   function shut() { if (s) { s.remove(); s = null; } }

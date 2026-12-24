@@ -3,9 +3,9 @@
 Each game is games/<slug>/game.js. This writes every page, the install file, the offline worker and the icons."""
 import glob, hashlib, html, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import art
+import art, scene
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-SITE = ""  # the app's own address once chosen, like "https://example.com/". Fills in the share and search tags.
+SITE = "https://baby.pickle-arcade.com/"  # the app's own address. Fills in the share and search tags.
 CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"
 FACE = art.face()  # the pickle beside the name
 LANES = [
@@ -112,7 +112,7 @@ def head(title, desc, path, up, extra=""):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Baby Pickle"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta name="twitter:card" content="summary">
-{share}<meta name="theme-color" content="#FBF7EE">
+{share}<meta name="theme-color" content="#D3E3EA">
 <meta name="apple-mobile-web-app-title" content="Baby Pickle">
 <link rel="manifest" href="{up}manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="{up}icons/icon.svg">
@@ -130,9 +130,9 @@ def nav(up, game=False, here=False):
   </nav>'''
 def dock(up, on=""):
     cur = lambda k: ' aria-current="page"' if k == on else ""
-    return f'''<nav class="pa-dock" aria-label="Main menu"><a href="{up}index.html"{cur("home")}><span aria-hidden="true">🏠</span>Home</a><a href="{up}games/index.html"{cur("games")}><span aria-hidden="true">🎮</span>All games</a><a href="{up}stars/index.html"{cur("stars")}><span aria-hidden="true">⭐</span>My stars</a></nav>
+    return f'''<nav class="pa-dock" aria-label="Main menu"><a href="{up}index.html"{cur("home")}>{art.dock("home")}Home</a><a href="{up}games/index.html"{cur("games")}>{art.dock("games")}All games</a><a href="{up}stars/index.html"{cur("stars")}>{art.dock("stars")}My stars</a></nav>
 '''
-def foot(up): return f'''  <footer><div class="pa-social"><span class="pa-social-label">Grown-ups</span><button type="button" data-grownups>Children and settings</button><a href="{up}privacy.html">Privacy</a></div><b>Baby Pickle</b> Small science and math games. No ads. Progress is saved on this device only.</footer>
+def foot(up): return f'''  <footer><div class="pa-social"><span class="pa-social-label">Grown-ups</span><button type="button" data-grownups>Children and settings</button><a href="{up}privacy.html">Privacy</a></div><b>Baby Pickle</b> Small science and math games. Always free, no ads. Progress is saved on this device only.</footer>
 '''
 
 def game(slug, name, desc):
@@ -144,7 +144,7 @@ def game(slug, name, desc):
   <div class="backrow"><a class="back" href="../../index.html">← Back to games</a></div>
   <header class="mast">
     <h1 class="logo" style="--n:{len(name)}">{title}</h1>
-    <div class="chips"><span class="chip">🥒 <span id="setno">set</span></span><span class="chip dots" id="dots" role="img"></span><button class="ux-how-pill" id="how-pill" type="button" aria-expanded="false" aria-controls="how"><span aria-hidden="true">❓</span> <span>How<i style="font-style:normal"> to play</i></span></button></div>
+    <div class="chips"><span class="chip"><span id="setno">set</span></span><span class="chip dots" id="dots" role="img"></span><button class="ux-how-pill" id="how-pill" type="button" aria-expanded="false" aria-controls="how"><span>How<i style="font-style:normal"> to play</i></span></button></div>
   </header>
   <section class="ux-how" id="how" aria-label="How to play" hidden><div class="ux-how-h"><b>How to play</b><button type="button" class="ux-x" id="how-x" aria-label="Hide how to play">✕</button></div><ol id="how-list"></ol></section>
   <main id="app"></main>
@@ -175,17 +175,18 @@ SUB = {"sprout": "First numbers, colors, shapes and splashes.", "gherkin": "Frac
 def home():
     n = len(ALL)
     steps = "\n".join(f'    <li><a class="ph-step" href="games/{s}/index.html"><span class="ph-n" aria-hidden="true">{i}</span><span class="ph-st"><b>{E(BY[s][2])}</b><span>{line} · {AGES[AGE[s]]}</span></span><span class="ph-go">Play ▸</span></a></li>' for i, (s, line) in enumerate(START, 1))
-    shelves = "".join(f'''<section class="cat shelf" id="{lid}" aria-labelledby="{lid}-h">
-  <div class="sec"><h2 id="{lid}-h">{name}: {AGES[lid]}</h2><a class="count" href="games/index.html#{lid}">All games</a></div>
+    shelves = "".join(f'''<section class="cat shelf {lid}" id="{lid}" aria-labelledby="{lid}-h">
+  <div class="sec"><h2 id="{lid}-h">{art.age(lid)}{name}: {AGES[lid]}</h2><a class="count" href="games/index.html#{lid}">All games</a></div>
   <p class="cat-sub">{SUB[lid]}</p>
   <ul class="grid row">{"".join(frame(g[0]) for g in games[:SHELF])}</ul>
 </section>
 ''' for lid, name, age, games in LANES)
-    return head("Baby Pickle: STEM games for kids 4 to 12", f"Baby Pickle: {n} gentle, ad-free STEM games for kids 4 to 12. Counting, coding, magnets, circuits and more. Progress stays on your device.", "", "") + f'''<body>
+    return head("Baby Pickle: STEM games for kids 4 to 12", f"Baby Pickle: {n} gentle STEM games, always free with no ads, for kids 4 to 12. Counting, coding, magnets, circuits and more. Progress stays on your device.", "", "") + f'''<body class="at-home">
 <main>
   {nav("", here=True)}
   <section class="hero">
-    <div class="copy"><h1><span>Baby</span> <span>Pickle</span></h1><p class="tag">Little science and math games.</p></div>
+    <svg class="patch" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{scene.scene()}</svg>
+    <div class="copy"><h1><span>Baby</span> <span>Pickle</span></h1><p class="tag">Little science and math games.</p><p class="free">Always free. No ads.</p></div>
     <div class="art">{art.hero()}</div>
   </section>
   <button class="pa-bell" type="button" data-setup>{FACE}<span><b id="setup-t">Grown-ups: set up play time</b><span>Who&#8217;s playing, how old, how long today. We pick the games.</span></span></button>
@@ -219,7 +220,7 @@ def home():
 def games_page():
     chips = lambda l, on: "".join(f'<button class="ph-chip" type="button" data-v="{v}" aria-pressed="{str(v == on).lower()}">{t}</button>' for v, t in l)
     doors = "\n".join(f'    <a class="gd-door {lid}" href="#{lid}"><span class="gd-art" aria-hidden="true">{art.tile(pic)}</span><span class="gd-t">{name}: {AGES[lid]}</span><span class="gd-c">{len(games)} games · {SUB[lid].rstrip(".")}</span></a>' for (lid, name, age, games), pic in zip(LANES, ("pickle-jar-count", "bridge-the-brine", "pickle-orbit")))
-    lists = "\n".join(f'  <h2 class="ph-g" id="{lid}">{name}: {age}</h2>\n  <ul class="ph-cards {lid}">\n    ' + "\n    ".join(row(g[0], "../", lambda s: E(BY[s][3])) for g in games) + "\n  </ul>" for lid, name, age, games in LANES)
+    lists = "\n".join(f'  <h2 class="ph-g" id="{lid}">{art.age(lid)}{name}: {age}</h2>\n  <ul class="ph-cards {lid}">\n    ' + "\n    ".join(row(g[0], "../", lambda s: E(BY[s][3])) for g in games) + "\n  </ul>" for lid, name, age, games in LANES)
     return head("All games · Baby Pickle", f"All {len(ALL)} Baby Pickle science and math games for kids 4 to 12.", "games/index.html", "../") + f'''<body>
 <main>
   {nav("../")}
@@ -240,7 +241,7 @@ def games_page():
 </html>
 '''
 def stars_page():
-    lists = "\n".join(f'  <h2 class="ph-g">{name}: {age}</h2>\n  <ul class="ph-cards {lid}">\n    ' + "\n    ".join(row(g[0], "../", lambda s: "Ready to play") for g in games) + "\n  </ul>" for lid, name, age, games in LANES)
+    lists = "\n".join(f'  <h2 class="ph-g">{art.age(lid)}{name}: {age}</h2>\n  <ul class="ph-cards {lid}">\n    ' + "\n    ".join(row(g[0], "../", lambda s: "Ready to play") for g in games) + "\n  </ul>" for lid, name, age, games in LANES)
     return head("My stars · Baby Pickle", "The stars earned in Baby Pickle on this device.", "stars/index.html", "../") + f'''<body>
 <main>
   {nav("../")}
@@ -248,7 +249,7 @@ def stars_page():
   <section class="pp-panel" aria-labelledby="st-h"><h2 class="pp-h" id="st-h">My stars</h2>
     <p class="pp-big"><b id="st-n">0</b> <span id="st-w">stars</span></p>
     <div class="pp-two"><div><span>Games tried</span><b id="st-g">0</b></div><div><span>Sets finished</span><b id="st-s">0</b></div></div>
-    <p class="pp-note">💾 These stars live on this device.</p></section>
+    <p class="pp-note">These stars live on this device.</p></section>
 {lists}
 {foot("../")}</main>
 {dock("../", "stars")}{js("../", "family", "path", "journey", "gate", "setup", "pages")}</body>
@@ -271,7 +272,7 @@ def privacy():
   {nav("")}
   <header class="gd-head"><h1>Privacy</h1><p class="gd-sub">For grown-ups. What is saved, where it is, and how to delete it.</p></header>
   <h2>The short version</h2>
-  <p>Baby Pickle saves your child's progress <b>on this device only</b>. None of it is sent to us or to anyone else. There are no accounts, ads, chat, purchases or tracking.</p>
+  <p>Baby Pickle saves your child's progress <b>on this device only</b>. None of it is sent to us or to anyone else. There are no accounts, ads, chat, purchases or tracking. Every game is free, and it stays that way.</p>
   <h2>What is saved for each child</h2>
   <p>The nickname and pickle a grown-up picks, the age a grown-up taps, boy or girl if a grown-up says so, the stars earned, the sets finished, the games done on their path, the last game opened, and which days they played in the last 40. The age picks the games. Boy or girl changes nothing about them, and you can skip it. A nickname is best, not a full name. We never ask for a birthday, a photo or a location.</p>
   <h2>What is saved for the device</h2>
@@ -293,7 +294,7 @@ def privacy():
 def lost():
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · Baby Pickle</title><meta name="robots" content="noindex">
-<style>body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FBF7EE;color:#3E5C76;font:700 20px/1.4 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;text-align:center}}svg{{width:120px;height:120px}}a{{display:inline-block;background:#A9C79A;color:#3E5C76;border-radius:18px;padding:14px 22px;text-decoration:none}}</style></head>
+<style>body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#D3E3EA;color:#3E5C76;font:700 20px/1.4 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;text-align:center}}svg{{width:120px;height:120px}}a{{display:inline-block;background:#A9C79A;color:#3E5C76;border-radius:18px;padding:14px 22px;text-decoration:none}}</style></head>
 <body><main>{FACE}<p>This jar is empty.</p><p><a href="/">Back to the games</a></p></main></body></html>
 '''
 def put(path, text, mode="w"):
@@ -308,7 +309,7 @@ def icons():
 
 if __name__ == "__main__":
     if "--icons" in sys.argv: icons()
-    put("app/more.js", more())
+    put("app/more.js", more()); put("app/hills.svg", scene.hills())
     put("app/path.js", "/* Written by tools/build.py: the order of the journey for each age. */\nwindow.BPPath = " + json.dumps({k: [[s, BY[s][2]] for s in v] for k, v in PATH.items()}, ensure_ascii=False) + ";\n")
     code = sorted([f for f in glob.glob(f"{ROOT}/app/*") if os.path.isfile(f)] + glob.glob(f"{ROOT}/games/*/*.js") + glob.glob(f"{ROOT}/tools/*.py"))
     V = hashlib.sha256(b"".join(open(f, "rb").read() for f in code)).hexdigest()[:10]
@@ -317,7 +318,7 @@ if __name__ == "__main__":
     put("index.html", home()); put("games/index.html", games_page()); put("stars/index.html", stars_page()); put("privacy.html", privacy()); put("404.html", lost())
     put("robots.txt", "User-agent: *\nAllow: /\n" + (f"Sitemap: {SITE}sitemap.xml\n" if SITE else ""))
     if SITE: put("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{p}</loc></url>\n" for p in ["", "games/index.html"] + [f"games/{g[0]}/index.html" for g in ALL]) + "</urlset>\n")
-    put("manifest.webmanifest", json.dumps({"name": "Baby Pickle", "short_name": "Baby Pickle", "description": f"{len(ALL)} gentle science and math games for kids 4 to 12. No ads, no accounts. Progress stays on the device.", "id": "./index.html", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#FBF7EE", "theme_color": "#FBF7EE", "lang": "en", "categories": ["kids", "education", "games"],
+    put("manifest.webmanifest", json.dumps({"name": "Baby Pickle", "short_name": "Baby Pickle", "description": f"{len(ALL)} gentle science and math games for kids 4 to 12. No ads, no accounts. Progress stays on the device.", "id": "./index.html", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#D3E3EA", "theme_color": "#D3E3EA", "lang": "en", "categories": ["kids", "education", "games"],
         "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
     files = ["index.html", "privacy.html", "games/index.html", "stars/index.html", "manifest.webmanifest"] + sorted(os.path.relpath(f, ROOT) for p in ("app/*", "app/fonts/*", "icons/*", "games/*/*") for f in glob.glob(f"{ROOT}/{p}") if os.path.isfile(f))
     talk = [f for f in files if f.endswith("/voice.js")]; files = [f for f in files if f not in talk]

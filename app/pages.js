@@ -7,10 +7,11 @@
   function $(id) { return document.getElementById(id); }
   function $$(s) { return [].slice.call(document.querySelectorAll(s)); }
   function Fkids() { return F.kids().length; }
+  var STAR = '<i class="st"></i> '; // our own star, drawn in look.css
   function many(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
   $$("[data-key]").forEach(function (a) {
     var n = S.games[a.getAttribute("data-key")], t = a.querySelector(".t-star");
-    if (t && n) t.textContent = "⭐ " + n;
+    if (t && n) t.innerHTML = STAR + n;
   });
 
   /* ---------- Home ---------- */
@@ -18,7 +19,7 @@
   if ($("ph-start")) {
     if (Fkids()) $("setup-t").textContent = "Grown-ups: start play time";
     if (today && today.r) { document.body.classList.add("resting"); }
-    if (S.stars) { $("all-stars").hidden = false; $("all-stars-n").textContent = "⭐ " + many(S.stars, "star") + " so far: My stars"; }
+    if (S.stars) { $("all-stars").hidden = false; $("all-stars-n").innerHTML = STAR + many(S.stars, "star") + " so far: My stars"; }
     var last = S.last;
     if (step) { // this child has a path
       $("ph-start").hidden = true; $("ph-back").hidden = false;
@@ -29,7 +30,7 @@
       if (S.row >= 2) { $("ph-streak").textContent = S.row + " days in a row"; $("ph-streak").hidden = false; }
       if (today && today.r) {
         $("back-h").textContent = "Time for a rest, " + me.name; $("ph-cont").removeAttribute("href"); $("ph-cont-go").hidden = true;
-        $("ph-cont-k").textContent = "Today"; $("ph-cont-t").textContent = many(today.g, "game") + " finished"; $("ph-cont-d").textContent = "\u2b50 " + many(today.s, "star") + " earned. Your path will wait for you.";
+        $("ph-cont-k").textContent = "Today"; $("ph-cont-t").textContent = many(today.g, "game") + " finished"; $("ph-cont-d").innerHTML = STAR + many(today.s, "star") + " earned. Your path will wait for you.";
         $("ph-try").innerHTML = '<button class="ph-link su-link" type="button" data-setup>Grown-ups: more time</button>';
       }
     } else if (last && /^[a-z0-9-]+$/.test(last.s) && Date.now() - (last.t || 0) < 30 * 864e5) {
@@ -77,6 +78,6 @@
     if (me) $("st-h").textContent = me.name + "\u2019s stars";
     $("st-n").textContent = S.stars; $("st-w").textContent = S.stars === 1 ? "star" : "stars";
     $("st-g").textContent = Object.keys(S.games).length + " of " + $$("[data-key]").length; $("st-s").textContent = S.sets;
-    $$("[data-key]").forEach(function (a) { var n = S.games[a.getAttribute("data-key")]; if (n) a.querySelector(".ph-time").textContent = "⭐ " + many(n, "star"); });
+    $$("[data-key]").forEach(function (a) { var n = S.games[a.getAttribute("data-key")]; if (n) a.querySelector(".ph-time").innerHTML = STAR + many(n, "star"); });
   }
 })();
