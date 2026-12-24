@@ -1,0 +1,4 @@
+module.exports = ({ seq }) => ["Sort the pickles by color.", "Put big ones in one stack and small ones in the other.", "Stripes, dots or plain?", "Sort them into stacks.", "You pick!", "How will you sort them?",
+  ...["green", "yellow", "purple", "big", "small", "plain"].map(w => `This one is ${w}.`), "This one has stripes.", "This one has dots.",
+  "Which stack has the most?", "Which stack has the fewest?", "Tap it.", "How many more are in the tall stack?", "Look for the tallest stack.", "Look for the shortest stack.", "Count only the pickles that stick up past the short stack.",
+  "The tallest stack has the most.", "The shortest stack has the fewest.", "Once they are sorted, you can see the most right away.", "You sorted them your own way.", ...seq(1, 5).flatMap(n => [`${n} more!`, `It's ${n}.`])];

@@ -69,6 +69,7 @@ fossil-dig
 capital-catch
 float-boat-builder
 climate-postcards
+brainy-brine  # placed here only so this branch builds: the launch work decides its real place
 
 [dill]
 crack-the-jar
@@ -101,3 +102,4 @@ pickle-ripple-tank
 map-flattener
 data-globe
 pixel-pickle
+brainy-brine-dill  # placed here only so this branch builds: the launch work decides its real place

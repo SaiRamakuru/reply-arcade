@@ -1,0 +1,10 @@
+{
+ "age": "sprout",
+ "key": "msr",
+ "title": "Pickle Sort",
+ "skill": "Sorting and first charts",
+ "about": "Sort a mixed pile of pickles into stacks and see which has the most. For ages 4 to 6.",
+ "line": "Sort the pile, then see which has the most.",
+ "verb": "Sort",
+ "kind": "numbers"
+}

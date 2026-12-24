@@ -1,0 +1,14 @@
+{
+ "age": "gherkin",
+ "key": "bbg",
+ "title": "Brainy Brine",
+ "skill": "Science trivia",
+ "about": "Meet scientists from all over the world and fill the lab shelf. For ages 7 to 9.",
+ "line": "Who found it? How? What is new?",
+ "verb": "Discover",
+ "kind": "trivia",
+ "uses": [
+  "quiz",
+  "pics"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "fixed": [
+  "Now listen to this word. Fixed!",
+  0.9,
+  -1
+ ],
+ "pick more or fewer": [
+  "Now listen to this one. Pick more or fewer.",
+  0.86,
+  -1
+ ]
+}

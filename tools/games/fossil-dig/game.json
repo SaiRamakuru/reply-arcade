@@ -1,0 +1,13 @@
+{
+ "age": "gherkin",
+ "key": "vfd",
+ "title": "Fossil Dig",
+ "skill": "Fossils as evidence",
+ "about": "Brush away the sand and work out what lived there long ago. For ages 7 to 9.",
+ "line": "Brush out a fossil. What was here long ago?",
+ "verb": "Dig",
+ "kind": "science",
+ "uses": [
+  "pics"
+ ]
+}

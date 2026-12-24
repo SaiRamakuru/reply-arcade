@@ -1,0 +1,1 @@
+module.exports = () => g => { while (!g.R.over) { g.R.sol().forEach((v, x) => { for (let k = 0; k < v; k++) g.click(g.$(`.cx[data-x="${x}"]`)); }); g.press(g.R.i === 1 ? "Save row" : "Print row"); } };

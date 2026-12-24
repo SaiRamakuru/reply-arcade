@@ -1,0 +1,28 @@
+const FR = ["bear", "duck", "cat", "frog", "panda", "dog", "penguin", "rabbit", "lion", "mouse", "fox", "pig"];
+module.exports = () => [
+ ...FR.map(f => `Push the cart to the ${f}.`),
+ "A hard push rolls it far.",
+ "A heavy cart needs a harder push.",
+ "A pull brings the cart toward you.",
+ "A push from above sent it down. Try the other side.",
+ "A push from below sent it up. Try the other side.",
+ "A push from the side makes it turn.",
+ "A soft push rolls it a little way.",
+ "Ice is slippery.",
+ "It stopped too soon. The cart is heavy now, so push harder.",
+ "It went too far. Pull it back.",
+ "Not too soft, and not too hard.",
+ "Now the cart is heavy.",
+ "Pull a rope to bring the cart to a friend.",
+ "Right way, but too hard. Try a soft push.",
+ "Right way, but too soft. Try a hard push.",
+ "Sand is soft.",
+ "Sand slows the cart down.",
+ "That rope pulls it the wrong way. Try the other rope.",
+ "The cart rolls far on ice.",
+ "Too hard. It rolled too far.",
+ "Too soft. It stopped too soon.",
+ "Watch this push.",
+ "Watch this rope pull.",
+ "Which way should it turn?"
+];

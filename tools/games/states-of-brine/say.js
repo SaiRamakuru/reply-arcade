@@ -1,0 +1,7 @@
+module.exports = ({ cross }) => [
+  ...["solid", "liquid", "gas"].flatMap(g => [`Make the water a ${g}.`, `Now make the water a ${g}.`, `This is still a ${g}.`]), "The particles lock in place.", "The particles slide past each other.", "The particles fly apart.", "Go warmer.", "Go colder.", "Solid, liquid, gas. The same water every time.",
+  "Warm the ice slowly.", "Heat the water slowly.", "This is solid mercury.", "This is solid gallium.", "This is solid bromine.", "Warm it slowly.", "This is liquid bromine.", "Heat it slowly.", "Stop where the particles start to slide.", "Stop where the particles start to fly.",
+  "Still locked in place.", "Already sliding around.", "Still sliding around.", "Already flying apart.", "Look, it changes right here. Tap the button.",
+  "Ice melts at 32 degrees Fahrenheit. That is zero Celsius.", "At sea level, water boils at 212 degrees Fahrenheit. That is 100 Celsius.", "Mercury is a metal that melts at 38 below zero Fahrenheit.", "Gallium is a metal that melts on a hot day, at 86 degrees Fahrenheit.", "Bromine boils at 138 degrees Fahrenheit, much sooner than water.", "Bromine melts at 19 degrees Fahrenheit, a little colder than ice.",
+  "Two jars, one heater. Find a spot that works for both.", "Try this spot. Tap Check.", ...cross(["water", "bromine"], ["solid", "liquid", "gas"], (s, g) => `The ${s} is a ${g} now.`), "The mercury is a solid now.", "The gallium is a solid now.", "The gallium is a liquid now.", "Everything has its own melting point and boiling point."
+];

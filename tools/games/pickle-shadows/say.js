@@ -1,0 +1,21 @@
+module.exports = () => [
+ "A closer light makes a bigger shadow.",
+ "A light far away makes a smaller shadow.",
+ "A shadow falls on the side away from the light.",
+ "A shadow has the shape of the thing that makes it.",
+ "Move the light up or down.",
+ "Move the light, and the shadow changes too.",
+ "Move the light. Make the shadow fit.",
+ "Now move it any way you like.",
+ "Put the shadow on the wall. Where should the light go?",
+ "Same shape. Now make it fit.",
+ "That puppet has a different shape.",
+ "The shadow falls the other way. Move the light to the other side.",
+ "The shadow is too big. Move the light away from the puppet.",
+ "The shadow is too high. Lift the light up.",
+ "The shadow is too low. Bring the light down.",
+ "The shadow is too small. Move the light closer to the puppet.",
+ "Watch the light move.",
+ "When the light goes up, the shadow goes down.",
+ "Which puppet makes this shadow?"
+];

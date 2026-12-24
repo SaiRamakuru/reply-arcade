@@ -1,0 +1,13 @@
+{
+ "age": "dill",
+ "key": "vbr",
+ "title": "Body Relay",
+ "skill": "Body systems",
+ "about": "Move food, air, water, blood and signals through the right organs, in order. For ages 10 to 12.",
+ "line": "Send food, air and signals to the right organs.",
+ "verb": "Relay",
+ "kind": "science",
+ "uses": [
+  "pics"
+ ]
+}

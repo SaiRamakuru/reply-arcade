@@ -1,0 +1,13 @@
+{
+ "age": "gherkin",
+ "key": "vfc",
+ "title": "Pickle Food Chain",
+ "skill": "Food chains",
+ "about": "Draw arrows from food to eater in a pond, a meadow, a forest and an ocean. For ages 7 to 9.",
+ "line": "Link who eats whom, starting at the sun.",
+ "verb": "Link",
+ "kind": "science",
+ "uses": [
+  "pics"
+ ]
+}

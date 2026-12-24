@@ -1,0 +1,12 @@
+{
+ "good": [
+  "Now listen to this word. Good.",
+  0.9,
+  -1
+ ],
+ "listen": [
+  "Now listen to this word. Listen.",
+  0.9,
+  -1
+ ]
+}
