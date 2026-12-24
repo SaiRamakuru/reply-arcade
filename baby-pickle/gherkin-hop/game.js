@@ -6,7 +6,7 @@
     key: "ghp", title: "Gherkin Hop", per: 4, grace: 1,
     how: [["🐸", "Tap a pad in the next row to hop on it."], ["✖️", "Only pads in the times table hold you up."], ["💦", "Wrong pad? It sinks. Pick another."]],
     css: `.pond { position: relative; height: min(410px, 58vh); background: #A8CFE8; overflow: hidden; } .bank { position: absolute; left: 0; right: 0; height: 11%; background: #A9C79A; } .bank.t { top: 0; border-bottom: 5px solid #7FA372; } .bank.b { bottom: 0; border-top: 5px solid #7FA372; } .bank.t b { display: block; text-align: center; font-size: 17px; line-height: 1; padding-top: 10px; }
-      .pad { position: absolute; width: 76px; height: 50px; margin-left: -38px; border: 4px solid var(--navy); border-radius: 50%; background: #8DB87A; font: inherit; font-weight: 800; font-size: 22px; color: #22384B; padding: 0; } .pad.next { background: #C4DDB9; } .pad.sunk { opacity: .25; } .hopper { position: absolute; width: 40px; margin-left: -20px; z-index: 5; pointer-events: none; transition: left .22s, top .22s; } .hopper svg { display: block; }`,
+      .pad { position: absolute; width: 76px; height: 50px; margin-left: -38px; border: 4px solid var(--navy); border-radius: 50%; background: #8DB87A; font: inherit; font-weight: 800; font-size: 22px; color: #22384B; padding: 0; } .pad.next { background: #C4DDB9; } .pad.sunk { opacity: .25; } .hopper { position: absolute; width: 34px; margin-left: -17px; z-index: 5; pointer-events: none; transition: left .22s, top .22s; } .hopper svg { display: block; }`,
     round(R) {
       const n = [2, R.pick([3, 5]), R.pick([4, 6]), R.pick([7, 8, 9])][R.i], hi = [20, 40, 60, 90][R.i];
       const mult = R.mix(Array.from({ length: 10 }, (_, k) => (k + 1) * n)).slice(0, ROWS + 2);
@@ -15,7 +15,7 @@
       R.stage.innerHTML = `<div class="pond"><div class="bank t"><b>Times table of ${n}</b></div><div class="bank b"></div>${rows.map((a, r) => a.map((v, k) => `<button type="button" class="pad" data-r="${r}" data-k="${k}" style="top:${top(r)}%;left:${18 + k * 32}%" aria-label="Pad ${v}, row ${r + 1}">${v}</button>`).join("")).join("")}<div class="hopper">${BP.pk({})}</div></div>`;
       const pads = [...R.stage.querySelectorAll(".pad")], me = R.stage.querySelector(".hopper"); let at = -1, on = null, T = R.rnd() * 5, done = false;
       const dx = r => still ? 0 : Math.sin(T * (0.6 + r * .05) + r * 1.7) * (R.i > 0 ? 9 : 6) * (r % 2 ? 1 : -1);
-      const pos = () => { pads.forEach(p => { p.style.left = 18 + p.dataset.k * 32 + dx(+p.dataset.r) + "%"; }); if (done) { me.style.top = "0%"; } else if (on) { me.style.left = on.style.left; me.style.top = `calc(${on.style.top} - 30px)`; } else { me.style.left = "50%"; me.style.top = "calc(89% - 14px)"; } };
+      const pos = () => { pads.forEach(p => { p.style.left = 18 + p.dataset.k * 32 + dx(+p.dataset.r) + "%"; }); if (done) { me.style.top = "0%"; } else if (on) { me.style.left = on.style.left; me.style.top = `calc(${on.style.top} - 4px)`; } else { me.style.left = "50%"; me.style.top = "calc(89% + 1px)"; } };
       const mark = () => pads.forEach(p => { const nx = +p.dataset.r === at + 1; p.classList.toggle("next", nx && !p.dataset.sunk); });
       pads.forEach(p => p.addEventListener("click", () => {
         if (R.over || done || p.dataset.sunk) return;
