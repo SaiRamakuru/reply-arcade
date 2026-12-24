@@ -205,7 +205,7 @@
           res.hidden = false;
           res.innerHTML = `<section class="nres" aria-label="Result"><p class="nres-h">${head}</p>${last ? `<p class="score" aria-label="${total} of ${cfg.per} stars">⭐ ${total}/${cfg.per}</p>` : ""}<p class="nres-sub line">${BP.esc(line)}</p><div class="pk-acts"><a class="pk-act" href="${HOME}">Back</a><button class="pk-act" id="next" type="button">Next</button></div></section>`;
           $("next").addEventListener("click", next);
-          if (res.scrollIntoView && res.getBoundingClientRect().bottom > innerHeight - 84) res.scrollIntoView({ block: "nearest" });
+          slide(); setTimeout(slide, 350); // Back and Next always end up above the bottom bar
           BP.say(head + " " + line + (last ? ` ${total} ${total === 1 ? "star" : "stars"}.` : ""), 0.4);
         }
       };
@@ -217,7 +217,13 @@
       fit(true);
       window.BPR = R;
     }
+    function slide() {
+      const res = $("res"), bar = document.querySelector(".pa-dock");
+      const by = res.hidden ? 0 : res.getBoundingClientRect().bottom + 10 - (bar ? bar.getBoundingClientRect().top : innerHeight);
+      if (by > 1) window.scrollTo(0, (window.scrollY || 0) + by);
+    }
     function next() {
+      if (window.scrollY > 0) window.scrollTo(0, 0);
       if (i === cfg.per - 1) { set = pickSet(); i = 0; marks = []; } else i++;
       go();
     }
