@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var F = window.BPFam, G = window.BPGo, HOME = new URL("../", document.currentScript.src).href;
-  var AGES = [[3, "2-3"], [4, "4"], [5, "5"], [6, "6"], [7, "7"], [8, "8"], [9, "9"], [10, "10"], [11, "11"], [12, "12"]], MINS = [[10, "10 min"], [20, "20 min"], [30, "30 min"], [45, "45 min"], [0, "No limit"]];
+  var AGES = [[3, "2-3"], [4, "4"], [5, "5"], [6, "6"], [7, "7"], [8, "8"], [9, "9"], [10, "10"], [11, "11"], [12, "12"]], MINS = [[10, "10"], [20, "20"], [30, "30"], [45, "45"], [0, "No limit"]];
   var s = null;
 
   function open(o) {
@@ -18,7 +18,7 @@
         '<div class="g-pics" id="su-pics" role="group" aria-label="Pick a pickle"></div>' +
         '<p class="su-k" id="su-a">How old?</p><div id="su-age" class="su-row five" role="group" aria-labelledby="su-a"></div><p class="su-note" id="su-little" hidden>The games are made for 4 and up. With a 2 or 3 year old, sit together and tap together. We\u2019ll pick the three gentlest.</p>' +
         '<p class="su-k" id="su-s">Boy or girl? <span>You can skip this. The games are the same.</span></p><div id="su-sex" class="su-row" role="group" aria-labelledby="su-s"></div></div>' +
-      '<div id="su-time"><p class="su-k" id="su-t">How long today?</p><div id="su-min" class="su-row" role="group" aria-labelledby="su-t"></div></div>' +
+      '<div id="su-time"><p class="su-k" id="su-t">How many minutes today?</p><div id="su-min" class="su-row five" role="group" aria-labelledby="su-t"></div></div>' +
       '<p class="su-msg" id="su-msg" aria-live="polite"></p><button class="ph-cta" type="button" id="su-go"></button>' +
       '<p class="su-foot" id="su-foot"></p></div>';
     document.body.appendChild(s);

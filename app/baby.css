@@ -28,7 +28,7 @@
 .big-btn.sage { background: var(--sage); }
 .big-btn.butter { background: var(--butter); }
 .big-btn.coral { background: var(--coral); }
-.big-btn.ghost { background: var(--white); }
+.big-btn.ghost { background: var(--white); border: 2px solid var(--sky-soft); }
 .big-btn[disabled] { opacity: 0.5; cursor: default; }
 
 /* grown-up gate */
