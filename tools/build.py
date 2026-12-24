@@ -151,8 +151,8 @@ def game(slug, name, desc):
   <noscript><p>This game needs JavaScript to run.</p></noscript>
 </div>
 {dock("../../")}{js("../../", "family", "path", "journey", "gate", "setup", "kit", "play", *NEW.get(slug, {}).get("uses", []))}<script src="game.js?v={V}"></script>
-<script defer src="../../app/voice.js?v={V}"></script>
-<script defer src="voice.js?v={V}"></script>
+<script defer src="../../app/voice.js?v={mark("app/voice.js")}"></script>
+<script defer src="voice.js?v={mark(f"games/{slug}/voice.js")}"></script>
 <script defer src="../../app/count.js?v={V}"></script>
 </body>
 </html>
@@ -285,6 +285,7 @@ def lost():
 <style>body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#D3E3EA;color:#3E5C76;font:700 20px/1.4 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;text-align:center}}svg{{width:120px;height:120px}}a{{display:inline-block;background:#A9C79A;color:#3E5C76;border-radius:18px;padding:14px 22px;text-decoration:none}}</style></head>
 <body><main>{FACE}<p>This jar is empty.</p><p><a href="/">Back to the games</a></p></main></body></html>
 '''
+def mark(f): return hashlib.sha256(open(f"{ROOT}/{f}", "rb").read()).hexdigest()[:10]  # a fingerprint: a recording is only fetched again when it changed
 def put(path, text, mode="w"):
     os.makedirs(os.path.dirname(f"{ROOT}/{path}") or ".", exist_ok=True)
     open(f"{ROOT}/{path}", mode).write(text)
@@ -299,7 +300,7 @@ if __name__ == "__main__":
     if "--icons" in sys.argv: icons()
     put("app/hills.svg", scene.hills())
     put("app/path.js", "/* Written by tools/build.py: the order of the journey for each age. */\nwindow.BPPath = " + json.dumps({k: [[s, BY[s][2]] for s in v] for k, v in PATH.items()}, ensure_ascii=False) + ";\n")
-    code = sorted([f for f in glob.glob(f"{ROOT}/app/*") if os.path.isfile(f)] + glob.glob(f"{ROOT}/games/*/*.js") + glob.glob(f"{ROOT}/tools/*.py"))
+    code = sorted([f for f in glob.glob(f"{ROOT}/app/*") if os.path.isfile(f)] + glob.glob(f"{ROOT}/games/*/*.js") + glob.glob(f"{ROOT}/tools/*.py") + [f"{ROOT}/tools/sw.src.js"])
     V = hashlib.sha256(b"".join(open(f, "rb").read() for f in code)).hexdigest()[:10]
     assert {g[0] for g in ALL} == set(art.ART) == {os.path.basename(os.path.dirname(f)) for f in glob.glob(f"{ROOT}/games/*/game.js")}
     for s, k, t, tag, d in ALL: put(f"games/{s}/index.html", game(s, t, d))
@@ -310,7 +311,7 @@ if __name__ == "__main__":
         "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
     files = ["index.html", "privacy.html", "games/index.html", "stars/index.html", "manifest.webmanifest"] + sorted(os.path.relpath(f, ROOT) for p in ("app/*", "app/fonts/*", "icons/*", "games/*/*") for f in glob.glob(f"{ROOT}/{p}") if os.path.isfile(f) and not f.endswith("og.png"))
     talk = [f for f in files if f.endswith("/voice.js")]; files = [f for f in files if f not in talk]
-    vv = hashlib.sha256(b"".join(open(f"{ROOT}/{f}", "rb").read() for f in talk)).hexdigest()[:10]
-    put("sw.js", open(f"{ROOT}/tools/sw.src.js").read().replace("__VV__", vv).replace("__V__", V).replace("__FILES__", json.dumps(files)).replace("__TALK__", json.dumps(talk)))
+    put("sw.js", open(f"{ROOT}/tools/sw.src.js").read().replace("__V__", V).replace("__FILES__", json.dumps(files)).replace("__TALK__", json.dumps({f: mark(f) for f in talk})))
+    put("version.txt", V)  # what the site says it is right now. The offline worker checks it before it shows a newer page
     mb = lambda l: round(sum(os.path.getsize(f"{ROOT}/{f}") for f in l) / 1048576, 1)
     print(len(ALL), "games, version", V, "| saved for offline play:", len(files), "files", mb(files), "MB, then voice", len(talk), "files", mb(talk), "MB")

@@ -94,6 +94,7 @@ AUTO=1 node tools/test/play-all.js <slug> 10     never presses Next: the game ha
 node tools/test/variety.js <slug>                100 or more different puzzles
 MISS=/tmp/miss.json node tools/test/listen.js <slug> 40 1     no line without a recording, at all three levels
 node tools/test/check-app.js
+node tools/test/worker.js                         the offline worker: new versions show first time, never mixed
 node tools/test/voice.js
 ```
 And open `tools/test/touch.html#360,560|<slug>` and `#384,750|<slug>` in a browser: it plays pretend fingers, and checks that nothing scrolls or hides. `#384,750|show|<slug>:1,<slug>:2l3` shows rounds side by side to look at.

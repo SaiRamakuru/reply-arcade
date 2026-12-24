@@ -8,7 +8,7 @@
   };
   var keys = Object.keys(WORDS);
   var answer = 0;
-  var HOME = document.currentScript ? new URL("../", document.currentScript.src).href : "./"; // works in any folder
+  var ME = document.currentScript ? document.currentScript.src : "", HOME = ME ? new URL("../", ME).href : "./"; // works in any folder
   var ARCADE = "https://pickle-arcade.com/"; // a separate site, for grown-ups
 
   var Fam = window.BPFam, changed = false, after = null;
@@ -118,9 +118,21 @@
     el("bp-ios").hidden = !ios || !!app;
     el("bp-install-go").onclick = function () { if (ask) { ask.prompt(); ask = null; el("bp-install").hidden = true; } };
   }
-  if ("serviceWorker" in navigator && /^https:/.test(location.protocol)) window.addEventListener("load", function () { navigator.serviceWorker.register(HOME + "sw.js").then(function () { return navigator.serviceWorker.ready; }).then(function (r) {
-    if (r && r.active && !(navigator.connection && navigator.connection.saveData)) setTimeout(function () { r.active.postMessage("save-voice"); }, 4000);
-  }).catch(function () {}); });
+  /* the offline worker (sw.js). It is asked for a newer version each time the app is opened or looked at again. A page that is only a menu then
+     refreshes itself, as long as nobody has touched it. A game never does: the new version comes with the next page. */
+  if ("serviceWorker" in navigator && /^https:/.test(location.protocol)) {
+    var sw = navigator.serviceWorker, reg = null, touched = false, mine = (/[?&]v=(\w+)/.exec(ME) || [])[1];
+    var again = function () { touched = false; if (reg) reg.update().catch(function () {}); };
+    ["pointerdown", "keydown", "scroll"].forEach(function (t) { window.addEventListener(t, function () { touched = true; }, { passive: true, capture: true }); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) again(); });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) again(); });
+    if (sw.addEventListener) sw.addEventListener("message", function (e) {
+      if (e.data && e.data.version && e.data.version !== mine && !touched && !document.body.classList.contains("playing") && !el("setup")) location.reload();
+    });
+    window.addEventListener("load", function () { sw.register(HOME + "sw.js").then(function (r) { reg = r; return sw.ready; }).then(function (r) {
+      if (r && r.active && !(navigator.connection && navigator.connection.saveData)) setTimeout(function () { r.active.postMessage("save-voice"); }, 4000);
+    }).catch(function () {}); });
+  }
 
   function check() {
     var v = (el("bp-gate-in").value || "").replace(/\D/g, "");
