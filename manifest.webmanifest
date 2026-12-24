@@ -1,0 +1,35 @@
+{
+ "name": "Baby Pickle",
+ "short_name": "Baby Pickle",
+ "description": "28 gentle science and math games for kids 4 to 12. No ads, no accounts, nothing collected.",
+ "id": "./index.html",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FBF7EE",
+ "theme_color": "#FBF7EE",
+ "lang": "en",
+ "categories": [
+  "kids",
+  "education",
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
