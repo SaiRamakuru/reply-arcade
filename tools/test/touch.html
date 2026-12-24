@@ -8,7 +8,7 @@
 var out = document.getElementById("out"), q = decodeURIComponent(location.hash.slice(1)).split("|"), W = +q[0].split(",")[0] || 384, H = +q[0].split(",")[1] || 680;
 var ALL = "pickle-jar-count brine-bubbles pickle-paint-lab pickle-pattern-train pickle-shape-builder pickle-bus dill-dentist dress-the-dill float-or-sink pickle-pizza gherkin-grand-ramp bridge-the-brine gherkin-magnet-pier gherkin-garden pickle-patch pickle-chimes stack-a-pickle gherkin-hop robot-pickle-path circuit-pickle brine-flow laser-jar pickle-orbit pickle-molecules mystery-jar loop-de-dill crack-the-jar pickle-ripple-tank".split(" ");
 var wait = function (ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); };
-function frame(slug, hash) { return new Promise(function (ok) { var f = document.createElement("iframe"); f.width = W; f.height = H; f.src = "../../games/" + slug + "/index.html" + (hash || ""); f.onload = function () { ok(f); }; document.getElementById("fr").appendChild(f); }); }
+function frame(slug, hash) { return new Promise(function (ok) { var f = document.createElement("iframe"); f.width = W; f.height = H; f.src = (slug === "home" ? "../../index.html" : slug === "games" ? "../../games/index.html" : "../../games/" + slug + "/index.html") + (hash || ""); f.onload = function () { ok(f); }; document.getElementById("fr").appendChild(f); }); }
 function ev(w, t, type, x, y, id) { t.dispatchEvent(new w.PointerEvent(type, { bubbles: true, cancelable: true, pointerId: id || 7, pointerType: "touch", isPrimary: (id || 7) === 7, clientX: x, clientY: y })); }
 function mid(e) { var b = e.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }
 function at(w, x, y) { return w.document.elementFromPoint(x, y); }
