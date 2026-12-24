@@ -1,10 +1,10 @@
 /* Baby Pickle offline worker. Saves the app on the device, so it opens with no internet.
    The games save first (small). The recorded voice is bigger, so it saves quietly afterwards, one game at a time.
-   It only ever fetches this app's own files. A new version takes over the next time the app is opened. */
+   It only ever fetches this app's own files. A new version takes over once all its files are saved, and shows on the next page opened. */
 var CACHE = "baby-pickle-__V__", FILES = __FILES__;
 var VOICE = "baby-pickle-voice-__VV__", TALK = __TALK__;
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: "reload" }); })); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
