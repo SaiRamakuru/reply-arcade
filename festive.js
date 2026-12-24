@@ -1,6 +1,6 @@
 /* Pickle Arcade holiday look, Dec 1 to Jan 6 (US Eastern). Loaded by nav.js.
    Only adds decoration that takes no space: string lights along the top bar, a light static snowfall,
-   a bow on each game tile and a Santa hat on the home mascot. Nothing moves, nothing shifts the page.
+   a bow on each game tile and, to Dec 25, a Santa hat on the home mascot. Nothing moves, nothing shifts the page.
    To end the season early, delete this file or the two lines in nav.js that load it. */
 (function () {
   "use strict";
@@ -41,7 +41,8 @@
   function decorate() {
     if (!document.querySelector(".pa-snow")) { var s = document.createElement("div"); s.className = "pa-snow"; s.setAttribute("aria-hidden", "true"); document.body.appendChild(s); }
     var art = document.querySelector(".hero .art");
-    if (art && !art.querySelector(".pa-hat")) { var h = document.createElement("span"); h.className = "pa-hat"; h.setAttribute("aria-hidden", "true"); art.appendChild(h); }
+    // The Santa hat comes off after Christmas Day on the visitor's own clock; newyear.js takes over from there.
+    if (art && !art.querySelector(".pa-hat") && Date.now() < new Date(2026, 11, 26).getTime()) { var h = document.createElement("span"); h.className = "pa-hat"; h.setAttribute("aria-hidden", "true"); art.appendChild(h); }
     document.documentElement.classList.add("pa-fest");
   }
   if (document.body) decorate(); else document.addEventListener("DOMContentLoaded", decorate);

@@ -64,8 +64,8 @@
   var base = new URL(".", me.src);
   // Holiday look (Dec 1 to Jan 6): festive.js adds lights, snow, bows and a Santa hat. Delete these two lines to switch it off.
   if (!window.__paFest) { var fest = document.createElement("script"); fest.src = new URL("festive.js", base).href; document.head.appendChild(fest); }
-  // Dunesday look (Dec 10 to 21): dunesday-skin.js dresses the home mascot for Dune and Avengers week. Delete this line to switch it off.
-  if (!window.__paDunes) { var dn = document.createElement("script"); dn.src = new URL("dunesday-skin.js", base).href; document.head.appendChild(dn); }
+  // New Year 2027 look (Dec 26 to Jan 6): newyear.js gives the home mascot a party hat and a ball drop with confetti every 15 seconds. Delete this line to switch it off.
+  if (!window.__paNY) { var ny = document.createElement("script"); ny.src = new URL("newyear.js", base).href; document.head.appendChild(ny); }
   var IDX = me.dataset.index ? "index.html" : "";   // preview hosts need explicit index.html
   function href(path) { return new URL(path ? path + "/" + IDX : IDX, base).href; }
   function pathOf(u) { return new URL(u).pathname.replace(/index\.html$/, ""); }
