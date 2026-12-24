@@ -1,32 +1,92 @@
-/* Baby Pickle offline worker. Saves the app on the device, so it opens with no internet.
-   The games save first (small). The recorded voice is bigger, so it saves quietly afterwards, one game at a time.
-   It only ever fetches this app's own files. A new version takes over once all its files are saved, and shows on the next page opened. */
-var CACHE = "baby-pickle-330718bff2", FILES = ["index.html", "privacy.html", "games/index.html", "stars/index.html", "manifest.webmanifest", "app/baby.css", "app/count.js", "app/family.js", "app/fonts/atkinson-hyperlegible-400-latin.woff2", "app/fonts/atkinson-hyperlegible-700-latin.woff2", "app/fonts/jetbrains-mono-latin.woff2", "app/fonts/press-start-2p-400-latin.woff2", "app/gate.js", "app/hills.svg", "app/journey.js", "app/kit.js", "app/look.css", "app/pages.js", "app/path.js", "app/play.js", "app/setup.js", "games/bridge-the-brine/game.js", "games/bridge-the-brine/index.html", "games/brine-bubbles/game.js", "games/brine-bubbles/index.html", "games/brine-flow/game.js", "games/brine-flow/index.html", "games/circuit-pickle/game.js", "games/circuit-pickle/index.html", "games/crack-the-jar/game.js", "games/crack-the-jar/index.html", "games/dill-dentist/game.js", "games/dill-dentist/index.html", "games/dress-the-dill/game.js", "games/dress-the-dill/index.html", "games/float-or-sink/game.js", "games/float-or-sink/index.html", "games/gherkin-garden/game.js", "games/gherkin-garden/index.html", "games/gherkin-grand-ramp/game.js", "games/gherkin-grand-ramp/index.html", "games/gherkin-hop/game.js", "games/gherkin-hop/index.html", "games/gherkin-magnet-pier/game.js", "games/gherkin-magnet-pier/index.html", "games/laser-jar/game.js", "games/laser-jar/index.html", "games/loop-de-dill/game.js", "games/loop-de-dill/index.html", "games/mystery-jar/game.js", "games/mystery-jar/index.html", "games/pickle-bus/game.js", "games/pickle-bus/index.html", "games/pickle-chimes/game.js", "games/pickle-chimes/index.html", "games/pickle-jar-count/game.js", "games/pickle-jar-count/index.html", "games/pickle-molecules/game.js", "games/pickle-molecules/index.html", "games/pickle-orbit/game.js", "games/pickle-orbit/index.html", "games/pickle-paint-lab/game.js", "games/pickle-paint-lab/index.html", "games/pickle-patch/game.js", "games/pickle-patch/index.html", "games/pickle-pattern-train/game.js", "games/pickle-pattern-train/index.html", "games/pickle-pizza/game.js", "games/pickle-pizza/index.html", "games/pickle-ripple-tank/game.js", "games/pickle-ripple-tank/index.html", "games/pickle-shape-builder/game.js", "games/pickle-shape-builder/index.html", "games/robot-pickle-path/game.js", "games/robot-pickle-path/index.html", "games/stack-a-pickle/game.js", "games/stack-a-pickle/index.html", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg", "icons/maskable-512.png"];
-var VOICE = "baby-pickle-voice-8a97f3ec1d", TALK = ["app/voice.js", "games/bridge-the-brine/voice.js", "games/brine-bubbles/voice.js", "games/brine-flow/voice.js", "games/circuit-pickle/voice.js", "games/crack-the-jar/voice.js", "games/dill-dentist/voice.js", "games/dress-the-dill/voice.js", "games/float-or-sink/voice.js", "games/gherkin-garden/voice.js", "games/gherkin-grand-ramp/voice.js", "games/gherkin-hop/voice.js", "games/gherkin-magnet-pier/voice.js", "games/laser-jar/voice.js", "games/loop-de-dill/voice.js", "games/mystery-jar/voice.js", "games/pickle-bus/voice.js", "games/pickle-chimes/voice.js", "games/pickle-jar-count/voice.js", "games/pickle-molecules/voice.js", "games/pickle-orbit/voice.js", "games/pickle-paint-lab/voice.js", "games/pickle-patch/voice.js", "games/pickle-pattern-train/voice.js", "games/pickle-pizza/voice.js", "games/pickle-ripple-tank/voice.js", "games/pickle-shape-builder/voice.js", "games/robot-pickle-path/voice.js", "games/stack-a-pickle/voice.js"];
+/* Baby Pickle offline worker. Saves the app on the device, so it opens with no internet, and shows a new version the first time it can.
+   - A page is asked for on the internet first. The saved one steps in after a short wait, or with no internet.
+   - A page and its code always come from one version. A newer page is only shown once all its files are here and the site says the same version.
+   - The recorded voice is big, so it saves quietly afterwards, one game at a time, and only what changed.
+   It only ever fetches this app's own files, and never touches stars or children: those are kept elsewhere. */
+var V = "3c7fd7547b", APP = "baby-pickle-app-" + V, NEXT = "baby-pickle-next-", FILES = ["index.html", "privacy.html", "games/index.html", "stars/index.html", "manifest.webmanifest", "app/baby.css", "app/count.js", "app/family.js", "app/fonts/atkinson-hyperlegible-400-latin.woff2", "app/fonts/atkinson-hyperlegible-700-latin.woff2", "app/fonts/jetbrains-mono-latin.woff2", "app/fonts/press-start-2p-400-latin.woff2", "app/gate.js", "app/hills.svg", "app/journey.js", "app/kit.js", "app/look.css", "app/pages.js", "app/path.js", "app/play.js", "app/setup.js", "games/bridge-the-brine/game.js", "games/bridge-the-brine/index.html", "games/brine-bubbles/game.js", "games/brine-bubbles/index.html", "games/brine-flow/game.js", "games/brine-flow/index.html", "games/circuit-pickle/game.js", "games/circuit-pickle/index.html", "games/crack-the-jar/game.js", "games/crack-the-jar/index.html", "games/dill-dentist/game.js", "games/dill-dentist/index.html", "games/dress-the-dill/game.js", "games/dress-the-dill/index.html", "games/float-or-sink/game.js", "games/float-or-sink/index.html", "games/gherkin-garden/game.js", "games/gherkin-garden/index.html", "games/gherkin-grand-ramp/game.js", "games/gherkin-grand-ramp/index.html", "games/gherkin-hop/game.js", "games/gherkin-hop/index.html", "games/gherkin-magnet-pier/game.js", "games/gherkin-magnet-pier/index.html", "games/laser-jar/game.js", "games/laser-jar/index.html", "games/loop-de-dill/game.js", "games/loop-de-dill/index.html", "games/mystery-jar/game.js", "games/mystery-jar/index.html", "games/pickle-bus/game.js", "games/pickle-bus/index.html", "games/pickle-chimes/game.js", "games/pickle-chimes/index.html", "games/pickle-jar-count/game.js", "games/pickle-jar-count/index.html", "games/pickle-molecules/game.js", "games/pickle-molecules/index.html", "games/pickle-orbit/game.js", "games/pickle-orbit/index.html", "games/pickle-paint-lab/game.js", "games/pickle-paint-lab/index.html", "games/pickle-patch/game.js", "games/pickle-patch/index.html", "games/pickle-pattern-train/game.js", "games/pickle-pattern-train/index.html", "games/pickle-pizza/game.js", "games/pickle-pizza/index.html", "games/pickle-ripple-tank/game.js", "games/pickle-ripple-tank/index.html", "games/pickle-shape-builder/game.js", "games/pickle-shape-builder/index.html", "games/robot-pickle-path/game.js", "games/robot-pickle-path/index.html", "games/stack-a-pickle/game.js", "games/stack-a-pickle/index.html", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg", "icons/maskable-512.png"];
+var VOICE = "baby-pickle-talk", TALK = {"app/voice.js": "0d9216f251", "games/bridge-the-brine/voice.js": "45306d52e6", "games/brine-bubbles/voice.js": "777f32bf9b", "games/brine-flow/voice.js": "a455783a3a", "games/circuit-pickle/voice.js": "7b36cd3c24", "games/crack-the-jar/voice.js": "6a1fcdbb2a", "games/dill-dentist/voice.js": "29d6b86c66", "games/dress-the-dill/voice.js": "858fda1ec2", "games/float-or-sink/voice.js": "940dca7143", "games/gherkin-garden/voice.js": "771a52341f", "games/gherkin-grand-ramp/voice.js": "aa91684d9a", "games/gherkin-hop/voice.js": "58ba585215", "games/gherkin-magnet-pier/voice.js": "cb705c69ef", "games/laser-jar/voice.js": "353e7ebfb0", "games/loop-de-dill/voice.js": "c830804032", "games/mystery-jar/voice.js": "1f75e08ed9", "games/pickle-bus/voice.js": "0619c1a481", "games/pickle-chimes/voice.js": "244b190539", "games/pickle-jar-count/voice.js": "042cf74a11", "games/pickle-molecules/voice.js": "9e71461e23", "games/pickle-orbit/voice.js": "b410fe820d", "games/pickle-paint-lab/voice.js": "37a34fbfd2", "games/pickle-patch/voice.js": "527e3a3522", "games/pickle-pattern-train/voice.js": "04fd717de8", "games/pickle-pizza/voice.js": "835cd3ef15", "games/pickle-ripple-tank/voice.js": "0d0e13f90b", "games/pickle-shape-builder/voice.js": "1e78d0405d", "games/robot-pickle-path/voice.js": "3976c8120d", "games/stack-a-pickle/voice.js": "804ec99ee7"}; // each voice file with its fingerprint
+var WAIT = 3500, AGAIN = 700, slowAt = 0, born = Date.now(), HOME = new URL("./", location.href).href;
+
+function get(u) { return fetch(new Request(u, { cache: "reload" })).then(function (r) { if (!r.ok) throw new Error("no " + u); return r; }); }
+function from(name, u) { return caches.match(u, { cacheName: name }).catch(function () {}); } // looks without making an empty one
+function same(v) { return get(HOME + "version.txt?t=" + Date.now()).then(function (r) { return r.text(); }).then(function (t) { if (t.trim() !== v) throw new Error("the site just changed"); }); }
+
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(APP).then(function (c) {
+    return Promise.all(FILES.map(function (f) { return get(HOME + f).then(function (r) { return c.put(HOME + f, r); }); }));
+  }).then(function () { return same(V); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
+  var old;
   e.waitUntil(caches.keys().then(function (ks) {
-    return Promise.all(ks.map(function (k) { if (k.indexOf("baby-pickle-") === 0 && k !== CACHE && k !== VOICE) return caches.delete(k); }));
-  }).then(function () { return self.clients.claim(); }));
+    old = ks.some(function (k) { return /^baby-pickle-[0-9a-f]{10}$/.test(k); }) && !ks.some(function (k) { return k !== APP && k.indexOf("baby-pickle-app-") === 0; }); // the first workers answered with the saved page even when a newer one was out
+    var past = ks.filter(function (k) { return k !== APP && /^baby-pickle-(app-)?[0-9a-f]{10}$/.test(k); }); past.pop(); // the last version stays for a game that is still open
+    return Promise.all(ks.filter(function (k) { return k.indexOf(NEXT) === 0 || past.indexOf(k) >= 0; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }).then(function () { return self.clients.matchAll({ type: "window" }); }).then(function (l) {
+    return Promise.all(l.map(function (c) {
+      if (old && Date.now() - born < 8000 && !/\/games\/[^/]+\//.test(c.url)) return c.navigate(c.url).catch(function () {}); // just opened, and not a game
+      c.postMessage({ version: V });
+    }));
+  }));
 });
+
+function print(r) { return r.arrayBuffer().then(function (b) { return crypto.subtle.digest("SHA-256", b); }).then(function (d) { return Array.from(new Uint8Array(d).slice(0, 5)).map(function (x) { return (x + 256).toString(16).slice(1); }).join(""); }); }
 function saveVoice() {
-  return caches.open(VOICE).then(function (c) {
-    return TALK.reduce(function (p, f) {
-      return p.then(function () { return c.match(f); }).then(function (hit) { return hit || c.add(new Request(f, { cache: "reload" })); });
-    }, Promise.resolve());
+  var was; // recordings from an older version that are still the same move over instead of loading again
+  return caches.keys().then(function (ks) { was = ks.filter(function (k) { return k.indexOf("baby-pickle-voice-") === 0; }); return caches.open(VOICE); }).then(function (c) {
+    return Object.keys(TALK).reduce(function (p, f) {
+      var u = HOME + f + "?v=" + TALK[f];
+      return p.then(function () { return c.match(u); }).then(function (hit) {
+        if (hit) return;
+        return was.reduce(function (q, k) {
+          return q.then(function (ok) { return ok || caches.open(k).then(function (o) { return o.match(HOME + f).then(function (r) { return r && print(r.clone()).then(function (h) { return h === TALK[f] && c.put(u, r).then(function () { return true; }); }); }); }); });
+        }, Promise.resolve(false)).then(function (ok) { return ok || get(u).then(function (r) { return c.put(u, r); }); });
+      });
+    }, Promise.resolve()).then(function () { return c.keys(); }).then(function (l) {
+      return Promise.all(l.filter(function (r) { var u = new URL(r.url); return TALK[u.href.slice(HOME.length).split("?")[0]] !== u.searchParams.get("v"); }).map(function (r) { return c.delete(r); }));
+    }).then(function () { return Promise.all(was.map(function (k) { return caches.delete(k); })); });
   }).catch(function () {}); // the connection dropped: the next visit picks up where this one stopped
 }
 self.addEventListener("message", function (e) { if (e.data === "save-voice") e.waitUntil(saveVoice()); });
+
+/* a page of another version: fetch every file it names first, then make sure the site still says that version */
+function ready(page, v, base) {
+  var urls = [], re = /(?:src|href)="([^"]+\?v=[0-9a-f]{10})"/g, m;
+  while ((m = re.exec(page))) if (!/voice\.js/.test(m[1])) urls.push(new URL(m[1], base).href);
+  return caches.open(NEXT + v).then(function (c) {
+    return Promise.all(urls.map(function (u) { return c.match(u).then(function (hit) { return hit || get(u).then(function (r) { return c.put(u, r); }); }); })).then(function () { return same(v); })
+      .catch(function (x) { return caches.delete(NEXT + v).then(function () { throw x; }); });
+  });
+}
+function page(e, url, path) {
+  var saved = caches.open(APP).then(function (c) { return c.match(path); });
+  var fresh = fetch(new Request(url, { cache: "no-cache" })).then(function (r) {
+    if (r.redirected) return Response.redirect(r.url);
+    if (!r.ok) { if (r.status === 404) return r; throw new Error("the site answered " + r.status); }
+    return r.text().then(function (t) {
+      var m = /\?v=([0-9a-f]{10})"/.exec(t), give = function () { return new Response(t, { headers: { "Content-Type": "text/html; charset=utf-8" } }); };
+      return !m || m[1] === V ? give() : ready(t, m[1], url).then(give);
+    });
+  });
+  e.waitUntil(fresh.catch(function () {})); // too slow for now: it goes on loading, for the next page
+  return saved.then(function (hit) {
+    if (!hit) return fresh;
+    return new Promise(function (ok) {
+      var t = setTimeout(function () { slowAt = Date.now(); ok(hit); }, Date.now() - slowAt < 60000 ? AGAIN : WAIT);
+      fresh.then(function (r) { clearTimeout(t); ok(r); }, function () { clearTimeout(t); ok(hit); });
+    });
+  });
+}
 self.addEventListener("fetch", function (e) {
   var u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
-  if (/\/$/.test(u.pathname)) u.pathname += "index.html";
-  var talk = /\/voice\.js$/.test(u.pathname);
-  e.respondWith(caches.open(talk ? VOICE : CACHE).then(function (c) {
-    return c.match(u.origin + u.pathname).then(function (hit) {
-      return hit || fetch(e.request).then(function (r) { if (talk && r.ok) c.put(u.origin + u.pathname, r.clone()); return r; });
+  var path = u.origin + u.pathname + (/\/$/.test(u.pathname) ? "index.html" : ""), v = u.searchParams.get("v");
+  if (/\.html$/.test(path) && (e.request.mode === "navigate" || !e.request.mode)) return e.respondWith(page(e, u.origin + u.pathname + u.search, path));
+  if (/\/voice\.js$/.test(path)) return e.respondWith(caches.open(VOICE).then(function (c) {
+    return c.match(path + "?v=" + v).then(function (hit) { return hit || caches.match(path); }).then(function (hit) {
+      return hit || fetch(e.request).then(function (r) { if (r.ok && TALK[path.slice(HOME.length)] === v) c.put(path + "?v=" + v, r.clone()); return r; });
     });
   }));
+  e.respondWith((v && v !== V ? from(NEXT + v, u.href).then(function (hit) { return hit || from("baby-pickle-app-" + v, path); }).then(function (hit) { return hit || from("baby-pickle-" + v, path); }) : from(APP, path))
+    .then(function (hit) { return hit || fetch(e.request); }));
 });

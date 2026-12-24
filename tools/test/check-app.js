@@ -6,8 +6,8 @@ for(const f of all.filter(f=>/\.html$/.test(f))){const d=new JSDOM(fs.readFileSy
  const ids=new Set([...d.querySelectorAll("[id]")].map(e=>e.id));
  d.querySelectorAll("[href],[src]").forEach(e=>{const h=e.getAttribute("href")||e.getAttribute("src");if(f==="404.html"&&h==="/")return;links++;if(h[0]==="#"){if(!ids.has(h.slice(1)))bad.push(f+" "+h);return}if(e.rel==="canonical"&&h==="https://baby.pickle-arcade.com/"+f.replace(/^index\.html$/,""))return;if(/^https?:/.test(h)){bad.push("outside link "+f+" "+h);return}const t=path.normalize(path.join(path.dirname(f),h.split(/[?#]/)[0]));if(!fs.existsSync(R+t))bad.push(f+" -> "+t);else if(h.includes("#")&&!fs.readFileSync(R+t,"utf8").includes('id="'+h.split("#")[1]+'"'))bad.push(f+" no spot "+h)})}
 const sw=fs.readFileSync(R+"sw.js","utf8"),F=JSON.parse(sw.match(/FILES = (\[.*?\]);/)[1]);
-F.push(...JSON.parse(sw.match(/TALK = (\[.*?\]);/)[1])); // the voice is saved too, a little later
-all.filter(f=>!["sw.js","404.html","robots.txt","sitemap.xml","icons/og.png","NEW-GAMES.md"].includes(f)&&!F.includes(f)).forEach(f=>bad.push("not saved offline: "+f));F.filter(f=>!all.includes(f)).forEach(f=>bad.push("listed but missing: "+f));
+F.push(...Object.keys(JSON.parse(sw.match(/TALK = (\{.*?\});/)[1]))); // the voice is saved too, a little later
+all.filter(f=>!["sw.js","404.html","robots.txt","sitemap.xml","icons/og.png","NEW-GAMES.md","version.txt"].includes(f)&&!F.includes(f)).forEach(f=>bad.push("not saved offline: "+f));F.filter(f=>!all.includes(f)).forEach(f=>bad.push("listed but missing: "+f));
 if(bad.length)process.exitCode=1;console.log("files",all.length,"links",links,"offline list",F.length,bad.length?bad:"all good");
 // child profiles, the grown-ups panel, and each page with something saved
 const W={21:"twenty-one",32:"thirty-two",43:"forty-three",54:"fifty-four",65:"sixty-five",76:"seventy-six",87:"eighty-seven",98:"ninety-eight",39:"thirty-nine",57:"fifty-seven"};
@@ -49,11 +49,5 @@ g.done("gherkin-garden",3,3);let seen=[];while(seen.length<4){seen.push(g.next()
 g.done("bbl",1,3);ok("another age's game leaves the path alone",g.next().slug===(seen.at(-1)==="stack-a-pickle"?"gherkin-garden":"stack-a-pickle"));
 g.rest();p.save();p=page("index.html");ok("home rests when play time is over",p.w.document.body.classList.contains("resting")&&/rest, Ana/.test(p.$("#back-h").textContent)&&!p.$("#ph-cont").hasAttribute("href"));
 p.$("[data-setup]").click();ok("more time needs the grown-up check",!p.$("#setup")&&p.$("#bp-gate").classList.contains("open"));p.$("#bp-gate-in").value=Object.keys(W).find(k=>p.$("#bp-gate-q").textContent.includes(W[k]));p.$("#bp-gate-ok").click();ok("then one tap on Start",!!p.$("#setup")&&p.$("#su-kid").hidden&&p.$('#su-min [aria-pressed="true"]').textContent==="30");go();ok("and play goes on",!p.w.BPGo.resting());
-// worker
-(async()=>{const h={},store={};let fetched=[];const cache={addAll:async rs=>rs.forEach(r=>store[new URL(r.url,"https://baby.test/").href]="saved"),match:async u=>store[new URL(u,"https://baby.test/").href],add:async r=>{store[new URL(r.url,"https://baby.test/").href]="voice saved"},put:async(u,r)=>{store[u]="kept"}};
-new Function("self","caches","Request","fetch","location","URL",sw)({addEventListener:(t,f)=>h[t]=f,skipWaiting:async()=>console.log("new version takes over"),clients:{claim(){}}},{open:async()=>cache,keys:async()=>["baby-pickle-old","other"],delete:async k=>console.log("cleared",k)},class{constructor(u){this.url=u}},async u=>(fetched.push(u.url),{ok:true,clone:()=>1,toString:()=>"net"}),{origin:"https://baby.test"},URL);
-const run=async(t,e)=>{let p;await h[t]({...e,waitUntil:x=>p=x,respondWith:x=>p=x});return p&&await p};
-await run("install",{});await run("activate",{});
-console.log("voice before",Object.keys(store).filter(k=>/voice\.js$/.test(k)).length);await run("message",{data:"save-voice"});console.log("voice after",Object.keys(store).filter(k=>/voice\.js$/.test(k)).length);
-for(const u of["https://baby.test/","https://baby.test/games/pickle-bus/game.js?v=1","https://baby.test/none"])console.log(u,await run("fetch",{request:{url:u,method:"GET"}}));console.log("outside untouched",await run("fetch",{request:{url:"https://pickle-arcade.com/",method:"GET"}}))})();
+// the offline worker has its own test: worker.js
 if(wrong)process.exitCode=1;
