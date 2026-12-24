@@ -298,6 +298,18 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
 .frame .screen{background:#1F0B38}
 .shelf .sec a.count{color:var(--lime)!important;text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:2px}
 .ph-hot{text-align:center}
+
+/* Ad spot: Baby Pickle, our kids' app. The art and colors are the advertiser's own, so it reads as an ad and not as a game card. */
+.ad-spot{margin:30px 0 0}
+.ad-tag{display:block;margin:0 0 6px;font-size:12px;letter-spacing:.02em;color:var(--muted);text-align:center}
+.ad{display:block;position:relative;overflow:hidden;color:#2F4A61;text-decoration:none;background:#D3E3EA url(ads/baby-pickle.svg) right bottom/auto 186px no-repeat;border-radius:6px;padding:18px 18px 178px;font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.ad-logo{display:block;font-family:"Press Start 2P",monospace;font-size:13px;line-height:1.2;color:#436A38}
+.ad-h{display:block;margin:14px 0 0;font-size:27px;line-height:1.14;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.ad-p{display:block;margin:8px 0 0;font-size:16px;line-height:1.4;color:#3B5870}
+.ad-go{display:inline-block;margin:14px 0 0;padding:12px 20px 13px;border-radius:12px 9px 13px 8px;background:#2F4A61;color:#fff;font-size:17px;line-height:1;font-weight:700}
+.ad:hover .ad-go{background:#3F6B37}
+.ad:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (min-width:760px){.ad{min-height:316px;padding:30px 34px;background-size:cover}.ad-h{font-size:38px;max-width:12.5em}.ad-p{max-width:23em;font-size:17px}.ad-logo{font-size:15px}}
 </style>
 </head>
 <body>
@@ -372,6 +384,10 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
       <p>Scrub a crusty pickle jar until it sparkles.</p><span class="cta">Scrub ▸</span>
     </a></li></ul>
 </section>
+<aside class="ad-spot" aria-label="Advertisement">
+  <span class="ad-tag">Ad from Baby Pickle, made by the Pickle Arcade team</span>
+  <a class="ad" href="https://baby.pickle-arcade.com/" target="_blank" rel="noopener"><span class="ad-logo">BABY PICKLE</span><span class="ad-h">An ad for an app that has no ads.</span><span class="ad-p">Calm science and math games for kids 4 to 12. You set the play time. Always free.</span><span class="ad-go">Play Baby Pickle</span></a>
+</aside>
 <section class="cat shelf" id="shelf-movies" aria-labelledby="shelf-movies-h">
   <div class="sec"><h2 id="shelf-movies-h">Movies and TV</h2><a class="count" href="games/#movies">All games</a></div>
   <p class="cat-sub">Guess the film, the show, the line.</p>
