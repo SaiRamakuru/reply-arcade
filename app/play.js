@@ -140,7 +140,7 @@
   }, true);
   document.addEventListener("contextmenu", e => { if (e.target.closest && e.target.closest("#app")) e.preventDefault(); });
   document.addEventListener("click", e => { if (!mine && e.isTrusted && inGame(e.target)) swell(e.target.closest(TAP)); }, true); // the same with a mouse
-  function swell(el) { if (!el || !el.animate || !(el instanceof HTMLElement) || !el.closest("#app") || calm()) return; try { el.animate({ scale: ["1", "1.12", ".98", "1"] }, { duration: 280, easing: "ease-out" }); } catch (e) {} }
+  function swell(el) { if (!el || !el.animate || !(el instanceof HTMLElement) || !el.matches(TAP) || !el.closest("#app") || calm()) return; try { el.animate({ scale: ["1", "1.12", ".98", "1"] }, { duration: 280, easing: "ease-out" }); } catch (e) {} }
   const calm = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
 
   /* ---------- the round loop ----------
@@ -226,7 +226,7 @@
     function build(salt) {
       wipe();
       const dock = $("dock"), stage = $("stage"), ctl = $("ctl"), res = $("res");
-      stage.innerHTML = ""; stage.className = "stage " + (cfg.cls || ""); ctl.innerHTML = ""; ctl.hidden = false; res.hidden = true; res.innerHTML = ""; res.style.marginTop = ""; $("msg").style.minHeight = ""; $("help").innerHTML = "";
+      stage.innerHTML = ""; stage.className = "stage " + (cfg.cls || ""); ctl.innerHTML = ""; ctl.hidden = false; res.hidden = true; res.innerHTML = ""; res.style.transform = ""; $("msg").style.minHeight = ""; $("help").innerHTML = "";
       let misses = 0, helped = false, over = false, helpFn = null;
       R = {
         n: set, i, per: cfg.per, level: level(), trip, calm: calm(), first: [""], rnd: BP.rng((hash(cfg.key) ^ Math.imul(set, 7919) ^ Math.imul(i + 1, 104729) ^ Math.imul(salt, 15485863)) >>> 0),
@@ -302,7 +302,7 @@
             res.firstChild.addEventListener("click", () => { fresh = Date.now(); next(); });
             if (lead) $("stay").addEventListener("click", () => { onPath = false; next(); });
           }
-          if (up) slide(); else { const by = res.getBoundingClientRect().bottom + 8 - (document.querySelector(".pa-dock") || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top; res.style.marginTop = by > 1 ? -Math.min(110, Math.round(by)) + "px" : ""; } // a long line lies over the edge of the picture: nothing moves
+          if (up) slide(); else { const by = res.getBoundingClientRect().bottom + 8 - (document.querySelector(".pa-dock") || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top; res.style.transform = by > 1 ? `translateY(${-Math.min(120, Math.ceil(by))}px)` : ""; } // a long line lies over the edge of the picture: nothing moves
           const read = Math.min(6500, 1500 + 55 * (head + line).length);
           const soon = ms => { if (up || left < 1e8) return; left = ms + (lead ? 1800 : 0); const b = $("next"); if (b) { b.style.setProperty("--wait", left + "ms"); b.classList.add("fill"); } };
           BP.say(head + " " + line + (last ? ` ${total} ${total === 1 ? "star" : "stars"}.` : "") + (up ? " Time for a rest. Your games will wait for you." : ""), 0.4, ok => { if (!gone) soon(ok ? AFTER : read + AFTER - 900); });
