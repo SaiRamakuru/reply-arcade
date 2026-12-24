@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import art, scene
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SITE = "https://baby.pickle-arcade.com/"  # the app's own address. Fills in the share and search tags.
-CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"
+CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://picklearcade.goatcounter.com; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"
 FACE = art.face()  # the pickle beside the name
 LANES = [
  ("sprout", "Sprout", "ages 4 to 6", [
@@ -153,6 +153,7 @@ def game(slug, name, desc):
 {dock("../../")}{js("../../", "family", "path", "journey", "gate", "setup", "kit", "play", *NEW.get(slug, {}).get("uses", []))}<script src="game.js?v={V}"></script>
 <script defer src="../../app/voice.js?v={V}"></script>
 <script defer src="voice.js?v={V}"></script>
+<script defer src="../../app/count.js?v={V}"></script>
 </body>
 </html>
 '''
@@ -208,7 +209,7 @@ def home():
 <a class="ph-allbtn" href="games/index.html"><span><b>See all {n} games</b><span>Pick an age or browse the full list</span></span><span class="ph-allgo" aria-hidden="true">▸</span></a>
 <p class="ph-cta2 ph-pick"><a class="ph-link" href="games/index.html#pick">Not sure? Help me pick</a></p>
 {foot("")}</main>
-{dock("", "home")}{js("", "family", "path", "journey", "gate", "setup", "pages")}</body>
+{dock("", "home")}{js("", "family", "path", "journey", "gate", "setup", "pages", "count")}</body>
 </html>
 '''
 def games_page():
@@ -231,7 +232,7 @@ def games_page():
 {lists}
   </section>
 {foot("../")}</main>
-{dock("../", "games")}{js("../", "family", "path", "journey", "gate", "setup", "pages")}</body>
+{dock("../", "games")}{js("../", "family", "path", "journey", "gate", "setup", "pages", "count")}</body>
 </html>
 '''
 def stars_page():
@@ -246,7 +247,7 @@ def stars_page():
     <p class="pp-note">These stars live on this device.</p></section>
 {lists}
 {foot("../")}</main>
-{dock("../", "stars")}{js("../", "family", "path", "journey", "gate", "setup", "pages")}</body>
+{dock("../", "stars")}{js("../", "family", "path", "journey", "gate", "setup", "pages", "count")}</body>
 </html>
 '''
 def privacy():
@@ -255,7 +256,7 @@ def privacy():
   {nav("")}
   <header class="gd-head"><h1>Privacy</h1><p class="gd-sub">For grown-ups. What is saved, where it is, and how to delete it.</p></header>
   <h2>The short version</h2>
-  <p>Baby Pickle saves your child's progress <b>on this device only</b>. None of it is sent to us or to anyone else. There are no accounts, ads, chat, purchases or tracking. Every game is free, and it stays that way.</p>
+  <p>Baby Pickle saves your child's progress <b>on this device only</b>. None of it is sent to us or to anyone else. There are no accounts, ads, chat or purchases. We count how many times each page is opened, and never who opened it. Every game is free, and it stays that way.</p>
   <h2>What is saved for each child</h2>
   <p>The nickname and pickle a grown-up picks, the age a grown-up taps, boy or girl if a grown-up says so, the stars earned, the sets finished, the games done on their path, the last game opened, and which days they played in the last 40. The age picks the games. Boy or girl changes nothing about them, and you can skip it. A nickname is best, not a full name. We never ask for a birthday, a photo or a location.</p>
   <h2>What is saved for the device</h2>
@@ -266,12 +267,16 @@ def privacy():
   <p>Progress does not move to a new phone. On an iPhone or iPad, add Baby Pickle to the Home Screen first: Safari can clear saved progress after a week without a visit.</p>
   <h2>Sound</h2>
   <p>The reading voice is recorded ahead of time and comes with the app. It is made by a computer. The app never uses the microphone or the camera.</p>
+  <h2>Counting visits</h2>
+  <p>When a page opens, it tells <b>GoatCounter</b>, a small visitor counter, which page it was, like "Pickle Bus". That is all we send. It never includes a nickname, an age, play time, stars or anything your child does in a game.</p>
+  <p>Like any website, GoatCounter can see the internet address and browser type of the device that opens the page. It uses them to tell a repeat visit from a new one for up to 8 hours, and to add up totals by country, language and kind of browser. It says it does not store the internet address. It sets no cookies and saves nothing on your device.</p>
+  <p>We use the totals for one thing: to see which pages get opened, so we know what works. They are never used to contact or follow anyone, to build a profile, or for ads. If you block the counter or play with no internet, every game works the same.</p>
   <h2>The website itself</h2>
   <p>As with any website, the company that hosts these pages may keep ordinary server records, such as an internet address and the time of a visit. We do not use them to follow anyone.</p>
   <h2>Links out</h2>
   <p>The only link that leaves Baby Pickle goes to Pickle Arcade, our separate games site for grown-ups. It sits behind the grown-up check. That site has its own accounts and rules.</p>
 {foot("")}</main>
-{dock("")}{js("", "family", "path", "journey", "gate", "setup")}</body>
+{dock("")}{js("", "family", "path", "journey", "gate", "setup", "count")}</body>
 </html>
 '''
 def lost():

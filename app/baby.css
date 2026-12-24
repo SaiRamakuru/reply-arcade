@@ -136,3 +136,15 @@ svg .piece.held { scale: 1.22; }
 @keyframes goon { to { transform: none; } }
 .stay { display: block; margin: 8px auto 0; min-height: 46px; font-size: 16px; }
 @media (prefers-reduced-motion: reduce) { .go-on i { display: none; } }
+/* short phones: the top shrinks to two thin rows so the game keeps the room */
+@media (max-height: 690px) and (max-width: 759px) {
+  .playing .ra-nav { padding: 6px 0 13px; } .playing .wrap { gap: 4px; padding-bottom: 78px; }
+  .playing .mast { flex-wrap: nowrap; align-items: center; padding: 0; }
+  .playing .logo { font-size: max(14px, min(26px, calc((100vw - 176px) / (var(--n) * .66)))); text-shadow: none; } .playing .logo .mark { text-shadow: none; }
+  .playing .chips { flex-wrap: nowrap; } .playing .chips .chip:first-child { display: none; }
+  .playing .msg { font-size: 17px; min-height: 2.5em; margin: 0 0 5px; line-height: 1.25; }
+  .playing .pa-dock { padding: 3px 6px; bottom: max(6px, env(safe-area-inset-bottom, 0px)); } .playing .pa-dock a { min-height: 44px; font-size: 12.5px; gap: 0; } .playing .pa-dock svg { height: 20px; }
+  .playing #how { top: 90px; }
+  .nres.on { min-height: 104px; padding: 5px 8px 9px; gap: 4px; } .nres.on .nres-sub { font-size: 16px; line-height: 1.2; } .go-on { min-height: 62px; }
+  .wd button { height: 104px; }
+}

@@ -66,7 +66,7 @@
           '<button class="big-btn ghost" id="g-add" type="button">Add a child</button>' +
           '<h3>What is saved</h3>' +
           '<p>For each child: the nickname and pickle, their age, boy or girl if you said, stars, finished sets, the games on their path and the days they played. For the device: sound on or off, and today\u2019s play time.</p>' +
-          '<p>All of it stays on this device. We never see it. There are no ads and no tracking.</p>' +
+          '<p>All of it stays on this device. We never see it. There are no ads. We only count how often each page is opened.</p>' +
           '<div id="bp-install" hidden><h3>Keep it on this device</h3><button class="big-btn sage" id="bp-install-go" type="button">Add to home screen</button></div>' +
           '<div id="bp-ios" hidden><h3>On iPhone and iPad, do this first</h3><p>Tap <b>Share</b>, then <b>Add to Home Screen</b>, and add your children there. Safari can clear saved stars after a week without a visit. The home screen app keeps them.</p></div>' +
           '<h3>More</h3>' +

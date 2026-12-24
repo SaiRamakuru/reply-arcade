@@ -185,7 +185,7 @@
       $("dots").setAttribute("aria-label", `Round ${Math.min(i + 1, cfg.per)} of ${cfg.per}`);
     }
     /* one game on one phone screen: when the buttons would sit under the bottom bar, draw the picture smaller (never under half) */
-    let size = 1; const CARD = 128;
+    let size = 1; const CARD = innerHeight < 691 ? 106 : 128;
     function fit(fresh) {
       const stage = $("stage"), ctl = $("ctl"), bar = document.querySelector(".pa-dock");
       if (ctl.hidden && !fresh) return;

@@ -2,7 +2,7 @@
 
 28 small, calm science and math games for kids 4 to 12. It is its own app, separate from Pickle Arcade.
 
-- **No server, no accounts, no ads, no tracking.** Plain web pages. Each child's progress stays on the device.
+- **No server, no accounts, no ads.** Page opens are counted with GoatCounter (`app/count.js`: the page's address only, nothing about the child). Plain web pages. Each child's progress stays on the device.
 - **Works offline.** After the first visit every game is saved on the device, and the app can be added to a home screen.
 - **Three ages:** Sprout (4 to 6), Gherkin (7 to 9), Dill (10 to 12).
 - **Same layout as Pickle Arcade, calm colors.** `app/look.css` uses the arcade's own class names and sizes with Baby Pickle's muted colors. Inside a game the letters stay rounded.
