@@ -1,0 +1,3 @@
+{ "age": "sprout", "key": "ghf", "title": "Hello, Flags", "skill": "Shapes, colors, first countries",
+  "about": "Put real flags together from stripes and shapes, then plant them on the map. For ages 4 to 6.",
+  "line": "Build a flag from shapes, then plant it.", "verb": "Build", "kind": "maps", "uses": ["worldmap", "flags"] }

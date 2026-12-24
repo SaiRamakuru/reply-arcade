@@ -1,0 +1,4 @@
+const A = [["table", "plant"], ["bench", "bush"], ["bed", "ball"], ["dock", "sandcastle"], ["bridge", "mushroom"], ["slide", "rock"], ["cart", "haystack"], ["desk", "board"]], B = ["pot", "flower pot", "toy box", "pail", "basket", "box", "hat", "cup"];
+module.exports = () => ["That's the spot!", "There's Dilly!", "Find Dilly.", "Put Dilly here.", "Not there.", "On is on top. Under is down below.", "Behind is at the back. In front is closer to you.", "Between means one thing on each side.", "Left is one side. Right is the other side.",
+  ...A.flatMap(([a, c]) => [`On the ${a}.`, `Under the ${a}.`, `Over the ${a}.`, `Behind the ${c}.`, `In front of the ${c}.`, `To the left of the ${c}.`, `To the right of the ${c}.`, `Between the ${a} and the ${c}.`]),
+  ...B.flatMap(b => [`In the ${b}.`, `Next to the ${b}.`, `To the left of the ${b}.`, `To the right of the ${b}.`])];

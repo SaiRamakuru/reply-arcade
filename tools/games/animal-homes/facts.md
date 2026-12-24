@@ -1,0 +1,14 @@
+# Facts in Animal Homes (checked Dec 24, 2026)
+- Fish: water flows over the gills and oxygen passes into the blood. National Park Service, https://www.nps.gov/articles/blue-in-the-face-breathing-underwater.htm
+- Sea turtle: strong front flippers act like paddles. Smithsonian Ocean, https://ocean.si.edu/ocean-life/reptiles/sea-turtles
+- Whale: blubber, a thick layer of fat under the skin, keeps heat in. National Geographic Education, https://education.nationalgeographic.org/resource/blubber/
+- Polar bear: dense, thick fur, life on Arctic sea ice, waits for seals at breathing holes. San Diego Zoo, https://animals.sandiegozoo.org/animals/polar-bear
+- Emperor penguin: huddles to cut heat loss, colonies mostly on fast ice. Australian Antarctic Program, https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/
+- Arctic fox: thick fur, and fur on its feet "like built-in snow boots". National Geographic Kids, https://kids.nationalgeographic.com/animals/mammals/facts/arctic-fox
+- Camel: the hump stores fat, not water, and broad feet help on sand. San Diego Zoo, https://animals.sandiegozoo.org/animals/camel
+- Fennec fox: big ears let out heat. Smithsonian National Zoo, https://nationalzoo.si.edu/animals/fennec-fox
+- Desert tortoise: burrows protect it from dry heat. National Park Service, https://www.nps.gov/zion/learn/nature/desert-tortoise.htm
+- Squirrel: strong claws grip bark. Iowa DNR, https://www.iowadnr.gov/news-release/2016-05-06/7-cool-things-you-should-know-about-squirrels
+- Woodpecker: drills for insects under bark and digs nest holes. Audubon, https://www.audubon.org/magazine/wait-do-woodpeckers-kill-trees
+- Tree frog (red-eyed): sticky toes hold on to leaves, lives in humid rainforest. San Francisco Zoo, https://www.sfzoo.org/red-eyed-tree-frog/
+- Penguins (south) and polar bears or Arctic foxes (north) never appear in the same round, because they never meet.

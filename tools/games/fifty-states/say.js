@@ -1,0 +1,5 @@
+const fs = require("fs"), src = fs.readFileSync(__dirname + "/../../../games/fifty-states/game.js", "utf8"), vm = require("vm"), w = { BP: {} };
+vm.runInNewContext(fs.readFileSync(__dirname + "/../../../app/usmap.js", "utf8"), { window: w });
+const READ = { "My capital is Boise.": "My capital is Boy-see.", "My capital is Pierre.": "My capital is Peer.", "My capital is Helena.": "My capital is HELL-in-uh.", "My capital is Montpelier.": "My capital is Mont-peel-yer." };
+module.exports = () => ["I touch", "That spot is for", "No other state touches me.", "Put the states back.", "Who said this?", "Who am I?", "That trip crossed", "states.", "Every state but Alaska and Hawaii touches another state.", "48 of the 50 states lie side by side.", "Drive from", "to", "Go from neighbor to neighbor.", "Those two states don't touch.", "Go to a neighbor.", "Out of fuel.", "Find a shorter way.", "Keep looking.", ...w.BP.us.list.flatMap(s => [s.name + ".", `My capital is ${s.cap}.`]).map(l => (READ[l] ? l + "|" + READ[l] : l)),
+  ...[...src.slice(src.indexOf("const REG"), src.indexOf("const NUDGE")).matchAll(/"([A-Z][^"]*\.)"/g)].map(m => m[1])];

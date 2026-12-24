@@ -1,0 +1,13 @@
+{
+ "age": "dill",
+ "key": "dmf",
+ "title": "Map Flattener",
+ "skill": "Why flat maps stretch",
+ "about": "Peel the globe flat and see which lands grow on the map. For ages 10 to 12.",
+ "line": "Peel the globe flat and see what grows.",
+ "verb": "Flatten",
+ "kind": "maps",
+ "uses": [
+  "worldmap"
+ ]
+}

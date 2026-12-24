@@ -1,0 +1,3 @@
+{ "age": "dill", "key": "glt", "title": "Latitude Launch", "skill": "Latitude and longitude",
+  "about": "Read rescue calls in latitude and longitude and land a balloon on the spot. For ages 10 to 12.",
+  "line": "Read the call and land the balloon there.", "verb": "Land", "kind": "maps", "uses": ["worldmap"] }

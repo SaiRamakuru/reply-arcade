@@ -1,0 +1,3 @@
+{ "age": "sprout", "key": "pwd", "title": "Where's Dilly?", "skill": "Position words",
+  "about": "Hear where Dilly the pickle is hiding, then find the spot. For ages 4 to 6.",
+  "line": "Hear a place word and find Dilly there.", "verb": "Find", "kind": "maps", "uses": ["pics"] }

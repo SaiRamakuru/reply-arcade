@@ -1,0 +1,5 @@
+const F = ["bed", "table", "chair", "sofa", "plant", "lamp", "rug"];
+module.exports = () => ["Slide up and fly over the room.", "Slide up first. Fly over the room.", "Now you're looking straight down. This is a map!", ...F.map(f => `Tap the ${f}.`), ...F.map(f => `That's the ${f} from above.`), "Slide down to check, then slide up again.", "A map shows a place from straight above.",
+  "Finish the map. Put each thing where it is in the room.", ...F.map(f => `Look up at the ${f} in the room.`), "Is it at the back or the front?", "The back of the room is the top of the map.", "That's the right row. Now look left and right.", "It fits!", "The room and its map match. Everything is in the same place.",
+  "The star on the map shows where the jar is. Tap that basket in the room.", "That basket is empty. Look at the star.", "You found a jar!", "The star moved. Where is the jar now?", "All the baskets look the same. The map told you which one.",
+  "Dilly is in one of the baskets. Put the star there on the map.", "Not that basket. Look at Dilly.", "That's the one!", "Dilly moved. Put the star there on the map.", "You marked it on the map. Now anyone can find Dilly."];
