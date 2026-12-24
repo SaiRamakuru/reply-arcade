@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Compare</title>
+<style>body{margin:0;background:#888;display:flex;gap:16px;padding:8px;font:14px sans-serif}iframe{border:0;background:#fff;flex:none}</style>
+<body><script>
+// #width,height,scale|address|address
+var p = decodeURIComponent(location.hash.slice(1)).split("|"), s = p.shift().split(",");
+p.forEach(function (u) {
+  var f = document.createElement("iframe"); f.src = u; f.width = s[0]; f.height = s[1];
+  if (s[2]) { f.style.transform = "scale(" + s[2] + ")"; f.style.transformOrigin = "0 0"; f.style.marginRight = -s[0] * (1 - s[2]) + "px"; }
+  document.body.appendChild(f);
+});
+</script>
