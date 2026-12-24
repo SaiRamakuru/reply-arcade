@@ -201,5 +201,33 @@
 "the lettuce grows best in cool weather with damp soil": [
 "The lettuce grows best in cool weather, with damp soil.",
 0.82
+],
+"i want to chew up corn": [
+"I want to chew, up corn.",
+0.85
+],
+"here comes olive the onion": [
+"Here comes, Olive, the onion!",
+0.85
+],
+"i want to tear meat off a bone": [
+"I want to... tear, meat off a bone.",
+0.85
+],
+"i want to bite a sandwich": [
+"I want to... bite, a sandwich.",
+0.85
+],
+"i want to bite into an apple": [
+"I want to... bite, into an apple.",
+0.85
+],
+"i want to bite a strawberry in two": [
+"I want to... bite, a strawberry in two.",
+0.85
+],
+"i want to tear a bite of chicken": [
+"I want to tear, a bite of chicken.",
+0.85
 ]
 }
