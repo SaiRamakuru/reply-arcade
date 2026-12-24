@@ -100,3 +100,7 @@ node tools/test/voice.js
 And open `tools/test/touch.html#360,560|<slug>` and `#384,750|<slug>` in a browser: it plays pretend fingers, and checks that nothing scrolls or hides. `#384,750|show|<slug>:1,<slug>:2l3` shows rounds side by side to look at.
 
 Work on a branch of this repo named `games/<batch>`. Don't push to `main`: once the app is live, `main` is what children see.
+
+## The puppy
+About one right answer in three, the goldendoodle hops on the Next button. The kit does it: a game does nothing.
+A game with a ride of its own can take it along instead: `pup: "ride"` in the settings, then in `R.leave` show it when `R.pup` is true, with `BP.pupAt(x, y, h, "ride")` (only the head, for a window) inside `<g class="peek">`, and add the class `up`. Pickle Bus and Pickle Pattern Train do this. Never show it while a child is counting or choosing, and never beside things to count.
