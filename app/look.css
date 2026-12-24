@@ -54,7 +54,7 @@ body:not(.at-home) .ra-nav::after { content: ""; position: absolute; left: 50%; 
 @media (min-width: 760px) { .hero { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); padding: 40px 0 56px; } .hero .copy { padding-bottom: 104px; } .art { width: 100%; max-width: 330px; margin: 0 0 -30px; align-self: end; } }
 @media (max-width: 759px) {
   .hero { grid-template-columns: minmax(0, 1fr) 112px; gap: 0 10px; padding: 14px 0 84px; }
-  .patch { height: 230px; }
+  .hero .patch { height: 230px; }
   .art { width: 112px; margin: 6px 0 -50px; align-self: end; }
   .hero h1 { font-size: clamp(24px, 7.6vw, 40px); }
   .tag { font-size: 17px; margin-top: 10px; }
