@@ -1,8 +1,8 @@
 /* Baby Pickle: calm, soft palette for kids 4 to 12. Nothing here loads from outside this site. */
 :root {
-  --cream: #FBF7EE;
+  --cream: #F6F8F0;
   --sky: #A8CFE8;
-  --sky-soft: #DCEBF5;
+  --sky-soft: #D5E5EC;
   --navy: #3E5C76;
   --navy-soft: #6E879C;
   --sage: #A9C79A;
@@ -18,9 +18,9 @@
 #app { width: 100%; max-width: 560px; margin: 0 auto; }
 
 /* cards and buttons */
-.card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+.card { background: var(--white); border-radius: 26px 20px 28px 19px / 20px 27px 19px 26px; box-shadow: var(--shadow); padding: 20px; }
 .big-btn {
-  border: 0; border-radius: var(--radius); padding: 18px 26px; min-height: 72px;
+  border: 0; border-radius: 22px 17px 23px 16px / 17px 22px 16px 21px; padding: 18px 26px; min-height: 72px;
   font-size: 24px; font-weight: 800; background: var(--sky); color: var(--navy);
   box-shadow: var(--shadow); display: inline-flex; align-items: center; justify-content: center; gap: 12px; text-decoration: none;
 }
@@ -69,13 +69,13 @@
 
 /* ---------- play kit (Dec 24): one screen per game, straight into round 1 ---------- */
 .msg { color: var(--navy); text-align: center; font-size: 19px; line-height: 1.3; font-weight: 700; min-height: 2.6em; margin: 4px 0 8px; display: flex; align-items: center; justify-content: center; }
-.stage { position: relative; border-radius: var(--radius); background: var(--sky-soft); overflow: hidden; transform-origin: 50% 0; user-select: none; -webkit-user-select: none; }
+.stage { position: relative; border-radius: 26px 20px 28px 19px / 20px 27px 19px 26px; background: var(--sky-soft); overflow: hidden; transform-origin: 50% 0; user-select: none; -webkit-user-select: none; }
 .stage .scene, .stage canvas { display: block; width: 100%; height: auto; }
 .stage.open { overflow: visible; }
 .dock { margin-top: 12px; min-height: 104px; }
 .stage svg *:focus:not(:focus-visible) { outline: none; }
 .acts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-.act { border: 0; border-radius: 18px; min-height: 54px; padding: 10px 20px; font: inherit; font-size: 19px; font-weight: 800; background: var(--sage); color: var(--navy); box-shadow: 0 4px 0 rgba(62, 92, 118, 0.16); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.act { border: 0; border-radius: 19px 15px 20px 14px / 15px 19px 14px 18px; min-height: 54px; padding: 10px 20px; font: inherit; font-size: 19px; font-weight: 800; background: var(--sage); color: var(--navy); box-shadow: 0 4px 0 rgba(62, 92, 118, 0.16); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .act:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(62, 92, 118, 0.16); }
 .act.sky { background: var(--sky); } .act.butter { background: var(--butter); } .act.coral { background: var(--coral); }
 .act.quiet { background: var(--white); box-shadow: none; border: 2px solid var(--sky); }
@@ -85,7 +85,7 @@
 .help:empty { display: none; }
 .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .opts.two { grid-template-columns: repeat(2, 1fr); } .opts.four { grid-template-columns: repeat(4, 1fr); } .opts.one { grid-template-columns: 1fr; }
-.opt { border: 0; border-radius: 20px; min-height: 72px; padding: 8px; background: var(--white); color: var(--navy); font: inherit; font-size: 26px; font-weight: 800; box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; }
+.opt { border: 0; border-radius: 22px 17px 23px 16px / 17px 22px 16px 21px; min-height: 72px; padding: 8px; background: var(--white); color: var(--navy); font: inherit; font-size: 26px; font-weight: 800; box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; }
 .opts.one .opt, .opts.words .opt { font-size: 19px; min-height: 54px; }
 .opt svg { height: 56px; max-width: 100%; }
 .opt:active { transform: translateY(2px); }
