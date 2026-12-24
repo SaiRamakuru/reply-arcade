@@ -208,5 +208,6 @@
     go();
   }
 
-  Object.assign(BP, { run, tone, sfx, pk, pkG, pkAt, piece, hold, NAVY });
+  const an = w => (/^[aeiou]/i.test(w) ? "an " : "a ") + w;
+  Object.assign(BP, { an, run, tone, sfx, pk, pkG, pkAt, piece, hold, NAVY });
 })();

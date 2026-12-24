@@ -43,7 +43,7 @@
         hud();
       }
       const hud = () => { const a = document.getElementById("dg"); if (a) a.textContent = `Digs left: ${digs}`; const b = document.getElementById("jr"); if (b) b.textContent = jars.map((j, k) => `${two ? "Jar " + (k + 1) : "Jar"}: ${Math.min(100, Math.round(j.got / NEED * 100))}%`).join("  "); };
-      const open = (y, x) => y < 10 && y >= 0 && x >= 0 && x < G && cell[y * F * W + x * F] !== DIRT && base[y][x] !== ROCK;
+      const open = (y, x) => y < 10 && y >= 0 && x >= 0 && x < G && cell[(y * F + 1) * W + x * F + 1] !== DIRT && base[y][x] !== ROCK;
       function dig(y, x) { if (R.over || y < 0 || x < 0 || y > 9 || x >= G || base[y][x] !== DIRT || cell[(y * F + 1) * W + x * F + 1] !== DIRT) return; if (!digs) { R.msg("Out of digs! Let it flow, or start over.", true); return; } digs--; dug++; quiet = 0; for (let a = 0; a < F; a++) for (let b = 0; b < F; b++) cell[(y * F + a) * W + x * F + b] = AIR; BP.tone(150 + (dug % 5) * 14, 0.05, { type: "triangle", vol: .08 }); hud(); }
       let odd = false;
       function step() { // one tick of falling brine
@@ -74,7 +74,13 @@
       const at = e => { const r = cv.getBoundingClientRect(); return [Math.floor((e.clientY - r.top) / r.height * G), Math.floor((e.clientX - r.left) / r.width * G)]; };
       let down = false, last = null;
       cv.addEventListener("pointerdown", e => { down = true; last = at(e); dig(...last); try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
-      cv.addEventListener("pointermove", e => { if (!down) return; const p = at(e), n = Math.max(Math.abs(p[0] - last[0]), Math.abs(p[1] - last[1])); for (let k = 1; k <= n; k++) dig(Math.round(last[0] + (p[0] - last[0]) * k / n), Math.round(last[1] + (p[1] - last[1]) * k / n)); last = p; });
+      cv.addEventListener("pointermove", e => { if (!down) return; const p = at(e), n = Math.max(Math.abs(p[0] - last[0]), Math.abs(p[1] - last[1])); let c = last;
+        for (let k = 1; k <= n; k++) { // a slanted drag also digs the corner, so the brine can get through
+          const q = [Math.round(last[0] + (p[0] - last[0]) * k / n), Math.round(last[1] + (p[1] - last[1]) * k / n)];
+          if (q[0] !== c[0] && q[1] !== c[1]) { const up = q[0] < c[0] ? q : c, lo = up === q ? c : q; if (!open(up[0], lo[1]) && !open(lo[0], up[1])) dig(...(base[up[0]] && base[up[0]][lo[1]] === DIRT ? [up[0], lo[1]] : [lo[0], up[1]])); }
+          dig(...q); c = q;
+        }
+        last = p; });
       ["pointerup", "pointercancel"].forEach(v => cv.addEventListener(v, () => { down = false; }));
       const tick = dt => {
         const m = step() + step(); quiet = m ? 0 : quiet + dt; hud();

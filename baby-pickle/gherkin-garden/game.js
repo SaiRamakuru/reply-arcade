@@ -35,7 +35,7 @@
       R.button("Next day", () => {
         day++;
         const off = keys.filter(k => v[k] !== p[k]);
-        if (!off.length) { sign = null; grow++; draw(); if (grow === 3) { const a = `The ${name} ${p.say}.`; R.win(R.i ? `It was a ${name}! It ${p.say}.` : a, { star: day <= days }); } else { BP.sfx.good(); R.msg("Green and growing! Keep it the same."); } return; }
+        if (!off.length) { sign = null; grow++; draw(); if (grow === 3) { const a = `The ${name} ${p.say}.`; R.win(R.i ? `It was ${name === "moss" ? name : BP.an(name)}! It ${p.say}.` : a, { star: day <= days }); } else { BP.sfx.good(); R.msg("Green and growing! Keep it the same."); } return; }
         const k = off[(day - 1) % off.length], hi = v[k] > p[k] ? 1 : 0; sign = [k, hi]; draw(); BP.sfx.no(); R.msg(SIGN[k][hi]);
         if (day === days - 1) R.offer();
       }, "butter");

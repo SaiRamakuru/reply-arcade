@@ -112,7 +112,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stage { position: relative; border-radius: var(--radius); background: var(--sky-soft); overflow: hidden; user-select: none; -webkit-user-select: none; }
 .stage .scene, .stage canvas { display: block; width: 100%; height: auto; }
 .stage.open { overflow: visible; }
-.dock { margin-top: 12px; }
+.dock { margin-top: 12px; min-height: 104px; }
+.stage svg *:focus:not(:focus-visible) { outline: none; }
 .acts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .act { border: 0; border-radius: 18px; min-height: 54px; padding: 10px 20px; font: inherit; font-size: 19px; font-weight: 800; background: var(--sage); color: var(--navy); box-shadow: 0 4px 0 rgba(62, 92, 118, 0.16); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .act:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(62, 92, 118, 0.16); }

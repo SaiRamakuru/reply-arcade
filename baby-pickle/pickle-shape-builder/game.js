@@ -50,11 +50,11 @@
         const k = +slot.dataset.k, p = parts[k];
         if (slot.dataset.done || el.dataset.t !== p[0]) {
           if (slot.dataset.done) return;
-          R.oops(`That's a ${NAME[el.dataset.t]}. It needs ${HINT[el.dataset.t]}.`); return;
+          R.oops(`That's ${BP.an(NAME[el.dataset.t])}. It needs ${HINT[el.dataset.t]}.`); return;
         }
         slot.dataset.done = "1"; slot.setAttribute("fill", p[5]); slot.removeAttribute("stroke-dasharray"); slot.setAttribute("stroke-width", "3.5"); slot.style.pointerEvents = "none"; slot.removeAttribute("tabindex");
         el.remove(); left--; BP.tone(440 + (parts.length - left) * 45, 0.14, { type: "triangle" });
-        if (left) R.msg(INFO[p[0]]); else R.win(`You built a ${label} from ${parts.length} shapes.`);
+        if (left) R.msg(INFO[p[0]]); else R.win(`You built ${BP.an(label)} from ${parts.length} shapes.`);
       };
       const free = t => [...svg.querySelectorAll(".slot")].reverse().find(q => !q.dataset.done && parts[+q.dataset.k][0] === t);
       svg.querySelectorAll(".pc").forEach(el => {
