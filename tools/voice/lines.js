@@ -91,6 +91,9 @@ g = "pickle-shape-builder"; { const n = src(g).split("const NAME = ")[1].split("
 for (const x of Object.keys(heard)) for (const m of src(x).matchAll(/(?:msg|oops|win|miss|topple|bad = \[[^"`]*)\(?"((?:[^"\\]|\\.)+)"(, true)?/g)) if (!m[2] && /^[A-Z][^<>{}=\[]*$/.test(m[1])) lines(x, [m[1].replace(/\\"/g, '"')]);
 for (const x of Object.keys(heard)) for (const m of src(x).matchAll(/"((?:[^"\\\n]|\\.)*[a-z][.!?])"/g)) if (/^[A-Z][^<>{}=]*$/.test(m[1]) && !/how: \[\[/.test(src(x).split("\n").find(l => l.includes(m[0]))) && !QUIET.includes(m[1])) lines(x, [m[1]]);
 
+// lines added by hand (add.js)
+const MORE = path.join(__dirname, "more.json"); if (fs.existsSync(MORE)) for (const [x, l] of Object.entries(JSON.parse(fs.readFileSync(MORE, "utf8")))) lines(x, l);
+
 // clips that several games share move to the common file; the longest cover wins at play time, so nothing changes in sound
 const n = {}; Object.keys(all).forEach(s => s !== C && Object.keys(all[s]).forEach(k => n[k] = (n[k] || 0) + 1));
 Object.keys(all).forEach(s => { if (s !== C) Object.keys(all[s]).forEach(k => { if (all[C][k]) delete all[s][k]; else if (n[k] > 3) { all[C][k] = all[s][k]; delete all[s][k]; } }); });

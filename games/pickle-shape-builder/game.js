@@ -35,8 +35,8 @@
   };
   BP.run({
     key: "psb", title: "Pickle Shape Builder", per: 3, grace: 2,
-    how: [["👀", "The dashed outlines are waiting for shapes."], ["👆", "Drag a shape onto its match, or tap it and then tap the spot."], ["🖼️", "Fill every outline to finish the picture."]],
-    css: `.slot { cursor: pointer; } .slot.next { fill: #FFF6D2; } .pc { cursor: grab; }`,
+    how: [["👀", "The dashed outlines are waiting for shapes."], ["👆", "Drag a shape onto its match. It snaps into place."], ["🖼️", "Fill every outline to finish the picture."]],
+    css: `.slot { cursor: pointer; } .slot.over { fill: #FFF1B8; stroke-width: 6; stroke-dasharray: none; }`,
     round(R) {
       const bank = [EASY, MID, HARD][R.i], name = R.pick(Object.keys(bank)), parts = bank[name], label = { icecream: "ice cream" }[name] || name;
       const st = `stroke="${N}" stroke-width="3.5" stroke-linejoin="round"`;
@@ -48,8 +48,8 @@
       let left = parts.length;
       const fill = (slot, el) => {
         const k = +slot.dataset.k, p = parts[k];
-        if (slot.dataset.done || el.dataset.t !== p[0]) {
-          if (slot.dataset.done) return;
+        if (slot.dataset.done) return;
+        if (el.dataset.t !== p[0]) {
           R.oops(`That's ${BP.an(NAME[el.dataset.t])}. It needs ${HINT[el.dataset.t]}.`); return;
         }
         slot.dataset.done = "1"; slot.setAttribute("fill", p[5]); slot.removeAttribute("stroke-dasharray"); slot.setAttribute("stroke-width", "3.5"); slot.style.pointerEvents = "none"; slot.removeAttribute("tabindex");
@@ -58,11 +58,7 @@
       };
       const free = t => [...svg.querySelectorAll(".slot")].reverse().find(q => !q.dataset.done && parts[+q.dataset.k][0] === t);
       svg.querySelectorAll(".pc").forEach(el => {
-        BP.piece(el, { spots: ".slot", can: () => !R.over, drop: (slot, e) => {
-          // small shapes can sit on top of big ones: if the big one under the finger is wrong but its match is touching, use the match
-          if (slot.dataset.done || parts[+slot.dataset.k][0] !== e.dataset.t) { const q = parts[+slot.dataset.k], m = free(e.dataset.t), z = m && parts[+m.dataset.k]; if (z && slot.dataset.done && z[1] < q[1] + q[3] && z[1] + z[3] > q[1] && z[2] < q[2] + q[4] && z[2] + z[4] > q[2]) slot = m; }
-          fill(slot, e);
-        } });
+        BP.piece(el, { spots: ".slot", can: () => !R.over, fits: (slot, e) => !slot.dataset.done && parts[+slot.dataset.k][0] === e.dataset.t, lift: e => BP.say(NAME[e.dataset.t]), drop: (slot, e) => fill(slot, e) });
         el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
       });
       svg.querySelectorAll(".slot").forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.dispatchEvent(new MouseEvent("click", { bubbles: true })); } }));

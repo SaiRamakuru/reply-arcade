@@ -138,7 +138,7 @@ def foot(up): return f'''  <footer><div class="pa-social"><span class="pa-social
 def game(slug, name, desc):
     w = name.split(" "); first, last = " ".join(w[:-1]), w[-1]
     title = f'{E(first)} <span class="mark">{E(last)}</span>' if first else E(last)
-    return head(f"{name} · Baby Pickle", desc + " No ads. Progress stays on your device.", f"games/{slug}/index.html", "../../") + f'''<body class="playing" data-slug="{slug}">
+    return head(f"{name} · Baby Pickle", desc + " No ads. Progress stays on your device.", f"games/{slug}/index.html", "../../") + f'''<body class="playing" data-slug="{slug}" data-age="{AGE[slug]}">
 <div class="wrap">
   {nav("../../", game=True)}
   <div class="backrow"><a class="back" href="../../index.html">← Back to games</a></div>
@@ -149,14 +149,8 @@ def game(slug, name, desc):
   <section class="ux-how" id="how" aria-label="How to play" hidden><div class="ux-how-h"><b>How to play</b><button type="button" class="ux-x" id="how-x" aria-label="Hide how to play">✕</button></div><ol id="how-list"></ol></section>
   <main id="app"></main>
   <noscript><p>This game needs JavaScript to run.</p></noscript>
-  <section class="pa-next" id="more" data-age="{AGE[slug]}" aria-label="Play another game"></section>
-  <footer class="foot">
-    <p>A fresh set lands every day at 11:30 AM US Eastern. Earlier sets stay open.</p>
-    <p>{E(desc)} Stars are saved on this device only.</p>
-  </footer>
 </div>
 {dock("../../")}{js("../../", "family", "path", "journey", "gate", "setup", "kit", "play", *NEW.get(slug, {}).get("uses", []))}<script src="game.js?v={V}"></script>
-<script defer src="../../app/more.js?v={V}"></script>
 <script defer src="../../app/voice.js?v={V}"></script>
 <script defer src="voice.js?v={V}"></script>
 </body>
@@ -255,17 +249,6 @@ def stars_page():
 {dock("../", "stars")}{js("../", "family", "path", "journey", "gate", "setup", "pages")}</body>
 </html>
 '''
-def more():  # the "Play another" strip under every game: the other games for the same age
-    data = {l[0]: [[g[0], g[2], CARD[g[0]][0], CARD[g[0]][1], art.tile(g[0])] for g in l[3]] for l in LANES}
-    return "/* Written by tools/build.py: the Play another strip under each game. */\n(function () {\n  var G = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ''';
-  var box = document.getElementById("more"), age = box.getAttribute("data-age"), l = G[age], here = document.body.getAttribute("data-slug");
-  var i = l.map(function (g) { return g[0]; }).indexOf(here), next = l.slice(i + 1).concat(l.slice(0, i)).slice(0, 12);
-  box.classList.add(age);
-  box.innerHTML = '<h2>Play another</h2><div class="pa-cards">' + next.map(function (g) {
-    return '<a class="pa-card" href="../' + g[0] + '/index.html"><span class="pa-ico" aria-hidden="true">' + g[4] + '</span><span class="pa-name">' + g[1] + '</span><span class="pa-blurb">' + g[2] + '</span><span class="pa-cta">' + g[3] + " \\u25b8</span></a>";
-  }).join("") + '</div><a class="pa-all" href="../index.html">See all games \\u25b8</a>';
-})();
-'''
 def privacy():
     return head("Privacy · Baby Pickle", "What Baby Pickle saves for your child, where, and how to delete it.", "privacy.html", "") + f'''<body>
 <main class="plain">
@@ -309,7 +292,7 @@ def icons():
 
 if __name__ == "__main__":
     if "--icons" in sys.argv: icons()
-    put("app/more.js", more()); put("app/hills.svg", scene.hills())
+    put("app/hills.svg", scene.hills())
     put("app/path.js", "/* Written by tools/build.py: the order of the journey for each age. */\nwindow.BPPath = " + json.dumps({k: [[s, BY[s][2]] for s in v] for k, v in PATH.items()}, ensure_ascii=False) + ";\n")
     code = sorted([f for f in glob.glob(f"{ROOT}/app/*") if os.path.isfile(f)] + glob.glob(f"{ROOT}/games/*/*.js") + glob.glob(f"{ROOT}/tools/*.py"))
     V = hashlib.sha256(b"".join(open(f, "rb").read() for f in code)).hexdigest()[:10]

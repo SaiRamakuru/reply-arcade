@@ -1,4 +1,5 @@
 // Plays every Baby Pickle game through its real buttons in a fake browser with a fake clock.
+//   node tools/test/play-all.js <game or all> <sets>        AUTO=1 in front: never presses Next
 const { JSDOM, VirtualConsole } = require("jsdom"), fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "../.."), only = process.argv[2] && process.argv[2] !== "all" ? process.argv[2].split(",") : null, SETS = +(process.argv[3] || 40);
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
@@ -11,9 +12,9 @@ function open(slug, hash = "", hook = null) {
   w.requestAnimationFrame = f => { q.set(seq, { t: now + 16.7, f: () => f(now) }); return seq++; }; w.cancelAnimationFrame = i => q.delete(i);
   const advance = ms => { const end = now + ms; for (;;) { let b = null; for (const [i, e] of q) if (e.t <= end && (!b || e.t < b[1].t)) b = [i, e]; if (!b) break; q.delete(b[0]); now = b[1].t; b[1].f(); } now = end; };
   w.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, { get: (t, k) => k === "createImageData" ? (a, b) => ({ data: new Uint8ClampedArray(a * b * 4) }) : k in t ? t[k] : () => {}, set: (t, k, v) => { t[k] = v; return true; } });
-  w.matchMedia = () => ({ matches: false }); w.scrollTo = () => {}; w.document.elementsFromPoint = () => [];
+  w.matchMedia = () => ({ matches: false }); w.scrollTo = () => {}; w.__hide = false; Object.defineProperty(w.document, "hidden", { get: () => w.__hide }); w.document.elementsFromPoint = () => [];
   w.addEventListener("error", e => errs.push(e.message));
-  for (const f of ["app/family.js", "app/path.js", "app/journey.js", "app/gate.js", "app/kit.js", "app/play.js", ...uses(slug), "games/" + slug + "/game.js"]) { w.eval(read(f)); if (hook && f === "app/kit.js") w.BP.say = hook; }
+  for (const f of ["app/family.js", "app/path.js", "app/journey.js", "app/gate.js", "app/kit.js", "app/play.js", ...uses(slug), "games/" + slug + "/game.js"]) { w.eval(read(f)); if (f === "app/kit.js") { w.BP.clips({}); w.BP.clips({}); if (hook) w.BP.say = hook; } }
   const d = w.document, $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
   const click = el => { if (!el) throw new Error("nothing to click"); if (el.disabled) throw new Error("disabled: " + el.outerHTML.slice(0, 80)); el.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true })); };
   const btn = t => $$("#ctl button, #help button").find(b => (b.textContent.trim() === t || b.getAttribute("aria-label") === t) && !b.disabled), press = t => { const b = btn(t); if (!b) throw new Error("no button " + t + " in " + $("#ctl").textContent); click(b); };
@@ -29,7 +30,7 @@ const D = {
   "pickle-shape-builder": g => { let k = 0; while (!g.R.over && k++ < 20) { const p = g.$(".pc"); const nm = p.getAttribute("aria-label").replace(" piece", ""); g.click(p); g.click(g.$$(".slot").find(s => s.getAttribute("tabindex") === "0" && s.getAttribute("aria-label") === "empty " + nm + " spot")); } },
   "pickle-bus": g => { let k = 0; while (g.R.sol === null && k++ < 12) g.click(g.$(g.R.ch > 0 ? "#stop .rider" : "#on .rider")); opt(g, g.R.sol); },
   "dill-dentist": g => { if (g.R.i === 0) { for (let r = 0; r < 4 && !g.R.over; r++) g.$$("svg [data-k]").forEach(t => { if (!g.R.over) g.click(t); }); } else if (g.R.i === 2) { g.R.sol().forEach(g.click); g.press("Eat up"); } else opt(g, g.R.sol); },
-  "dress-the-dill": g => { g.R.sol().forEach(g.click); g.press("Go outside"); },
+  "dress-the-dill": g => { for (let k = 0; k < 4; k++) { g.click(g.R.sol()); g.advance(1200); } },
   "pickle-pizza": g => { const { need, order } = g.R.sol; const b = g.$(`[data-c="${need}"]`); if (!b.disabled) g.click(b); let k = 0; order.forEach(([t, a, d], j) => { const n = { p: "pickles", t: "tomato", c: "corn" }[t]; if (order.length > 1) g.press(n); for (let q = 0; q < a * need / d; q++) g.click(g.$(`.slice[data-k="${k++}"]`)); }); g.press("Serve"); },
   "gherkin-grand-ramp": g => { if (g.R.sol === "same") { opt(g, "Just as far"); g.advance(6000); return; } const [k, h] = g.R.sol, b = g.$(`[data-g="${k}"]`); if (b) g.click(b); g.slide(g.$("input"), h); g.press("Roll!"); g.advance(6000); },
   "bridge-the-brine": g => { g.R.sol.forEach(k => g.click(g.$(`.pl [data-k="${k}"]`))); g.press("Drive!"); g.advance(8000); },
@@ -57,17 +58,20 @@ if (require.main === module) {
   let bad = 0;
   for (const slug of Object.keys(D)) {
     if (only && !only.includes(slug)) continue;
-    const t0 = Date.now(); let rounds = 0, stars = 0, fails = [], tries = {};
+    const t0 = Date.now(); let rounds = 0, stars = 0, fails = [], tries = {}, waits = [];
     try {
       const g = open(slug);
       for (let s = 0; s < SETS; s++) {
         const per = g.R.per;
         for (let i = 0; i < per; i++) {
-          const R = g.R; if (R.i !== i) throw new Error(`round ${R.i} should be ${i}`);
+          const R = g.R, was = R; if (R.i !== i) throw new Error(`round ${R.i} should be ${i}`);
           try { D[slug](g); } catch (e) { fails.push(`set ${R.n} round ${i + 1}: ${e.message} | msg: ${g.msg()}`); if (!R.over) { g.R.helper; break; } }
           if (!R.over) { fails.push(`set ${R.n} round ${i + 1} not won | msg: ${g.msg()}`); break; }
-          rounds++; if (g.$$("#dots .star").length === i + 1) stars++; tries[slug] = 1;
-          const nx = g.$("#next"); if (!nx) throw new Error("no Next"); if (!g.$("#res .line").textContent) throw new Error("no line"); g.click(nx); g.advance(50);
+          rounds++; if (g.R === was ? g.$$("#dots .star").length === i + 1 : true) stars++; tries[slug] = 1;
+          if (g.R !== was) { waits.push(-1); continue; } // it was quick enough to move on during the last move
+          const nx = g.$("#next"); if (!nx) throw new Error("no Next"); if (!g.$("#res .line").textContent) throw new Error("no line"); if (process.env.AUTO !== "1") g.click(nx); // AUTO=1: nobody ever presses Next, the next puzzle has to come by itself
+          if (process.env.AUTO === "1" && rounds < 3) { g.w.__hide = true; g.advance(20000); if (g.R !== was) throw new Error("moved on while the page was out of sight"); g.w.__hide = false; }
+          let ms = 0; while (g.R === was && ms < 20000) { g.advance(100); ms += 100; } if (g.R === was) throw new Error("the next puzzle never came"); waits.push(ms);
         }
         if (fails.length > 3) break; if (fails.length) { // reopen past a failed set
           break; }
@@ -75,7 +79,7 @@ if (require.main === module) {
       if (g.errs.length) fails.push("ERR " + [...new Set(g.errs)].slice(0, 3).join(" || ").slice(0, 700));
     } catch (e) { fails.push("CRASH " + e.stack.split("\n").slice(0, 4).join(" ")); }
     if (fails.length) bad++;
-    console.log(`${fails.length ? "FAIL" : "ok  "} ${slug} rounds ${rounds} stars ${stars} ${Date.now() - t0}ms`); fails.slice(0, 3).forEach(f => console.log("     " + f));
+    console.log(`${fails.length ? "FAIL" : "ok  "} ${slug} rounds ${rounds} stars ${stars} ${Date.now() - t0}ms, next came after ${waits.length ? Math.min(...waits) / 1000 + " to " + Math.max(...waits) / 1000 : "-"} s`); fails.slice(0, 3).forEach(f => console.log("     " + f));
   }
   process.exit(bad ? 1 : 0);
 }

@@ -105,3 +105,33 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 4px s
 @media (max-width: 400px) { .opt { min-height: 64px; } .msg { font-size: 18px; } }
 @media (max-width: 440px) { .chip.dots { gap: 4px; padding: 3px 8px; } .dot { width: 11px; height: 11px; } }
 @media (max-height: 760px) { .msg { min-height: 1.3em; } .act { min-height: 48px; } .sld { margin: 0 0 4px; } .sld input { height: 38px; } }
+
+/* a game page stands still: nothing scrolls or bounces under a finger, and nothing sits below the game */
+.playing { padding-bottom: 0; }
+.playing .wrap { padding-bottom: 96px; }
+.still, .still body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.still body { position: fixed; inset: 0; min-height: 0; width: 100%; touch-action: none; }
+.still #app { touch-action: none; } /* pictures (svg) only follow the box around them, so it is set out here */
+.playing #how { position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); top: 120px; width: min(440px, calc(100% - 24px)); box-shadow: 0 10px 40px rgba(62, 92, 118, .35); }
+#app { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+#app button, #app [role=button], #app .nres.on, #app .stage { touch-action: none; -webkit-tap-highlight-color: transparent; }
+/* picked: bigger, ringed, and it stays that way */
+.opt[aria-pressed="true"], .act[aria-pressed="true"], .stage button[aria-pressed="true"], .ctl button[aria-pressed="true"] { scale: 1.06; z-index: 1; }
+.piece { cursor: grab; }
+.piece.held { scale: 1.14; }
+svg .piece { transform-box: fill-box; transform-origin: center; }
+svg .piece.held { scale: 1.22; }
+.held { animation: picked .9s ease-in-out infinite alternate; }
+@keyframes picked { from { filter: drop-shadow(0 0 0 rgba(246, 222, 141, 0)); } to { filter: drop-shadow(0 0 7px #E7B93C); } }
+.dragging { filter: drop-shadow(0 8px 6px rgba(62, 92, 118, .35)); cursor: grabbing; pointer-events: none; }
+/* the result, in the place the buttons had: what happened, then one big Next. It fills up, then the next puzzle comes by itself */
+.nres.on { gap: 8px; min-height: 124px; padding: 8px 10px 12px; cursor: pointer; justify-content: space-between; }
+.nres.on .nres-sub { font-size: 17px; line-height: 1.25; } .nres.on .nres-sub b { color: var(--gold-text); font-weight: 700; }
+.nres.on .score { font-size: 14px; white-space: nowrap; }
+.go-on { position: relative; overflow: hidden; width: 100%; min-height: 68px; border: 4px solid var(--navy); border-radius: 22px 18px 24px 17px / 18px 23px 17px 22px; background: var(--butter); color: var(--navy); font: inherit; font-family: var(--f-round); font-weight: 800; font-size: 28px; line-height: 1; display: flex; align-items: center; justify-content: center; gap: 12px; box-shadow: 0 5px 0 rgba(62, 92, 118, .22); }
+.go-on span, .go-on svg { position: relative; } .go-on svg { width: 38px; height: 38px; }
+.go-on i { position: absolute; inset: 0; background: var(--sage); transform: translateX(-101%); }
+.go-on.fill i { animation: goon var(--wait, 1s) linear forwards; } .go-on.hold i { animation-play-state: paused; } .go-on.gone i { animation: none; transform: none; }
+@keyframes goon { to { transform: none; } }
+.stay { display: block; margin: 8px auto 0; min-height: 46px; font-size: 16px; }
+@media (prefers-reduced-motion: reduce) { .go-on i { display: none; } }

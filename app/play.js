@@ -1,7 +1,11 @@
 /* Baby Pickle play kit (Dec 24). Every kids' game runs on this:
    - a tap on a game lands straight in round 1, with no start screen
-   - the result card, with Back and a quiet Next, sits in the same box the buttons were in, so nothing jumps
-   - one set a day, 3 to 5 rounds, and every earlier set stays playable
+   - the result sits in the same box the buttons were in, so nothing jumps, and the next puzzle starts by itself once the line is said.
+     Next only makes it come sooner. Home is always on the bottom bar
+   - puzzles never run out: a new set follows the last one, no puzzle comes back while newer ones are left, a little harder after clean
+     rounds and easier after hard ones
+   - a finger that wobbles, rests or comes with a second finger still counts as a tap
+   - one set a day, 3 to 6 rounds, and every earlier set stays playable
    - drag or tap-then-tap for every piece, sounds made on the device, stars kept on the device
    Nothing here talks to a server. Load after kit.js. */
 (function () {
@@ -49,39 +53,47 @@
   let held = null;
   function hold(el) { if (held) held.classList.remove("held"); held = el; if (el) el.classList.add("held"); }
   function piece(el, o) {
-    /* o.spots: selector of the places it can go. o.drop(spot, el): return false to send it back. */
-    let sx = 0, sy = 0, on = false, moved = false, id = null, wasDrag = 0, k = 1;
-    el.style.touchAction = "none";
+    /* o.spots: selector of the places it can go. o.drop(spot, el): put it there. o.fits(spot, el): is it the right place, so a near miss snaps onto it.
+       The piece rides above the finger, where a child can see it, and glides home when it is let go over nothing. */
+    let sx = 0, sy = 0, on = false, moved = false, id = null, wasDrag = 0, k = 1, lift = 0, box = null;
+    el.style.touchAction = "none"; el.classList.add("piece");
     el._piece = o;
+    const put = (x, y, s) => { el.style.transform = `translate(${(x * k).toFixed(1)}px, ${(y * k).toFixed(1)}px) scale(${s})`; };
+    /* the spot under the piece or the finger; else the nearest one within reach, right ones first */
+    const spotAt = (x, y) => {
+      if (!box) return null;
+      const pts = [[x, y], [box.left + box.width / 2 + x - sx, box.top + box.height / 2 + y - sy - lift]], all = [...document.querySelectorAll(o.spots)].filter(s => !s.contains(el) && s !== el);
+      const far = s => { const b = s.getBoundingClientRect(); return Math.min(...pts.map(p => Math.hypot(Math.max(b.left - p[0], 0, p[0] - b.right), Math.max(b.top - p[1], 0, p[1] - b.bottom)))); };
+      const near = (l, d) => l.map(s => [far(s), s]).filter(q => q[0] <= d).sort((a, b) => a[0] - b[0]).map(q => q[1]);
+      const good = o.fits ? near(all.filter(s => o.fits(s, el)), 46) : [];
+      if (good.length) { const c = s => { const b = s.getBoundingClientRect(); return Math.hypot(b.left + b.width / 2 - pts[1][0], b.top + b.height / 2 - pts[1][1]); }; return good.sort((a, b) => c(a) - c(b))[0]; }
+      return near(all, o.fits ? 0 : 40)[0] || null;
+    };
+    let lit = null; const light = s => { if (s === lit) return; if (lit) lit.classList.remove("over"); lit = s; if (s) s.classList.add("over"); };
     el.addEventListener("pointerdown", e => {
-      if (el.disabled || (o.can && !o.can())) return;
-      on = true; moved = false; sx = e.clientX; sy = e.clientY; id = e.pointerId;
-      const svg = el.ownerSVGElement; k = svg ? svg.viewBox.baseVal.width / svg.getBoundingClientRect().width : (el.offsetWidth / el.getBoundingClientRect().width) || 1; // the picture can be drawn smaller to fit the screen
+      if (on || el.disabled || (o.can && !o.can())) return;
+      on = true; moved = false; sx = e.clientX; sy = e.clientY; id = e.pointerId; box = el.getBoundingClientRect(); lift = e.pointerType === "mouse" ? 0 : Math.min(54, 18 + box.height / 2);
+      const svg = el.ownerSVGElement; k = svg ? svg.viewBox.baseVal.width / svg.getBoundingClientRect().width : (el.offsetWidth / box.width) || 1; // the picture can be drawn smaller to fit the screen
+      el.style.transition = "";
       try { el.setPointerCapture(id); } catch (x) {}
     });
     el.addEventListener("pointermove", e => {
-      if (!on) return;
+      if (!on || e.pointerId !== id) return;
       const dx = e.clientX - sx, dy = e.clientY - sy;
-      if (!moved && Math.hypot(dx, dy) < 7) return;
-      if (!moved) { moved = true; hold(null); el.classList.add("dragging"); }
-      if (el.ownerSVGElement) el.setAttribute("transform", `translate(${dx * k} ${dy * k})`);
-      else el.style.transform = `translate(${dx * k}px, ${dy * k}px) scale(1.06)`;
+      if (!moved && Math.hypot(dx, dy) < 9) return;
+      if (!moved) { moved = true; hold(null); el.classList.add("dragging"); sfx.tap(); if (o.lift) o.lift(el); }
+      put(dx, dy - lift, 1.16); const s = spotAt(e.clientX, e.clientY); light(s && (!o.fits || o.fits(s, el)) ? s : null);
     });
     const up = e => {
-      if (!on) return;
-      on = false;
+      if (!on || e.pointerId !== id) return;
+      on = false; light(null);
       if (!moved) return;
       wasDrag = Date.now();
-      let hit = null;
-      if (e.type !== "pointercancel") {
-        el.style.pointerEvents = "none";
-        const c = el.getBoundingClientRect(), pts = [[e.clientX, e.clientY], [c.left + c.width / 2, c.top + c.height / 2]];
-        for (const p of pts) { for (const x of document.elementsFromPoint(p[0], p[1])) { const s = x.closest && x.closest(o.spots); if (s) { hit = s; break; } } if (hit) break; }
-        el.style.pointerEvents = "";
-      }
+      const hit = e.type === "pointercancel" ? null : spotAt(e.clientX, e.clientY);
       el.classList.remove("dragging");
-      if (el.ownerSVGElement) el.removeAttribute("transform"); else el.style.transform = "";
-      if (hit) o.drop(hit, el);
+      if (hit) { el.style.transform = ""; o.drop(hit, el); return; }
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) < 26 && e.type !== "pointercancel") { el.style.transform = ""; wasDrag = 0; return; } // a slip, not a drag: the tap still counts
+      el.style.transition = "transform .28s ease-out"; el.style.transform = ""; setTimeout(() => { el.style.transition = ""; }, 300);
     };
     el.addEventListener("pointerup", up);
     el.addEventListener("pointercancel", up);
@@ -91,7 +103,7 @@
       if (o.tap && o.tap(el) !== undefined) { e.stopPropagation(); return; }
       const spot = held && held !== el && el.closest(held._piece.spots);
       if (spot) return; // a held piece is going onto this one: let the stage listener place it
-      e.stopPropagation(); sfx.tap(); hold(held === el ? null : el);
+      e.stopPropagation(); sfx.pop(); hold(held === el ? null : el); if (held && o.lift) o.lift(el);
     });
   }
   document.addEventListener("click", e => {
@@ -102,6 +114,35 @@
     if (h.isConnected) h._piece.drop(s, h);
   });
 
+  /* ---------- taps ----------
+     A browser drops the click when a finger slides a little, stays down for long, or another finger rests on the screen.
+     Small hands do all three. So inside a game, a finger that goes down on something and lifts near it is the tap. */
+  const TAP = "button, a[href], [role=button], [data-k], [data-s], [data-tap]", NEAR = 48, downs = new Map();
+  let pressed = 0, mine = false, fresh = 0; // fresh: a round that a tap on Next brought in; the rest of that burst of taps isn't an answer
+  const inGame = el => el && el.closest && el.closest("#app, .pa-dock, #how, .mast");
+  document.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" || !inGame(e.target)) return;
+    if (Date.now() - fresh < 350) { pressed = Date.now(); return; }
+    const el = e.target.closest(TAP) || (e.target.closest(".stage") ? e.target : null);
+    if (el) downs.set(e.pointerId, { el, x: e.clientX, y: e.clientY });
+  }, true);
+  document.addEventListener("pointercancel", e => { downs.delete(e.pointerId); }, true);
+  window.addEventListener("pointerup", e => {
+    const d = downs.get(e.pointerId); if (!d) return; downs.delete(e.pointerId);
+    const far = Math.hypot(e.clientX - d.x, e.clientY - d.y);
+    if (!d.el.isConnected || d.el.disabled || far > (d.el.closest("[data-own]") ? 10 : NEAR)) return; // data-own: a place where sliding means something, like sizing a patch
+    pressed = Date.now(); mine = true; swell(d.el);
+    try { d.el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window, clientX: e.clientX, clientY: e.clientY })); } finally { mine = false; }
+  });
+  window.addEventListener("click", e => { // the browser's own click for the same finger: it has been handled
+    if (mine || !e.isTrusted || e.detail === 0 || !inGame(e.target)) return;
+    if (Date.now() - pressed < 700) { e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true);
+  document.addEventListener("contextmenu", e => { if (e.target.closest && e.target.closest("#app")) e.preventDefault(); });
+  document.addEventListener("click", e => { if (!mine && e.isTrusted && inGame(e.target)) swell(e.target.closest(TAP)); }, true); // the same with a mouse
+  function swell(el) { if (!el || !el.animate || !(el instanceof HTMLElement) || !el.closest("#app") || calm()) return; try { el.animate({ scale: ["1", "1.12", ".98", "1"] }, { duration: 280, easing: "ease-out" }); } catch (e) {} }
+  const calm = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
+
   /* ---------- the round loop ----------
      cfg: { key, title, per, grace, how:[[emoji, text] x3], css, round(R) } */
   function hash(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
@@ -109,7 +150,16 @@
   function run(cfg) {
     const app = $("app"), today = BP.todayDrop(), Go = window.BPGo;
     let onPath = location.hash === "#path"; // came from Keep going: Next leads to the next game on the path
-    let lvl = window.BPGo ? window.BPGo.level() : 1, set = 0, i = 0, marks = [], clean = [], R = null;
+    let fixed = 0, set = 0, i = 0, marks = [], clean = [], R = null, trip = {}, going = null;
+    /* how hard: 0 to 14, kept per child and game. Up one after a clean round, down after a hard one. R.level is 1, 2 or 3 of it */
+    let skill = BP.get(cfg.key + ".lv"); skill = skill === null || skill === "" || isNaN(+skill) ? ((window.BPGo ? window.BPGo.level() : 1) - 1) * 5 : +skill;
+    let ease = false;
+    const level = () => fixed || Math.max(1, Math.min(3, 1 + Math.floor(skill / 5)) - (ease ? 1 : 0));
+    /* the last puzzles this child saw in this game, so none comes back while there are others */
+    let seen = String(BP.get(cfg.key + ".seen") || "").split(" ").filter(Boolean);
+    const KEEP = 160, TRIES = 14;
+    /* the pause between the end of the spoken line and the next puzzle: short for ages 4 to 6, longer from 7 up, where a result is worth a look */
+    const AFTER = document.body.dataset.age === "sprout" ? 900 : 3200;
     if (cfg.css) { const st = document.createElement("style"); st.textContent = cfg.css; document.head.appendChild(st); }
     const done = n => BP.get(cfg.key + ".d" + n) !== null;
     function pickSet() {
@@ -134,41 +184,75 @@
       $("dots").innerHTML = h;
       $("dots").setAttribute("aria-label", `Round ${Math.min(i + 1, cfg.per)} of ${cfg.per}`);
     }
-    /* one game on one phone screen: when the buttons would sit under the bottom bar, draw the picture smaller (never under 6 tenths) */
-    let size = 1;
+    /* one game on one phone screen: when the buttons would sit under the bottom bar, draw the picture smaller (never under half) */
+    let size = 1; const CARD = 128;
     function fit(fresh) {
-      const stage = $("stage"), ctl = $("ctl"), bar = document.querySelector(".pa-dock");
-      if (ctl.hidden && !fresh) return;
+      const stage = $("stage"), ctl = $("ctl"), res = $("res"), bar = document.querySelector(".pa-dock");
+      if (ctl.hidden && res.hidden && !fresh) return;
       if (fresh) { size = 1; stage.style.transform = ""; stage.style.marginBottom = ""; }
-      const h = stage.offsetHeight, end = Math.max(stage.getBoundingClientRect().bottom, ctl.getBoundingClientRect().bottom) + (window.scrollY || 0);
+      const top = $("dock").getBoundingClientRect().top, h = stage.offsetHeight; // room for the result card is always kept, so a win moves nothing
+      const end = Math.max(stage.getBoundingClientRect().bottom, top + CARD, (res.hidden ? ctl : res).getBoundingClientRect().bottom) + (window.scrollY || 0);
       const over = end + 8 - (bar ? bar.getBoundingClientRect().top : innerHeight);
-      if (!(over > 0) || !h || size <= 0.6) return;
-      size = Math.max(0.6, size - over / h);
+      if (!h) return;
+      if (over > 0) size = Math.max(0.5, size - over / h);
+      /* every game page stands still: no scrolling and no bounce. Only a phone held sideways, too short for any game, may scroll */
+      document.documentElement.classList.toggle("still", size > 0.5 || over <= 0);
+      if (!(over > 0)) return;
       stage.style.transform = `scale(${size.toFixed(3)})`;
       stage.style.marginBottom = `${Math.round(h * (size - 1))}px`;
     }
     if (window.ResizeObserver) { new ResizeObserver(() => fit(false)).observe($("ctl")); }
-    let wide = innerWidth;
-    window.addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; fit(true); } });
+    let wide = innerWidth, tall = innerHeight;
+    window.addEventListener("resize", () => { if (innerWidth !== wide || innerHeight !== tall) { wide = innerWidth; tall = innerHeight; fit(true); } });
     function wipe() { clean.forEach(f => { try { f(); } catch (e) {} }); clean = []; hold(null); }
 
+    /* what the puzzle is: R.id when the game sets it (the plain facts of it, like "3+4"), else everything on the screen */
+    function puzzle() {
+      let s; try { s = typeof R.sol === "function" ? R.sol() : R.sol; s = JSON.stringify(s); } catch (e) { s = ""; }
+      return hash(R.id === undefined ? $("msg").textContent + "|" + s + "|" + $("stage").innerHTML + $("ctl").innerHTML : i + "|" + R.id).toString(36);
+    }
     function go() {
+      let k = 0, best = null, id;
+      for (;; k++) {
+        build(k); id = puzzle(); const at = seen.indexOf(id);
+        if (fixed || at < 0) break;
+        if (!best || at < best.at) best = { at, k }; // seen longest ago
+        if (k === TRIES) { if (best.k !== k) { build(best.k); id = puzzle(); } break; }
+      }
+      R.dealt.forEach(d => { BP.set(cfg.key + "." + d[0], d[1].join(" ")); });
+      if (!fixed) { seen = seen.filter(x => x !== id); seen.push(id); if (seen.length > KEEP) seen = seen.slice(-KEEP); BP.set(cfg.key + ".seen", seen.join(" ")); }
+      const f = R.first; R.first = null; fit(true); window.BPR = R;
+      if (f && f[0]) BP.say(f[0], f[1]);
+    }
+    function build(salt) {
       wipe();
       const dock = $("dock"), stage = $("stage"), ctl = $("ctl"), res = $("res");
       stage.innerHTML = ""; stage.className = "stage " + (cfg.cls || ""); ctl.innerHTML = ""; ctl.hidden = false; res.hidden = true; res.innerHTML = ""; $("help").innerHTML = "";
       let misses = 0, helped = false, over = false, helpFn = null;
       R = {
-        n: set, i, per: cfg.per, level: lvl, rnd: BP.rng((hash(cfg.key) ^ Math.imul(set, 7919) ^ Math.imul(i + 1, 104729)) >>> 0),
+        n: set, i, per: cfg.per, level: level(), trip, calm: calm(), first: [""], rnd: BP.rng((hash(cfg.key) ^ Math.imul(set, 7919) ^ Math.imul(i + 1, 104729) ^ Math.imul(salt, 15485863)) >>> 0),
         setRnd: BP.rng((hash(cfg.key) ^ Math.imul(set, 7919)) >>> 0),
         stage, ctl, get over() { return over; }, get misses() { return misses; },
         int(a, b) { return a + Math.floor(this.rnd() * (b - a + 1)); },
         pick(a) { return a[Math.floor(this.rnd() * a.length)]; },
         mix(a) { return BP.shuffle(a, this.rnd); },
-        msg(t, quiet, wait) { $("msg").textContent = t; if (!quiet) BP.say(t, wait); },
-        svg(w, h, inner, attr) { stage.innerHTML = `<svg class="scene" viewBox="0 0 ${w} ${h}" ${attr || ""}>${inner}</svg>`; return stage.firstChild; },
+        /* the next one from a hand-made list, like dealing from a pack: nothing comes back until the whole list has been out */
+        dealt: [],
+        deal(name, list, id) {
+          id = id || String; if (fixed) return this.pick(list);
+          const had = this.dealt.find(d => d[0] === name), out = had ? had[1] : String(BP.get(cfg.key + "." + name) || "").split(" ").filter(Boolean), of = x => hash(id(x)).toString(36);
+          const fresh = list.filter(x => !out.includes(of(x))), x = fresh.length ? this.pick(fresh) : list.slice().sort((a, b) => out.lastIndexOf(of(a)) - out.lastIndexOf(of(b)))[0], k = of(x);
+          const now = out.filter(y => y !== k).concat(k).slice(-200);
+          if (had) had[1] = now; else this.dealt.push([name, now]);
+          return x;
+        },
+        msg(t, quiet, wait) { $("msg").textContent = t; if (quiet) return; if (this.first) this.first = [t, wait]; else BP.say(t, wait); }, // while a round is being laid out, its line waits
+        svg(w, h, inner, attr) { const c = /class="([^"]*)"/.exec(attr || ""); stage.innerHTML = `<svg class="scene ${c ? c[1] : ""}" viewBox="0 0 ${w} ${h}" ${(attr || "").replace(/class="[^"]*"/, "")}>${inner}</svg>`; return stage.firstChild; },
         later(f, ms) { const t = setTimeout(() => { if (!gone) f(); }, ms); clean.push(() => clearTimeout(t)); return t; },
         loop(f) { let id = 0, last = 0, stop = false; const step = t => { if (stop) return; const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t; if (f(dt, t / 1000) === false) { stop = true; return; } id = requestAnimationFrame(step); }; id = requestAnimationFrame(step); const off = () => { stop = true; cancelAnimationFrame(id); }; clean.push(off); return off; },
         clean(f) { clean.push(f); },
+        /* for the youngest: when the answer is right and the child has stopped moving things, it is taken. No button to find */
+        settle(right, done, ms) { clearTimeout(this._s); if (right()) this._s = this.later(() => { if (!over && right()) done(); }, ms || 1800); },
         /* big answer buttons: [{ html, label, v }] */
         choices(list, cb, cls) {
           ctl.innerHTML = `<div class="opts ${cls || ""}">${list.map((c, k) => `<button class="opt" type="button" data-k="${k}"${c.label ? ` aria-label="${BP.esc(c.label)}"` : ""}>${c.html}</button>`).join("")}</div>`;
@@ -201,16 +285,37 @@
             BP.set(cfg.key + ".total", String((+BP.get(cfg.key + ".total") || 0) + total));
           }
           if (last && Go) Go.done(document.body.dataset.slug, total, cfg.per);
-          const up = Go && Go.up(), lead = last && onPath && Go && Go.next();
+          skill = Math.max(0, Math.min(14, skill + (helped || misses > 2 ? -2 : misses > 1 ? -1 : misses ? 0 : 1))); ease = helped || misses > 1;
+          if (!fixed) BP.set(cfg.key + ".lv", String(skill));
+          const up = Go && Go.up(), to = last && onPath && Go && Go.next(), lead = to && to.slug !== document.body.dataset.slug ? to : null;
           if (up) stop();
           $("msg").textContent = last ? `All ${cfg.per} rounds done.` : `Round ${i + 1} of ${cfg.per} done.`;
           dock.style.minHeight = dock.offsetHeight + "px";
           ctl.hidden = true; $("help").innerHTML = "";
           res.hidden = false;
-          res.innerHTML = `<section class="nres" aria-label="Result"><p class="nres-h">${head}</p>${last ? `<p class="score" aria-label="${total} of ${cfg.per} stars"><i class="st"></i> ${total}/${cfg.per}</p>` : ""}<p class="nres-sub line">${BP.esc(line)}</p>${up ? `<div class="nap small" aria-hidden="true">${pk({ face: "sleep" })}</div><p class="nres-sub">Time for a rest. Your games will wait for you.</p><div class="pk-acts one"><a class="pk-act" href="${HOME}">Done</a></div>` : `${lead ? `<p class="nres-sub">Next on your path: <b>${BP.esc(lead.title)}</b></p>` : ""}<div class="pk-acts"><a class="pk-act" href="${HOME}">Back</a><button class="pk-act" id="next" type="button">Next</button></div>`}</section>`;
-          if (up) document.body.classList.add("resting"); else $("next").addEventListener("click", next);
-          slide(); setTimeout(slide, 350); // Back and Next always end up above the bottom bar
-          BP.say(head + " " + line + (last ? ` ${total} ${total === 1 ? "star" : "stars"}.` : "") + (up ? " Time for a rest. Your games will wait for you." : ""), 0.4);
+          const stars = last ? ` <span class="score" aria-label="${total} of ${cfg.per} stars"><i class="st"></i>${total}/${cfg.per}</span>` : "";
+          res.innerHTML = up
+            ? `<section class="nres" aria-label="Result"><p class="nres-h">${head}${stars}</p><p class="nres-sub line">${BP.esc(line)}</p><div class="nap small" aria-hidden="true">${pk({ face: "sleep" })}</div><p class="nres-sub">Time for a rest. Your games will wait for you.</p><div class="pk-acts one"><a class="pk-act" href="${HOME}">Done</a></div></section>`
+            : `<section class="nres on" aria-label="Result" data-tap><p class="nres-sub line"><b>${head}${stars}</b> <span>${BP.esc(line)}</span></p>${lead ? `<p class="nres-sub">Next game: <b>${BP.esc(lead.title)}</b></p>` : ""}<button class="go-on" id="next" type="button"><i></i><span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M11 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></section>${lead ? `<button class="act quiet stay" id="stay" type="button">Stay in this game</button>` : ""}`;
+          let left = 1e9; // ms until the next puzzle starts by itself
+          if (up) document.body.classList.add("resting");
+          else {
+            res.firstChild.addEventListener("click", () => { fresh = Date.now(); next(); });
+            if (lead) $("stay").addEventListener("click", () => { onPath = false; next(); });
+          }
+          fit(false); if (up) slide();
+          const read = Math.min(6500, 1500 + 55 * (head + line).length);
+          const soon = ms => { if (up || left < 1e8) return; left = ms + (lead ? 1800 : 0); const b = $("next"); if (b) { b.style.setProperty("--wait", left + "ms"); b.classList.add("fill"); } };
+          BP.say(head + " " + line + (last ? ` ${total} ${total === 1 ? "star" : "stars"}.` : "") + (up ? " Time for a rest. Your games will wait for you." : ""), 0.4, ok => { if (!gone) soon(ok ? AFTER : read + AFTER - 900); });
+          if (up) return;
+          R.later(() => soon(300), 14000); // whatever the sound does, the game goes on
+          const tick = () => { // waits while the page is out of sight or a sheet is open
+            const hold = document.hidden || !$("how").hidden || document.querySelector(".gate.open, .pa-scrim:not([hidden])");
+            $("next").classList.toggle("hold", !!hold);
+            if (!hold && (left -= 100) <= 0) return next();
+            R.later(tick, 100);
+          };
+          R.later(tick, 100);
         }
       };
       let gone = false; clean.push(() => { gone = true; });
@@ -218,8 +323,6 @@
       $("setno").innerHTML = set < 1000 ? "set #<b>" + set + "</b>" : "<b>extra set</b>";
       cfg.round(R);
       dock.style.minHeight = "";
-      fit(true);
-      window.BPR = R;
     }
     function slide() {
       const res = $("res"), bar = document.querySelector(".pa-dock");
@@ -235,19 +338,27 @@
       window.scrollTo(0, 0);
       BP.say("Time for a rest. Your games will wait for you.", 0.3);
     }
+    /* on to the next puzzle: by itself, or sooner with a tap. R.leave: the game's own way out, like the bus driving off. It gives back how many ms that takes */
     function next() {
-      const to = onPath && i === cfg.per - 1 && Go && Go.next();
-      if (to && to.slug !== document.body.dataset.slug) { location.href = `../${to.slug}/index.html#path`; return; }
-      if (window.scrollY > 0) window.scrollTo(0, 0);
-      if (i === cfg.per - 1) { set = pickSet(); i = 0; marks = []; } else i++;
-      go();
+      if (going === R || !R || !R.over) return;
+      going = R;
+      const last = i === cfg.per - 1, to = onPath && last && Go && Go.next(), away = to && to.slug !== document.body.dataset.slug;
+      const on = () => {
+        if (away) { location.href = `../${to.slug}/index.html#path`; return; }
+        if (window.scrollY > 0) window.scrollTo(0, 0);
+        if (last) { set = pickSet(); i = 0; marks = []; } else i++;
+        go();
+      };
+      const b = $("next"); if (b) b.classList.add("gone");
+      let ms = 0; if (R.leave && !R.calm) { try { ms = R.leave() || 0; } catch (e) {} }
+      if (ms) R.later(on, ms); else on();
     }
     set = pickSet();
     /* a set that play time cut short picks up where it stopped */
     try { const p = JSON.parse(BP.get(cfg.key + ".part")); if (p && p.n === set && p.m.length < cfg.per) { marks = p.m; i = marks.length; } } catch (e) {}
     BP.set(cfg.key + ".part", "");
     const q = /^#s(\d+)r(\d)(?:l([123]))?$/.exec(location.hash || ""); // a direct link to one round, for checking
-    if (q) { set = +q[1]; i = Math.min(cfg.per - 1, +q[2] - 1); lvl = +q[3] || 1; }
+    if (q) { set = +q[1]; i = Math.min(cfg.per - 1, +q[2] - 1); fixed = +q[3] || 1; }
     BP.wireVoice();
     if (Go && Go.resting()) { rest(); return; }
     go();

@@ -34,7 +34,7 @@
      Clips live in app/voice.js (shared) and games/<name>/voice.js, keyed by the words they say.
      A line plays as the fewest clips that cover it, so "That clue ruled out 57 codes" is two clips.
      Only one line plays at a time: a new line always stops the one before. */
-  var clips = {}, voiceOn = get("voice") !== "0", ac = null, line = 0, now = null, waiting = null, files = 0, early = null;
+  var clips = {}, voiceOn = get("voice") !== "0", ac = null, line = 0, now = null, waiting = null, files = 0, early = null, told = null;
   function audio() {
     try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
     return ac;
@@ -61,20 +61,22 @@
     });
     return out;
   }
-  function hush() { line++; waiting = early = null; if (now) { now.forEach(function (s) { try { s.onended = null; s.stop(); } catch (e) {} }); now = null; } }
+  /* told: who asked to hear when the line is over. Called once: true when it was spoken to the end, false when it wasn't */
+  function tell(ok) { var f = told; told = null; if (f) f(ok); }
+  function hush() { line++; waiting = early = null; if (now) { now.forEach(function (s) { try { s.onended = null; s.stop(); } catch (e) {} }); now = null; } tell(false); }
   function bytes(b64) { var b = atob(b64), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; }
   function decode(k) {
     var c = clips[k];
     if (typeof c !== "string") return c;
     return clips[k] = new Promise(function (ok, no) { audio().decodeAudioData(bytes(c), ok, no); });
   }
-  /* wait: seconds to hold back, so a chime can ring first */
-  function say(text, wait) {
-    hush();
+  /* wait: seconds to hold back, so a chime can ring first. then(spoken): called once when the line is over */
+  function say(text, wait, then) {
+    hush(); told = then || null;
     if (files < 2) { early = text; return; } // the recordings are still on their way: say it when they land
-    if (!voiceOn || !audio()) return;
+    if (!voiceOn || !audio()) return tell(false);
     var me = line, ps = pieces(text).filter(function (p) { return p.k; });
-    if (!ps.length) return;
+    if (!ps.length) return tell(false);
     if (ac.state === "suspended") ac.resume();
     if (ac.state !== "running") waiting = text; // the browser wants a first tap: say it then
     Promise.all(ps.map(function (p) { return decode(p.k); })).then(function (bufs) {
@@ -86,7 +88,8 @@
         t += ps[i].gap; s.start(t); t += b.duration;
         return s;
       });
-    }).catch(function () {});
+      now[now.length - 1].onended = function () { if (me === line) tell(true); };
+    }).catch(function () { if (me === line) tell(false); });
   }
   function wake() {
     if (!ac || !voiceOn) return;

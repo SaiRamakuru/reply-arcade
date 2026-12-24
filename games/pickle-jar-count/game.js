@@ -4,7 +4,7 @@
   const BP = window.BP;
   BP.run({
     key: "pjc", title: "Pickle Jar Count", per: 5, grace: 1,
-    how: [["👆", "Tap a pickle to move it. Dragging works too."], ["🔢", "Count along as the jar fills up."], ["🫙", "Got the right number? Put the lid on."]],
+    how: [["👆", "Tap a pickle to move it. Dragging works too."], ["🔢", "Count along as the jar fills up."], ["🫙", "Stop at the right number and the lid goes on."]],
     css: `.jc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; min-height: 330px; }
       .jc-shelf, .jc-in { display: flex; flex-wrap: wrap; align-content: flex-end; justify-content: center; gap: 4px; }
       .jc-shelf { background: #FFFFFF; border-radius: 18px; border-bottom: 12px solid #E9D8B4; padding: 8px 4px; align-content: center; }
@@ -29,6 +29,7 @@
         (toJar ? inn : shelf).appendChild(el);
         el.setAttribute("aria-label", toJar ? "Pickle in the jar" : "Pickle on the shelf");
         BP.tone(330 + n() * 40, 0.12, { type: "triangle" }); BP.say(String(n()));
+        R.settle(() => n() === goal, lid, 1900); // the child stopped at the right number: that is the answer
       };
       for (let k = 0; k < all; k++) {
         const b = document.createElement("button"); b.type = "button"; b.className = "pkl"; b.innerHTML = BP.pk({ c: ["#A9C79A", "#B9D0A0", "#9FC0A2"][k % 3] });
@@ -36,11 +37,12 @@
         BP.piece(b, { spots: ".jc-jar, .jc-shelf", can: () => !R.over, tap: el => { move(el, el.parentNode !== inn); return true; }, drop: s => { const to = s === jar; if (to !== (b.parentNode === inn)) move(b, to); } });
       }
       R.msg(text);
-      R.button("Lid on", () => {
+      const lid = () => {
         const d = n() - goal;
         if (!d) { R.stage.querySelector(".jc-lid").classList.add("on"); R.win(r < 3 ? `${goal} pickles in the jar.` : r === 3 ? `${start} and ${goal - start} more makes ${goal}.` : `${start} take away ${start - goal} leaves ${goal}.`); }
         else R.oops(`That's ${n()}. ${d > 0 ? "Take " + d + " out." : "It needs " + -d + " more."}`);
-      });
+      };
+      R.button("Lid on", lid, "butter");
       R.helper(() => { while (n() < goal) move(shelf.lastChild, true); while (n() > goal) move(inn.lastChild, false); R.msg(`That's ${goal}. Put the lid on!`); });
     }
   });

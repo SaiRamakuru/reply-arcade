@@ -21,7 +21,13 @@ def spoken(s):
     s = s.replace("−", "take away").replace("×", "times").replace("÷", "divided by").replace(" + ", " plus ").replace(" = ", " is ").replace("°C", " degrees Celsius")
     s = re.sub(r"\b([CHON][CHON₂-₆]*[₂-₆][CHON₂-₆]*|CO₂)", lambda m: " ".join({"₂": "two", "₃": "three", "₄": "four", "₅": "five", "₆": "six"}.get(c, c) for c in m.group(0)), s)
     return s.replace("Bus stop", "Bus-stop")
-def items(): return sorted({(k, v) for g in LINES.values() for k, v in g.items()})
+def have():  # clips the app already ships
+    out = set()
+    for f in [ROOT + "/app/voice.js"] + glob.glob(ROOT + "/games/*/voice.js"):
+        m = re.search(r"BP\.clips\((\{.*\})\);", open(f, encoding="utf8").read()); out |= set(json.loads(m.group(1))) if m else set()
+    return out
+OLD = have() if os.environ.get("NEW") else set()  # NEW=1 works on just the lines that have no clip yet
+def items(): return sorted({(k, v) for g in LINES.values() for k, v in g.items() if k not in OLD})
 def cid(k, v): return hashlib.sha1((k + "|" + json.dumps(FIX.get(k) or spoken(v))).encode()).hexdigest()[:14]
 NW = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(); TENS = "x x twenty thirty forty fifty sixty seventy eighty ninety".split()
 def nw(n): return NW[n] if n < 20 else TENS[n // 10] + (" " + NW[n % 10] if n % 10 else "") if n < 100 else NW[n // 100] + " hundred" + (" " + nw(n % 100) if n % 100 else "")

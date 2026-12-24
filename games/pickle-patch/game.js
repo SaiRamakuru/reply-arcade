@@ -14,7 +14,7 @@
       if (R.i === 1) { T.n = R.pick([12, 15, 18, 20, 21, 24, 28, 30]); want = `Plant exactly ${T.n} pickles.`; }
       if (R.i === 2) { T.c = R.int(6, 9); T.r = R.int(4, 8); T.n = T.r * T.c; want = `${T.n} pickles, ${T.c} in each row. How many rows?`; }
       if (R.i === 3) { T.n = R.pick([12, 16, 18, 24]); want = `Find 2 different patches with ${T.n} pickles.`; }
-      R.stage.innerHTML = `<div class="patch">${Array.from({ length: ROWS * COLS }, (_, k) => `<button type="button" data-k="${k}" aria-label="${Math.floor(k / COLS) + 1} by ${k % COLS + 1}">${BP.pk({})}</button>`).join("")}</div>`;
+      R.stage.innerHTML = `<div class="patch" data-own>${Array.from({ length: ROWS * COLS }, (_, k) => `<button type="button" data-k="${k}" aria-label="${Math.floor(k / COLS) + 1} by ${k % COLS + 1}">${BP.pk({})}</button>`).join("")}</div>`;
       R.ctl.innerHTML = `<div class="eq" aria-live="polite"></div><div class="acts"></div>`;
       const cells = [...R.stage.querySelectorAll("button")], eq = R.ctl.querySelector(".eq");
       const show = () => { cells.forEach((b, k) => b.classList.toggle("on", Math.floor(k / COLS) < r && k % COLS < c)); eq.textContent = r ? `${r} × ${c}${R.i === 0 ? "" : " = " + r * c}` : "Tap to size your patch"; };
