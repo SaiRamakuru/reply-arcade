@@ -14,7 +14,7 @@
       const top = r => 100 - 11 - (r + 1) * 12.6; // percent from the top
       R.stage.innerHTML = `<div class="pond"><div class="bank t"><b>Times table of ${n}</b></div><div class="bank b"></div>${rows.map((a, r) => a.map((v, k) => `<button type="button" class="pad" data-r="${r}" data-k="${k}" style="top:${top(r)}%;left:${18 + k * 32}%" aria-label="Pad ${v}, row ${r + 1}">${v}</button>`).join("")).join("")}<div class="hopper">${BP.pk({})}</div></div>`;
       const pads = [...R.stage.querySelectorAll(".pad")], me = R.stage.querySelector(".hopper"); let at = -1, on = null, T = R.rnd() * 5, done = false;
-      const dx = r => still ? 0 : Math.sin(T * (0.6 + r * .05) + r * 1.7) * (R.i > 0 ? 9 : 6) * (r % 2 ? 1 : -1);
+      const dx = r => still ? 0 : Math.sin(T * (0.6 + r * .05) + r * 1.7) * (R.i > 0 ? 7 : 6) * (r % 2 ? 1 : -1);
       const pos = () => { pads.forEach(p => { p.style.left = 18 + p.dataset.k * 32 + dx(+p.dataset.r) + "%"; }); if (done) { me.style.top = "0%"; } else if (on) { me.style.left = on.style.left; me.style.top = `calc(${on.style.top} - 4px)`; } else { me.style.left = "50%"; me.style.top = "calc(89% + 1px)"; } };
       const mark = () => pads.forEach(p => { const nx = +p.dataset.r === at + 1; p.classList.toggle("next", nx && !p.dataset.sunk); });
       pads.forEach(p => p.addEventListener("click", () => {

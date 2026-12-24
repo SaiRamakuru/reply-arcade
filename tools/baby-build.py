@@ -2,7 +2,7 @@
 """Builds every Baby Pickle page from one list. Run from the repo root: python3 tools/baby-build.py
 Each game is baby-pickle/<slug>/game.js; this writes its index.html and the kids' home page."""
 import html, os, sys
-V = "bp4"
+V = "bp5"
 IX = "index.html" if "--preview" in sys.argv else ""  # some preview hosts don't open folders
 LANES = [
  ("sprout", "Sprout", "ages 4 to 6", "🌱", [
