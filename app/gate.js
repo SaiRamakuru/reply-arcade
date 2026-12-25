@@ -67,6 +67,7 @@
           '<h3>Weather on the home page</h3>' +
           '<p>Pick the closest city. The sky on the home page then shows its weather, by day and by night.</p>' +
           '<select id="g-city" aria-label="City for the home page sky"><option value="">No city: follow the clock</option></select>' +
+          '<p class="g-ok" id="g-sky" aria-live="polite"></p>' +
           '<p class="g-small">We never ask this device where it is. The home page asks the US National Weather Service about that city\u2019s airport, at most once an hour. It sends no name, age or play time.</p>' +
           '<h3>What is saved</h3>' +
           '<p>For each child: the nickname and pickle, their age, boy or girl if you said, stars, finished sets, the games on their path and the days they played. For the device: sound on or off, today\u2019s play time, and the city if you picked one.</p>' +
@@ -104,7 +105,7 @@
     if (!window.BPCities) { if (!cities.on) { cities.on = document.createElement("script"); cities.on.src = HOME + "app/cities.js" + (/\?v=\w+/.exec(ME) || [""])[0]; cities.on.onload = cities; cities.on.onerror = function () { cities.on = null; }; document.head.appendChild(cities.on); } return; }
     if (s.length === 1) {
       window.BPCities.forEach(function (st) { var g = document.createElement("optgroup"); g.label = st[0]; st[1].forEach(function (c) { var o = document.createElement("option"); o.value = c[1]; o.textContent = c[0]; o.city = c; g.appendChild(o); }); s.appendChild(g); });
-      s.addEventListener("change", function () { var o = s.options[s.selectedIndex]; Fam.drop("wx"); if (o.city) Fam.put("sky", JSON.stringify(o.city)); else Fam.drop("sky"); changed = true; });
+      s.addEventListener("change", function () { var o = s.options[s.selectedIndex]; Fam.drop("wx"); if (o.city) Fam.put("sky", JSON.stringify(o.city)); else Fam.drop("sky"); changed = true; el("g-sky").textContent = o.city ? "Saved. The home page now shows " + o.city[0] + "\u2019s sky." : "Saved. The sky follows the clock."; });
     }
     s.value = was && was[1] || "";
   }
