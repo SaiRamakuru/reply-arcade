@@ -1,9 +1,9 @@
 <!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>loading</title>
-<style>body{margin:0;background:#888;overflow:hidden}iframe{border:0;background:#fff;display:block;float:left}</style>
+<style>body{margin:0;background:#888;overflow:hidden}div{float:left;overflow:hidden}iframe{border:0;background:#fff;display:block}</style>
 <body><script>/* film.html#384,306|9|27|3200|clear,day,summer|rain,day,summer   the home page frozen at even steps in time, 9 steps on a screen, 27 steps over 3200 ms for each sky.
    Any key shows the next nine. The pictures become a moving preview. */
 var q = decodeURIComponent(location.hash.slice(1)).split("|"), s = q[0].split(","), per = +q[1], all = +q[2], ms = +q[3], skies = q.slice(4), n = -1, fr = [], left = per;
-for (var i = 0; i < per; i++) { var f = document.createElement("iframe"); f.width = s[0]; f.height = s[1]; f.scrolling = "no"; f.setAttribute("aria-hidden", "true"); f.onload = function () { if (!--left) next(); }; f.src = "../../index.html?f=" + i + "#sky=" + skies[0]; document.body.appendChild(f); fr.push(f); }
+for (var i = 0; i < per; i++) { var f = document.createElement("iframe"); var d = document.createElement("div"); d.style.cssText = "width:" + s[0] + "px;height:" + s[1] + "px"; f.width = s[0]; f.height = +s[1] + 150; f.scrolling = "no"; f.setAttribute("aria-hidden", "true"); f.onload = function () { if (!--left) next(); }; f.src = "../../index.html?f=" + i + "#sky=" + skies[0]; d.appendChild(f); document.body.appendChild(d); fr.push(f); }
 function next() {
   n++; var a = Math.floor(n * per / all), k = skies[a]; if (!k) { document.title = "end"; return; } document.title = "wait";
   fr.forEach(function (f) { f.contentWindow.location.hash = "sky=" + k; });
