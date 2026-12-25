@@ -1,10 +1,12 @@
 /* Baby Pickle offline worker. Saves the app on the device, so it opens with no internet, and shows a new version the first time it can.
    - A page is asked for on the internet first. The saved one steps in after a short wait, or with no internet.
    - A page and its code always come from one version. A newer page is only shown once all its files are here and the site says the same version.
-   - The recorded voice is big, so it saves quietly afterwards, one game at a time, and only what changed.
+   - The recorded voice is big, so it saves quietly afterwards, one game at a time, only for the ages that play here, and only what changed.
+     A game of another age saves its voice when it is opened.
    It only ever fetches this app's own files, and never touches stars or children: those are kept elsewhere. */
 var V = "__V__", APP = "baby-pickle-app-" + V, NEXT = "baby-pickle-next-", FILES = __FILES__;
 var VOICE = "baby-pickle-talk", TALK = __TALK__; // each voice file with its fingerprint
+var AGE = __AGE__; // which age each game is for
 var WAIT = 3500, AGAIN = 700, slowAt = 0, born = Date.now(), HOME = new URL("./", location.href).href;
 
 function get(u) { return fetch(new Request(u, { cache: "reload" })).then(function (r) { if (!r.ok) throw new Error("no " + u); return r; }); }
@@ -31,10 +33,11 @@ self.addEventListener("activate", function (e) {
 });
 
 function print(r) { return r.arrayBuffer().then(function (b) { return crypto.subtle.digest("SHA-256", b); }).then(function (d) { return Array.from(new Uint8Array(d).slice(0, 5)).map(function (x) { return (x + 256).toString(16).slice(1); }).join(""); }); }
-function saveVoice() {
+function saveVoice(ages) { // ages: the ages to save ahead. None: every game
   var was; // recordings from an older version that are still the same move over instead of loading again
   return caches.keys().then(function (ks) { was = ks.filter(function (k) { return k.indexOf("baby-pickle-voice-") === 0; }); return caches.open(VOICE); }).then(function (c) {
-    return Object.keys(TALK).reduce(function (p, f) {
+    var mine = function (f) { var g = /^games\/([^/]+)\//.exec(f); return !ages || !g || ages.indexOf(AGE[g[1]]) >= 0; };
+    return Object.keys(TALK).filter(mine).reduce(function (p, f) {
       var u = HOME + f + "?v=" + TALK[f];
       return p.then(function () { return c.match(u); }).then(function (hit) {
         if (hit) return;
@@ -47,7 +50,7 @@ function saveVoice() {
     }).then(function () { return Promise.all(was.map(function (k) { return caches.delete(k); })); });
   }).catch(function () {}); // the connection dropped: the next visit picks up where this one stopped
 }
-self.addEventListener("message", function (e) { if (e.data === "save-voice") e.waitUntil(saveVoice()); });
+self.addEventListener("message", function (e) { if (e.data === "save-voice") e.waitUntil(saveVoice()); else if (e.data && Array.isArray(e.data.voice)) e.waitUntil(saveVoice(e.data.voice)); });
 
 /* a page of another version: fetch every file it names first, then make sure the site still says that version */
 function ready(page, v, base) {

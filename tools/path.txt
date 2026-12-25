@@ -69,7 +69,7 @@ fossil-dig
 capital-catch
 float-boat-builder
 climate-postcards
-brainy-brine  # placed here only so this branch builds: the launch work decides its real place
+quiz brainy-brine  # a quick quiz after every fifth game, outside the count
 
 [dill]
 crack-the-jar
@@ -102,4 +102,4 @@ pickle-ripple-tank
 map-flattener
 data-globe
 pixel-pickle
-brainy-brine-dill  # placed here only so this branch builds: the launch work decides its real place
+quiz brainy-brine-dill  # a quick quiz after every fifth game, outside the count

@@ -2,14 +2,15 @@
    A grown-up says who is playing, their age and how long (setup.js). This picks the games and ends calmly.
    Path rules (from the "90 games and the journeys" plan): the order of app/path.js, five games to a jar, nothing is
    ever locked, any game a child picks alone counts too, and a set with under half its stars comes back a jar later.
+   Ages 7 and up get a quick quiz after every fifth game. It is a treat, not one of the games counted: any other game skips it.
    Time rules: only time inside a game counts, never with the screen off. When it is up, the child finishes the round
    they are on (three more minutes at most). No countdown is ever shown to the child. A new day starts fresh.
    Everything stays on this device:
      bp.play = { k: child, d: day, m: minutes (0 = no limit), u: ms used, r: resting, g: sets finished, s: stars }
-     path (one per child) = { lane, did: [games done this trip], trip, n: sets finished, again: [{ s, at }] } */
+     path (one per child) = { lane, did: [games done this trip], trip, n: sets finished, again: [{ s, at }], q: 1 when the quiz is next } */
 (function () {
   "use strict";
-  var F = window.BPFam, P = window.BPPath, GRACE = 3 * 6e4, JAR = 5;
+  var F = window.BPFam, P = window.BPPath, Q = window.BPQuiz || {}, GRACE = 3 * 6e4, JAR = 5;
   function read(k, d) { try { return JSON.parse(F.get(k)) || d; } catch (e) { return d; } }
   function day() { return F.ymd(new Date()); }
 
@@ -23,7 +24,9 @@
   }
   function next() {
     var p = path(); if (!p) return null;
-    var l = P[p.lane], due = p.again.filter(function (a) { return a.at <= p.n; })[0], i = 0;
+    var l = P[p.lane], quiz = p.q && Q[p.lane];
+    if (quiz) return { slug: quiz[0], title: quiz[1], at: p.did.length, of: l.length, quiz: true };
+    var due = p.again.filter(function (a) { return a.at <= p.n; })[0], i = 0;
     while (i < l.length - 1 && p.did.indexOf(l[i][0]) >= 0) i++;
     var g = due ? l.filter(function (x) { return x[0] === due.s; })[0] || l[i] : l[i];
     return { slug: g[0], title: g[1], at: p.did.length + 1, of: l.length, jar: Math.floor(i / JAR) + 1, back: !!due };
@@ -31,10 +34,12 @@
   function done(slug, stars, per) {
     var p = path(), t = play();
     if (t) { t.g++; t.s += stars; save(t); }
+    if (p && p.q && Q[p.lane] && Q[p.lane][0] === slug) { p.q = 0; F.set("path", JSON.stringify(p)); return; }
     if (!p || !P[p.lane].some(function (g) { return g[0] === slug; })) return;
     p.n++;
     p.again = p.again.filter(function (a) { return a.s !== slug; });
-    if (p.did.indexOf(slug) < 0) p.did.push(slug);
+    p.q = 0;
+    if (p.did.indexOf(slug) < 0) { p.did.push(slug); if (Q[p.lane] && p.did.length % JAR === 0) p.q = 1; }
     if (stars < per / 2) p.again.push({ s: slug, at: p.n + JAR });
     if (p.did.length >= P[p.lane].length) { p.did = []; p.trip++; }
     F.set("path", JSON.stringify(p));
