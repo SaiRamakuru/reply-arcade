@@ -2,4 +2,4 @@
 <style>body{margin:0;background:#888;padding:6px;font:13px monospace;color:#fff}figure{display:inline-block;margin:0 6px 6px 0}iframe{border:0;background:#fff;display:block}</style>
 <body><script>/* sky.html#384,300|clear,day,summer|rain,night,winter  shows the home page in each of those skies, side by side */
 var q = decodeURIComponent(location.hash.slice(1)).split("|"), s = q[0].split(",");
-q.slice(1).forEach(function (x) { var f = document.createElement("figure"); f.innerHTML = '<figcaption></figcaption><iframe width="' + s[0] + '" height="' + s[1] + '" scrolling="no"></iframe>'; f.firstChild.textContent = x; f.lastChild.src = "../../index.html#sky=" + x; document.body.appendChild(f); });</script>
+q.slice(1).forEach(function (x) { var f = document.createElement("figure"); f.setAttribute("aria-hidden", "true"); f.innerHTML = '<figcaption></figcaption><iframe width="' + s[0] + '" height="' + s[1] + '" scrolling="no"></iframe>'; f.firstChild.textContent = x; f.lastChild.src = "../../index.html#sky=" + x; document.body.appendChild(f); });</script>
