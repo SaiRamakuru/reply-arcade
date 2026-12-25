@@ -11,11 +11,11 @@ def house(lid, wall, wall2):  # a jar somebody lives in. Feet at 0,0
         + p("M8-76h15c4 1 8 4 9 10 3 20 3 44-1 61-1 4-4 6-8 6H9c6-20 7-55-1-77z", wall2)
         + p("M-29-90c0-3 2-5 5-5 16-2 32-2 49 0 3 0 5 2 5 5l-1 12c-18 3-38 3-57 0z", lid)
         + p("M-10 1c-1-12-1-20 0-27 1-9 16-9 18 0 1 8 1 16 0 27z", "wood") + c(4, -12, 1.8, "sand")
-        + p("M-23-58c4-1 9-1 13 0 1 4 1 9 0 13-4 1-9 1-13 0-1-4-1-9 0-13z", "cream") + p("M10-58c4-1 9-1 13 0 1 4 1 9 0 13-4 1-9 1-13 0-1-4-1-9 0-13z", "cream")
+        + p("M-23-58c4-1 9-1 13 0 1 4 1 9 0 13-4 1-9 1-13 0-1-4-1-9 0-13z", "cream", ' class="win"') + p("M10-58c4-1 9-1 13 0 1 4 1 9 0 13-4 1-9 1-13 0-1-4-1-9 0-13z", "cream", ' class="win"')
         + line("M-16.500-58v13M-23-51.500h13M16.500-58v13M10-51.500h13", "ink", 1.4, ' opacity=".45"'))
 def flower(f="sand", mid="wood", h=46):
-    return line(f"M0 0c-2-14 2-28 0-{h}", "leaf", 3.4) + p(f"M0-{h*.34:.0f}c-11 1-15-6-16-11 9-2 15 3 16 11zM0-{h*.52:.0f}c10 0 14-6 15-11-9-1-14 3-15 11z", "leaf") + "".join(f'<ellipse cx="0" cy="-10" rx="4.600" ry="8" fill="{P[f]}" transform="translate(0 -{h}) rotate({a})"/>' for a in range(0, 360, 45)) + c(0, -h, 6, mid)
-def tree(col="mid", dark="leaf"): return line("M0 0c1-12-1-22 0-34M0-16c5-4 8-7 10-12", "wood", 5) + p("M-27-38c-7-13 3-25 13-25 3-13 24-15 29-2 12-1 20 12 13 23-3 11-16 13-25 9-10 6-25 4-30-5z", dark)
+    return '<g class="fl">' + line(f"M0 0c-2-14 2-28 0-{h}", "leaf", 3.4) + p(f"M0-{h*.34:.0f}c-11 1-15-6-16-11 9-2 15 3 16 11zM0-{h*.52:.0f}c10 0 14-6 15-11-9-1-14 3-15 11z", "leaf") + "".join(f'<ellipse cx="0" cy="-10" rx="4.600" ry="8" fill="{P[f]}" transform="translate(0 -{h}) rotate({a})"/>' for a in range(0, 360, 45)) + c(0, -h, 6, mid) + "</g>"
+def tree(col="mid", dark="leaf"): return line("M0 0c1-12-1-22 0-34M0-16c5-4 8-7 10-12", "wood", 5) + p("M-27-38c-7-13 3-25 13-25 3-13 24-15 29-2 12-1 20 12 13 23-3 11-16 13-25 9-10 6-25 4-30-5z", dark, ' class="lf"')
 def mill():  # a little windmill
     sail = "".join(f'<g transform="translate(0 -84) rotate({a})">' + p("M-2-6l4-1 7-34c-5-3-9-3-13-1z", "cream") + line("M0 0v-42", "wood", 2.4) + "</g>" for a in (24, 114, 204, 294))
     return p("M-17 0c3-28 5-54 7-78 6-5 14-5 20 0 2 24 4 50 8 78z", "brick") + p("M4-81l6 3c2 24 4 50 8 78H7C9-28 8-56 4-81z", "brick2") + p("M-13-76c2-13 8-19 14-19s11 7 13 19c-9 2-18 2-27 0z", "plum") + p("M-6 0c-1-14 0-20 1-21 2-3 9-3 10 0 1 2 2 9 1 21z", "wood") + c(0, -52, 4.600, "cream") + sail + c(0, -84, 4, "wood")
@@ -29,8 +29,7 @@ def scene():  # Home. Drawn at one size and centered (x is measured from the mid
     # The words sit left of the middle, in the sky: nothing between -520 and 140 may rise above y = 318.
     W = 1300
     g = lambda x, y, s, b: at(W + x, y, s, b)
-    s = c(W + 690, 262, 62, "sun") + g(150, 34, 1.0, cloud()) + g(570, 78, .95, cloud()) + g(-700, 60, 1.2, cloud()) + g(-1060, 130, .9, cloud()) + g(960, 40, 1.2, cloud())
-    s += p("M0 330c150-60 330-70 480-20 90 14 180 26 280 30 130-22 270-24 420-6 130-14 260-12 380-22 160-50 330-58 480-18 180-40 380-36 560 10v110H0z", "far")
+    s = p("M0 330c150-60 330-70 480-20 90 14 180 26 280 30 130-22 270-24 420-6 130-14 260-12 380-22 160-50 330-58 480-18 180-40 380-36 560 10v110H0z", "far")
     s += g(-640, 316, .5, tree(dark="near")) + g(-612, 318, .4, tree(dark="near")) + g(560, 298, .5, tree(dark="near")) + g(980, 290, .52, mill()) + g(-900, 300, .56, mill())
     s += p("M0 372c160-34 320-36 480-12 170-14 330-12 480 6 160-18 330-18 490-2 170-26 330-32 490-8 220-32 440-28 660 4v60H0z", "mid")
     s += g(-590, 392, .8, house("brick", "glass", "glass2")) + g(-524, 394, .56, tree()) + g(-452, 396, .74, house("plum", "glass", "glass2")) + g(-402, 398, .58, fence(4))

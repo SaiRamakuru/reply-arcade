@@ -3,13 +3,14 @@
    them behind the grown-up check. A child only taps their own pickle to switch.
    Everything here stays in this browser, on this device. Nothing is sent anywhere.
      bp.kids = [{ id, name, pic, age, sex }] (3 = "2 or 3", sex only if a grown-up said), bp.kid = who is playing now,
-     bp.voice = sound on or off, bp.mins = the play time picked last, bp.play = today's play time (journey.js)
+     bp.voice = sound on or off, bp.mins = the play time picked last, bp.play = today's play time (journey.js),
+     bp.sky = the city a grown-up picked for the home page sky, bp.wx = its last weather (sky.js)
      bp.k.<id>.<key> = one child's stars, finished sets, last game and days played. Anything new saved with
                           BPFam.set (a place on a journey, say) lands here too, and goes when the child is deleted
      bp.<key> = the same, for play before any child is added. It moves to the first child who is added. */
 (function () {
   "use strict";
-  var P = "bp.", MAX = 6, DEVICE = { voice: 1, kids: 1, kid: 1, mins: 1, play: 1 };
+  var P = "bp.", MAX = 6, DEVICE = { voice: 1, kids: 1, kid: 1, mins: 1, play: 1, sky: 1, wx: 1 };
   var PICS = [["#A9C79A", "#7FA372", "Green"], ["#A8CFE8", "#7DAAC8", "Blue"], ["#F6DE8D", "#D9BC5F", "Yellow"], ["#F2B8A0", "#D9937A", "Peach"], ["#CCBFDD", "#A594BD", "Lilac"], ["#D8C0A6", "#B4977A", "Tan"]];
   function raw(k) { try { return localStorage.getItem(P + k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(P + k, v); return true; } catch (e) { return false; } }
@@ -110,5 +111,5 @@
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#me")) sheet(); });
   paint();
 
-  window.BPFam = { MAX: MAX, PICS: PICS, get: get, set: set, kids: kids, now: now, json: json, put: put, ymd: ymd, pick: pick, add: add, edit: edit, remove: remove, wipe: wipe, played: played, stats: stats, face: face, paint: paint, sheet: sheet };
+  window.BPFam = { MAX: MAX, PICS: PICS, get: get, set: set, kids: kids, now: now, json: json, put: put, drop: drop, ymd: ymd, pick: pick, add: add, edit: edit, remove: remove, wipe: wipe, played: played, stats: stats, face: face, paint: paint, sheet: sheet };
 })();

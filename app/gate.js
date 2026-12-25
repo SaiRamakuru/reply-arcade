@@ -64,8 +64,12 @@
           '<h3>Children on this device</h3>' +
           '<div id="g-kids"></div>' +
           '<button class="big-btn ghost" id="g-add" type="button">Add a child</button>' +
+          '<h3>Weather on the home page</h3>' +
+          '<p>Pick the closest city. The sky on the home page then shows its weather, by day and by night.</p>' +
+          '<select id="g-city" aria-label="City for the home page sky"><option value="">No city: follow the clock</option></select>' +
+          '<p class="g-small">We never ask this device where it is. The home page asks the US National Weather Service about that city\u2019s airport, at most once an hour. It sends no name, age or play time.</p>' +
           '<h3>What is saved</h3>' +
-          '<p>For each child: the nickname and pickle, their age, boy or girl if you said, stars, finished sets, the games on their path and the days they played. For the device: sound on or off, and today\u2019s play time.</p>' +
+          '<p>For each child: the nickname and pickle, their age, boy or girl if you said, stars, finished sets, the games on their path and the days they played. For the device: sound on or off, today\u2019s play time, and the city if you picked one.</p>' +
           '<p>All of it stays on this device. We never see it. There are no ads. We only count how often each page is opened.</p>' +
           '<div id="bp-install" hidden><h3>Keep it on this device</h3><button class="big-btn sage" id="bp-install-go" type="button">Add to home screen</button></div>' +
           '<div id="bp-ios" hidden><h3>On iPhone and iPad, do this first</h3><p>Tap <b>Share</b>, then <b>Add to Home Screen</b>, and add your children there. Safari can clear saved stars after a week without a visit. The home screen app keeps them.</p></div>' +
@@ -85,13 +89,24 @@
     el("bp-gate-in").addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
     el("bp-gate-x").addEventListener("click", close);
     el("bp-gate-close").addEventListener("click", close);
-    sure(el("bp-gate-reset"), "Tap again to delete everything", function () { Fam.wipe(); changed = true; kids(); Fam.paint(); el("bp-gate-done").textContent = "Deleted. Nothing is saved on this device now."; });
+    sure(el("bp-gate-reset"), "Tap again to delete everything", function () { Fam.wipe(); changed = true; kids(); cities(); Fam.paint(); el("bp-gate-done").textContent = "Deleted. Nothing is saved on this device now."; });
     function saved() { changed = true; kids(); Fam.paint(); }
     el("g-add").addEventListener("click", function () { window.BPSetup.open({ child: true, then: saved }); });
     el("g-play").addEventListener("click", function () { window.BPSetup.open(); });
     el("g-kids").addEventListener("click", function (e) { var b = e.target.closest("[data-edit]"); if (b) window.BPSetup.open({ child: true, id: b.getAttribute("data-edit"), then: saved }); });
     g.addEventListener("click", function (e) { if (e.target === g) close(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && g.classList.contains("open")) close(); });
+  }
+
+  /* the city for the home page sky (sky.js). The list only loads when a grown-up is looking */
+  function cities() {
+    var s = el("g-city"), was = Fam.json("sky", null);
+    if (!window.BPCities) { if (!cities.on) { cities.on = document.createElement("script"); cities.on.src = HOME + "app/cities.js" + (/\?v=\w+/.exec(ME) || [""])[0]; cities.on.onload = cities; cities.on.onerror = function () { cities.on = null; }; document.head.appendChild(cities.on); } return; }
+    if (s.length === 1) {
+      window.BPCities.forEach(function (st) { var g = document.createElement("optgroup"); g.label = st[0]; st[1].forEach(function (c) { var o = document.createElement("option"); o.value = c[1]; o.textContent = c[0]; o.city = c; g.appendChild(o); }); s.appendChild(g); });
+      s.addEventListener("change", function () { var o = s.options[s.selectedIndex]; Fam.drop("wx"); if (o.city) Fam.put("sky", JSON.stringify(o.city)); else Fam.drop("sky"); changed = true; });
+    }
+    s.value = was && was[1] || "";
   }
 
   /* then: what to do after the check, in place of the grown-ups panel */
@@ -140,7 +155,7 @@
     if (+v === answer) {
       el("bp-gate-ask").hidden = true;
       el("bp-gate-in-panel").hidden = false;
-      installRow(); kids();
+      installRow(); kids(); cities();
     } else {
       el("bp-gate-msg").textContent = "Not quite. Ask a grown-up to help.";
       el("bp-gate-in").value = "";
