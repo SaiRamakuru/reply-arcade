@@ -61,7 +61,7 @@ REST = """
 .skies .moon, html[data-time="night"] .skies .sun, .skies .dots { display: none; }
 html[data-time="night"] .skies .moon { display: block; }
 html[data-time="night"] .patch .win.win { fill: #F0D690; } /* somebody is home */
-.hero { clip-path: inset(0 -100vmax 1px); } /* no thin line under a dark sky */
+.hero { clip-path: inset(0 -100vmax 3px); } /* no thin line under a dark sky */
 html[data-sky="cloud"] .skies .orb, html[data-sky="rain"] .skies .orb, html[data-sky="snow"] .skies .orb { display: none; }
 html[data-time="night"][data-sky="clear"] .skies .dots { display: block; position: absolute; inset: 0 0 0 52%; background: STARS 50% 0; opacity: .8; }
 .skies .puff { position: absolute; width: 104px; height: auto; fill: var(--puff, #EAF2F4); animation: puff 64s ease-in-out infinite alternate; transition: fill .8s; }
