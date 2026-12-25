@@ -63,7 +63,7 @@ html[data-time="night"] .skies .moon { display: block; }
 html[data-time="night"] .patch .win.win { fill: #F0D690; } /* somebody is home */
 .hero { clip-path: inset(0 -100vmax 1px); } /* no thin line under a dark sky */
 html[data-sky="cloud"] .skies .orb, html[data-sky="rain"] .skies .orb, html[data-sky="snow"] .skies .orb { display: none; }
-html[data-time="night"][data-sky="clear"] .skies .dots { display: block; position: absolute; inset: 0; background: STARS 50% 0; opacity: .8; }
+html[data-time="night"][data-sky="clear"] .skies .dots { display: block; position: absolute; inset: 0 0 0 52%; background: STARS 50% 0; opacity: .8; }
 .skies .puff { position: absolute; width: 104px; height: auto; fill: var(--puff, #EAF2F4); animation: puff 64s ease-in-out infinite alternate; transition: fill .8s; }
 .skies .p1 { left: 56%; top: 14px; } .skies .p2 { left: 7%; top: 62px; width: 118px; animation-duration: 80s; } .skies .p3 { right: 17%; top: 84px; width: 132px; animation-duration: 72s; }
 .skies .p4 { left: 27%; top: 6px; width: 170px; animation-duration: 90s; } .skies .p5 { right: -20px; top: 26px; width: 190px; animation-duration: 84s; } .skies .p6 { left: 42%; top: 104px; width: 124px; animation-duration: 76s; }
