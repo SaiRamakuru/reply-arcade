@@ -1,0 +1,98 @@
+/* Written by tools/sky.py: the home page sky. */
+.patch [fill="#BFD4CC"] { fill: var(--c-far, #BFD4CC); } .patch [stroke="#BFD4CC"] { stroke: var(--c-far, #BFD4CC); }
+.patch [fill="#AFC9AC"] { fill: var(--c-mid, #AFC9AC); } .patch [stroke="#AFC9AC"] { stroke: var(--c-mid, #AFC9AC); }
+.patch [fill="#9DBB90"] { fill: var(--c-near, #9DBB90); } .patch [stroke="#9DBB90"] { stroke: var(--c-near, #9DBB90); }
+.patch [fill="#7F9F73"] { fill: var(--c-leaf, #7F9F73); } .patch [stroke="#7F9F73"] { stroke: var(--c-leaf, #7F9F73); }
+.patch [fill="#D9A38C"] { fill: var(--c-brick, #D9A38C); } .patch [stroke="#D9A38C"] { stroke: var(--c-brick, #D9A38C); }
+.patch [fill="#C48C76"] { fill: var(--c-brick2, #C48C76); } .patch [stroke="#C48C76"] { stroke: var(--c-brick2, #C48C76); }
+.patch [fill="#E3CC9C"] { fill: var(--c-sand, #E3CC9C); } .patch [stroke="#E3CC9C"] { stroke: var(--c-sand, #E3CC9C); }
+.patch [fill="#B99A7C"] { fill: var(--c-wood, #B99A7C); } .patch [stroke="#B99A7C"] { stroke: var(--c-wood, #B99A7C); }
+.patch [fill="#A996B5"] { fill: var(--c-plum, #A996B5); } .patch [stroke="#A996B5"] { stroke: var(--c-plum, #A996B5); }
+.patch [fill="#4B6678"] { fill: var(--c-ink, #4B6678); } .patch [stroke="#4B6678"] { stroke: var(--c-ink, #4B6678); }
+.patch [fill="#FBF8EE"] { fill: var(--c-cream, #FBF8EE); } .patch [stroke="#FBF8EE"] { stroke: var(--c-cream, #FBF8EE); }
+.patch [fill="#C5DBE4"] { fill: var(--c-glass, #C5DBE4); } .patch [stroke="#C5DBE4"] { stroke: var(--c-glass, #C5DBE4); }
+.patch [fill="#AECBD8"] { fill: var(--c-glass2, #AECBD8); } .patch [stroke="#AECBD8"] { stroke: var(--c-glass2, #AECBD8); }
+.patch .lf { fill: var(--t1, #7F9F73); } .patch .lf[fill="#9DBB90"] { fill: var(--t2, #9DBB90); }
+html[data-sky="clear"][data-time="day"] { --air: #D3E3EA; --puff: #EAF2F4; --c-far: #BFD4CC; --c-mid: #AFC9AC; --c-near: #9DBB90; --c-leaf: #7F9F73; --c-brick: #D9A38C; --c-brick2: #C48C76; --c-sand: #E3CC9C; --c-wood: #B99A7C; --c-plum: #A996B5; --c-ink: #4B6678; --c-cream: #FBF8EE; --c-glass: #C5DBE4; --c-glass2: #AECBD8; }
+html[data-sky="clear"][data-time="day"][data-season="spring"] { --t1: #D9B4BA; --t2: #A9C08F; }
+html[data-sky="clear"][data-time="day"][data-season="summer"] { --t1: #7F9F73; --t2: #9DBB90; }
+html[data-sky="clear"][data-time="day"][data-season="autumn"] { --t1: #CFA867; --t2: #C08D6C; }
+html[data-sky="clear"][data-time="day"][data-season="winter"] { --t1: #A3B3A2; --t2: #B4C3B7; }
+html[data-sky="cloud"][data-time="day"] { --air: #D2DBDE; --puff: #E9EDED; --c-far: #BACFC9; --c-mid: #ABC5AC; --c-near: #9BB892; --c-leaf: #7F9F77; --c-brick: #D2A28E; --c-brick2: #BF8D7A; --c-sand: #DBC89D; --c-wood: #B59A7F; --c-plum: #A696B4; --c-ink: #4F6A7C; --c-cream: #F1F0E8; --c-glass: #C0D6DF; --c-glass2: #ABC7D4; }
+html[data-sky="cloud"][data-time="day"][data-season="spring"] { --t1: #D2B2B8; --t2: #A6BD91; }
+html[data-sky="cloud"][data-time="day"][data-season="summer"] { --t1: #7F9F77; --t2: #9BB892; }
+html[data-sky="cloud"][data-time="day"][data-season="autumn"] { --t1: #C9A76C; --t2: #BB8E71; }
+html[data-sky="cloud"][data-time="day"][data-season="winter"] { --t1: #A0B1A2; --t2: #B0C0B6; }
+html[data-sky="rain"][data-time="day"] { --air: #C2CFD5; --puff: #D8E0E3; --c-far: #B1C6C3; --c-mid: #A4BDAB; --c-near: #97B395; --c-leaf: #809E7F; --c-brick: #C4A192; --c-brick2: #B48F82; --c-sand: #CCC09E; --c-wood: #AC9A86; --c-plum: #A097B1; --c-ink: #587283; --c-cream: #DEE1DD; --c-glass: #B5CBD5; --c-glass2: #A4BFCC; }
+html[data-sky="rain"][data-time="day"][data-season="spring"] { --t1: #C4AEB5; --t2: #A0B795; }
+html[data-sky="rain"][data-time="day"][data-season="summer"] { --t1: #809E7F; --t2: #97B395; }
+html[data-sky="rain"][data-time="day"][data-season="autumn"] { --t1: #BDA476; --t2: #B1907A; }
+html[data-sky="rain"][data-time="day"][data-season="winter"] { --t1: #9BADA3; --t2: #A8B9B3; }
+html[data-sky="snow"][data-time="day"] { --air: #D3DDE4; --puff: #E9EFF2; --c-far: #E5EEEC; --c-mid: #E1EBE3; --c-near: #DCE7DC; --c-leaf: #D3DFD3; --c-brick: #DFB6A4; --c-brick2: #CFA493; --c-sand: #E7D6B0; --c-wood: #C6AF98; --c-plum: #BAACC4; --c-ink: #708694; --c-cream: #F9F8F0; --c-glass: #CFE1E9; --c-glass2: #BDD5DF; }
+html[data-sky="snow"][data-time="day"][data-season="spring"] { --t1: #DFC3C8; --t2: #BACCA6; }
+html[data-sky="snow"][data-time="day"][data-season="summer"] { --t1: #99B390; --t2: #B0C8A7; }
+html[data-sky="snow"][data-time="day"][data-season="autumn"] { --t1: #D7BA87; --t2: #CBA58B; }
+html[data-sky="snow"][data-time="day"][data-season="winter"] { --t1: #B5C2B5; --t2: #C2CFC6; }
+html[data-sky="clear"][data-time="night"] { --air: #46607A; --puff: #536B83; --c-far: #6D828C; --c-mid: #667D7E; --c-near: #5E7771; --c-leaf: #516A64; --c-brick: #786C6F; --c-brick2: #6F6266; --c-sand: #7D7E76; --c-wood: #6A6868; --c-plum: #636681; --c-ink: #3A5167; --c-cream: #87929B; --c-glass: #6F8596; --c-glass2: #657E91; }
+html[data-sky="clear"][data-time="night"][data-season="spring"] { --t1: #787484; --t2: #637971; }
+html[data-sky="clear"][data-time="night"][data-season="summer"] { --t1: #516A64; --t2: #5E7771; }
+html[data-sky="clear"][data-time="night"][data-season="autumn"] { --t1: #746E5F; --t2: #6D6261; }
+html[data-sky="clear"][data-time="night"][data-season="winter"] { --t1: #607379; --t2: #687A82; }
+html[data-sky="cloud"][data-time="night"] { --air: #4D6173; --puff: #586B7F; --c-far: #6A7F8A; --c-mid: #647B7E; --c-near: #5D7572; --c-leaf: #516A66; --c-brick: #756C70; --c-brick2: #6D6268; --c-sand: #797C77; --c-wood: #68686A; --c-plum: #626681; --c-ink: #3B5368; --c-cream: #838E98; --c-glass: #6D8394; --c-glass2: #647C8F; }
+html[data-sky="cloud"][data-time="night"][data-season="spring"] { --t1: #757383; --t2: #627872; }
+html[data-sky="cloud"][data-time="night"][data-season="summer"] { --t1: #516A66; --t2: #5D7572; }
+html[data-sky="cloud"][data-time="night"][data-season="autumn"] { --t1: #716E61; --t2: #6B6364; }
+html[data-sky="cloud"][data-time="night"][data-season="winter"] { --t1: #5F7279; --t2: #667982; }
+html[data-sky="rain"][data-time="night"] { --air: #465A6A; --puff: #53677A; --c-far: #677C88; --c-mid: #61787D; --c-near: #5B7373; --c-leaf: #516A6A; --c-brick: #6F6B72; --c-brick2: #68636B; --c-sand: #727977; --c-wood: #64686D; --c-plum: #5F6780; --c-ink: #3F576B; --c-cream: #7A8793; --c-glass: #687E90; --c-glass2: #61788C; }
+html[data-sky="rain"][data-time="night"][data-season="spring"] { --t1: #6F7181; --t2: #5F7573; }
+html[data-sky="rain"][data-time="night"][data-season="summer"] { --t1: #516A6A; --t2: #5B7373; }
+html[data-sky="rain"][data-time="night"][data-season="autumn"] { --t1: #6C6D66; --t2: #676468; }
+html[data-sky="rain"][data-time="night"][data-season="winter"] { --t1: #5D717A; --t2: #637681; }
+html[data-sky="snow"][data-time="night"] { --air: #4F647A; --puff: #5D7188; --c-far: #7D8D9A; --c-mid: #7C8C96; --c-near: #798A93; --c-leaf: #75878F; --c-brick: #7B747A; --c-brick2: #746D73; --c-sand: #7E837F; --c-wood: #707175; --c-plum: #6A7088; --c-ink: #4A5F73; --c-cream: #86929B; --c-glass: #748798; --c-glass2: #6C8294; }
+html[data-sky="snow"][data-time="night"][data-season="spring"] { --t1: #7B7A8A; --t2: #6A7E7B; }
+html[data-sky="snow"][data-time="night"][data-season="summer"] { --t1: #5C7371; --t2: #667C7B; }
+html[data-sky="snow"][data-time="night"][data-season="autumn"] { --t1: #77766D; --t2: #726D6F; }
+html[data-sky="snow"][data-time="night"][data-season="winter"] { --t1: #687A81; --t2: #6E7F89; }
+
+.hero, .ra-nav { transition: background-color .8s, box-shadow .8s; }
+.skies, .wx { position: absolute; z-index: -2; left: 50%; top: 0; bottom: 0; width: 100vw; margin-left: -50vw; overflow: hidden; pointer-events: none; }
+.skies .orb { position: absolute; right: 7%; top: 34px; width: 104px; height: 104px; }
+.skies .sun { fill: #F1DFA8; stroke: #F6EBC8; stroke-width: 12; }
+.skies .moon { fill: #F3E9C6; }
+.skies .moon, html[data-time="night"] .skies .sun, .skies .dots { display: none; }
+html[data-time="night"] .skies .moon { display: block; }
+html[data-time="night"] .patch .win.win { fill: #F0D690; } /* somebody is home */
+.hero { clip-path: inset(0 -100vmax 3px); } /* no thin line under a dark sky */
+html[data-sky="cloud"] .skies .orb, html[data-sky="rain"] .skies .orb, html[data-sky="snow"] .skies .orb { display: none; }
+html[data-time="night"][data-sky="clear"] .skies .dots { display: block; position: absolute; inset: 0 0 0 52%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='230'%3E%3Ccircle cx='34' cy='40' r='2' fill='%23F0E8C9'/%3E%3Ccircle cx='96' cy='18' r='1.6' fill='%23F0E8C9'/%3E%3Ccircle cx='150' cy='74' r='2.1' fill='%23F0E8C9'/%3E%3Ccircle cx='214' cy='30' r='1.8' fill='%23F0E8C9'/%3E%3Ccircle cx='262' cy='96' r='1.2' fill='%23F0E8C9'/%3E%3Ccircle cx='318' cy='48' r='2.2' fill='%23F0E8C9'/%3E%3Ccircle cx='384' cy='82' r='1.8' fill='%23F0E8C9'/%3E%3Ccircle cx='62' cy='118' r='1.3' fill='%23F0E8C9'/%3E%3Ccircle cx='188' cy='140' r='1.4' fill='%23F0E8C9'/%3E%3Ccircle cx='344' cy='150' r='1.3' fill='%23F0E8C9'/%3E%3Ccircle cx='406' cy='22' r='1.2' fill='%23F0E8C9'/%3E%3C/svg%3E") 50% 0; opacity: .8; }
+.skies .puff { position: absolute; width: 104px; height: auto; fill: var(--puff, #EAF2F4); animation: puff 64s ease-in-out infinite alternate; transition: fill .8s; }
+.skies .p1 { left: 56%; top: 14px; } .skies .p2 { left: 7%; top: 62px; width: 118px; animation-duration: 80s; } .skies .p3 { right: 17%; top: 84px; width: 132px; animation-duration: 72s; }
+.skies .p4 { left: 27%; top: 6px; width: 170px; animation-duration: 90s; } .skies .p5 { right: -20px; top: 26px; width: 190px; animation-duration: 84s; } .skies .p6 { left: 42%; top: 104px; width: 124px; animation-duration: 76s; }
+.skies .p4, .skies .p5, .skies .p6 { display: none; }
+html[data-sky="cloud"] .skies .puff, html[data-sky="rain"] .skies .puff, html[data-sky="snow"] .skies .puff { display: block; }
+@keyframes puff { from { transform: translateX(-14px); } to { transform: translateX(22px); } }
+.wx { z-index: -1; display: none; bottom: 22px; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+html[data-sky="rain"] .wx, html[data-sky="snow"] .wx { display: block; }
+.wx i { position: absolute; left: -40px; right: -40px; top: -240px; bottom: 0; }
+html[data-sky="rain"] .wx i { opacity: .85; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='220'%3E%3Cpath d='M22 18q-1 7.5 -2 15M78 74q-1 7.5 -2 15M138 34q-1 7.5 -2 15M48 142q-1 7.5 -2 15M112 170q-1 7.5 -2 15M164 118q-1 7.5 -2 15' stroke='%23EEF4F6' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"); animation: wx1 4.4s linear infinite; }
+html[data-sky="rain"] .wx i + i { opacity: .55; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='190'%3E%3Cpath d='M16 40q-1 5.0 -2 10M66 12q-1 5.0 -2 10M112 96q-1 5.0 -2 10M38 124q-1 5.0 -2 10M140 150q-1 5.0 -2 10' stroke='%23EEF4F6' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"); animation: wx2 5.6s linear infinite; }
+html[data-sky="snow"] .wx i { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='240'%3E%3Ccircle cx='24' cy='20' r='4.2' fill='%23FBFDFD'/%3E%3Ccircle cx='92' cy='66' r='3.4' fill='%23FBFDFD'/%3E%3Ccircle cx='160' cy='30' r='4.6' fill='%23FBFDFD'/%3E%3Ccircle cx='52' cy='132' r='3.6' fill='%23FBFDFD'/%3E%3Ccircle cx='128' cy='164' r='4.4' fill='%23FBFDFD'/%3E%3Ccircle cx='180' cy='204' r='3.2' fill='%23FBFDFD'/%3E%3Ccircle cx='14' cy='216' r='3.4' fill='%23FBFDFD'/%3E%3C/svg%3E"); animation: wx3 17s linear infinite; }
+html[data-sky="snow"] .wx i + i { opacity: .8; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='200'%3E%3Ccircle cx='30' cy='48' r='2.4' fill='%23FBFDFD'/%3E%3Ccircle cx='84' cy='14' r='2.8' fill='%23FBFDFD'/%3E%3Ccircle cx='140' cy='92' r='2.4' fill='%23FBFDFD'/%3E%3Ccircle cx='56' cy='128' r='2.8' fill='%23FBFDFD'/%3E%3Ccircle cx='112' cy='176' r='2.2' fill='%23FBFDFD'/%3E%3C/svg%3E"); animation: wx4 21s linear infinite; }
+html[data-time="night"] .wx i { opacity: .5; } html[data-time="night"] .wx i + i { opacity: .32; }
+html[data-time="night"][data-sky="snow"] .wx i { opacity: .8; } html[data-time="night"][data-sky="snow"] .wx i + i { opacity: .55; }
+@keyframes wx1 { to { transform: translateY(220px); } } @keyframes wx2 { to { transform: translateY(190px); } }
+@keyframes wx3 { 25% { transform: translate(9px, 60px); } 50% { transform: translate(0, 120px); } 75% { transform: translate(-9px, 180px); } to { transform: translateY(240px); } }
+@keyframes wx4 { 25% { transform: translate(-7px, 50px); } 50% { transform: translate(0, 100px); } 75% { transform: translate(7px, 150px); } to { transform: translateY(200px); } }
+html[data-season="winter"] .patch .fl, html[data-sky="snow"] .patch .fl { display: none; }
+/* the words, at night and in the rain */
+html[data-sky="rain"][data-time="day"] .hero h1 { color: #47703C; } html[data-time="day"]:not([data-sky="clear"]) .ra-home { color: #38592E; }
+html[data-time="night"] .hero h1 { color: #CFE0B4; text-shadow: 0 .07em 0 #35506A, .07em .07em 0 #35506A, .1em .12em 0 rgba(28, 44, 62, .3); }
+html[data-time="night"] .tag { color: #F6E7BE; }
+html[data-time="night"] .ra-home { color: #DCEBC8; }
+@media (max-width: 759px) {
+  .skies .orb { right: 20px; top: 2px; width: 62px; height: 62px; }
+  .skies .p1 { left: 52%; top: 4px; width: 62px; } .skies .p2 { left: -8px; top: 76px; width: 70px; } .skies .p3 { right: 14px; top: 52px; width: 76px; }
+  .skies .p4 { left: 10%; top: 3px; width: 96px; } .skies .p5 { right: -30px; top: 5px; width: 112px; } .skies .p6 { left: 44%; top: 66px; width: 70px; }
+  html[data-sky="clear"] .skies .p1 { left: 50%; } html[data-sky="clear"] .skies .p3 { right: 46px; top: 46px; width: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { .skies .puff, .wx i, .wx i + i { animation: none !important; } .hero, .ra-nav { transition: none; } }

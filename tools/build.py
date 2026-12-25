@@ -3,10 +3,10 @@
 Each game is games/<slug>/game.js. This writes every page, the install file, the offline worker and the icons."""
 import glob, hashlib, html, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import art, scene
+import art, scene, sky
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SITE = "https://baby.pickle-arcade.com/"  # the app's own address. Fills in the share and search tags.
-CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://picklearcade.goatcounter.com; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"
+CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://picklearcade.goatcounter.com; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src {net}; frame-src 'none'; form-action 'none'; base-uri 'none'"
 FACE = art.face()  # the pickle beside the name
 LANES = [
  ("sprout", "Sprout", "ages 4 to 6", [
@@ -101,14 +101,14 @@ for line in open(f"{ROOT}/tools/path.txt"):
 for lid, _, _, games in LANES:
     all_ = PATH[lid] + [q for q in [QUIZ.get(lid)] if q]; assert sorted(all_) == sorted(g[0] for g in games), f"tools/path.txt and the {lid} games differ: {set(all_) ^ {g[0] for g in games}}"
 
-def head(title, desc, path, up, extra=""):
+def head(title, desc, path, up, extra="", net="'none'"):
     share = f'<link rel="canonical" href="{SITE}{path}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n' if SITE else ""
     return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta http-equiv="Content-Security-Policy" content="{CSP.replace("{net}", net)}">
 <meta name="referrer" content="no-referrer">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
@@ -177,11 +177,13 @@ def home():
   <ul class="grid row">{"".join(frame(g[0]) for g in games[:SHELF])}</ul>
 </section>
 ''' for lid, name, age, games in LANES)
-    return head("Baby Pickle: STEM games for kids 4 to 12", f"Baby Pickle: {n} gentle STEM games, always free with no ads, for kids 4 to 12. Counting, coding, magnets, circuits and more. Progress stays on your device.", "", "") + f'''<body class="at-home">
+    return head("Baby Pickle: STEM games for kids 4 to 12", f"Baby Pickle: {n} gentle STEM games, always free with no ads, for kids 4 to 12. Counting, coding, magnets, circuits and more. Progress stays on your device.", "", "", f'<link rel="stylesheet" href="app/sky.css?v={V}"><script src="app/sky.js?v={V}"></script>\n', sky.SITE) + f'''<body class="at-home">
 <main>
   {nav("", here=True)}
   <section class="hero">
+    {sky.sky()}
     <svg class="patch" viewBox="0 0 2600 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{scene.scene()}</svg>
+    <div class="wx" aria-hidden="true"><i></i><i></i></div>
     <div class="copy"><h1><span>Baby</span> <span>Pickle</span></h1><p class="tag">Little science and math games.</p><p class="free">Always free. No ads.</p></div>
     <div class="art">{art.hero()}</div>
   </section>
@@ -257,17 +259,21 @@ def privacy():
   {nav("")}
   <header class="gd-head"><h1>Privacy</h1><p class="gd-sub">For grown-ups. What is saved, where it is, and how to delete it.</p></header>
   <h2>The short version</h2>
-  <p>Baby Pickle saves your child's progress <b>on this device only</b>. None of it is sent to us or to anyone else. There are no accounts, ads, chat or purchases. We count how many times each page is opened, and never who opened it. Every game is free, and it stays that way.</p>
+  <p>Baby Pickle saves your child's progress <b>on this device only</b>. None of it is sent to us or to anyone else. If a grown-up picks a city for the sky on the home page, that page asks a public weather service about that city, and sends nothing about your child. There are no accounts, ads, chat or purchases. We count how many times each page is opened, and never who opened it. Every game is free, and it stays that way.</p>
   <h2>What is saved for each child</h2>
-  <p>The nickname and pickle a grown-up picks, the age a grown-up taps, boy or girl if a grown-up says so, the stars earned, the sets finished, the games done on their path, the last game opened, and which days they played in the last 40. The age picks the games. Boy or girl changes nothing about them, and you can skip it. A nickname is best, not a full name. We never ask for a birthday, a photo or a location.</p>
+  <p>The nickname and pickle a grown-up picks, the age a grown-up taps, boy or girl if a grown-up says so, the stars earned, the sets finished, the games done on their path, the last game opened, and which days they played in the last 40. The age picks the games. Boy or girl changes nothing about them, and you can skip it. A nickname is best, not a full name. We never ask for a birthday, a photo or where a child is.</p>
   <h2>What is saved for the device</h2>
-  <p>Whether sound is on, who is playing now, today's play time, and a copy of the games so they work with no internet.</p>
+  <p>Whether sound is on, who is playing now, today's play time, the city a grown-up picked for the home page sky and its last weather, and a copy of the games so they work with no internet.</p>
   <h2>See it or delete it</h2>
   <p>Tap <button class="ph-link" style="border:0;background:none;padding:0" type="button" data-grownups>Grown-ups</button>. After a quick check you can see each child, change or delete one, or delete everything. Clearing this site's data in your browser deletes it too. We hold no copy, so we can't bring it back.</p>
   <h2>If you change phones</h2>
   <p>Progress does not move to a new phone. On an iPhone or iPad, add Baby Pickle to the Home Screen first: Safari can clear saved progress after a week without a visit.</p>
   <h2>Sound</h2>
   <p>The reading voice is recorded ahead of time and comes with the app. It is made by a computer. The app never uses the microphone or the camera.</p>
+  <h2>Weather on the home page</h2>
+  <p>The sky on the home page can show the weather in a city. It is off until a grown-up picks a city in the Grown-ups part. Until then the sky only follows this device's clock, and nothing is sent.</p>
+  <p>With a city picked, the home page asks the <b>US National Weather Service</b>, part of the US government, what the weather is at that city's airport. It asks at most once an hour. All we send is the airport's short code, like KAUS for Austin. We never ask this device where it is, and we never send a nickname, an age, play time, stars or anything your child does.</p>
+  <p>Like any website, the weather service can see the internet address and browser type of the device that asks, and that the question came from Baby Pickle. To turn it off, open Grown-ups and pick "No city". That deletes the city from this device.</p>
   <h2>Counting visits</h2>
   <p>When a page opens, it tells <b>GoatCounter</b>, a small visitor counter, which page it was, like "Pickle Bus". That is all we send. It never includes a nickname, an age, play time, stars or anything your child does in a game.</p>
   <p>Like any website, GoatCounter can see the internet address and browser type of the device that opens the page. It uses them to tell a repeat visit from a new one for up to 8 hours, and to add up totals by country, language and kind of browser. It says it does not store the internet address. It sets no cookies and saves nothing on your device.</p>
@@ -303,7 +309,7 @@ def icons():
 
 if __name__ == "__main__":
     if "--icons" in sys.argv: icons()
-    put("app/hills.svg", scene.hills())
+    put("app/hills.svg", scene.hills()); put("app/sky.css", sky.css()); put("app/cities.js", sky.cities())
     put("app/path.js", "/* Written by tools/build.py: the order of the journey for each age. */\nwindow.BPPath = " + json.dumps({k: [[s, BY[s][2]] for s in v] for k, v in PATH.items()}, ensure_ascii=False) + ";\n/* a quick quiz for this age, after every fifth game */\nwindow.BPQuiz = " + json.dumps({k: [s, BY[s][2]] for k, s in QUIZ.items()}, ensure_ascii=False) + ";\n/* the puppy, feet on 0,0, about 100 tall: tools/art.py */\nwindow.BPPup = " + json.dumps(art.puppy()) + ";\n")
     code = sorted([f for f in glob.glob(f"{ROOT}/app/*") if os.path.isfile(f)] + glob.glob(f"{ROOT}/games/*/*.js") + glob.glob(f"{ROOT}/tools/*.py") + [f"{ROOT}/tools/sw.src.js"])
     puppy_css()

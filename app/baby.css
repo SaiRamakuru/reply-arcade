@@ -44,6 +44,8 @@
 .gate .card { margin: auto; }
 .gate h3 { margin: 18px 0 6px; font-size: 17px; }
 .gate p { font-size: 16px; margin: 6px 0; }
+.gate select { width: 100%; font: inherit; font-size: 17px; min-height: 52px; padding: 8px 12px; border-radius: 14px; border: 2px solid var(--sky); background: var(--cream); color: var(--navy); }
+.gate .g-ok { font-weight: 700; color: #436A38; } .gate .g-ok:empty { display: none; }
 .gate .g-small { font-size: 14.5px; color: #55708A; }
 .gate input { margin: 6px 0; }
 .g-top { display: flex; align-items: center; justify-content: space-between; }

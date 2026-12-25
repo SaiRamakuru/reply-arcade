@@ -1,0 +1,53 @@
+# The cities a grown-up can pick for the home page sky. State, then: city, the airport whose weather it shows, and where that is (used on the device only, for sunrise and sunset).
+Alabama: Birmingham KBHM 33.6 -86.7, Huntsville KHSV 34.6 -86.8, Mobile KMOB 30.7 -88.2, Montgomery KMGM 32.3 -86.4
+Alaska: Anchorage PANC 61.2 -150.0, Fairbanks PAFA 64.8 -147.9, Juneau PAJN 58.4 -134.6
+Arizona: Flagstaff KFLG 35.1 -111.7, Phoenix KPHX 33.4 -112.0, Tucson KTUS 32.1 -111.0
+Arkansas: Bentonville KXNA 36.3 -94.3, Little Rock KLIT 34.7 -92.2
+California: Bakersfield KBFL 35.4 -119.1, Fresno KFAT 36.8 -119.7, Los Angeles KLAX 33.9 -118.4, Oakland KOAK 37.7 -122.2, Orange County KSNA 33.7 -117.9, Riverside KRIV 33.9 -117.3, Sacramento KSMF 38.7 -121.6, San Diego KSAN 32.7 -117.2, San Francisco KSFO 37.6 -122.4, San Jose KSJC 37.4 -121.9
+Colorado: Colorado Springs KCOS 38.8 -104.7, Denver KDEN 39.8 -104.7
+Connecticut: Bridgeport KBDR 41.2 -73.1, Hartford KBDL 41.9 -72.7
+Delaware: Wilmington KILG 39.7 -75.6
+Florida: Fort Lauderdale KFLL 26.1 -80.2, Fort Myers KRSW 26.5 -81.8, Jacksonville KJAX 30.5 -81.7, Miami KMIA 25.8 -80.3, Orlando KMCO 28.4 -81.3, Tallahassee KTLH 30.4 -84.4, Tampa KTPA 28.0 -82.5
+Georgia: Atlanta KATL 33.6 -84.4, Augusta KAGS 33.4 -82.0, Savannah KSAV 32.1 -81.2
+Hawaii: Hilo PHTO 19.7 -155.1, Honolulu PHNL 21.3 -157.9, Kahului PHOG 20.9 -156.4
+Idaho: Boise KBOI 43.6 -116.2
+Illinois: Chicago KORD 42.0 -87.9, Peoria KPIA 40.7 -89.7, Springfield KSPI 39.8 -89.7
+Indiana: Evansville KEVV 38.0 -87.5, Fort Wayne KFWA 41.0 -85.2, Indianapolis KIND 39.7 -86.3, South Bend KSBN 41.7 -86.3
+Iowa: Cedar Rapids KCID 41.9 -91.7, Des Moines KDSM 41.5 -93.7
+Kansas: Topeka KTOP 39.1 -95.6, Wichita KICT 37.6 -97.4
+Kentucky: Lexington KLEX 38.0 -84.6, Louisville KSDF 38.2 -85.7
+Louisiana: Baton Rouge KBTR 30.5 -91.1, New Orleans KMSY 30.0 -90.3, Shreveport KSHV 32.4 -93.8
+Maine: Bangor KBGR 44.8 -68.8, Portland KPWM 43.6 -70.3
+Maryland: Baltimore KBWI 39.2 -76.7
+Massachusetts: Boston KBOS 42.4 -71.0, Worcester KORH 42.3 -71.9
+Michigan: Detroit KDTW 42.2 -83.3, Grand Rapids KGRR 42.9 -85.5, Lansing KLAN 42.8 -84.6
+Minnesota: Duluth KDLH 46.8 -92.2, Minneapolis KMSP 44.9 -93.2, Rochester KRST 43.9 -92.5
+Mississippi: Gulfport KGPT 30.4 -89.1, Jackson KJAN 32.3 -90.1
+Missouri: Kansas City KMCI 39.3 -94.7, Springfield KSGF 37.2 -93.4, St. Louis KSTL 38.8 -90.4
+Montana: Billings KBIL 45.8 -108.5, Helena KHLN 46.6 -112.0, Missoula KMSO 46.9 -114.1
+Nebraska: Lincoln KLNK 40.8 -96.8, Omaha KOMA 41.3 -95.9
+Nevada: Las Vegas KLAS 36.1 -115.2, Reno KRNO 39.5 -119.8
+New Hampshire: Concord KCON 43.2 -71.5, Manchester KMHT 42.9 -71.4
+New Jersey: Atlantic City KACY 39.5 -74.6, Newark KEWR 40.7 -74.2, Trenton KTTN 40.3 -74.8
+New Mexico: Albuquerque KABQ 35.0 -106.6, Santa Fe KSAF 35.6 -106.1
+New York: Albany KALB 42.7 -73.8, Buffalo KBUF 42.9 -78.7, New York City KJFK 40.6 -73.8, Rochester KROC 43.1 -77.7, Syracuse KSYR 43.1 -76.1
+North Carolina: Asheville KAVL 35.4 -82.5, Charlotte KCLT 35.2 -81.0, Greensboro KGSO 36.1 -79.9, Raleigh KRDU 35.9 -78.8, Wilmington KILM 34.3 -77.9
+North Dakota: Bismarck KBIS 46.8 -100.8, Fargo KFAR 46.9 -96.8
+Ohio: Cincinnati KCVG 39.0 -84.7, Cleveland KCLE 41.4 -81.9, Columbus KCMH 40.0 -82.9, Dayton KDAY 39.9 -84.2, Toledo KTOL 41.6 -83.8
+Oklahoma: Oklahoma City KOKC 35.4 -97.6, Tulsa KTUL 36.2 -95.9
+Oregon: Eugene KEUG 44.1 -123.2, Portland KPDX 45.6 -122.6, Salem KSLE 44.9 -123.0
+Pennsylvania: Allentown KABE 40.6 -75.4, Erie KERI 42.1 -80.2, Harrisburg KMDT 40.2 -76.8, Philadelphia KPHL 39.9 -75.2, Pittsburgh KPIT 40.5 -80.2
+Puerto Rico: San Juan TJSJ 18.4 -66.0
+Rhode Island: Providence KPVD 41.7 -71.4
+South Carolina: Charleston KCHS 32.9 -80.0, Columbia KCAE 33.9 -81.1, Greenville KGSP 34.9 -82.2
+South Dakota: Pierre KPIR 44.4 -100.3, Rapid City KRAP 44.0 -103.1, Sioux Falls KFSD 43.6 -96.8
+Tennessee: Chattanooga KCHA 35.0 -85.2, Knoxville KTYS 35.8 -84.0, Memphis KMEM 35.1 -90.0, Nashville KBNA 36.1 -86.7
+Texas: Amarillo KAMA 35.2 -101.7, Austin KAUS 30.2 -97.7, Corpus Christi KCRP 27.8 -97.5, Dallas KDFW 32.9 -97.0, El Paso KELP 31.8 -106.4, Houston KIAH 30.0 -95.4, Lubbock KLBB 33.7 -101.8, McAllen KMFE 26.2 -98.2, Midland KMAF 31.9 -102.2, San Antonio KSAT 29.5 -98.5
+Utah: Salt Lake City KSLC 40.8 -112.0, St. George KSGU 37.0 -113.5
+Vermont: Burlington KBTV 44.5 -73.2, Montpelier KMPV 44.2 -72.6
+Virginia: Norfolk KORF 36.9 -76.2, Richmond KRIC 37.5 -77.3, Roanoke KROA 37.3 -80.0
+Washington: Olympia KOLM 47.0 -122.9, Seattle KSEA 47.4 -122.3, Spokane KGEG 47.6 -117.5
+Washington, DC: Washington KDCA 38.8 -77.0
+West Virginia: Charleston KCRW 38.4 -81.6, Huntington KHTS 38.4 -82.6
+Wisconsin: Green Bay KGRB 44.5 -88.1, Madison KMSN 43.1 -89.3, Milwaukee KMKE 43.0 -87.9
+Wyoming: Casper KCPR 42.9 -106.5, Cheyenne KCYS 41.2 -104.8
