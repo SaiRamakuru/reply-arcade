@@ -87,7 +87,7 @@
       };
       let last = null;
       const pick = id => { if (R.over) return; if (ask) { if (id === ask) { const [x, y] = at(id); tags.insertAdjacentHTML("beforeend", `<path transform="translate(${x} ${y - 15}) scale(.9)" d="M0-9l2.700 6 6.500.6-5 4.300 1.600 6.400L0 5l-5.800 3.300 1.600-6.400-5-4.300 6.500-.6z" fill="#fff" stroke="${N}" stroke-width="1.500"/>`); return R.win(facts[(R.n + R.i) % facts.length]); } R.oops(`${S[id].name}. ${cap(id)} Keep looking.`); } };
-      const grab = el => BP.piece(el, { spots: ".kfs-s", can: () => !R.over && !ask, tap: x => { if (!x.classList.contains("held")) R.msg(clue(x.dataset.p)); }, drop: (s, x) => { const id = x.dataset.p, to = s.dataset.s; if (to === id) { last = id; return put(id); } R.oops(`That spot is for ${S[to].name}. ${clue(id)}`); } });
+      const grab = el => BP.piece(el, { spots: ".kfs-s", fits: (s, x) => s.dataset.s === x.dataset.p, reach: 12, can: () => !R.over && !ask, tap: x => { if (!x.classList.contains("held")) R.msg(clue(x.dataset.p)); }, drop: (s, x) => { const id = x.dataset.p, to = s.dataset.s; if (to === id) { last = id; return put(id); } R.oops(`That spot is for ${S[to].name}. ${clue(id)}`); } });
       tr.querySelectorAll(".kfs-p").forEach(grab);
       svg.addEventListener("click", e => { const s = e.target.closest(".kfs-s"); if (s && ask) pick(s.dataset.s); });
       svg.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target !== svg) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });

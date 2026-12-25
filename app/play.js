@@ -57,21 +57,27 @@
   let held = null;
   function hold(el) { if (held) held.classList.remove("held"); held = el; if (el) el.classList.add("held"); }
   function piece(el, o) {
-    /* o.spots: selector of the places it can go. o.drop(spot, el): put it there. o.fits(spot, el): is it the right place, so a near miss snaps onto it.
+    /* o.spots: selector of the places it can go. o.drop(spot, el): put it there. o.fits(spot, el): is it the right place, so a near miss snaps onto it (o.reach: how near, 46 px if not said).
        The piece rides above the finger, where a child can see it, and glides home when it is let go over nothing. */
     let sx = 0, sy = 0, on = false, moved = false, id = null, wasDrag = 0, k = 1, lift = 0, box = null;
     el.style.touchAction = "none"; el.classList.add("piece");
     el._piece = o;
     const put = (x, y, s) => { el.style.transform = `translate(${(x * k).toFixed(1)}px, ${(y * k).toFixed(1)}px) scale(${s})`; };
-    /* the spot under the piece or the finger; else the nearest one within reach, right ones first */
+    /* right ones first, when the game says which are right. Then the spot whose own shape is under the middle of the piece, or under the finger:
+       on a map, the box around one place lies over its neighbours. Else the nearest one within reach */
+    const under = p => {
+      if (!document.elementsFromPoint) return null;
+      for (const x of document.elementsFromPoint(p[0], p[1])) { if (el.contains(x)) continue; const s = x.closest(o.spots); if (s && s !== el && !s.contains(el)) return s; }
+      return null;
+    };
     const spotAt = (x, y) => {
       if (!box) return null;
       const pts = [[x, y], [box.left + box.width / 2 + x - sx, box.top + box.height / 2 + y - sy - lift]], all = [...document.querySelectorAll(o.spots)].filter(s => !s.contains(el) && s !== el);
       const far = s => { const b = s.getBoundingClientRect(); return Math.min(...pts.map(p => Math.hypot(Math.max(b.left - p[0], 0, p[0] - b.right), Math.max(b.top - p[1], 0, p[1] - b.bottom)))); };
       const near = (l, d) => l.map(s => [far(s), s]).filter(q => q[0] <= d).sort((a, b) => a[0] - b[0]).map(q => q[1]);
-      const good = o.fits ? near(all.filter(s => o.fits(s, el)), 46) : [];
+      const good = o.fits ? near(all.filter(s => o.fits(s, el)), o.reach || 46) : [];
       if (good.length) { const c = s => { const b = s.getBoundingClientRect(); return Math.hypot(b.left + b.width / 2 - pts[1][0], b.top + b.height / 2 - pts[1][1]); }; return good.sort((a, b) => c(a) - c(b))[0]; }
-      return near(all, o.fits ? 0 : 40)[0] || null;
+      return under(pts[1]) || under(pts[0]) || near(all, o.fits ? 0 : 40)[0] || null;
     };
     let lit = null; const light = s => { if (s === lit) return; if (lit) lit.classList.remove("over"); lit = s; if (s) s.classList.add("over"); };
     el.addEventListener("pointerdown", e => {
