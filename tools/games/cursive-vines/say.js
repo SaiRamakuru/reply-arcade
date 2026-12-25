@@ -1,0 +1,2 @@
+const src = require("fs").readFileSync(__dirname + "/../../../games/cursive-vines/game.js", "utf8");
+module.exports = () => ["Trace the word on the tag.", "Keep it flowing.", ...[...src.matchAll(/(?:mammal|bird|bug|fish|scale|spider|plant|fruit|planet|star|rock|ice|magnet|heart|gear): "([A-Z][^"]+)"/g)].map(m => m[1]), "Slide back to the pickle.", "Now the dots and crosses.", "Watch how the letters join.", ...[...src.matchAll(/\["([a-z]+)", "([^"]+)"\]/g)].flatMap(m => [`Trace the word ${m[1]}.`, m[2]])];

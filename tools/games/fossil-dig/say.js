@@ -1,0 +1,8 @@
+module.exports = () => [
+  "Something is under the sand. Rub to brush it away.", "Another dig. Brush the sand away.", "What was this place long ago?", "The clue points to this one. Tap it.",
+  "A coiled seashell, high on a mountain!", "Coiled shells like this lived in the sea.", "Seashells on a mountain mean it was once a sea floor.", "A seashell, in the middle of a desert!", "This shell grew in the sea.", "Seashells in a desert mean the sea was once here.", "A trilobite, high on a mountain!", "Trilobites lived in the sea.", "Even the top of the tallest mountain has sea fossils.",
+  "Wood turned to stone, in a dry desert!", "Big trees need lots of water.", "Stone logs in a desert show a forest once grew there.", "A palm leaf, in a cold, snowy place!", "Palms grow where it's warm.", "A palm fossil means it was once warm and wet here.", "A fern, in a dry desert!", "Ferns like warm, damp places.", "Ferns in the rock mean it was once damp and green.",
+  "Three jaws from long ago are hiding here. Brush them out.", "Three jaws! Look at the teeth. Give each one its dinner.", "Flat teeth grind up plants.", "Sharp teeth slice meat.", "Some sharp and some flat. That jaw could eat both.", "Teeth tell you what an animal ate.",
+  "A cliff of rock layers. Brush out every fossil.", "Mud piles up a layer at a time. Tap the fossils from oldest to youngest.", "Another layer is under that one. It was there first.", "The deeper the layer, the older the fossil.",
+  "Two cliffs, one river. Brush out the fossils on the right.", "Which layer on the right is as old as the one with the arrow?", "Height won't tell you here. Look for the same fossil.", "The fossils match. Tap this one.", "Same fossil, same age. That's how layers far apart are matched."
+];

@@ -1,0 +1,13 @@
+{
+ "age": "sprout",
+ "key": "ttb",
+ "title": "Trace the Brine",
+ "skill": "First lines",
+ "about": "Slide a finger along lines, waves, zigzags and loops to bring the brine home. Gets hands ready to write, for ages 4 to 6.",
+ "line": "Slide the brine along lines, waves and loops.",
+ "verb": "Slide",
+ "kind": "letters",
+ "uses": [
+  "trace"
+ ]
+}

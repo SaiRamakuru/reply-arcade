@@ -145,8 +145,13 @@
     if (sw.addEventListener) sw.addEventListener("message", function (e) {
       if (e.data && e.data.version && e.data.version !== mine && !touched && !document.body.classList.contains("playing") && !el("setup")) location.reload();
     });
+    /* the voice is big, so only the ages of the children here are saved ahead. Any other game's voice is saved when it is opened */
+    var ages = function () {
+      var F = window.BPFam, G = window.BPGo, l = F.kids().map(function (k) { return G.lane(k.age); }).concat(document.body.getAttribute("data-age") || "").map(function (a) { return a === "little" ? "sprout" : a; });
+      l = l.filter(function (a, i) { return a && l.indexOf(a) === i; }); return l.length ? l : ["sprout"];
+    };
     window.addEventListener("load", function () { sw.register(HOME + "sw.js").then(function (r) { reg = r; return sw.ready; }).then(function (r) {
-      if (r && r.active && !(navigator.connection && navigator.connection.saveData)) setTimeout(function () { r.active.postMessage("save-voice"); }, 4000);
+      if (r && r.active && !(navigator.connection && navigator.connection.saveData)) setTimeout(function () { r.active.postMessage({ voice: ages() }); }, 4000);
     }).catch(function () {}); });
   }
 

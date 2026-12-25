@@ -1,0 +1,3 @@
+{ "age": "gherkin", "key": "gff", "title": "Flag Factory", "skill": "Fractions of a shape, countries",
+  "about": "Cut cloth into equal parts and dye real flags, then find their countries. For ages 7 to 9.",
+  "line": "Cut equal parts, dye real flags, send them home.", "verb": "Make", "kind": "maps", "uses": ["worldmap", "flags"] }

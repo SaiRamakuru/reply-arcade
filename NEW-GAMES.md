@@ -100,3 +100,11 @@ node tools/test/voice.js
 And open `tools/test/touch.html#360,560|<slug>` and `#384,750|<slug>` in a browser: it plays pretend fingers, and checks that nothing scrolls or hides. `#384,750|show|<slug>:1,<slug>:2l3` shows rounds side by side to look at.
 
 Work on a branch of this repo named `games/<batch>`. Don't push to `main`: once the app is live, `main` is what children see.
+
+## Pieces games share
+- `app/pics.js` (`"uses": ["pics"]`): 82 small drawings. `BP.pic("bee")` is a whole svg, `BP.picAt("bee", x, y, size)` goes inside a scene, `BP.pics` lists the names. Add to it rather than drawing a second bee.
+- `app/trace.js` (`"uses": ["trace"]`): `BP.trace(R, {...})` follows a finger along letters, numbers or any path, `BP.letter("a", x, y, s)` draws a plain school letter, `BP.joined("leaf")` joined writing. `tools/test/finger.js` plays it.
+- `tools/voice/list.js <slug>` writes `lines.json` from what the game says while played, plus `tools/games/<slug>/say.js`, a list of every line it could say.
+- `app/worldmap.js` (`"uses": ["worldmap"]`): the world from Natural Earth. `BP.geo.list` is the 193 UN members `{ id, name, cont, at, cap, capAt }` (cap only for the 81 whose capital the games may ask), `shape(id)` outlines, `cont.af` a whole continent, `BOX.af` its frame. Ways to draw: `region(box, x, y, w, h)`, `world(x, y, w)`, `mercator(x, y, w)`, `globe(lon, lat, r, cx, cy)`; each has `path(shape)` and `xy(lon, lat)`. Phones set to India get India's official outline by themselves. Never ask about borders, or about land that isn't in the list.
+- `app/usmap.js` (`"uses": ["usmap"]`): the 50 states, `BP.us.list` `{ id, name, region, cap, at, d }`.
+- `tools/maps/` made both from the source files.

@@ -1,0 +1,6 @@
+const fs = require("fs"), src = fs.readFileSync(__dirname + "/../../../games/country-jigsaw/game.js", "utf8"), vm = require("vm"), w = { BP: {} };
+const map = fs.readFileSync(__dirname + "/../../../app/worldmap.js", "utf8"), names = JSON.parse("{" + map.match(/"c":\{.*?\]\}/s)[0] + "}").c;
+const READ = { DRC: "Dee Are Congo." }, land = src.slice(src.indexOf("const LAND"), src.indexOf("const nums")), ids = [...land.matchAll(/"((?:[A-Z]{3} )+[A-Z]{3})"/g)].flatMap(m => m[1].split(" "));
+module.exports = () => ["It touches", "I touch", "That spot is for", "That is", "Yes", "It has sea all around.", "Tap a piece to hear its neighbors.", "The borders are gone.", "Only names now.",
+  ...["Africa", "South America", "Europe", "Asia"].flatMap(c => [`Fill in ${c}.`, `Place these in ${c}.`, `Place each one in ${c}.`, `You know your way around ${c}.`]), "Rivers, coasts and neighbors give a country away.", "Coasts and corners are the easiest clues to match.", "Each country you place is a clue for the next one.", "You placed those by their neighbors alone.",
+  ...ids.map(id => (["GBR", "PHL"].includes(id) ? "The " : "") + names[id][0] + "." + (id === "COD" ? "|" + READ.DRC : "")), ...[...land.matchAll(/: "([^"]+)"/g)].map(m => m[1])];

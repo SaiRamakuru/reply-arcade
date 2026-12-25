@@ -1,0 +1,27 @@
+{
+ "cubes": [
+  "Now listen to this word. Cubes.",
+  0.9,
+  -1
+ ],
+ "long": [
+  "Now listen to this word. Long.",
+  0.9,
+  -1
+ ],
+ "packed": [
+  "Now listen to this word. Packed!",
+  0.9,
+  -1
+ ],
+ "tall": [
+  "Now listen to this word. Tall.",
+  0.9,
+  -1
+ ],
+ "wide": [
+  "Now listen to this word. Wide.",
+  0.9,
+  -1
+ ]
+}

@@ -1,0 +1,3 @@
+{ "age": "sprout", "key": "prm", "title": "Room Map", "skill": "What a map is",
+  "about": "Fly up to see a room from above, then use its map to find a jar. For ages 4 to 6.",
+  "line": "See a room from above and use its map.", "verb": "Fly up", "kind": "maps", "uses": ["pics"] }

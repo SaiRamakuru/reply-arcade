@@ -1,0 +1,13 @@
+{
+ "age": "sprout",
+ "key": "ltw",
+ "title": "Letter Twins",
+ "skill": "Big and small letters",
+ "about": "Put each small letter lid on the jar with its big letter. For ages 4 to 6.",
+ "line": "Match small letters to their big twins.",
+ "verb": "Match",
+ "kind": "letters",
+ "uses": [
+  "trace"
+ ]
+}

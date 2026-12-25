@@ -92,13 +92,14 @@ START = [("pickle-jar-count", "Count pickles into a jar"), ("pickle-pizza", "Cut
 TOP = ["pickle-jar-count", "robot-pickle-path", "circuit-pickle", "pickle-paint-lab", "pickle-pizza", "pickle-orbit"]  # our own picks: the app doesn't track what children play
 BY = {g[0]: g for g in ALL}
 # the order of the journey comes from tools/path.txt; games not built yet are skipped
-PATH, lid = {}, None
+PATH, QUIZ, lid = {}, {}, None
 for line in open(f"{ROOT}/tools/path.txt"):
     line = line.split("#")[0].strip()
     if line.startswith("["): lid = line[1:-1]; PATH[lid] = []
+    elif line.startswith("quiz "): QUIZ[lid] = line[5:]  # not a game on the path: it comes after every fifth one
     elif line and line in BY: PATH[lid].append(line)
 for lid, _, _, games in LANES:
-    assert sorted(PATH[lid]) == sorted(g[0] for g in games), f"tools/path.txt and the {lid} games differ: {set(PATH[lid]) ^ {g[0] for g in games}}"
+    all_ = PATH[lid] + [q for q in [QUIZ.get(lid)] if q]; assert sorted(all_) == sorted(g[0] for g in games), f"tools/path.txt and the {lid} games differ: {set(all_) ^ {g[0] for g in games}}"
 
 def head(title, desc, path, up, extra="", net="'none'"):
     share = f'<link rel="canonical" href="{SITE}{path}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n' if SITE else ""
@@ -309,7 +310,7 @@ def icons():
 if __name__ == "__main__":
     if "--icons" in sys.argv: icons()
     put("app/hills.svg", scene.hills()); put("app/sky.css", sky.css()); put("app/cities.js", sky.cities())
-    put("app/path.js", "/* Written by tools/build.py: the order of the journey for each age. */\nwindow.BPPath = " + json.dumps({k: [[s, BY[s][2]] for s in v] for k, v in PATH.items()}, ensure_ascii=False) + ";\n")
+    put("app/path.js", "/* Written by tools/build.py: the order of the journey for each age. */\nwindow.BPPath = " + json.dumps({k: [[s, BY[s][2]] for s in v] for k, v in PATH.items()}, ensure_ascii=False) + ";\n/* a quick quiz for this age, after every fifth game */\nwindow.BPQuiz = " + json.dumps({k: [s, BY[s][2]] for k, s in QUIZ.items()}, ensure_ascii=False) + ";\n")
     code = sorted([f for f in glob.glob(f"{ROOT}/app/*") if os.path.isfile(f)] + glob.glob(f"{ROOT}/games/*/*.js") + glob.glob(f"{ROOT}/tools/*.py") + [f"{ROOT}/tools/sw.src.js"])
     puppy_css()
     V = hashlib.sha256(b"".join(open(f, "rb").read() for f in code)).hexdigest()[:10]
@@ -322,7 +323,7 @@ if __name__ == "__main__":
         "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
     files = ["index.html", "privacy.html", "games/index.html", "stars/index.html", "manifest.webmanifest"] + sorted(os.path.relpath(f, ROOT) for p in ("app/*", "app/fonts/*", "icons/*", "games/*/*") for f in glob.glob(f"{ROOT}/{p}") if os.path.isfile(f) and not f.endswith("og.png"))
     talk = [f for f in files if f.endswith("/voice.js")]; files = [f for f in files if f not in talk]
-    put("sw.js", open(f"{ROOT}/tools/sw.src.js").read().replace("__V__", V).replace("__FILES__", json.dumps(files)).replace("__TALK__", json.dumps({f: mark(f) for f in talk})))
+    put("sw.js", open(f"{ROOT}/tools/sw.src.js").read().replace("__V__", V).replace("__FILES__", json.dumps(files)).replace("__TALK__", json.dumps({f: mark(f) for f in talk})).replace("__AGE__", json.dumps({s: AGE[s] for s in sorted(AGE)})))
     put("version.txt", V)  # what the site says it is right now. The offline worker checks it before it shows a newer page
     mb = lambda l: round(sum(os.path.getsize(f"{ROOT}/{f}") for f in l) / 1048576, 1)
     print(len(ALL), "games, version", V, "| saved for offline play:", len(files), "files", mb(files), "MB, then voice", len(talk), "files", mb(talk), "MB")

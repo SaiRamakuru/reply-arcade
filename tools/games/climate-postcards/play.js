@@ -1,0 +1,1 @@
+module.exports = () => g => { if (g.R.sol.match) { for (let k = 0; k < 3; k++) { const [a, b] = g.R.sol.match(); g.click(a); g.click(b); } return; } g.slide(g.$("#ctl input"), g.R.sol.m); g.press("This month"); g.click(g.$(`.cp-s[data-t="${g.R.sol.pic}"]`)); g.click(g.$(`.cp-p[data-k="${g.R.sol.pin}"]`)); };

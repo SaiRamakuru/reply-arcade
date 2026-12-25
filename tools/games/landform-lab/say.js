@@ -1,0 +1,2 @@
+const src = require("fs").readFileSync(__dirname + "/../../../games/landform-lab/game.js", "utf8"), upTo = src.slice(0, src.indexOf("const mix"));
+module.exports = () => [...[...upTo.matchAll(/(?:say: \[|win: |AT = |ENDS = )"([^"]+)"/g)].map(m => m[1]), ...[...upTo.matchAll(/say: \["[^"]+", "([^"]+)"/g)].map(m => m[1]), "Here's one. Press Check.", ...[...src.slice(src.indexOf("function read"), src.indexOf("const mix")).matchAll(/"([A-Z][^"]+[.!])"/g)].map(m => m[1])];

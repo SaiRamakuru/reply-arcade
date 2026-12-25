@@ -1,0 +1,3 @@
+{ "age": "sprout", "key": "sdnp", "title": "Day and Night Pickle", "skill": "Day and night",
+  "about": "Turn the Earth to bring Pickle into the light or the dark. For ages 4 to 6.",
+  "line": "Turn the Earth to make day or night.", "verb": "Turn", "kind": "science", "uses": ["pics"] }

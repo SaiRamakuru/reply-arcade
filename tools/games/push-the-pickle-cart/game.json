@@ -1,0 +1,3 @@
+{ "age": "sprout", "key": "sppc", "title": "Push the Pickle Cart", "skill": "Pushes and pulls",
+  "about": "Push, pull and bump a cart until it stops at home. For ages 4 to 6.",
+  "line": "Push the cart so it stops at home.", "verb": "Push", "kind": "science", "uses": ["pics"] }

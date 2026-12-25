@@ -1,0 +1,3 @@
+{ "age": "dill", "key": "kcq", "title": "Capital Quest", "skill": "World capitals and map clues",
+  "about": "Use latitude, distance, direction and neighbors to find one capital. For ages 10 to 12.",
+  "line": "Track down a capital from map clues.", "verb": "Search", "kind": "maps", "uses": ["worldmap"] }

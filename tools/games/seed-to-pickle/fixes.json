@@ -1,0 +1,62 @@
+{
+ "butterfly": [
+  "Now listen to this word. Butterfly.",
+  0.9,
+  -1
+ ],
+ "caterpillar": [
+  "Now listen to this word. Caterpillar.",
+  0.9,
+  -1
+ ],
+ "chick": [
+  "Now listen to this one. Chick.",
+  0.86,
+  -1
+ ],
+ "chrysalis": [
+  "Now listen to this word. Chrysalis.",
+  0.9,
+  -1
+ ],
+ "froglet": [
+  "Now listen to this word. Froglet.",
+  0.9,
+  -1
+ ],
+ "hatching": [
+  "Now listen to this word. Hatching.",
+  0.9,
+  -1
+ ],
+ "hen": [
+  "Now listen to this word. Hen.",
+  0.9,
+  -1
+ ],
+ "seed": [
+  "Now listen to this word. Seed.",
+  0.9,
+  -1
+ ],
+ "sprout": [
+  "Now listen to this word. Sprout.",
+  0.9,
+  -1
+ ],
+ "tadpole": [
+  "Now listen to this word. Tadpole.",
+  0.9,
+  -1
+ ],
+ "vine": [
+  "Now listen to this word. Vine.",
+  0.9,
+  -1
+ ],
+ "ripe fruit": [
+  "/nˈaʊ lˈɪsən tə ðɪs wˈɜːd. ɹˈaɪp fɹˈuːt./",
+  0.9,
+  -1
+ ]
+}

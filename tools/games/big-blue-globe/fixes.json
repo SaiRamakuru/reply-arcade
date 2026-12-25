@@ -1,0 +1,12 @@
+{
+ "land": [
+  "Now listen to this word. Land!",
+  0.9,
+  -1
+ ],
+ "sea": [
+  "Now listen to this word. Sea!",
+  0.9,
+  -1
+ ]
+}

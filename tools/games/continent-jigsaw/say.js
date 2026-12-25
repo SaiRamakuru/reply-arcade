@@ -1,0 +1,3 @@
+const fs = require("fs"), src = fs.readFileSync(__dirname + "/../../../games/continent-jigsaw/game.js", "utf8"), C = ["North America", "South America", "Europe", "Africa", "Asia", "Oceania", "Antarctica"];
+module.exports = () => ["Where will the balloon land?", "Look at the compass.", "The balloon is there now.", "Follow the wind.", ...C.map(c => c + "."), ...C.map(c => c + " goes there."), ...["Pacific", "Atlantic", "Indian", "Southern", "Arctic"].map(o => `That is the ${o} Ocean.`), ...["north", "south", "east", "west"].flatMap(w => [`The wind blows ${w}.`, `That would be ${w}.`]),
+  ...[...src.matchAll(/"([A-Z][^"<>`${}]*[.?])"/g)].map(m => m[1])];

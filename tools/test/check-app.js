@@ -43,11 +43,16 @@ const go=()=>{try{p.$("#su-go").click()}catch(e){}};
 p.$("#su-name").value="Ana";go();ok("asks for the age",/age/.test(p.$("#su-msg").textContent)&&p.w.BPFam.kids().length===0);
 p.$('#su-age [data-v="3"]').click();ok("a word for 2 and 3 year olds",!p.$("#su-little").hidden);p.$('#su-age [data-v="8"]').click();p.$('#su-sex [data-v="g"]').click();p.$('#su-sex [data-v="g"]').click();p.$('#su-min [data-v="30"]').click();go();
 let g=p.w.BPGo;ok("saved: age, no boy or girl, 30 minutes",p.w.BPFam.now().age===8&&!p.w.BPFam.now().sex&&g.play().m===30&&!g.up());
-ok("path for 8 starts in the garden",g.next().slug==="gherkin-garden"&&g.next().of===10);g.done("gherkin-garden",1,3);ok("then the robot",g.next().slug==="robot-pickle-path");
-g.done("pickle-pizza",4,4);["robot-pickle-path","gherkin-grand-ramp","bridge-the-brine"].forEach(x=>g.done(x,3,3));ok("a weak set comes back a jar later",g.next().slug==="pickle-patch"&&(g.done("pickle-patch",4,4),g.next().slug==="gherkin-garden"&&g.next().back));
-g.done("gherkin-garden",3,3);let seen=[];while(seen.length<4){seen.push(g.next().slug);g.done(g.next().slug,3,3)}ok("a game picked freely counts, so pizza is not repeated",!seen.includes("pickle-pizza")&&seen[0]==="gherkin-magnet-pier");
-g.done("bbl",1,3);ok("another age's game leaves the path alone",g.next().slug===(seen.at(-1)==="stack-a-pickle"?"gherkin-garden":"stack-a-pickle"));
+const PL=p.w.BPPath.gherkin.map(x=>x[0]); // read from the path itself, so a new game never breaks these
+ok("path for 8 starts with its first game",g.next().slug===PL[0]&&g.next().of===PL.length);g.done(PL[0],1,3);ok("then the second",g.next().slug===PL[1]);
+g.done(PL[7],4,4);[1,2,3].forEach(k=>g.done(PL[k],3,3));const Z=p.w.BPQuiz.gherkin[0];ok("a quick quiz after the fifth game, not counted",!PL.includes(Z)&&g.next().slug===Z&&g.next().quiz===true&&g.next().at===5);p.save();{const h=page("index.html");ok("home offers the quiz",h.$("#ph-cont-t").textContent===p.w.BPQuiz.gherkin[1]&&/quiz/.test(h.$("#ph-cont-d").textContent)&&h.$("#ph-cont").href.includes(Z))}g.done(Z,2,5);ok("one quiz, then the path again",g.next().slug!==Z);
+ok("a weak set comes back a jar later",g.next().slug===PL[4]&&(g.done(PL[4],4,4),g.next().slug===PL[0]&&g.next().back));
+g.done(PL[0],3,3);let seen=[];while(seen.length<4){seen.push(g.next().slug);g.done(g.next().slug,3,3)}ok("a game picked freely counts, so it is not repeated",!seen.includes(PL[7])&&seen[0]===PL[5]);
+const nx=g.next().slug;g.done("brine-bubbles",1,3);ok("another age's game leaves the path alone",g.next().slug===nx);
 g.rest();p.save();p=page("index.html");ok("home rests when play time is over",p.w.document.body.classList.contains("resting")&&/rest, Ana/.test(p.$("#back-h").textContent)&&!p.$("#ph-cont").hasAttribute("href"));
 p.$("[data-setup]").click();ok("more time needs the grown-up check",!p.$("#setup")&&p.$("#bp-gate").classList.contains("open"));p.$("#bp-gate-in").value=Object.keys(W).find(k=>p.$("#bp-gate-q").textContent.includes(W[k]));p.$("#bp-gate-ok").click();ok("then one tap on Start",!!p.$("#setup")&&p.$("#su-kid").hidden&&p.$('#su-min [aria-pressed="true"]').textContent==="30");go();ok("and play goes on",!p.w.BPGo.resting());
+// a child who already has a path from before the new games keeps it all
+{const kid={id:"old1",name:"Old",pic:0,age:5};store={"bp.kids":JSON.stringify([kid]),"bp.kid":"old1","bp.k.old1.pjc.total":"12","bp.k.old1.pjc.d3":"7","bp.k.old1.path":JSON.stringify({lane:"sprout",did:["pickle-jar-count","float-or-sink","pickle-shape-builder","pickle-pattern-train","pickle-paint-lab"],trip:2,n:14,again:[{s:"float-or-sink",at:12}]})};
+const o=page("index.html"),x=o.w.BPGo.next();ok("an older path carries on: name, stars, place",o.$("#back-h").textContent==="Welcome back, Old"&&/12 stars/.test(o.$("#all-stars-n").textContent)&&x.back&&x.slug==="float-or-sink"&&o.w.BPGo.level()===2);o.w.BPGo.done("float-or-sink",3,3);ok("then the first game not done yet, new ones too",o.w.BPGo.next().slug==="trace-the-brine"&&o.w.BPGo.next().of===29);}
 // the offline worker has its own test: worker.js
 if(wrong)process.exitCode=1;

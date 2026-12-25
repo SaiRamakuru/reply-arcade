@@ -1,0 +1,10 @@
+{
+ "age": "dill",
+ "key": "mbb",
+ "title": "Box Builder",
+ "skill": "Volume",
+ "about": "Pack crates with cubes layer by layer to find how much a box holds. For ages 10 to 12.",
+ "line": "Pack crates with cubes, layer by layer.",
+ "verb": "Build",
+ "kind": "numbers"
+}

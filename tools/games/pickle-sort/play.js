@@ -1,0 +1,1 @@
+module.exports = ({ opt }) => g => { if (typeof g.R.sol === "string") opt(g, ["by color", "by size", "by pattern"][g.R.n % 3]); for (const [a, b] of g.R.sol()) { g.click(g.$(a)); g.click(g.$(b + " rect")); } if (g.R.want) g.click(g.$(`.col[data-v="${g.R.want}"] rect`)); else opt(g, g.R.sol); };

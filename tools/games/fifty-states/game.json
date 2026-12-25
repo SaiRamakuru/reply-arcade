@@ -1,0 +1,3 @@
+{ "age": "gherkin", "key": "kfs", "title": "Fifty States", "skill": "US states and regions",
+  "about": "Put state stickers onto a road map, one region at a time, and remember a capital. For ages 7 to 9.",
+  "line": "Put the US states back on the map.", "verb": "Place", "kind": "maps", "uses": ["usmap"] }

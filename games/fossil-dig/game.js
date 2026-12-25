@@ -1,0 +1,118 @@
+/* Fossil Dig (Gherkin, ages 7 to 9): brush the sand away, then work out what lived there from what turned up. */
+(function () {
+  "use strict";
+  const BP = window.BP, N = BP.NAVY, W = 340, B = "#F7ECD6", SH = "#E3D0AC", j = 'stroke-linejoin="round" stroke-linecap="round"';
+  const p = (d, f, w) => `<path d="${d}" fill="${f || "none"}" stroke="${N}" stroke-width="${w || 3}" ${j}/>`;
+  // fossils, each in a 64 x 64 box
+  const FO = {
+    ammonite: () => BP.picG("fossil"),
+    trilobite: () => p("M32 4q20 2 20 22v14q0 18-20 20-20-2-20-20V26Q12 6 32 4z", B) + p("M12 24q20 10 40 0M12 32q20 9 40 0M12 40q20 9 40 0M15 48q17 8 34 0M25 27q-3 16 2 31M39 27q3 16-2 31", "none", 2.4) + p("M18 14q3-3 6 0M40 14q3-3 6 0", "none", 3),
+    clam: () => p("M32 58Q6 46 6 26 14 8 32 8t26 18q0 20-26 32z", B) + p("M32 58V9M32 58L20 12M32 58L44 12M32 58L10 20M32 58L54 20", "none", 2.4) + p("M24 58h16", "none", 5),
+    fern: () => p("M32 61Q34 30 32 4", "none", 3) + [12, 21, 30, 39, 48].map((y, k) => { const w = 9 + k * 3.6; return p(`M32 ${y + 4}q${-w * .6}-9 ${-w}-7 1 8 ${w} 7zM32 ${y + 4}q${w * .6}-9 ${w}-7-1 8-${w} 7z`, B, 2.4); }).join(""),
+    palm: () => p("M32 62V38", "none", 4) + p("M32 40L4 34l8-6L4 16l14 4-2-14 10 10 6-12 6 12 10-10-2 14 14-4-8 12 8 6z", B) + p("M32 40L14 27M32 40L20 18M32 40V12M32 40l12-22M32 40l18-13", "none", 2.2),
+    wood: () => p("M10 12q22-8 44 0l4 40q-26 10-52 0z", B) + p("M22 34q0-9 10-9t10 9-10 9-10-9zM28 34q0-3 4-3t4 3-4 3-4-3zM15 16l-2 34M49 16l2 34M20 13l1 8M43 13l-1 8M22 54l1-7M42 54l-1-7", "none", 2.4),
+    print: () => p("M32 60q-10-2-8-14L12 30q-6-10-4-14 6 0 10 10l8 8q-2-18 6-30 8 12 6 30l8-8q4-10 10-10 2 4-4 14L40 46q2 12-8 14z", SH),
+    tusk: () => p("M8 12q-2 40 26 44 22 2 24-26-6 14-20 14Q18 44 20 10q-6-4-12 2z", B) + p("M9 22q6 2 11 0M13 36q6 1 10-3", "none", 2.2),
+    flat: () => p("M4 14q28-10 56 0v16H4z", B) + p("M6 30h12v16q-6 3-12 0zM19 30h12v18q-6 3-12 0zM32 30h12v18q-6 3-12 0zM45 30h13v16q-6 3-13 0z", "#FFFDF8", 2.6) + p("M9 42h6M22 44h6M35 44h6M48 42h6", "none", 2),
+    sharp: () => p("M4 14q28-10 56 0v16H4z", B) + p("M5 29h14l-8 20zM19 29h13l-6 25zM32 29h13l-5 25zM45 29h14l-5 20z", "#FFFDF8", 2.6),
+    mixed: () => p("M4 14q28-10 56 0v16H4z", B) + p("M4 30h9v9q-4 2-9 0zM13 29h13l-6 24z", "#FFFDF8", 2.6) + p("M27 30h15v14q-7 3-15 0zM43 30h16v14q-8 3-16 0z", "#FFFDF8", 2.6) + p("M31 40h7M47 40h8", "none", 2)
+  };
+  const at = (n, x, y, s, t) => `<g transform="translate(${x - s / 2} ${y - s / 2}) scale(${s / 64})${t ? ` rotate(${t} 32 32)` : ""}">${FO[n]()}</g>`;
+  // postcards of long ago, each 100 x 60
+  const PC = {
+    sea: ["a sea", `<rect width="100" height="60" fill="#BFDDE9"/><path d="M0 14q12-6 25 0t25 0 25 0 25 0v46H0z" fill="#8FBFDC"/><path d="M0 52q30-8 60-2t40-3v13H0z" fill="#EAD9B5"/>` + ["fish", 32, 32, 26, "fish", 72, 36, 20]],
+    forest: ["a rainy forest", `<rect width="100" height="60" fill="#E4EFE0"/><path d="M0 46q50-10 100 0v14H0z" fill="#8DB87A"/><path d="M22 50V22M50 52V14M80 50V24" stroke="#A8835F" stroke-width="5"/><path d="M22 24q-16-8-18 6 10-6 18-6zM22 24q14-10 18 4-10-4-18-4zM22 22q-6-12-16-8 10 2 16 8zM50 16q-18-10-22 6 12-6 22-6zM50 16q18-10 22 6-12-6-22-6zM80 26q-16-8-18 6 10-6 18-6zM80 26q14-10 18 4-10-4-18-4z" fill="#7FA372" stroke="#3E5C76" stroke-width="2" stroke-linejoin="round"/><path d="M12 6l-3 8M36 4l-3 8M66 5l-3 8M92 6l-3 8M44 36l-3 7M66 34l-3 7" stroke="#7FB2D4" stroke-width="2.500" stroke-linecap="round"/>`],
+    ice: ["an icy plain", `<rect width="100" height="60" fill="#DCEBF5"/><path d="M0 34l22-16 16 14 20-20 24 20 18-10v38H0z" fill="#fff" stroke="#3E5C76" stroke-width="2.200" stroke-linejoin="round"/><path d="M0 46q50-10 100 0v14H0z" fill="#F4FAFD"/><path d="M14 8v6M11 11h6M46 6v6M43 9h6M86 10v6M83 13h6" stroke="#7FB2D4" stroke-width="2.200" stroke-linecap="round"/>`],
+    desert: ["a dry desert", `<rect width="100" height="60" fill="#FBF0D4"/><path d="M0 40q30-16 56-4 22-10 44 0v24H0z" fill="#EBCB92"/><circle cx="82" cy="14" r="8" fill="#F6DE8D" stroke="#3E5C76" stroke-width="2.200"/><path d="M30 46V20M30 36h-9v-8M30 40h9v-9" stroke="#3E5C76" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M30 46V20M30 36h-9v-8M30 40h9v-9" stroke="#8DB87A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`]
+  };
+  // where the dig is today, the fossil, what it shows, what to ask, why, the line to keep
+  const mt = `<rect width="${W}" height="330" fill="#DCEBF5"/><path d="M-10 120L70 14l52 66 60-60 80 78 30-30 60 60v60H-10z" fill="#9FB3C2" stroke="${N}" stroke-width="3" stroke-linejoin="round"/><path d="M70 14l-24 32 14-4 10 10 12-10 14 6zM182 20l-28 28 16-3 12 10 12-8 18 4z" fill="#fff" stroke="${N}" stroke-width="2.500" stroke-linejoin="round"/><path d="M0 92q170-22 340 0v240H0z" fill="#CDB28A"/>`;
+  const ds = `<rect width="${W}" height="330" fill="#FBF0D4"/><circle cx="286" cy="34" r="17" fill="#F6DE8D" stroke="${N}" stroke-width="3"/><path d="M24 92V50h54v42M96 92V34h46v58M200 92V60h40v32" fill="#E0A988" stroke="${N}" stroke-width="3" stroke-linejoin="round"/><path d="M24 64h54M96 50h46M96 66h46M200 74h40" stroke="#C98F70" stroke-width="3"/><path d="M0 90q170-16 340 0v242H0z" fill="#DDBD84"/>`;
+  const sn = `<rect width="${W}" height="330" fill="#E6EFF5"/><path d="M0 92V60q40-20 90-6 60-34 120-4 60-20 130 8v34z" fill="#fff" stroke="${N}" stroke-width="3" stroke-linejoin="round"/><path d="M40 24v10M35 29h10M130 16v10M125 21h10M226 22v10M221 27h10M300 14v10M295 19h10" stroke="#7FB2D4" stroke-width="3" stroke-linecap="round"/><path d="M0 88q170-16 340 0v244H0z" fill="#C7B79A"/>`;
+  const SITE = [[
+    [mt, "ammonite", "sea", "A coiled seashell, high on a mountain!", "Coiled shells like this lived in the sea.", "Seashells on a mountain mean it was once a sea floor."],
+    [ds, "clam", "sea", "A seashell, in the middle of a desert!", "This shell grew in the sea.", "Seashells in a desert mean the sea was once here."],
+    [mt, "trilobite", "sea", "A trilobite, high on a mountain!", "Trilobites lived in the sea.", "Even the top of the tallest mountain has sea fossils."]
+  ], [
+    [ds, "wood", "forest", "Wood turned to stone, in a dry desert!", "Big trees need lots of water.", "Stone logs in a desert show a forest once grew there."],
+    [sn, "palm", "forest", "A palm leaf, in a cold, snowy place!", "Palms grow where it's warm.", "A palm fossil means it was once warm and wet here."],
+    [ds, "fern", "forest", "A fern, in a dry desert!", "Ferns like warm, damp places.", "Ferns in the rock mean it was once damp and green."]
+  ]];
+  BP.run({
+    key: "vfd", title: "Fossil Dig", per: 5, grace: 2,
+    how: [["🖌️", "Rub the sand to brush it away."], ["🔎", "Look closely at what turns up."], ["🗺️", "Use it as a clue. What was here long ago?"]],
+    css: `.fd .scene { touch-action: none; } .fd .sd { transition: opacity .25s; } .fd .sd.off { opacity: 0; pointer-events: none; } .fd .go { cursor: pointer; }`, cls: "fd",
+    round(R) {
+      const H = R.i < 3 ? 330 : 322; let svg, left = [], fresh = false, step = 0;
+      /* boxes of sand to brush away. done(k) when box k is clear */
+      function sand(boxes, done) {
+        const g = svg.querySelector("#sand"), cl = [];
+        boxes.forEach((b, k) => { const s = 17, nx = Math.max(2, Math.round(b.w / s)), ny = Math.max(2, Math.round(b.h / s)); for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) cl.push({ k, x: b.x + (x + .5) * b.w / nx + R.rnd() * 3 - 1.5, y: b.y + (y + .5) * b.h / ny + R.rnd() * 3 - 1.5, r: 12.5 + R.rnd() * 2.5, f: R.pick(["#EBD5A6", "#E5CC98", "#EFDCB2"]), on: true }); });
+        g.innerHTML = boxes.map((b, k) => `<clipPath id="cp${k}"><rect x="${b.x - 4}" y="${b.y - 4}" width="${b.w + 8}" height="${b.h + 8}" rx="9"/></clipPath><g clip-path="url(#cp${k})">` + cl.map((c, q) => (c.k === k ? `<circle class="sd" data-q="${q}" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${c.r.toFixed(1)}" fill="${c.f}"/><circle class="sd" data-q="${q}" cx="${(c.x + 3).toFixed(1)}" cy="${(c.y - 2).toFixed(1)}" r="1.500" fill="#C9AE78"/>` : "")).join("") + "</g>").join("");
+        const el = q => g.querySelectorAll(`[data-q="${q}"]`), tot = boxes.map((_, k) => cl.filter(c => c.k === k).length); left = boxes.map(() => true); let n = 0;
+        const brush = (x, y, r) => {
+          cl.forEach((c, q) => { if (c.on && Math.hypot(c.x - x, c.y - y) < r) { c.on = false; el(q).forEach(e => e.classList.add("off")); if (n++ % 4 === 0) BP.tone(250 + n % 5 * 18, .06, { vol: .035, type: "triangle" }); } });
+          boxes.forEach((b, k) => { if (left[k] && cl.filter(c => c.k === k && c.on).length <= tot[k] * .24) { left[k] = false; cl.forEach((c, q) => { if (c.k === k && c.on) { c.on = false; el(q).forEach(e => e.classList.add("off")); } }); BP.sfx.pop(); done(k); } });
+        };
+        const xy = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * W / r.width]; }, tool = svg.querySelector("#tool"); let on = false;
+        const go = e => { const [x, y] = xy(e); if (!left.some(Boolean)) { tool.setAttribute("visibility", "hidden"); return; } tool.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); const was = left.filter(Boolean).length; brush(x, y, 23); if (left.filter(Boolean).length < was) fresh = true; };
+        svg.addEventListener("pointerdown", e => { if (R.over) return; fresh = false; on = true; go(e); }); svg.addEventListener("pointermove", e => { if (on) go(e); }); const up = () => { on = false; }; window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up); R.clean(() => { window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); });
+        svg.addEventListener("click", e => { const s = e.target.closest(".sd"); if (s) { const c = cl[+s.dataset.q]; brush(c.x, c.y, 23); } });
+        R.brush = k => { cl.filter(c => c.k === k).forEach(c => brush(c.x, c.y, 23)); };
+      }
+      const brushArt = (x, y) => `<g id="tool" transform="translate(${x} ${y})" pointer-events="none"><g transform="rotate(38)"><rect x="-6" y="-62" width="12" height="36" rx="6" fill="#F2B8A0" stroke="${N}" stroke-width="3"/><rect x="-11" y="-32" width="22" height="13" rx="3" fill="#9FB3C2" stroke="${N}" stroke-width="3"/><path d="M-11-19h22l4 21q-15 6-30 0z" fill="#F6DE8D" stroke="${N}" stroke-width="3" stroke-linejoin="round"/><path d="M-5-14l-2 14M3-14l1 15" stroke="${N}" stroke-width="2" stroke-linecap="round"/></g></g>`;
+      const pit = b => `<rect x="${b.x - 7}" y="${b.y - 7}" width="${b.w + 14}" height="${b.h + 14}" rx="12" fill="#A98C62" stroke="${N}" stroke-width="3"/><rect x="${b.x - 3}" y="${b.y - 3}" width="${b.w + 6}" height="${b.h + 6}" rx="9" fill="#C4A67A"/>`;
+      const keys = f => { svg.addEventListener("click", e => { const g = e.target.closest(".go"); if (g && !R.over && !fresh) f(g); }); svg.addEventListener("keydown", e => { const g = e.target.closest && e.target.closest(".go"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); if (!R.over) f(g); } }); };
+      const clear = () => { left.forEach((l, k) => { if (l) R.brush(k); }); };
+
+      if (R.i < 2) { // one fossil, one place
+        const [bg, fo, ans, see, why, keep] = SITE[R.i][(R.n - 1) % 3], b = { x: 82, y: 100, w: 176, h: 118 }, set = R.mix(["sea", "forest", R.i ? "desert" : "ice"]);
+        const card = (k, x) => { const [name, art, ...z] = PC[k], str = Array.isArray(art) ? art[0] : art; return `<g class="go" data-v="${k}" tabindex="0" role="button" aria-label="${name}" transform="translate(${x} 238)"><rect x="-3" y="-3" width="106" height="86" rx="8" fill="#FFFDF8" stroke="${N}" stroke-width="3"/><svg x="3" y="3" width="94" height="56" viewBox="0 0 100 60">${str}${k === "sea" ? BP.picAt("fish", 32, 32, 26) + BP.picAt("fish", 72, 35, 20) : ""}</svg><text x="50" y="75" text-anchor="middle" font-size="${12.5}" font-weight="700" fill="${N}">${name}</text></g>`; };
+        svg = R.svg(W, H, bg + pit(b) + at(fo, 170, 159, 100, R.int(-12, 12)) + `<g id="sand"></g><g id="cards">${[0, 1, 2].map(q => `<g transform="translate(${9 + q * 111} 238)"><rect x="-3" y="-3" width="106" height="86" rx="8" fill="#FFFDF8" opacity=".45" stroke="${N}" stroke-width="3" stroke-dasharray="8 7"/><text x="50" y="52" text-anchor="middle" font-size="34" font-weight="800" fill="${N}" opacity=".5">?</text></g>`).join("")}</g>` + (R.i ? "" : BP.pkAt(44, 206, 62)) + brushArt(288, 214), `role="img" aria-label="a dig site"`);
+        sand([b], () => { svg.querySelector("#tool").setAttribute("visibility", "hidden"); svg.querySelector("#cards").innerHTML = set.map((k, q) => card(k, 9 + q * 111)).join(""); R.msg(`${see} What was this place long ago?`); });
+        keys(g => (g.dataset.v === ans ? R.win(keep) : R.oops(why)));
+        R.msg(R.i ? "Another dig. Brush the sand away." : "Something is under the sand. Rub to brush it away.");
+        R.helper(() => { clear(); if (!R.over) { svg.querySelector(`.go[data-v="${ans}"]`).querySelector("rect").setAttribute("fill", "#F6DE8D"); R.msg("The clue points to this one. Tap it."); } });
+        R.sol = { tap: [`.go[data-v="${ans}"]`] };
+      } else if (R.i === 2) { // three jaws, three dinners
+        const jaw = R.mix(["flat", "sharp", "mixed"]), food = R.mix(["flat", "sharp", "mixed"]), bx = [0, 1, 2].map(k => ({ x: 16 + k * 108, y: 76, w: 92, h: 84 })); let fed = 0;
+        const dish = { flat: ["plants", BP.picAt("leaf", 26, 22, 32) + BP.picAt("grass", 54, 24, 28)], sharp: ["meat", `<g transform="translate(18 2)"><path d="M6 24q0-16 18-18 18 0 18 14-2 16-18 18Q8 38 6 24z" fill="#D9776C" stroke="${N}" stroke-width="3"/><path d="M14 24q2-9 11-10 9 1 9 7" fill="none" stroke="#F2B8A0" stroke-width="4" stroke-linecap="round"/><path d="M38 10l8-6q5-1 4 4 4 1 1 5l-8 4z" fill="#FFFDF8" stroke="${N}" stroke-width="2.600" stroke-linejoin="round"/></g>`], mixed: ["both", BP.picAt("leaf", 22, 22, 30) + `<g transform="translate(34 5) scale(.8)"><path d="M6 24q0-16 18-18 18 0 18 14-2 16-18 18Q8 38 6 24z" fill="#D9776C" stroke="${N}" stroke-width="3"/><path d="M14 24q2-9 11-10 9 1 9 7" fill="none" stroke="#F2B8A0" stroke-width="4" stroke-linecap="round"/></g>`] };
+        const NOTE = { flat: "Flat teeth grind up plants.", sharp: "Sharp teeth slice meat.", mixed: "Some sharp and some flat. That jaw could eat both." };
+        svg = R.svg(W, H, ds.replace(/<path d="M24 92V50[^>]*\/><path d="M24 64[^>]*\/>/, "").replace("M0 90q170-16 340 0v242", "M0 56q170-16 340 0v282") + bx.map(pit).join("") + jaw.map((t, k) => at(t, bx[k].x + 46, 118, 78)).join("") + `<g id="sand"></g>` + bx.map((b, k) => `<g class="spot" data-k="${k}"><rect x="${b.x - 7}" y="69" width="106" height="98" fill="transparent"/><g class="ate"></g></g>`).join("") +
+          `<path d="M0 214q170-12 340 0v116H0z" fill="#CDAA6E"/><g id="food">${food.map((f, q) => `<g class="ml" data-f="${f}" tabindex="0" role="button" aria-label="${dish[f][0]}"><g transform="translate(${20 + q * 108} 232)"><rect x="0" y="-2" width="84" height="74" rx="14" fill="#FFFDF8" stroke="${N}" stroke-width="3"/>${dish[f][1].replace(/^/, `<ellipse cx="42" cy="42" rx="34" ry="8" fill="#DCEBF5" stroke="${N}" stroke-width="2.500"/>`)}<text x="42" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="${N}">${dish[f][0]}</text></g></g>`).join("")}</g>` + brushArt(298, 216));
+        sand(bx, () => { if (left.some(Boolean)) return; svg.querySelector("#tool").setAttribute("visibility", "hidden"); R.msg("Three jaws! Look at the teeth. Give each one its dinner."); });
+        const feed = (s, el) => { const k = +s.dataset.k, f = el.dataset.f; if (left.some(Boolean) || R.over) return; if (jaw[k] !== f) return R.oops(NOTE[jaw[k]]); el.remove(); s.querySelector(".ate").innerHTML = `<g transform="translate(${bx[k].x + 6} 170) scale(.95)"><rect x="0" y="-2" width="84" height="24" rx="12" fill="#F6DE8D" stroke="${N}" stroke-width="3"/><text x="42" y="15" text-anchor="middle" font-size="13.500" font-weight="800" fill="${N}">${f === "mixed" ? "both" : dish[f][0]}</text></g>`; jaw[k] = "x"; if (++fed === 3) R.win("Teeth tell you what an animal ate."); else R.msg(NOTE[f]); };
+        const sol = [...jaw]; svg.querySelectorAll(".ml").forEach(el => { BP.piece(el, { spots: ".spot", can: () => !R.over && !fresh, drop: feed }); el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.dispatchEvent(new MouseEvent("click", { bubbles: true })); } }); }); svg.addEventListener("pointerdown", () => { if (!left.some(Boolean)) fresh = false; }, true);
+        R.msg("Three jaws from long ago are hiding here. Brush them out.");
+        R.helper(() => { clear(); const el = svg.querySelector(".ml"); if (el) feed(svg.querySelector(`.spot[data-k="${jaw.indexOf(el.dataset.f)}"]`), el); });
+        R.sol = { feed: sol.map((f, k) => [`.ml[data-f="${f}"]`, `.spot[data-k="${k}"] rect`]) };
+      } else { // rock layers
+        const OLD = ["trilobite", "ammonite", "print", "tusk"], COL = ["#A9907A", "#C9A98A", "#D9C39A", "#BFC7A6"], MARK = [(x, y) => `<path d="M${x} ${y}h9M${x + 16} ${y + 9}h9" stroke="#8B745F" stroke-width="2.500" stroke-linecap="round"/>`, (x, y) => `<circle cx="${x}" cy="${y}" r="2" fill="#A8835F"/><circle cx="${x + 13}" cy="${y + 8}" r="2" fill="#A8835F"/>`, (x, y) => `<path d="M${x} ${y}q5-5 10 0t10 0" fill="none" stroke="#BDA374" stroke-width="2.500" stroke-linecap="round"/>`, (x, y) => `<path d="M${x} ${y + 6}l5-7 5 7" fill="none" stroke="#9BA57F" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/>`];
+        /* one cliff: kinds from old to young, bottom up. f(x) bends the layers */
+        const cliff = (x0, x1, top, ks, th, f, id) => { const X = Array.from({ length: 29 }, (_, k) => x0 + (x1 - x0) * k / 28), up = k => top + th.slice(k + 1).reduce((a, q) => a + q, 0), L = (y, r) => (r ? [...X].reverse() : X).map(x => `${x.toFixed(1)} ${(y + f(x)).toFixed(1)}`).join("L"); return `<clipPath id="${id}"><path d="M${L(top)}L${x1} ${H + 40}L${x0} ${H + 40}z"/></clipPath><g clip-path="url(#${id})">` + ks.map((n, k) => { const y = up(k), z = k ? up(k - 1) : H + 60, c = OLD.indexOf(n); let m = ""; for (let yy = y + 14; yy < z - 6; yy += 24) for (let x = x0 + 12 + (yy * 7 % 19); x < x1 - 16; x += 46) m += MARK[c](x, yy + f(x)); return `<path d="M${L(y)}L${L(z, 1)}z" fill="${COL[c]}"/>${m}<path d="M${L(y)}" fill="none" stroke="${N}" stroke-width="3" stroke-linejoin="round"/>`; }).join("") + `</g><path d="M${x0} ${H + 9}V${(top + f(x0)).toFixed(1)}L${L(top)}V${H + 9}" fill="none" stroke="${N}" stroke-width="3.500" stroke-linejoin="round"/>`; };
+        const spot = (n, b, k) => `<g class="go" data-k="${k}" data-n="${n}" tabindex="0" role="button" aria-label="${n === "print" ? "dinosaur footprint" : n === "tusk" ? "mammoth tusk" : n}"><rect x="${b.x - 5}" y="${b.y - 5}" width="${b.w + 10}" height="${b.h + 10}" rx="11" fill="#E9D8B6" stroke="${N}" stroke-width="2.500"/>${at(n, b.x + b.w / 2, b.y + b.h / 2, Math.min(b.w, b.h) - 2)}</g>`;
+        if (R.i === 3) {
+          const n = R.level > 1 ? 4 : 3, ks = n === 4 ? OLD : R.pick([[0, 1, 3], [0, 2, 3], [0, 1, 2], [1, 2, 3]]).map(k => OLD[k]), bend = R.level === 1 ? (R.n % 2 ? 0 : 26) : R.level === 2 ? 44 : 0, sgn = R.pick([-1, 1]), f = R.level === 3 ? x => -Math.cos((x - 170) / 170 * Math.PI) * 32 * sgn : x => (x - 170) / 170 * bend * sgn, h = n === 4 ? 57 : 74, top = n === 4 ? 84 : 92, xs = R.mix(n === 4 ? [22, 104, 186, 268] : [40, 146, 252]), s = n === 4 ? 44 : 50;
+          const bx = ks.map((_, k) => { const x = xs[k], y = top + (n - 1 - k) * h + h / 2 + f(x + s / 2) - s / 2; return { x, y: Math.min(H - s - 8, y), w: s, h: s }; });
+          svg = R.svg(W, H, `<rect width="${W}" height="${H}" fill="#DCEBF5"/>${BP.picAt("cloud", 170 + sgn * 112, 30, 40)}${BP.pkAt(170 - sgn * 120, top + f(170 - sgn * 120) + 1, 52)}` + cliff(0, W, top, ks, ks.map(() => h), f, "c0") + ks.map((t, k) => spot(t, bx[k], k)).join("") + `<g id="sand"></g><g id="num" pointer-events="none"></g>` + brushArt(170 + sgn * 60, 72));
+          sand(bx, () => { if (left.some(Boolean)) return; svg.querySelector("#tool").setAttribute("visibility", "hidden"); R.msg("Mud piles up a layer at a time. Tap the fossils from oldest to youngest."); });
+          keys(g => { if (left.some(Boolean)) return; const k = +g.dataset.k; if (k < step) return; if (k !== step) return R.oops("Another layer is under that one. It was there first."); step++; svg.querySelector("#num").insertAdjacentHTML("beforeend", `<circle cx="${bx[k].x + 2}" cy="${bx[k].y + 2}" r="13" fill="#F6DE8D" stroke="${N}" stroke-width="3"/><text x="${bx[k].x + 2}" y="${bx[k].y + 7.500}" text-anchor="middle" font-size="16" font-weight="800" fill="${N}">${step}</text>`); BP.tone(330 + step * 60, .14, { type: "triangle" }); if (step === n) R.win("The deeper the layer, the older the fossil."); });
+          R.msg("A cliff of rock layers. Brush out every fossil.");
+          R.helper(() => { clear(); const g = svg.querySelector(`.go[data-k="${step}"]`); fresh = false; if (g) g.dispatchEvent(new MouseEvent("click", { bubbles: true })); });
+          R.sol = { tap: ks.map((_, k) => `.go[data-k="${k}"]`) };
+        } else {
+          const all = [0, 1, 2, 3], ka = R.pick([[0, 1, 2], [1, 2, 3], [0, 1, 3], [0, 2, 3]]), kb = R.level > 1 ? all : R.pick([[0, 1, 2], [1, 2, 3], [0, 1, 3], [0, 2, 3]].filter(q => String(q) !== String(ka))), both = ka.filter(k => kb.includes(k)), t = R.pick(both), s = 44;
+          const thA = ka.map(() => R.int(60, 72)), thB = kb.map(() => (kb.length > 3 ? 55 : R.int(58, 72))), topA = H - 14 - thA.reduce((a, b) => a + b), topB = H - 14 - thB.reduce((a, b) => a + b), f0 = () => 0, box = (x, top, th, k) => ({ x, y: top + th.slice(k + 1).reduce((a, b) => a + b, 0) + (th[k] - s) / 2 + 1, w: s, h: s });
+          const A = ka.map((_, k) => box(k % 2 ? 26 : 68, topA, thA, k)), Bx = kb.map((_, k) => box(k % 2 ? 278 : 226, topB, thB, k)), tk = A[ka.indexOf(t)];
+          svg = R.svg(W, H, `<rect width="${W}" height="${H}" fill="#DCEBF5"/>${BP.picAt("cloud", 170, 40, 46)}<path d="M130 ${H - 26}q12-7 24 0t24 0 24 0 24 0v30h-96z" fill="#8FBFDC"/>${BP.pkAt(34, topA + 1, 48)}${BP.picAt("tree", 312, topB - 20, 44)}` + cliff(-4, 134, topA, ka.map(k => OLD[k]), thA, f0, "ca") + cliff(206, 344, topB, kb.map(k => OLD[k]), thB, f0, "cb") + ka.map((q, k) => spot(OLD[q], A[k], "a" + k).replace('class="go"', "").replace('tabindex="0" role="button"', "")).join("") + kb.map((q, k) => spot(OLD[q], Bx[k], q)).join("") +
+            `<g><path d="M${tk.x + s + 8} ${tk.y + s / 2}l16-14v8h${148 - tk.x - s - 24 > 14 ? 148 - tk.x - s - 24 : 14}v12h-${148 - tk.x - s - 24 > 14 ? 148 - tk.x - s - 24 : 14}v8z" fill="#F6DE8D" stroke="${N}" stroke-width="3" stroke-linejoin="round"/></g><g id="sand"></g>` + brushArt(176, 120));
+          sand(Bx, () => { if (left.some(Boolean)) return; svg.querySelector("#tool").setAttribute("visibility", "hidden"); R.msg("Which layer on the right is as old as the one with the arrow?"); });
+          keys(g => { if (left.some(Boolean) || g.dataset.k[0] === "a") return; if (+g.dataset.k === t) return R.win("Same fossil, same age. That's how layers far apart are matched."); R.oops("Height won't tell you here. Look for the same fossil."); });
+          R.msg("Two cliffs, one river. Brush out the fossils on the right.");
+          R.helper(() => { clear(); svg.querySelector(`.go[data-k="${t}"] rect`).setAttribute("fill", "#F6DE8D"); R.msg("The fossils match. Tap this one."); });
+          R.sol = { tap: [`.go[data-k="${t}"]`] };
+        }
+      }
+    }
+  });
+})();

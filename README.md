@@ -27,7 +27,7 @@
 Every spoken line is recorded ahead of time and ships with the app, so it sounds the same on every phone and works offline. The app never uses the phone's own robot voice.
 - The voice is Kokoro `af_heart` (Apache 2.0, free to use in an app), made on a computer. Nothing is sent anywhere.
 - `app/voice.js` holds lines many games share. `games/<name>/voice.js` holds that game's own. They load after the game, so a tap still lands straight in it.
-- The offline worker saves the games first (0.4 MB), then the voice quietly in the background (about 18 MB).
+- The offline worker saves the games first (about 2 MB), then the voice quietly in the background: only for the ages of the children on the device (19 to 31 MB an age). Another game's voice is saved when it is opened.
 - `tools/voice/`: `heard.json` + `lines.js` make `lines.json` (every line), `record.py` records, transcribes and packs them, `retry.py` tries other readings of unclear ones, `fixes.json` keeps the readings that worked.
 - **New or changed words need a new recording.** `node tools/test/listen.js <game> 20 1` fails if a game says something with no recording.
 

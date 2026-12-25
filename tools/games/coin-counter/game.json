@@ -1,0 +1,13 @@
+{
+ "age": "gherkin",
+ "key": "mcc",
+ "title": "Coin Counter",
+ "skill": "Coins and change",
+ "about": "Pay for things with pennies, nickels, dimes and quarters, then give change. For ages 7 to 9.",
+ "line": "Pay with coins, then give the change.",
+ "verb": "Pay",
+ "kind": "numbers",
+ "uses": [
+  "pics"
+ ]
+}

@@ -1,0 +1,28 @@
+const WHO = ["pickle", "bear", "duck", "rabbit", "cat", "pig", "dog", "frog", "mouse", "sheep", "fox"], T = ["morning", "noon", "evening", "night"];
+module.exports = () => [
+ ...WHO.map(w => `The ${w} lives here.`), ...WHO.map(w => `What does the ${w} see?`),
+ ...["day", ...T].map(t => `Turn the Earth to make it ${t}.`), ...T.map(t => `It is ${t}. Turn the Earth until it is ${t} again.`),
+ "Time to fly a kite.", "Time to sleep.", "Time to dry the sock in the sun.", "Time to look at the stars.", "Time to build a sandcastle.", "Time for the bat to fly.", "Time to pick apples.", "Time for the owl to wake up.",
+ "Turn the Earth.",
+ "At noon, the house faces the sun.",
+ "Day on one side is night on the other.",
+ "Earth turned away from the light. That is evening.",
+ "Earth turned into the light. That is morning.",
+ "Earth turns the other way. Slide to the right.",
+ "Evening is where the light turns to dark.",
+ "Here the light is coming. That is morning.",
+ "Here the light is going away. That is evening.",
+ "Look at the Earth. Is that house in the light?",
+ "Morning is where the dark turns to light.",
+ "Morning.", "Noon.", "Evening.", "Night.",
+ "Not a whole day yet. Keep turning.",
+ "One whole turn of the Earth is one day.",
+ "The house is at the edge. Turn more, into the light.",
+ "The house is at the edge. Turn more, into the dark.",
+ "The house is in the dark. Turn toward the sun.",
+ "The side that faces away from the sun has night.",
+ "The side that faces the sun has day.",
+ "The sun still shines on the house. Turn more, into the dark.",
+ "Turn until the house faces the sun.",
+ "Watch the Earth turn. Then tap Done."
+];
