@@ -1,0 +1,13 @@
+{
+ "age": "gherkin",
+ "key": "dcp",
+ "title": "Climate Postcards",
+ "skill": "Climates of the world",
+ "about": "Read a place's year of rain and heat, then find it on the map. For ages 7 to 9.",
+ "line": "Read the rain and heat, then find the place.",
+ "verb": "Read",
+ "kind": "maps",
+ "uses": [
+  "worldmap"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "age": "dill",
+ "key": "bbd",
+ "title": "Brainy Brine Plus",
+ "skill": "Science trivia",
+ "about": "Harder stories of discovery, plus what is new in science. For ages 10 to 12.",
+ "line": "Great discoveries, and brand new ones.",
+ "verb": "Discover",
+ "kind": "trivia",
+ "uses": [
+  "quiz",
+  "pics"
+ ]
+}

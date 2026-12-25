@@ -1,0 +1,32 @@
+{
+ "africa": [
+  "Now listen to this word. Africa.",
+  0.9,
+  -1
+ ],
+ "antarctica": [
+  "Now listen to this word. Antarctica.",
+  0.9,
+  -1
+ ],
+ "asia": [
+  "Now listen to this word. Asia.",
+  0.9,
+  -1
+ ],
+ "close": [
+  "Now listen to this word. Close.",
+  0.9,
+  -1
+ ],
+ "europe": [
+  "Now listen to this word. Europe.",
+  0.9,
+  -1
+ ],
+ "oceania": [
+  "Now listen to this word. Oceania.",
+  0.9,
+  -1
+ ]
+}

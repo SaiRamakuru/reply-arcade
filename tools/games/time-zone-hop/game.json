@@ -1,0 +1,13 @@
+{
+ "age": "dill",
+ "key": "dtz",
+ "title": "Time Zone Hop",
+ "skill": "Earth's spin and time zones",
+ "about": "Spin Earth to find who is awake, and hop between time zones. For ages 10 to 12.",
+ "line": "Spin Earth and find who is awake to call.",
+ "verb": "Spin",
+ "kind": "maps",
+ "uses": [
+  "worldmap"
+ ]
+}

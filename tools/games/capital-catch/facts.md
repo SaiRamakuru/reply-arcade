@@ -1,0 +1,42 @@
+# Facts
+
+Checked Dec 24, 2026 by opening each page. "Map" means measured or read from the map data shipped with the app (Natural Earth).
+
+- Paris on the Seine. Source: https://esa.int/ESA_Multimedia/Images/2024/07/Earth_from_Space_Paris_in_focus
+- Rome on the Tiber. Source: https://www.esa.int/ESA_Multimedia/Images/2023/04/Earth_from_Space_Rome_Italy
+- London on the Thames. Source: https://science.nasa.gov/earth/earth-observatory/a-london-mosaic-148709/
+- Berlin on the Spree. Source: https://www.esa.int/ESA_Multimedia/Images/2015/09/Berlin_Germany
+- Brasilia built from scratch. Source: https://whc.unesco.org/en/list/445/
+- Lima on the Pacific coast. Source: https://kids.nationalgeographic.com/geography/countries/article/peru
+- Buenos Aires on the Rio de la Plata. Source: https://www.nasa.gov/image-article/buenos-aires-argentina-coast-of-rio-de-la-plata/
+- Bogota at 2,600 meters in the Andes. Source: https://bogota.gov.co/informacion-general-de-bogota
+- Santiago in the central valley. Source: https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Earth_from_Space_Santiago_Chile
+- Cairo on the Nile, near its delta. Source: https://education.nationalgeographic.org/resource/nile-river/
+- Addis Ababa in the Ethiopian Highlands. Source: https://science.nasa.gov/earth/earth-observatory/adis-abeba-ethiopia-35824/
+- New Delhi on the Yamuna. Source: https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Earth_from_Space_New_Delhi
+- Kathmandu in a valley among mountains. Source: https://www.esa.int/ESA_Multimedia/Images/2016/10/Kathmandu_Nepal
+- Bangkok on the Chao Phraya. Source: https://science.nasa.gov/earth/earth-observatory/bang-kachao-bangkoks-green-lung-85382/
+- Hanoi in the Red River Delta. Source: https://whc.unesco.org/en/list/1328
+- Dhaka on a low floodplain. Source: https://www.esa.int/ESA_Multimedia/Images/2026/03/Earth_from_Space_Dhaka_Bangladesh
+- Washington on the Potomac. Source: https://science.nasa.gov/earth/earth-observatory/washington-on-the-potomac-river-90541/
+- Mexico City on an ancient lakebed. Source: https://www.nasa.gov/missions/nisar/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/
+- Ottawa on the Ottawa River. Source: https://science.nasa.gov/earth/earth-observatory/fall-color-in-ottawa-147448/
+- San Jose in a valley between two mountain ranges. Source: https://science.nasa.gov/earth/earth-observatory/san-jose-costa-rica-7820/
+- Beijing where the plain meets mountains. Source: https://science.nasa.gov/earth/earth-observatory/beijing-china-3424/
+- Ulaanbaatar is among the world's coldest national capitals. Source: https://science.nasa.gov/earth/earth-observatory/ulaanbaatar-mongolia-39842/
+- Seoul on the Han. Source: https://www.esa.int/ESA_Multimedia/Images/2023/04/Earth_from_Space_Seoul_South_Korea
+- Manila on Manila Bay. Source: https://www.esa.int/Applications/Observing_the_Earth/Earth_from_Space_Manila_the_Philippines
+- Lusaka on a high plateau. Source: https://www.esa.int/Applications/Observing_the_Earth/Earth_from_Space_Lusaka_Zambia
+- Oslo at the head of its fjord. Source: https://www.esa.int/ESA_Multimedia/Images/2023/05/Earth_from_Space_Oslo_Norway
+- Stockholm on 14 islands. Source: https://www.visitstockholm.com/islands-of-possibilities/
+- Reykjavik is the northernmost capital. Source: https://kids.nationalgeographic.com/geography/countries/article/iceland
+- Helsinki on the coast. Source: https://kids.nationalgeographic.com/geography/countries/article/finland
+- Copenhagen on the east coast of Zealand, an island. Source: https://earth.esa.int/eogateway/gallery/copenhagens-urban-evolution
+- Ankara in central Turkey. Source: https://science.nasa.gov/earth/earth-observatory/ankara-turkey-38422/
+- Riyadh in the desert. Source: https://www.esa.int/ESA_Multimedia/Images/2024/10/Earth_from_Space_Riyadh_Saudi_Arabia
+- Astana on the Ishim. Source: https://science.nasa.gov/photojournal/astana-kazakhstan/
+- Tehran on a plain below the Alborz. Source: https://science.nasa.gov/earth/earth-observatory/tehran-urbanization-41308/
+- Canberra in the southeast. Source: https://science.nasa.gov/photojournal/space-radar-image-of-canberra-australia/
+- Wellington is the southernmost capital. Source: https://science.nasa.gov/earth/earth-observatory/wellington-new-zealand-8294/
+- Kuala Lumpur where two rivers meet. Source: https://www.esa.int/ESA_Multimedia/Images/2021/11/Kuala_Lumpur_Malaysia2
+- Madrid, Abuja and Windhoek near the middle of their country; Nairobi by the equator; Antananarivo mid island; Dakar, Tunis, Havana, Maputo, Muscat and Tokyo by the sea. Source: Map.

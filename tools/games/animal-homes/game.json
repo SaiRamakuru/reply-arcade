@@ -1,0 +1,3 @@
+{ "age": "sprout", "key": "gah", "title": "Animal Homes", "skill": "Where animals live and why",
+  "about": "Take each animal to sea, ice, desert or forest, and hear why it fits. For ages 4 to 6.",
+  "line": "Take each animal to the home that fits it.", "verb": "Carry", "kind": "maps", "uses": ["pics"] }

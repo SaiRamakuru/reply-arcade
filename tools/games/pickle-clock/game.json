@@ -1,0 +1,13 @@
+{
+ "age": "gherkin",
+ "key": "mpc",
+ "title": "Pickle Clock",
+ "skill": "Telling time",
+ "about": "Turn the hands of a real clock to match times in a pickle's day. For ages 7 to 9.",
+ "line": "Turn the hands to match a pickle's day.",
+ "verb": "Turn",
+ "kind": "numbers",
+ "uses": [
+  "pics"
+ ]
+}

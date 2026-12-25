@@ -1,0 +1,14 @@
+{
+ "age": "gherkin",
+ "key": "cvi",
+ "title": "Cursive Vines",
+ "skill": "Joined-up writing",
+ "about": "Trace a joined-up word and watch it grow into a vine. For ages 7 to 9.",
+ "line": "Trace joined-up words that grow like vines.",
+ "verb": "Grow",
+ "kind": "letters",
+ "uses": [
+  "trace",
+  "pics"
+ ]
+}

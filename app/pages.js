@@ -25,7 +25,7 @@
       $("ph-start").hidden = true; $("ph-back").hidden = false;
       $("back-h").textContent = (S.stars ? "Welcome back, " : "Hi, ") + me.name;
       $("ph-cont").href = "games/" + step.slug + "/index.html#path"; $("ph-cont-t").textContent = step.title;
-      $("ph-cont-k").textContent = "Next on your path"; $("ph-cont-d").textContent = "Game " + step.at + " of " + step.of; $("ph-cont-go").textContent = "Keep going \u25b8";
+      $("ph-cont-k").textContent = "Next on your path"; $("ph-cont-d").textContent = step.quiz ? "A quick quiz, then on to the next game" : "Game " + step.at + " of " + step.of; $("ph-cont-go").textContent = "Keep going \u25b8";
       $("ph-try").innerHTML = 'Or pick any game you like: <a class="ph-link" href="games/index.html">All games</a>'; $("ph-try").hidden = false;
       if (S.row >= 2) { $("ph-streak").textContent = S.row + " days in a row"; $("ph-streak").hidden = false; }
       if (today && today.r) {

@@ -1,0 +1,3 @@
+const T = ["bear", "rabbit", "duck", "robot", "dinosaur", "pig", "lion", "frog"];
+module.exports = () => [...T.map(t => `The ${t} wants to get up on the shelf.`), "Build a tower to the line.", "That's high enough. Press Hop up.", "Pull a block onto the rug first.", "It stands, but it's too low. Add another block.", "Nothing can sit on a point.", "Round blocks roll. Flat ones stack.", "That was too far over the edge. Put it in the middle.", "It tipped over. Try a wide block at the bottom.", "Too wobbly. Put the big blocks down low.", "This one will stand. Press Hop up.",
+  "Flat blocks stack up well.", "Round and pointy blocks can't hold things up.", "Wide at the bottom keeps a tower steady.", "Low and wide is steady. Tall and thin tips over."];

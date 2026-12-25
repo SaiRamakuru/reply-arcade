@@ -1,0 +1,3 @@
+{ "age": "gherkin", "key": "ptg", "title": "Treasure Grid", "skill": "Compass, grid and key",
+  "about": "Follow compass steps, map squares, a key and a scale to dig up jars. For ages 7 to 9.",
+  "line": "Follow the map and dig in the right square.", "verb": "Dig", "kind": "maps", "uses": ["pics"] }

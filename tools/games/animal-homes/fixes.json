@@ -1,0 +1,32 @@
+{
+ "camel": [
+  "Now listen to this word. Camel.",
+  0.9,
+  -1
+ ],
+ "squirrel": [
+  "Now listen to this word. Squirrel.",
+  0.9,
+  -1
+ ],
+ "whale": [
+  "Now listen to this word. Whale.",
+  0.9,
+  -1
+ ],
+ "woodpecker": [
+  "Now listen to this word. Woodpecker.",
+  0.9,
+  -1
+ ],
+ "desert tortoise": [
+  "/nˈaʊ lˈɪsən tə ðɪs wˈɜːd. dˈɛzɚt tˈɔːɹɾəs./",
+  0.9,
+  -1
+ ],
+ "fennec fox": [
+  "/nˈaʊ lˈɪsən tə ðɪs wˈɜːd. fˈɛnɪk fˈɑːks./",
+  0.9,
+  -1
+ ]
+}

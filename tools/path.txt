@@ -69,6 +69,7 @@ fossil-dig
 capital-catch
 float-boat-builder
 climate-postcards
+quiz brainy-brine  # a quick quiz after every fifth game, outside the count
 
 [dill]
 crack-the-jar
@@ -101,3 +102,4 @@ pickle-ripple-tank
 map-flattener
 data-globe
 pixel-pickle
+quiz brainy-brine-dill  # a quick quiz after every fifth game, outside the count

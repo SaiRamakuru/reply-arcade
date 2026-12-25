@@ -1,0 +1,3 @@
+{ "age": "dill", "key": "kyj", "title": "Country Jigsaw", "skill": "Countries and neighbors",
+  "about": "Fit countries onto a blank continent, then find them from riddles about rivers and neighbors. For ages 10 to 12.",
+  "line": "Fit the countries onto a blank continent.", "verb": "Fit", "kind": "maps", "uses": ["worldmap"] }

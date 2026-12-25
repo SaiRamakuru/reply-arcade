@@ -1,0 +1,19 @@
+# Facts in Landform Lab (checked Dec 24)
+- Hill (higher than the land around it), valley (low land, usually between hills or mountains), river (a natural stream running through the land), lake (inland water), island (land completely surrounded by water), peninsula (juts into water, water on 3 sides): National Geographic atlas geographic dictionary, McGraw Hill, https://nt7-mhe-complex-assets.mheducation.com/nt7-mhe-complex-assets/Feb072018Addtions/NATLrefAtlasTOC_2019/geoDict.html
+- A peninsula is almost entirely surrounded by water but joined to the mainland: National Geographic Education, https://education.nationalgeographic.org/resource/peninsula/
+- A bay is partly surrounded by land, and usually much calmer than seas or oceans: National Geographic Education, https://education.nationalgeographic.org/resource/bay/
+- An archipelago is a group of islands close together: National Geographic Education, https://education.nationalgeographic.org/resource/archipelago/
+- Some islands have lakes: Lake Manitou is the largest of 108 lakes on Manitoulin Island in Lake Huron: Atlas Obscura, https://www.atlasobscura.com/places/manitou-lake
+Left out: cliffs. Loose sand slumps, so an honest tray can't hold one.
+How the game checks: it follows the wet and dry squares of the height map. An island is dry squares that never touch the side of the tray, a lake is the same for wet squares, a river touches two sides.
+
+Added in the second pass, Dec 24. Every page below was opened, unless it says "read in the search result".
+- Plateau (flat or rolling land at a high elevation), canyon (deep and narrow valley with steep walls), mountain range (a series of connected mountains), isthmus (narrow stretch of land connecting two larger land areas), strait (narrow stretch of water joining two larger bodies of water), delta (low land built up from soil a river carried and dropped at its mouth), volcano (mountain made by rock and ash from inside the Earth): the same geographic dictionary, McGraw Hill, address above.
+- Crater: a bowl shaped or funnel shaped hollow that usually lies right above the vent: National Park Service, Glossary of Volcanic Terms, https://www.nps.gov/subjects/volcanoes/glossary-of-volcanic-terms.htm (read in the search result)
+- A river can carve a canyon over a very long time: National Geographic Education, https://education.nationalgeographic.org/resource/canyon/
+- South America is joined to North America by the narrow Isthmus of Panama: National Geographic Education, https://education.nationalgeographic.org/resource/Continent/ (read in the search result)
+- The Himalayas are a mountain range: USGS, This Dynamic Earth, https://pubs.usgs.gov/gip/dynamic/understanding.html . That the Rockies are one too is common knowledge and was not looked up.
+- From about 500 BC people on the Dutch coast, by the North Sea, built homes on mounds (terps) above the floods: Penn State, Earth 107, https://courses.ems.psu.edu/earth107/node/1082
+- Farmers let water flow down small channels through their fields, one of the oldest ways to water crops: USGS Water Science School, https://www.usgs.gov/water-science-school/science/irrigation-methods-furrow-or-flood-irrigation (read in the search result)
+
+How the new checks work. Range: high ground within 6 squares of each flag, joined by ground that is higher than the plain. Plateau: at least 80 joined squares that are high and within 1.3 of each other (sand stops rising at 5.4 in this one, so a flat top comes by itself). Volcano: a hollow high up that would hold water. Canyon and river: one dug strip or wet strip that reaches both flags. Isthmus and strait: one strip that joins both sides, at most half the tray wide. Delta: an island in front of the river mouth with the river still reaching the sea; a real delta has many of these, so this is one step of it. "At the flag" is generous: 4 to 8 squares of a tray 49 squares wide.

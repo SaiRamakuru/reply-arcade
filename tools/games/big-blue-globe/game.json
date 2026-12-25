@@ -1,0 +1,3 @@
+{ "age": "sprout", "key": "gbb", "title": "Big Blue Globe", "skill": "Land, sea and continents",
+  "about": "Turn the globe, find sea and land, and meet the 7 continents. For ages 4 to 6.",
+  "line": "Turn the globe and find land, sea and animals.", "verb": "Turn", "kind": "maps", "uses": ["pics", "worldmap"] }

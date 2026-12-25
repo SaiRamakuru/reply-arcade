@@ -1,0 +1,13 @@
+{
+ "age": "sprout",
+ "key": "rra",
+ "title": "Rhyme Raft",
+ "skill": "Rhyming words",
+ "about": "Load the raft with things that rhyme. For ages 4 to 6.",
+ "line": "Load the raft with words that rhyme.",
+ "verb": "Rhyme",
+ "kind": "letters",
+ "uses": [
+  "pics"
+ ]
+}

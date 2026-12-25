@@ -1,0 +1,13 @@
+{
+ "age": "dill",
+ "key": "ddg",
+ "title": "Data Globe",
+ "skill": "Data on a map",
+ "about": "Read world maps shaded by numbers, and fix a key that misleads. For ages 10 to 12.",
+ "line": "Read the numbers hiding in a map's shades.",
+ "verb": "Explore",
+ "kind": "maps",
+ "uses": [
+  "worldmap"
+ ]
+}

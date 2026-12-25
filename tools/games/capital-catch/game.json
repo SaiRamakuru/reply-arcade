@@ -1,0 +1,3 @@
+{ "age": "gherkin", "key": "kcc", "title": "Capital Catch", "skill": "Countries and capitals",
+  "about": "Fly letters to capital cities and remember where each one sits. For ages 7 to 9.",
+  "line": "Fly the mail to five capital cities.", "verb": "Fly", "kind": "maps", "uses": ["worldmap"] }

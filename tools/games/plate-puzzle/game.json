@@ -1,0 +1,13 @@
+{
+ "age": "dill",
+ "key": "dpp",
+ "title": "Plate Puzzle",
+ "skill": "Moving plates",
+ "about": "Slide the continents back together, then see what plates do when they meet. For ages 10 to 12.",
+ "line": "Slide the continents back together.",
+ "verb": "Slide",
+ "kind": "maps",
+ "uses": [
+  "worldmap"
+ ]
+}

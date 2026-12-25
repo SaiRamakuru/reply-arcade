@@ -1,0 +1,32 @@
+{
+ "evening": [
+  "Now listen to this word. Evening.",
+  0.9,
+  -1
+ ],
+ "morning": [
+  "Now listen to this word. Morning.",
+  0.9,
+  -1
+ ],
+ "night": [
+  "Now listen to this word. Night.",
+  0.9,
+  -1
+ ],
+ "noon": [
+  "Now listen to this word. Noon.",
+  0.9,
+  -1
+ ],
+ "it is noon": [
+  "Now listen to this one. It is noon.",
+  0.86,
+  -1
+ ],
+ "what does the duck see": [
+  "Now listen to this one. What does the duck see?",
+  0.86,
+  -1
+ ]
+}

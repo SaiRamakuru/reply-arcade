@@ -1,0 +1,27 @@
+{
+ "last": [
+  "Now listen to this word. Last.",
+  0.9,
+  -1
+ ],
+ "squish": [
+  "Now listen to this word. Squish!",
+  0.9,
+  -1
+ ],
+ "wait": [
+  "Now listen to this word. Wait.",
+  0.9,
+  -1
+ ],
+ "yum": [
+  "Now listen to this word. Yum.",
+  0.9,
+  -1
+ ],
+ "roll a big ball": [
+  "/nˈaʊ lˈɪsən tə ðɪs wˈɜːd. ɹˈoʊl ɐ bˈɪɡ bˈɔːl./",
+  0.88,
+  -1
+ ]
+}
