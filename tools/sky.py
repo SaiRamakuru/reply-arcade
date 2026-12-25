@@ -29,7 +29,7 @@ def css():
     for (kind, time), air in AIR.items():
         s = h(sky=kind, time=time); v = {"air": air, "puff": PUFF[kind, time]}
         for k in LAND: v[f"c-{k}"] = paint(P[k], kind, time, k in ("far", "mid", "near", "leaf"))
-        for k in ("glass", "glass2"): v[f"c-{k}"] = mix(P[k], "#E9C98A", .34) if time == "night" else paint(P[k], kind, time)  # somebody is home
+        for k in ("glass", "glass2"): v[f"c-{k}"] = paint(P[k], kind, time)
         out.append(s + " { " + " ".join(f"--{k}: {x};" for k, x in v.items()) + " }")
         for season, (a, b) in TREES.items(): out.append(f'{s}[data-season="{season}"] {{ --t1: {paint(a, kind, time)}; --t2: {paint(b, kind, time)}; }}')
     return "\n".join(out) + "\n" + REST
@@ -51,7 +51,7 @@ def drops(w, h, pts, col, l): return tile(w, h, f"<path d='{''.join(f'M{x} {y}q-
 def flakes(w, h, pts, col): return tile(w, h, "".join(f"<circle cx='{x}' cy='{y}' r='{r}' fill='{col}'/>" for x, y, r in pts))
 R1, R2 = drops(180, 220, ((22, 18), (78, 74), (138, 34), (48, 142), (112, 170), (164, 118)), "#EEF4F6", 15), drops(150, 190, ((16, 40), (66, 12), (112, 96), (38, 124), (140, 150)), "#EEF4F6", 10)
 S1, S2 = flakes(200, 240, ((24, 20, 4.2), (92, 66, 3.4), (160, 30, 4.6), (52, 132, 3.6), (128, 164, 4.4), (180, 204, 3.2), (14, 216, 3.4)), "#FBFDFD"), flakes(170, 200, ((30, 48, 2.4), (84, 14, 2.8), (140, 92, 2.4), (56, 128, 2.8), (112, 176, 2.2)), "#FBFDFD")
-STARS = flakes(420, 230, ((34, 40, 1.6), (96, 18, 1.2), (150, 74, 1.7), (214, 30, 1.3), (262, 96, 1.2), (318, 48, 1.7), (384, 82, 1.3), (62, 118, 1.3), (188, 140, 1.4), (344, 150, 1.3), (406, 22, 1.2)), "#F0E8C9")
+STARS = flakes(420, 230, ((34, 40, 2), (96, 18, 1.6), (150, 74, 2.1), (214, 30, 1.8), (262, 96, 1.2), (318, 48, 2.2), (384, 82, 1.8), (62, 118, 1.3), (188, 140, 1.4), (344, 150, 1.3), (406, 22, 1.2)), "#F0E8C9")
 REST = """
 .hero, .ra-nav { transition: background-color .8s, box-shadow .8s; }
 .skies, .wx { position: absolute; z-index: -2; left: 50%; top: 0; bottom: 0; width: 100vw; margin-left: -50vw; overflow: hidden; pointer-events: none; }
@@ -60,11 +60,13 @@ REST = """
 .skies .moon { fill: #F3E9C6; }
 .skies .moon, html[data-time="night"] .skies .sun, .skies .dots { display: none; }
 html[data-time="night"] .skies .moon { display: block; }
-html[data-sky="rain"] .skies .orb, html[data-sky="snow"] .skies .orb { display: none; }
+html[data-time="night"] .patch .win.win { fill: #F0D690; } /* somebody is home */
+.hero::after { content: ""; position: absolute; z-index: -1; left: 50%; bottom: 0; width: 100vw; height: 5px; margin-left: -50vw; background: var(--bg); } /* no thin line under a dark sky */
+html[data-sky="cloud"] .skies .orb, html[data-sky="rain"] .skies .orb, html[data-sky="snow"] .skies .orb { display: none; }
 html[data-time="night"][data-sky="clear"] .skies .dots { display: block; position: absolute; inset: 0; background: STARS 50% 0; opacity: .8; }
 .skies .puff { position: absolute; width: 104px; height: auto; fill: var(--puff, #EAF2F4); animation: puff 64s ease-in-out infinite alternate; transition: fill .8s; }
 .skies .p1 { left: 56%; top: 14px; } .skies .p2 { left: 7%; top: 62px; width: 118px; animation-duration: 80s; } .skies .p3 { right: 17%; top: 84px; width: 132px; animation-duration: 72s; }
-.skies .p4 { left: 27%; top: -8px; width: 170px; animation-duration: 90s; } .skies .p5 { right: -20px; top: 20px; width: 190px; animation-duration: 84s; } .skies .p6 { left: 42%; top: 104px; width: 124px; animation-duration: 76s; }
+.skies .p4 { left: 27%; top: 6px; width: 170px; animation-duration: 90s; } .skies .p5 { right: -20px; top: 26px; width: 190px; animation-duration: 84s; } .skies .p6 { left: 42%; top: 104px; width: 124px; animation-duration: 76s; }
 .skies .p4, .skies .p5, .skies .p6 { display: none; }
 html[data-sky="cloud"] .skies .puff, html[data-sky="rain"] .skies .puff, html[data-sky="snow"] .skies .puff { display: block; }
 @keyframes puff { from { transform: translateX(-14px); } to { transform: translateX(22px); } }
@@ -88,9 +90,9 @@ html[data-time="night"] .tag { color: #F6E7BE; }
 html[data-time="night"] .ra-home { color: #DCEBC8; }
 @media (max-width: 759px) {
   .skies .orb { right: 20px; top: 2px; width: 62px; height: 62px; }
-  .skies .p1 { left: 52%; top: 4px; width: 62px; } .skies .p2 { left: -8px; top: 76px; width: 70px; } .skies .p3 { right: 4px; top: 34px; width: 76px; }
-  .skies .p4 { left: 12%; top: -10px; width: 96px; } .skies .p5 { right: -34px; top: -6px; width: 112px; } .skies .p6 { left: 44%; top: 66px; width: 70px; }
-  html[data-sky="clear"] .skies .p1 { left: 58%; }
+  .skies .p1 { left: 52%; top: 4px; width: 62px; } .skies .p2 { left: -8px; top: 76px; width: 70px; } .skies .p3 { right: 14px; top: 52px; width: 76px; }
+  .skies .p4 { left: 10%; top: 3px; width: 96px; } .skies .p5 { right: -30px; top: 5px; width: 112px; } .skies .p6 { left: 44%; top: 66px; width: 70px; }
+  html[data-sky="clear"] .skies .p1 { left: 50%; } html[data-sky="clear"] .skies .p3 { right: 46px; top: 46px; width: 60px; }
 }
 @media (prefers-reduced-motion: reduce) { .skies .puff, .wx i, .wx i + i { animation: none !important; } .hero, .ra-nav { transition: none; } }
 """
