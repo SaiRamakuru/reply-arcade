@@ -8,9 +8,9 @@ KEEP = ("sky", "ground", "sun", "cloud", "glass", "glass2")  # the ground runs i
 LAND = [k for k in P if k not in KEEP]
 NIGHT, RAIN, FROST = "#2C4159", "#8399A6", "#F4F8F9"
 AIR = {("clear", "day"): P["sky"], ("cloud", "day"): "#D2DBDE", ("rain", "day"): "#C2CFD5", ("snow", "day"): "#D3DDE4",
-       ("clear", "night"): "#46607A", ("cloud", "night"): "#4D6173", ("rain", "night"): "#465A6A", ("snow", "night"): "#566B80"}
+       ("clear", "night"): "#46607A", ("cloud", "night"): "#4D6173", ("rain", "night"): "#465A6A", ("snow", "night"): "#4F647A"}
 PUFF = {("clear", "day"): P["cloud"], ("cloud", "day"): "#E9EDED", ("rain", "day"): "#D8E0E3", ("snow", "day"): "#E9EFF2",
-        ("clear", "night"): "#5B748C", ("cloud", "night"): "#61758A", ("rain", "night"): "#586D7E", ("snow", "night"): "#6B8096"}
+        ("clear", "night"): "#536B83", ("cloud", "night"): "#586B7F", ("rain", "night"): "#53677A", ("snow", "night"): "#5D7188"}
 TREES = {"spring": ("#D9B4BA", "#A9C08F"), "summer": (P["leaf"], P["near"]), "autumn": ("#CFA867", "#C08D6C"), "winter": ("#A3B3A2", "#B4C3B7")}  # the near ones, the far ones
 
 def mix(a, b, k):
@@ -84,7 +84,7 @@ html[data-time="night"][data-sky="snow"] .wx i { opacity: .8; } html[data-time="
 @keyframes wx4 { 25% { transform: translate(-7px, 50px); } 50% { transform: translate(0, 100px); } 75% { transform: translate(7px, 150px); } to { transform: translateY(200px); } }
 html[data-season="winter"] .patch .fl, html[data-sky="snow"] .patch .fl { display: none; }
 /* the words, at night and in the rain */
-html[data-sky="rain"][data-time="day"] .hero h1 { color: #47703C; }
+html[data-sky="rain"][data-time="day"] .hero h1 { color: #47703C; } html[data-time="day"]:not([data-sky="clear"]) .ra-home { color: #38592E; }
 html[data-time="night"] .hero h1 { color: #CFE0B4; text-shadow: 0 .07em 0 #35506A, .07em .07em 0 #35506A, .1em .12em 0 rgba(28, 44, 62, .3); }
 html[data-time="night"] .tag { color: #F6E7BE; }
 html[data-time="night"] .ra-home { color: #DCEBC8; }
