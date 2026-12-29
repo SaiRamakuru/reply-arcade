@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Player accounts · Pickle Arcade</title>
+<!-- Owner only. The list is locked in the database: pa_owner_accounts() returns nothing unless the login is the owner's.
+     Keep this page out of the nav, home and sitemap, and keep analytics off it. The policy below lets it talk to the login database and nowhere else. -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://qkvxzcrpgxivuvzptwzq.supabase.co; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#1B0B2E">
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="../../favicon-48.png">
+<style>
+@font-face{font-family:"Press Start 2P";src:url(../../fonts/press-start-2p-400-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelify Sans";font-weight:400 700;src:url(../../fonts/pixelify-sans-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;src:url(../../fonts/atkinson-hyperlegible-400-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;src:url(../../fonts/atkinson-hyperlegible-700-latin.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
+:root{
+  --bg:#1B0B2E;--panel:#2C1650;--panel-2:#22103F;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
+  --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--hard:#0B0414;--btn-ink:#1B0B2E;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;
+  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{background:radial-gradient(1000px 560px at 80% -8%,#3A1868 0%,transparent 65%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;min-height:100vh;
+  padding:8px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+main{max-width:1000px;margin:0 auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ra-nav{display:flex;align-items:center;padding:10px 0;padding-top:max(10px,env(safe-area-inset-top,0px));border-bottom:2px solid var(--gold)}
+.ra-home{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-pixel);font-size:13px;line-height:1.2;color:var(--lime);text-decoration:none;text-transform:uppercase}
+.ra-home img{width:24px;height:24px;image-rendering:pixelated}
+h1{font-family:var(--f-pixel);font-weight:400;text-transform:uppercase;font-size:clamp(22px,6vw,40px);line-height:1.2;color:var(--lime);text-shadow:0 .07em 0 var(--lime-deep),.07em .07em 0 var(--lime-deep),.12em .14em 0 var(--hard);margin:26px 0 22px}
+.frame{background:var(--panel-2);border:4px solid var(--gold);border-radius:10px;padding:16px;box-shadow:6px 6px 0 var(--hard)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+.count{font-family:var(--f-display);font-weight:700;font-size:20px;color:var(--gold)}
+.txt{background:none;border:0;padding:4px 0;font:inherit;font-weight:700;color:var(--gold);text-decoration:underline;cursor:pointer}
+.msg{overflow-wrap:anywhere}
+.btn{font-family:var(--f-display);font-weight:700;font-size:17px;padding:11px 14px;border-radius:8px;border:2px solid var(--hard);background:var(--lime);color:var(--btn-ink);box-shadow:3px 3px 0 var(--hard);cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+#retry{margin-top:12px}
+form{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+label{display:flex;flex-direction:column;gap:4px;font-weight:700;width:100%;max-width:420px}
+input{font:inherit;font-weight:400;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
+input:focus{border-color:var(--lime);outline:none}
+.note{color:var(--lime);margin-top:12px}.note:empty{display:none}.note.err{color:#FF9DB5}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th{text-align:left;font-size:14px;color:var(--muted);padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid rgba(126,98,174,.5);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{overflow-wrap:anywhere;font-weight:700}
+td:not(:first-child){white-space:nowrap}
+@media (max-width:620px){
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table,tbody,tr,td{display:block}
+  tr{padding:10px 0;border-bottom:1px solid rgba(126,98,174,.5)}tr:last-child{border-bottom:0}
+  td{padding:2px 0;border:0}
+  td:not(:first-child){color:var(--muted);font-size:15px}
+  td[data-k]::before{content:attr(data-k) ": "}
+}
+</style>
+</head>
+<body>
+<main>
+  <nav class="ra-nav" aria-label="Pickle Arcade"><a class="ra-home" href="../../"><img src="../../favicon-48.png" alt="" width="24" height="24">Pickle Arcade</a></nav>
+  <h1>Player accounts</h1>
+  <section class="frame" aria-label="Player accounts">
+    <div class="top"><p class="count" id="count" role="status" aria-live="polite">Loading…</p><button class="txt" id="out" type="button" hidden>Sign out</button></div>
+    <p class="msg" id="msg" hidden></p>
+    <button class="btn" id="retry" type="button" hidden>Retry</button>
+    <form id="login" novalidate hidden>
+      <p>Log in to see this page. No password: we email you a login link.</p>
+      <label>Email<input type="email" id="email" autocomplete="email" maxlength="120" required></label>
+      <button class="btn" id="send" type="submit">Email me a login link</button>
+    </form>
+    <p class="note" id="note" role="status" aria-live="polite"></p>
+    <table id="list" hidden><thead><tr><th scope="col">Email</th><th scope="col">Joined</th><th scope="col">Last sign-in</th></tr></thead><tbody id="rows"></tbody></table>
+  </section>
+</main>
+<script src="../../points.js?v=house3" defer></script>
+<script src="accounts.js?v=1" defer></script>
+</body>
+</html>
