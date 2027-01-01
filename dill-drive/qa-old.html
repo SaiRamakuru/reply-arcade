@@ -953,8 +953,8 @@ addEventListener('DOMContentLoaded',()=>{if(isLive())loadWallet();});
 startRide('run');
 ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>Music.play(),{once:true,capture:true}));   // browsers unlock audio only on a first touch
 /* QA only, never merged: fixed scenes and a frame-rate check. ?scene=tunnel|boost|drift|puddle|start&q=0..3 or ?bench */
-{const P=new URLSearchParams(location.search),box=document.createElement('pre');box.id='qa';box.style.cssText='position:fixed;left:6px;bottom:6px;z-index:99;margin:0;background:#000c;color:#A3E635;font:12px monospace;padding:6px;white-space:pre-wrap;max-width:96vw';document.body.append(box);
-const isNew=typeof Q!=='undefined',errs=[];addEventListener('error',e=>{errs.push(e.message);box.textContent='ERROR '+errs.join(' | ');});
+{const P=new URLSearchParams(location.search),box=document.createElement('pre');box.id='qa';box.hidden=!(P.has('bench')||P.has('log'));box.style.cssText='position:fixed;left:6px;bottom:6px;z-index:99;margin:0;background:#000c;color:#A3E635;font:12px monospace;padding:6px;white-space:pre-wrap;max-width:96vw';document.body.append(box);
+if(P.has('touch'))document.body.classList.add('touch');if(P.has('fresh')){taught={};}const isNew=typeof Q!=='undefined',errs=[];addEventListener('error',e=>{errs.push(e.message);box.hidden=false;box.textContent='ERROR '+errs.join(' | ');});
 const put=(seg,x,sp)=>{position=(seg-5)*SEG;playerX=x||0;speed=sp*MAXS;camYs=null;brine=car.tank;};
 const sc=P.get('scene');if(P.get('car'))car=carById(P.get('car'));
 if(sc){startRide('chill');SEED=12345;cache.clear();if(isNew){tunCache.clear();gfx='high';if(P.has('q'))setQ(+P.get('q'));else setQ(3);}
