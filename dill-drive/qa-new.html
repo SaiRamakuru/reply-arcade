@@ -1329,7 +1329,7 @@ if(P.has('touch'))document.body.classList.add('touch');if(P.has('fresh')){taught
 const put=(seg,x,sp)=>{position=(seg-5)*SEG;playerX=x||0;speed=sp*MAXS;camYs=null;brine=car.tank;};
 const sc=P.get('scene');if(P.get('car'))car=carById(P.get('car'));
 if(sc){startRide('chill');SEED=12345;cache.clear();if(isNew){tunCache.clear();gfx='high';if(P.has('q'))setQ(+P.get('q'));else setQ(3);}
- const go={start:[60,0,.72],tunnel:[566,0,.72],mouth:[470,0,.72],boost:[640,0,.9],drift:[880,0,.9],puddle:[2,0,.72]}[sc];if(isNew&&sc==='puddle'){let n=250;while(!puddleAt(n))n++;go[0]=n-16;go[1]=puddleAt(n+6).x;}
+ const go={start:[60,0,.72],tunnel:[566,0,.72],mouth:[470,0,.72],boost:[640,0,.9],drift:[880,0,.9],puddle:[2,0,.72],night:[1290,0,.72],day:[2290,0,.72]}[sc];if(isNew&&sc==='puddle'){let n=250;while(!puddleAt(n))n++;go[0]=n-16;go[1]=puddleAt(n+6).x;}
  put(...go);const hold=+(P.get('t')||1.2);let t=0;keys.boost=sc==='boost';const u0=update;const tick=()=>{t+=1/60;keys.right=sc==='drift'&&t>0.3;if(sc==='drift')playerX=Math.min(playerX,0.5);};
  const iv=setInterval(()=>{},1e9);const fr=()=>{tick();if(t<hold)requestAnimationFrame(fr);else frame=()=>{};};requestAnimationFrame(fr);}
 if(P.has('bench')){startRide('chill');SEED=12345;cache.clear();if(isNew)tunCache.clear();const plan=isNew?[0,1,2,3]:[9];let i=0,n=0,cpu=0,t0=0,out=[(isNew?'NEW':'OLD')+' '+innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio];if(isNew)gfx='high';
