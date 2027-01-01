@@ -12,14 +12,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Dill Drive", "url": "https://pickle-arcade.com/dill-drive/", "description": "An endless pickle buggy ride. Drive real highways in the US and India city by city, loop Hyderabad's Outer Ring Road or the Planet Brine loop, and spend Pickle Points on new cars.", "image": "https://pickle-arcade.com/og/dill-drive.png", "genre": ["Driving", "Arcade"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pickle Arcade", "url": "https://pickle-arcade.com/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 /* Layout: one full-screen stage; the ride is a low-res canvas scaled up, with a flat HUD and flat cards over it. Single dark arcade look. */
 :root{
   --bg:#1B0B2E;--paper:#2C1650;--ink:#F6F1FF;--muted:#C9BCE6;--line:#7E62AE;
   --lime:#A3E635;--lime-deep:#4F8A12;--gold:#FFC83D;--gold-deep:#A8740C;--hard:#0B0414;--coral:#FF8A8A;
   --f-pixel:"Press Start 2P",ui-monospace,monospace;
-  --f-display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-display:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
 }
@@ -35,7 +35,7 @@ body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);
 .pill{background:rgba(27,11,46,.82);border:2px solid var(--line);border-radius:8px;padding:7px 10px;box-shadow:3px 3px 0 var(--hard)}
 .hud-l .num{font-family:var(--f-pixel);font-size:15px;color:var(--gold);font-variant-numeric:tabular-nums}
 .hud-l .unit{font-family:var(--f-pixel);font-size:9px;color:var(--muted);margin-left:4px}
-.hud-l .sub{font-family:var(--f-display);font-size:13px;color:var(--muted);margin-top:4px;display:flex;gap:8px}
+.hud-l .sub{font:700 14px/1.3 var(--f-body);color:var(--ink);margin-top:4px;display:flex;gap:8px}
 .hud-l .zone{color:var(--lime);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw}
 #cityMsg{position:absolute;left:50%;transform:translateX(-50%);top:calc(92px + env(safe-area-inset-top,0px));pointer-events:none;max-width:calc(100% - 32px);
   background:#1E6B3A;border:3px solid #F6F1FF;outline:3px solid var(--hard);border-radius:6px;padding:8px 14px 9px;text-align:center;box-shadow:5px 5px 0 var(--hard);transition:opacity .6s ease}
@@ -90,11 +90,11 @@ body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);
 
 /* The coach: one short line with a picture, only for the thing you can do right now */
 #coach{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(136px + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:14px;background:#1B0B2E;border:3px solid var(--lime);border-radius:14px;padding:12px 18px;box-shadow:4px 4px 0 var(--hard);font:700 19px/1.25 var(--f-body);color:var(--ink);pointer-events:none}
-#coach.bad{border-color:var(--coral)}#coach.ok{background:#A3E635;color:#0B0414}
+#coach.bad{border-color:var(--coral)}#coach.ok{background:#A3E635;color:#0B0414}#coach.ok .lr{color:#0B0414}#padL.call,#padR.call{background:var(--coral);color:var(--hard)}
 #coach canvas{width:44px;height:44px;image-rendering:pixelated;flex:none;object-fit:contain}
 #coach .lr{display:none;align-items:center;color:var(--gold);font-size:26px;flex:none}
 #coach.steer .lr{display:flex}#coach.steer>canvas{display:none}
-.lr .tp{display:flex;align-items:center;gap:4px}.lr canvas{animation:swipe 1.5s ease-in-out infinite}
+.lr .tp{display:flex;align-items:center;gap:20px}.lr canvas{animation:swipe 1.5s ease-in-out infinite}
 @keyframes swipe{0%,100%{transform:translateX(-15px)}50%{transform:translateX(15px)}}
 .cap{font:700 20px var(--f-body);color:var(--hard);background:var(--ink);border-radius:6px;padding:5px 11px;margin:0 3px;box-shadow:0 4px 0 #9A8FBA}
 @media (min-aspect-ratio:1/1){#coach{bottom:auto;top:calc(86px + env(safe-area-inset-top,0px))}}
@@ -120,7 +120,7 @@ body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);
 .back{font-family:var(--f-display);font-size:15px;color:var(--lime);text-decoration:none;align-self:flex-start}
 .back:hover{text-decoration:underline}
 .best{margin:0;font-family:var(--f-display);font-size:14px;color:var(--gold);display:flex;gap:14px;flex-wrap:wrap}
-h2.title{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:16px;color:var(--lime);line-height:1.4}
+h2.title{margin:0;font-family:var(--f-body);font-weight:700;font-size:22px;color:var(--lime);line-height:1.3}
 .big{display:flex;align-items:baseline;gap:8px}
 .big b{font-family:var(--f-pixel);font-weight:400;font-size:40px;color:var(--gold);text-shadow:4px 4px 0 var(--hard)}
 .big span{font-family:var(--f-pixel);font-size:12px;color:var(--muted)}
@@ -1062,11 +1062,15 @@ const COACH={steer:{txt:()=>touchy()?'Swipe to change lanes':'Steer left and rig
   rock:{ico:'rock',txt:()=>mode==='run'?'Dodge salt rocks. They spill your brine.':'Dodge the salt rocks',max:5,bad:true},
   boost:{ico:'flame',txt:()=>(touchy()?'Hold BOOST':'Hold Space')+(mode==='run'?' to speed up. It burns more brine.':' to speed up'),max:8}};
 function coachShow(k){coach=k;coachT=clock;coachOk=0;const c=COACH[k],el=$('coach');el.className=k==='steer'?'steer':c.bad?'bad':'';$('coachTxt').textContent=c.txt();if(c.ico)icon('coachIco',SP[c.ico]);el.hidden=false;$('boost').classList.toggle('call',k==='boost');}
-function coachHide(){coach=null;coachOk=0;coachGap=clock+0.5;$('coach').hidden=true;$('boost').classList.remove('call');}
+function coachHide(){coach=null;coachOk=0;coachGap=clock+0.5;$('coach').hidden=true;['boost','padL','padR'].forEach(b=>$(b).classList.remove('call'));}
 function coachDid(k){if(state!=='play')return;if(!taught[k]){taught[k]=1;store.set('dilldrive.taught',taught);}
   if(coach===k&&!coachOk){coachOk=clock+0.9;$('coach').className='ok'+(k==='steer'?' steer':'');$('coachTxt').textContent={steer:'Nice steering!',drop:'Yum! Tank topped up.',rock:'Good dodge!',boost:'Zoom!'}[k];$('boost').classList.remove('call');}}
 function aheadOf(kind,far){const a=Math.floor((position+PLAYERZ)/SEG);for(let j=4;j<far;j++)if(spritesAt(a+j).some(o=>o[kind]&&!o.gone))return j;return 0;}
+let offT=0;
+function offRoad(dt){const off=Math.abs(playerX)>1.08;offT=off?offT+dt:0;if(coach==='off'){if(!off)coachHide();return true;}
+  if(offT<0.7||coachOk)return false;coach='off';const el=$('coach');el.className='bad';icon('coachIco',SP[playerX>0?'chevL':'chevR']);$('coachTxt').textContent='Off the road! Steer '+(playerX>0?'left':'right');el.hidden=false;$('boost').classList.remove('call');$(playerX>0?'padL':'padR').classList.add('call');return true;}
 function coachRun(dt){
+  if(offRoad(dt))return;
   if(keys.boost&&speed>MAXS*0.5){fastT+=dt;if(fastT>0.5)coachDid('boost');}else fastT=0;
   if(coach){if(coachOk){if(clock>coachOk)coachHide();return;}
     const near=coach==='drop'?aheadOf('pick',60):coach==='rock'?aheadOf('hit',75):1;
@@ -1107,7 +1111,7 @@ function startRide(m){
   mode=m;SEED=(Math.random()*1e9)|0;cache.clear();tunCache.clear();growScenery();feelReset();qa.t=qa.n=0;lastCity=-1;welcome=null;rideStart=clock;
   position=route&&route.loop?(RSTART-40)*SEG-PLAYERZ:0;startPos=position;speed=0;playerX=0;camYs=null;brine=car.tank;drops=0;topSpeed=0;hitT=0;skyX=0;
   state='play';show(null);$('hud').hidden=false;$('tankWrap').style.visibility=m==='run'?'visible':'hidden';
-  $('pads').hidden=false;lane=0;skip={};rockHit=false;tagT=0;coachHide();coachGap=clock+0.4;letGo();
+  $('pads').hidden=false;lane=0;skip={};rockHit=false;tagT=0;coachHide();offT=0;coachGap=clock+0.4;letGo();
   lastHud='';cv.focus&&cv.focus();
 }
 function endRide(dry,arrived){
