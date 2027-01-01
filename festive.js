@@ -41,7 +41,7 @@
   function decorate() {
     if (!document.querySelector(".pa-snow")) { var s = document.createElement("div"); s.className = "pa-snow"; s.setAttribute("aria-hidden", "true"); document.body.appendChild(s); }
     var art = document.querySelector(".hero .art");
-    // The Santa hat comes off after Christmas Day on the visitor's own clock; newyear.js takes over from there.
+    // The Santa hat comes off after Christmas Day on the visitor's own clock. Until Jan 17 sankranti.js then has the mascot fly a kite.
     if (art && !art.querySelector(".pa-hat") && Date.now() < new Date(2026, 11, 26).getTime()) { var h = document.createElement("span"); h.className = "pa-hat"; h.setAttribute("aria-hidden", "true"); art.appendChild(h); }
     document.documentElement.classList.add("pa-fest");
   }
