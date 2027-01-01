@@ -968,7 +968,7 @@ function render(){
   const by=HZ+Kv-2,bump=Math.sin(pop*Math.PI)*0.07,on=state==='play',boosting=on&&keys.boost&&speed>MAXS*0.5;
   if(Q){const day=sun.a*(1-tunMix),sk=Math.max(-1,Math.min(1,(W/2-sun.x)/(W*0.6)))*cw*0.2;ctx.fillStyle='rgba(11,4,20,.3)';ctx.beginPath();ctx.ellipse(W/2+sk*day,by,cw*0.62,cw*0.11,0,0,Math.PI*2);ctx.fill();}
   ctx.fillStyle=Q?'rgba(11,4,20,.55)':'rgba(11,4,20,.38)';ctx.beginPath();ctx.ellipse(W/2,by,cw*0.5,cw*0.08,0,0,Math.PI*2);ctx.fill();
-  if(Q>1&&!calm&&boosting)heatHaze(W/2-cw*0.95,by-ch*0.85,cw*1.9,ch*1.4,kick);   // behind the car, so the car itself stays sharp
+  if(Q>1&&!calm&&boosting)heatHaze(W/2-cw*0.62,by-ch*0.85,cw*1.24,ch*1.4,kick);   // behind the car, so the car itself stays sharp
   drawBits(false);
   if(boosting&&!Q){ctx.fillStyle='rgba(163,230,53,.75)';const t=Math.floor(clock*12)%2,s=Math.max(2,cw*0.05);
     ctx.fillRect(Math.round(W/2-cw*0.2-s/2),Math.round(by-s*(1.5+t)),s,s);ctx.fillRect(Math.round(W/2+cw*0.15-s/2),Math.round(by-s*(2.5-t)),s,s);}
@@ -1060,7 +1060,7 @@ const touchy=()=>document.body.classList.contains('touch');
 const COACH={steer:{txt:()=>touchy()?'Swipe to change lanes':'Steer left and right',max:14},
   drop:{ico:'drop',txt:()=>mode==='run'?'Catch the drops. Brine is your fuel.':'Catch the glowing drops',max:5},
   rock:{ico:'rock',txt:()=>mode==='run'?'Dodge salt rocks. They spill your brine.':'Dodge the salt rocks',max:5,bad:true},
-  boost:{ico:'flame',txt:()=>(touchy()?'Hold BOOST':'Hold Space')+(mode==='run'?' to speed up. It burns more brine.':' to speed up'),max:8}};
+  boost:{ico:'flame',txt:()=>(touchy()?'Hold BOOST':'Hold Space')+' to go faster',max:8}};
 function coachShow(k){coach=k;coachT=clock;coachOk=0;const c=COACH[k],el=$('coach');el.className=k==='steer'?'steer':c.bad?'bad':'';$('coachTxt').textContent=c.txt();if(c.ico)icon('coachIco',SP[c.ico]);el.hidden=false;$('boost').classList.toggle('call',k==='boost');}
 function coachHide(){coach=null;coachOk=0;coachGap=clock+0.5;$('coach').hidden=true;['boost','padL','padR'].forEach(b=>$(b).classList.remove('call'));}
 function coachDid(k){if(state!=='play')return;if(!taught[k]){taught[k]=1;store.set('dilldrive.taught',taught);}
