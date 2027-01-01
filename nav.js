@@ -64,8 +64,8 @@
   var base = new URL(".", me.src);
   // Holiday look (Dec 1 to Jan 6): festive.js adds lights, snow, bows and a Santa hat. Delete these two lines to switch it off.
   if (!window.__paFest) { var fest = document.createElement("script"); fest.src = new URL("festive.js", base).href; document.head.appendChild(fest); }
-  // New Year 2027 look (Dec 26 to Jan 6): newyear.js gives the home mascot a party hat and a ball drop with confetti every 15 seconds. Delete this line to switch it off.
-  if (!window.__paNY) { var ny = document.createElement("script"); ny.src = new URL("newyear.js", base).href; document.head.appendChild(ny); }
+  // Sankranti look (to Jan 17, 2027): sankranti.js has the home mascot flying a kite from a rooftop. Delete this line to switch it off.
+  if (!window.__paSank) { var sk = document.createElement("script"); sk.src = new URL("sankranti.js", base).href; document.head.appendChild(sk); }
   var IDX = me.dataset.index ? "index.html" : "";   // preview hosts need explicit index.html
   function href(path) { return new URL(path ? path + "/" + IDX : IDX, base).href; }
   function pathOf(u) { return new URL(u).pathname.replace(/index\.html$/, ""); }
