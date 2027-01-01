@@ -1089,13 +1089,13 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
         riv.on = 1; w = ease((p - 7) / 1.9);
         x = mix(-OX - 40, 90, w) ; y = mix(46, 30, w) - 8 * sin(w * PI);
         if (fight) { x += 7 * sin((p - 8.6) * 4.2 + PI); y += 5 * cos((p - 8.6) * 4.2 + PI) * ease((p - 8.6) * 2); }
-        riv.a += (clamp((x - riv.x) / dt * .006, -.7, .7) + .12 * sin(t * 3.1) - riv.a) * dt * 6; riv.x = x; riv.y = y; riv.vx = 10; riv.vy = -16;
+        riv.a += (clamp((x - riv.x) / dt * .006, -.7, .7) + .12 * sin(t * 3.1) - riv.a) * dt * 6; riv.x = x; riv.y = y; riv.vx = -30; riv.vy = 6;
       } else if (riv.on) {
         if (!riv.cut) { riv.cut = t; var h = hand(), q = cross(h.x, h.y, kx.v, ky.v, riv.x, riv.y, -OX - 30, 175) || { x: 78, y: 50 }; flash = { x: q.x, y: q.y, t: t }; }
         w = t - riv.cut;
-        riv.vx += (-46 - riv.vx) * dt * 1.4; riv.vy += (15 - riv.vy) * dt * 1.5;
+        riv.vx += (-25 - riv.vx) * dt * 1.4; riv.vy += (31 - riv.vy) * dt * 1.5;
         riv.x += (riv.vx + 26 * cos(w * 3.4)) * dt; riv.y += (riv.vy + 9 * sin(w * 6.8)) * dt; riv.a = 1.0 * sin(w * 3.4) - .5 * min(1, w);
-        if (riv.x &lt; -OX - 60 || w &gt; 5.4) riv.on = 0;
+        if (riv.x &lt; -OX - 60 || w &gt; 4.4) riv.on = 0;
       }
     }
 
@@ -1116,13 +1116,19 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
       if (c &amp;&amp; (b &amp;&amp; b !== &quot;D&quot; || c === &quot;K&quot; &amp;&amp; u &gt; -2.2 &amp;&amp; u &lt; 23 &amp;&amp; v &gt; 8)) return c;
       return b;
     }
+    var SP = new Float32Array(81 * 4);       // the spine for this frame, worked out once: x, y, cos, sin
     function body() {
-      for (var y = Math.floor(hipY - TALL * 1.15); y &lt; hipY + 8; y++) for (var x = Math.floor(hipX - 46); x &lt; hipX + 62; x++) {
-        var s = (hipY - y) / (TALL * squash.v), q, k, o;
-        for (k = 0; k &lt; 3; k++) { q = spine(s); o = (x + .5 - q.x) * cos(q.a) + (y + .5 - q.y) * sin(q.a); s += -((x + .5 - q.x) * -sin(q.a) + (y + .5 - q.y) * cos(q.a)) / (TALL * squash.v); }
-        if (s &lt; -.02 || s &gt; 1.02) continue;
-        var c = skin(o * squash.v / 2 + 10.5, (1 - s) * ROWS);
-        if (c) put(x, y, PAL[c]);
+      var k, q, x, y, n, o, i, c, len = TALL * squash.v, lo = 1e9, hi = -1e9;
+      for (k = 0; k &lt; 81; k++) { q = spine((k - 8) / 64); SP[k * 4] = q.x; SP[k * 4 + 1] = q.y; SP[k * 4 + 2] = cos(q.a); SP[k * 4 + 3] = sin(q.a); lo = min(lo, q.x); hi = max(hi, q.x); }
+      for (y = Math.floor(hipY - len - 6); y &lt; hipY + 8; y++) for (x = Math.floor(lo - 27); x &lt; hi + 27; x++) {
+        var s = (hipY - y) / len;
+        for (k = 0; k &lt; 2; k++) {
+          i = clamp(Math.round(s * 64) + 8, 0, 80) * 4; n = (x + .5 - SP[i]) * SP[i + 3] - (y + .5 - SP[i + 1]) * SP[i + 2];
+          s = ((i &gt;&gt; 2) - 8) / 64 + n / len;
+        }
+        if (s &lt; 0 || s &gt; 1) continue;
+        o = (x + .5 - SP[i]) * SP[i + 2] + (y + .5 - SP[i + 1]) * SP[i + 3];
+        if (c = skin(o * squash.v / 2 + 10.5, (1 - s) * ROWS)) put(x, y, PAL[c]);
       }
     }
 
@@ -1147,6 +1153,7 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
       var RW = 25, RH = 23, c = cos(a), s = sin(a), R = Math.ceil(36 * sc), yaw = 1 - .16 * abs(sin(t * 2.1 + cx * .02));
       for (var y = -R; y &lt;= R; y++) for (var x = -R; x &lt;= R; x++) {
         var u = (x * c + y * s) / sc / yaw, v = (-x * s + y * c) / sc, n = u / RW;
+        if (n &gt; 1.05 || n &lt; -1.05 || v &gt; RH + 8 || v &lt; -RH - 8) continue;
         v += n * n * puff;                                             // the wind bends the wings back
         var e = abs(n) + abs(v) / RH, col = 0;
         if (e &lt;= 1) {
@@ -1167,11 +1174,11 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
     var MINE = [&quot;#FF2E74&quot;, &quot;#FFC83D&quot;, &quot;#FFF3D6&quot;, &quot;#FF2E74&quot;, &quot;#D91A5C&quot;, &quot;#EDA91E&quot;], THEIRS = [&quot;#19C3E6&quot;, &quot;#FF8A1F&quot;, &quot;#FFFFFF&quot;, &quot;#19C3E6&quot;, &quot;#0E9CC4&quot;, &quot;#DE6C08&quot;],
       FAR = [[&quot;#FF8A1F&quot;, &quot;#FFF3D6&quot;, &quot;#FF8A1F&quot;, &quot;#FFF3D6&quot;, &quot;#D96C0B&quot;, &quot;#D8CDB4&quot;], [&quot;#A3E635&quot;, &quot;#19C3E6&quot;, &quot;#A3E635&quot;, &quot;#19C3E6&quot;, &quot;#7DB81C&quot;, &quot;#0E9CC4&quot;], [&quot;#FFC83D&quot;, &quot;#FF5A6E&quot;, &quot;#FFC83D&quot;, &quot;#FF5A6E&quot;, &quot;#D9A21C&quot;, &quot;#D93C50&quot;]];
 
-    function line(ax, ay, bx, by, sag, c, alpha, wave) {
+    function line(ax, ay, bx, by, sag, c, alpha, wave, fade) {
       var n = Math.ceil(max(abs(ax - bx), abs(ay - by)) * 1.3) + 2, mx = (ax + bx) / 2, my = (ay + by) / 2 + sag, lx, ly;
       for (var i = 0; i &lt;= n; i++) {
         var q = i / n, r = 1 - q, x = Math.floor(r * r * ax + 2 * r * q * mx + q * q * bx), y = Math.floor(r * r * ay + 2 * r * q * my + q * q * by + (wave || 0) * sin(q * 9 - t * 14) * q * r * 4);
-        if (x !== lx || y !== ly) put(x, y, c, alpha);
+        if (x !== lx || y !== ly) put(x, y, c, fade ? alpha * max(0, 1 - q / fade) : alpha);
         lx = x; ly = y;
       }
     }
@@ -1210,9 +1217,9 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
         patang(196 - q, 20 + (i * 53 % 46) + 5 * sin(t * .7 + i * 2), .25 * sin(t * .9 + i), .3 + i % 2 * .08, FAR[i % 3], .6 * clamp(min(q, sky - 16 - q) / 12, 0, 1), 3);
       }
       if (riv.on) {
-        if (!riv.cut) line(riv.x, riv.y, -OX - 30, 175, 10, &quot;#BFEFFF&quot;, .55);
-        else line(riv.x + 3, riv.y, riv.x + 24 + 8 * sin(t * 5), riv.y + 38, -6, &quot;#BFEFFF&quot;, .55, 3);
-        patang(riv.x, riv.y, riv.a, .92, THEIRS, clamp((5.4 - (riv.cut ? t - riv.cut : 0)) / 1.2, 0, 1), 4 + 2 * sin(t * 9));
+        if (!riv.cut) line(riv.x, riv.y, -OX - 30, 175, 10, &quot;#BFEFFF&quot;, .7, 0, clamp(190 / (riv.x + OX + 30), .3, .6));      // its flyer is out of sight, so the string fades away
+        else line(riv.x + 3, riv.y, riv.x + 24 + 8 * sin(t * 5), riv.y + 38, -6, &quot;#BFEFFF&quot;, .55, 3, 1.3);
+        patang(riv.x, riv.y, riv.a, .92, THEIRS, clamp((4.4 - (riv.cut ? t - riv.cut : 0)) / 1.2, 0, 1), 4 + 2 * sin(t * 9));
       }
       patang(kx.v, ky.v, ka.v, size, MINE, 1, 3 + taut.v * 4 + 1.2 * sin(t * 10));
       var bx = kx.v + sin(ka.v) * 4 * size, by = ky.v - cos(ka.v) * 4 * size;
@@ -1256,7 +1263,7 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
   function layout() {
     var box = art.getBoundingClientRect(), text = document.createRange(), end = 0, hero = art.parentNode.getBoundingClientRect(), px = box.width * SHARE;
     if (!px) return;
-    var w = Math.max(196, Math.min(460, Math.floor((box.right - hero.left) / px)));
+    var w = Math.max(196, Math.min(900, Math.floor((box.right - hero.left) / px)));
     document.querySelectorAll(&quot;.hero h1 span&quot;).forEach(function (n) { text.selectNodeContents(n); end = Math.max(end, text.getBoundingClientRect().right); });
     var edge = w - Math.round((box.right - Math.max(end, hero.left)) / px);
     if (w + &quot;:&quot; + edge !== lastW) {
@@ -2405,13 +2412,13 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
         riv.on = 1; w = ease((p - 7) / 1.9);
         x = mix(-OX - 40, 90, w) ; y = mix(46, 30, w) - 8 * sin(w * PI);
         if (fight) { x += 7 * sin((p - 8.6) * 4.2 + PI); y += 5 * cos((p - 8.6) * 4.2 + PI) * ease((p - 8.6) * 2); }
-        riv.a += (clamp((x - riv.x) / dt * .006, -.7, .7) + .12 * sin(t * 3.1) - riv.a) * dt * 6; riv.x = x; riv.y = y; riv.vx = 10; riv.vy = -16;
+        riv.a += (clamp((x - riv.x) / dt * .006, -.7, .7) + .12 * sin(t * 3.1) - riv.a) * dt * 6; riv.x = x; riv.y = y; riv.vx = -30; riv.vy = 6;
       } else if (riv.on) {
         if (!riv.cut) { riv.cut = t; var h = hand(), q = cross(h.x, h.y, kx.v, ky.v, riv.x, riv.y, -OX - 30, 175) || { x: 78, y: 50 }; flash = { x: q.x, y: q.y, t: t }; }
         w = t - riv.cut;
-        riv.vx += (-46 - riv.vx) * dt * 1.4; riv.vy += (15 - riv.vy) * dt * 1.5;
+        riv.vx += (-25 - riv.vx) * dt * 1.4; riv.vy += (31 - riv.vy) * dt * 1.5;
         riv.x += (riv.vx + 26 * cos(w * 3.4)) * dt; riv.y += (riv.vy + 9 * sin(w * 6.8)) * dt; riv.a = 1.0 * sin(w * 3.4) - .5 * min(1, w);
-        if (riv.x &lt; -OX - 60 || w &gt; 5.4) riv.on = 0;
+        if (riv.x &lt; -OX - 60 || w &gt; 4.4) riv.on = 0;
       }
     }
 
@@ -2432,13 +2439,19 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
       if (c &amp;&amp; (b &amp;&amp; b !== &quot;D&quot; || c === &quot;K&quot; &amp;&amp; u &gt; -2.2 &amp;&amp; u &lt; 23 &amp;&amp; v &gt; 8)) return c;
       return b;
     }
+    var SP = new Float32Array(81 * 4);       // the spine for this frame, worked out once: x, y, cos, sin
     function body() {
-      for (var y = Math.floor(hipY - TALL * 1.15); y &lt; hipY + 8; y++) for (var x = Math.floor(hipX - 46); x &lt; hipX + 62; x++) {
-        var s = (hipY - y) / (TALL * squash.v), q, k, o;
-        for (k = 0; k &lt; 3; k++) { q = spine(s); o = (x + .5 - q.x) * cos(q.a) + (y + .5 - q.y) * sin(q.a); s += -((x + .5 - q.x) * -sin(q.a) + (y + .5 - q.y) * cos(q.a)) / (TALL * squash.v); }
-        if (s &lt; -.02 || s &gt; 1.02) continue;
-        var c = skin(o * squash.v / 2 + 10.5, (1 - s) * ROWS);
-        if (c) put(x, y, PAL[c]);
+      var k, q, x, y, n, o, i, c, len = TALL * squash.v, lo = 1e9, hi = -1e9;
+      for (k = 0; k &lt; 81; k++) { q = spine((k - 8) / 64); SP[k * 4] = q.x; SP[k * 4 + 1] = q.y; SP[k * 4 + 2] = cos(q.a); SP[k * 4 + 3] = sin(q.a); lo = min(lo, q.x); hi = max(hi, q.x); }
+      for (y = Math.floor(hipY - len - 6); y &lt; hipY + 8; y++) for (x = Math.floor(lo - 27); x &lt; hi + 27; x++) {
+        var s = (hipY - y) / len;
+        for (k = 0; k &lt; 2; k++) {
+          i = clamp(Math.round(s * 64) + 8, 0, 80) * 4; n = (x + .5 - SP[i]) * SP[i + 3] - (y + .5 - SP[i + 1]) * SP[i + 2];
+          s = ((i &gt;&gt; 2) - 8) / 64 + n / len;
+        }
+        if (s &lt; 0 || s &gt; 1) continue;
+        o = (x + .5 - SP[i]) * SP[i + 2] + (y + .5 - SP[i + 1]) * SP[i + 3];
+        if (c = skin(o * squash.v / 2 + 10.5, (1 - s) * ROWS)) put(x, y, PAL[c]);
       }
     }
 
@@ -2463,6 +2476,7 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
       var RW = 25, RH = 23, c = cos(a), s = sin(a), R = Math.ceil(36 * sc), yaw = 1 - .16 * abs(sin(t * 2.1 + cx * .02));
       for (var y = -R; y &lt;= R; y++) for (var x = -R; x &lt;= R; x++) {
         var u = (x * c + y * s) / sc / yaw, v = (-x * s + y * c) / sc, n = u / RW;
+        if (n &gt; 1.05 || n &lt; -1.05 || v &gt; RH + 8 || v &lt; -RH - 8) continue;
         v += n * n * puff;                                             // the wind bends the wings back
         var e = abs(n) + abs(v) / RH, col = 0;
         if (e &lt;= 1) {
@@ -2483,11 +2497,11 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
     var MINE = [&quot;#FF2E74&quot;, &quot;#FFC83D&quot;, &quot;#FFF3D6&quot;, &quot;#FF2E74&quot;, &quot;#D91A5C&quot;, &quot;#EDA91E&quot;], THEIRS = [&quot;#19C3E6&quot;, &quot;#FF8A1F&quot;, &quot;#FFFFFF&quot;, &quot;#19C3E6&quot;, &quot;#0E9CC4&quot;, &quot;#DE6C08&quot;],
       FAR = [[&quot;#FF8A1F&quot;, &quot;#FFF3D6&quot;, &quot;#FF8A1F&quot;, &quot;#FFF3D6&quot;, &quot;#D96C0B&quot;, &quot;#D8CDB4&quot;], [&quot;#A3E635&quot;, &quot;#19C3E6&quot;, &quot;#A3E635&quot;, &quot;#19C3E6&quot;, &quot;#7DB81C&quot;, &quot;#0E9CC4&quot;], [&quot;#FFC83D&quot;, &quot;#FF5A6E&quot;, &quot;#FFC83D&quot;, &quot;#FF5A6E&quot;, &quot;#D9A21C&quot;, &quot;#D93C50&quot;]];
 
-    function line(ax, ay, bx, by, sag, c, alpha, wave) {
+    function line(ax, ay, bx, by, sag, c, alpha, wave, fade) {
       var n = Math.ceil(max(abs(ax - bx), abs(ay - by)) * 1.3) + 2, mx = (ax + bx) / 2, my = (ay + by) / 2 + sag, lx, ly;
       for (var i = 0; i &lt;= n; i++) {
         var q = i / n, r = 1 - q, x = Math.floor(r * r * ax + 2 * r * q * mx + q * q * bx), y = Math.floor(r * r * ay + 2 * r * q * my + q * q * by + (wave || 0) * sin(q * 9 - t * 14) * q * r * 4);
-        if (x !== lx || y !== ly) put(x, y, c, alpha);
+        if (x !== lx || y !== ly) put(x, y, c, fade ? alpha * max(0, 1 - q / fade) : alpha);
         lx = x; ly = y;
       }
     }
@@ -2526,9 +2540,9 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
         patang(196 - q, 20 + (i * 53 % 46) + 5 * sin(t * .7 + i * 2), .25 * sin(t * .9 + i), .3 + i % 2 * .08, FAR[i % 3], .6 * clamp(min(q, sky - 16 - q) / 12, 0, 1), 3);
       }
       if (riv.on) {
-        if (!riv.cut) line(riv.x, riv.y, -OX - 30, 175, 10, &quot;#BFEFFF&quot;, .55);
-        else line(riv.x + 3, riv.y, riv.x + 24 + 8 * sin(t * 5), riv.y + 38, -6, &quot;#BFEFFF&quot;, .55, 3);
-        patang(riv.x, riv.y, riv.a, .92, THEIRS, clamp((5.4 - (riv.cut ? t - riv.cut : 0)) / 1.2, 0, 1), 4 + 2 * sin(t * 9));
+        if (!riv.cut) line(riv.x, riv.y, -OX - 30, 175, 10, &quot;#BFEFFF&quot;, .7, 0, clamp(190 / (riv.x + OX + 30), .3, .6));      // its flyer is out of sight, so the string fades away
+        else line(riv.x + 3, riv.y, riv.x + 24 + 8 * sin(t * 5), riv.y + 38, -6, &quot;#BFEFFF&quot;, .55, 3, 1.3);
+        patang(riv.x, riv.y, riv.a, .92, THEIRS, clamp((4.4 - (riv.cut ? t - riv.cut : 0)) / 1.2, 0, 1), 4 + 2 * sin(t * 9));
       }
       patang(kx.v, ky.v, ka.v, size, MINE, 1, 3 + taut.v * 4 + 1.2 * sin(t * 10));
       var bx = kx.v + sin(ka.v) * 4 * size, by = ky.v - cos(ka.v) * 4 * size;
@@ -2572,7 +2586,7 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
   function layout() {
     var box = art.getBoundingClientRect(), text = document.createRange(), end = 0, hero = art.parentNode.getBoundingClientRect(), px = box.width * SHARE;
     if (!px) return;
-    var w = Math.max(196, Math.min(460, Math.floor((box.right - hero.left) / px)));
+    var w = Math.max(196, Math.min(900, Math.floor((box.right - hero.left) / px)));
     document.querySelectorAll(&quot;.hero h1 span&quot;).forEach(function (n) { text.selectNodeContents(n); end = Math.max(end, text.getBoundingClientRect().right); });
     var edge = w - Math.round((box.right - Math.max(end, hero.left)) / px);
     if (w + &quot;:&quot; + edge !== lastW) {
@@ -3721,13 +3735,13 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
         riv.on = 1; w = ease((p - 7) / 1.9);
         x = mix(-OX - 40, 90, w) ; y = mix(46, 30, w) - 8 * sin(w * PI);
         if (fight) { x += 7 * sin((p - 8.6) * 4.2 + PI); y += 5 * cos((p - 8.6) * 4.2 + PI) * ease((p - 8.6) * 2); }
-        riv.a += (clamp((x - riv.x) / dt * .006, -.7, .7) + .12 * sin(t * 3.1) - riv.a) * dt * 6; riv.x = x; riv.y = y; riv.vx = 10; riv.vy = -16;
+        riv.a += (clamp((x - riv.x) / dt * .006, -.7, .7) + .12 * sin(t * 3.1) - riv.a) * dt * 6; riv.x = x; riv.y = y; riv.vx = -30; riv.vy = 6;
       } else if (riv.on) {
         if (!riv.cut) { riv.cut = t; var h = hand(), q = cross(h.x, h.y, kx.v, ky.v, riv.x, riv.y, -OX - 30, 175) || { x: 78, y: 50 }; flash = { x: q.x, y: q.y, t: t }; }
         w = t - riv.cut;
-        riv.vx += (-46 - riv.vx) * dt * 1.4; riv.vy += (15 - riv.vy) * dt * 1.5;
+        riv.vx += (-25 - riv.vx) * dt * 1.4; riv.vy += (31 - riv.vy) * dt * 1.5;
         riv.x += (riv.vx + 26 * cos(w * 3.4)) * dt; riv.y += (riv.vy + 9 * sin(w * 6.8)) * dt; riv.a = 1.0 * sin(w * 3.4) - .5 * min(1, w);
-        if (riv.x &lt; -OX - 60 || w &gt; 5.4) riv.on = 0;
+        if (riv.x &lt; -OX - 60 || w &gt; 4.4) riv.on = 0;
       }
     }
 
@@ -3748,13 +3762,19 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
       if (c &amp;&amp; (b &amp;&amp; b !== &quot;D&quot; || c === &quot;K&quot; &amp;&amp; u &gt; -2.2 &amp;&amp; u &lt; 23 &amp;&amp; v &gt; 8)) return c;
       return b;
     }
+    var SP = new Float32Array(81 * 4);       // the spine for this frame, worked out once: x, y, cos, sin
     function body() {
-      for (var y = Math.floor(hipY - TALL * 1.15); y &lt; hipY + 8; y++) for (var x = Math.floor(hipX - 46); x &lt; hipX + 62; x++) {
-        var s = (hipY - y) / (TALL * squash.v), q, k, o;
-        for (k = 0; k &lt; 3; k++) { q = spine(s); o = (x + .5 - q.x) * cos(q.a) + (y + .5 - q.y) * sin(q.a); s += -((x + .5 - q.x) * -sin(q.a) + (y + .5 - q.y) * cos(q.a)) / (TALL * squash.v); }
-        if (s &lt; -.02 || s &gt; 1.02) continue;
-        var c = skin(o * squash.v / 2 + 10.5, (1 - s) * ROWS);
-        if (c) put(x, y, PAL[c]);
+      var k, q, x, y, n, o, i, c, len = TALL * squash.v, lo = 1e9, hi = -1e9;
+      for (k = 0; k &lt; 81; k++) { q = spine((k - 8) / 64); SP[k * 4] = q.x; SP[k * 4 + 1] = q.y; SP[k * 4 + 2] = cos(q.a); SP[k * 4 + 3] = sin(q.a); lo = min(lo, q.x); hi = max(hi, q.x); }
+      for (y = Math.floor(hipY - len - 6); y &lt; hipY + 8; y++) for (x = Math.floor(lo - 27); x &lt; hi + 27; x++) {
+        var s = (hipY - y) / len;
+        for (k = 0; k &lt; 2; k++) {
+          i = clamp(Math.round(s * 64) + 8, 0, 80) * 4; n = (x + .5 - SP[i]) * SP[i + 3] - (y + .5 - SP[i + 1]) * SP[i + 2];
+          s = ((i &gt;&gt; 2) - 8) / 64 + n / len;
+        }
+        if (s &lt; 0 || s &gt; 1) continue;
+        o = (x + .5 - SP[i]) * SP[i + 2] + (y + .5 - SP[i + 1]) * SP[i + 3];
+        if (c = skin(o * squash.v / 2 + 10.5, (1 - s) * ROWS)) put(x, y, PAL[c]);
       }
     }
 
@@ -3779,6 +3799,7 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
       var RW = 25, RH = 23, c = cos(a), s = sin(a), R = Math.ceil(36 * sc), yaw = 1 - .16 * abs(sin(t * 2.1 + cx * .02));
       for (var y = -R; y &lt;= R; y++) for (var x = -R; x &lt;= R; x++) {
         var u = (x * c + y * s) / sc / yaw, v = (-x * s + y * c) / sc, n = u / RW;
+        if (n &gt; 1.05 || n &lt; -1.05 || v &gt; RH + 8 || v &lt; -RH - 8) continue;
         v += n * n * puff;                                             // the wind bends the wings back
         var e = abs(n) + abs(v) / RH, col = 0;
         if (e &lt;= 1) {
@@ -3799,11 +3820,11 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
     var MINE = [&quot;#FF2E74&quot;, &quot;#FFC83D&quot;, &quot;#FFF3D6&quot;, &quot;#FF2E74&quot;, &quot;#D91A5C&quot;, &quot;#EDA91E&quot;], THEIRS = [&quot;#19C3E6&quot;, &quot;#FF8A1F&quot;, &quot;#FFFFFF&quot;, &quot;#19C3E6&quot;, &quot;#0E9CC4&quot;, &quot;#DE6C08&quot;],
       FAR = [[&quot;#FF8A1F&quot;, &quot;#FFF3D6&quot;, &quot;#FF8A1F&quot;, &quot;#FFF3D6&quot;, &quot;#D96C0B&quot;, &quot;#D8CDB4&quot;], [&quot;#A3E635&quot;, &quot;#19C3E6&quot;, &quot;#A3E635&quot;, &quot;#19C3E6&quot;, &quot;#7DB81C&quot;, &quot;#0E9CC4&quot;], [&quot;#FFC83D&quot;, &quot;#FF5A6E&quot;, &quot;#FFC83D&quot;, &quot;#FF5A6E&quot;, &quot;#D9A21C&quot;, &quot;#D93C50&quot;]];
 
-    function line(ax, ay, bx, by, sag, c, alpha, wave) {
+    function line(ax, ay, bx, by, sag, c, alpha, wave, fade) {
       var n = Math.ceil(max(abs(ax - bx), abs(ay - by)) * 1.3) + 2, mx = (ax + bx) / 2, my = (ay + by) / 2 + sag, lx, ly;
       for (var i = 0; i &lt;= n; i++) {
         var q = i / n, r = 1 - q, x = Math.floor(r * r * ax + 2 * r * q * mx + q * q * bx), y = Math.floor(r * r * ay + 2 * r * q * my + q * q * by + (wave || 0) * sin(q * 9 - t * 14) * q * r * 4);
-        if (x !== lx || y !== ly) put(x, y, c, alpha);
+        if (x !== lx || y !== ly) put(x, y, c, fade ? alpha * max(0, 1 - q / fade) : alpha);
         lx = x; ly = y;
       }
     }
@@ -3842,9 +3863,9 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
         patang(196 - q, 20 + (i * 53 % 46) + 5 * sin(t * .7 + i * 2), .25 * sin(t * .9 + i), .3 + i % 2 * .08, FAR[i % 3], .6 * clamp(min(q, sky - 16 - q) / 12, 0, 1), 3);
       }
       if (riv.on) {
-        if (!riv.cut) line(riv.x, riv.y, -OX - 30, 175, 10, &quot;#BFEFFF&quot;, .55);
-        else line(riv.x + 3, riv.y, riv.x + 24 + 8 * sin(t * 5), riv.y + 38, -6, &quot;#BFEFFF&quot;, .55, 3);
-        patang(riv.x, riv.y, riv.a, .92, THEIRS, clamp((5.4 - (riv.cut ? t - riv.cut : 0)) / 1.2, 0, 1), 4 + 2 * sin(t * 9));
+        if (!riv.cut) line(riv.x, riv.y, -OX - 30, 175, 10, &quot;#BFEFFF&quot;, .7, 0, clamp(190 / (riv.x + OX + 30), .3, .6));      // its flyer is out of sight, so the string fades away
+        else line(riv.x + 3, riv.y, riv.x + 24 + 8 * sin(t * 5), riv.y + 38, -6, &quot;#BFEFFF&quot;, .55, 3, 1.3);
+        patang(riv.x, riv.y, riv.a, .92, THEIRS, clamp((4.4 - (riv.cut ? t - riv.cut : 0)) / 1.2, 0, 1), 4 + 2 * sin(t * 9));
       }
       patang(kx.v, ky.v, ka.v, size, MINE, 1, 3 + taut.v * 4 + 1.2 * sin(t * 10));
       var bx = kx.v + sin(ka.v) * 4 * size, by = ky.v - cos(ka.v) * 4 * size;
@@ -3888,7 +3909,7 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
   function layout() {
     var box = art.getBoundingClientRect(), text = document.createRange(), end = 0, hero = art.parentNode.getBoundingClientRect(), px = box.width * SHARE;
     if (!px) return;
-    var w = Math.max(196, Math.min(460, Math.floor((box.right - hero.left) / px)));
+    var w = Math.max(196, Math.min(900, Math.floor((box.right - hero.left) / px)));
     document.querySelectorAll(&quot;.hero h1 span&quot;).forEach(function (n) { text.selectNodeContents(n); end = Math.max(end, text.getBoundingClientRect().right); });
     var edge = w - Math.round((box.right - Math.max(end, hero.left)) / px);
     if (w + &quot;:&quot; + edge !== lastW) {
@@ -5037,13 +5058,13 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
         riv.on = 1; w = ease((p - 7) / 1.9);
         x = mix(-OX - 40, 90, w) ; y = mix(46, 30, w) - 8 * sin(w * PI);
         if (fight) { x += 7 * sin((p - 8.6) * 4.2 + PI); y += 5 * cos((p - 8.6) * 4.2 + PI) * ease((p - 8.6) * 2); }
-        riv.a += (clamp((x - riv.x) / dt * .006, -.7, .7) + .12 * sin(t * 3.1) - riv.a) * dt * 6; riv.x = x; riv.y = y; riv.vx = 10; riv.vy = -16;
+        riv.a += (clamp((x - riv.x) / dt * .006, -.7, .7) + .12 * sin(t * 3.1) - riv.a) * dt * 6; riv.x = x; riv.y = y; riv.vx = -30; riv.vy = 6;
       } else if (riv.on) {
         if (!riv.cut) { riv.cut = t; var h = hand(), q = cross(h.x, h.y, kx.v, ky.v, riv.x, riv.y, -OX - 30, 175) || { x: 78, y: 50 }; flash = { x: q.x, y: q.y, t: t }; }
         w = t - riv.cut;
-        riv.vx += (-46 - riv.vx) * dt * 1.4; riv.vy += (15 - riv.vy) * dt * 1.5;
+        riv.vx += (-25 - riv.vx) * dt * 1.4; riv.vy += (31 - riv.vy) * dt * 1.5;
         riv.x += (riv.vx + 26 * cos(w * 3.4)) * dt; riv.y += (riv.vy + 9 * sin(w * 6.8)) * dt; riv.a = 1.0 * sin(w * 3.4) - .5 * min(1, w);
-        if (riv.x &lt; -OX - 60 || w &gt; 5.4) riv.on = 0;
+        if (riv.x &lt; -OX - 60 || w &gt; 4.4) riv.on = 0;
       }
     }
 
@@ -5064,13 +5085,19 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
       if (c &amp;&amp; (b &amp;&amp; b !== &quot;D&quot; || c === &quot;K&quot; &amp;&amp; u &gt; -2.2 &amp;&amp; u &lt; 23 &amp;&amp; v &gt; 8)) return c;
       return b;
     }
+    var SP = new Float32Array(81 * 4);       // the spine for this frame, worked out once: x, y, cos, sin
     function body() {
-      for (var y = Math.floor(hipY - TALL * 1.15); y &lt; hipY + 8; y++) for (var x = Math.floor(hipX - 46); x &lt; hipX + 62; x++) {
-        var s = (hipY - y) / (TALL * squash.v), q, k, o;
-        for (k = 0; k &lt; 3; k++) { q = spine(s); o = (x + .5 - q.x) * cos(q.a) + (y + .5 - q.y) * sin(q.a); s += -((x + .5 - q.x) * -sin(q.a) + (y + .5 - q.y) * cos(q.a)) / (TALL * squash.v); }
-        if (s &lt; -.02 || s &gt; 1.02) continue;
-        var c = skin(o * squash.v / 2 + 10.5, (1 - s) * ROWS);
-        if (c) put(x, y, PAL[c]);
+      var k, q, x, y, n, o, i, c, len = TALL * squash.v, lo = 1e9, hi = -1e9;
+      for (k = 0; k &lt; 81; k++) { q = spine((k - 8) / 64); SP[k * 4] = q.x; SP[k * 4 + 1] = q.y; SP[k * 4 + 2] = cos(q.a); SP[k * 4 + 3] = sin(q.a); lo = min(lo, q.x); hi = max(hi, q.x); }
+      for (y = Math.floor(hipY - len - 6); y &lt; hipY + 8; y++) for (x = Math.floor(lo - 27); x &lt; hi + 27; x++) {
+        var s = (hipY - y) / len;
+        for (k = 0; k &lt; 2; k++) {
+          i = clamp(Math.round(s * 64) + 8, 0, 80) * 4; n = (x + .5 - SP[i]) * SP[i + 3] - (y + .5 - SP[i + 1]) * SP[i + 2];
+          s = ((i &gt;&gt; 2) - 8) / 64 + n / len;
+        }
+        if (s &lt; 0 || s &gt; 1) continue;
+        o = (x + .5 - SP[i]) * SP[i + 2] + (y + .5 - SP[i + 1]) * SP[i + 3];
+        if (c = skin(o * squash.v / 2 + 10.5, (1 - s) * ROWS)) put(x, y, PAL[c]);
       }
     }
 
@@ -5095,6 +5122,7 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
       var RW = 25, RH = 23, c = cos(a), s = sin(a), R = Math.ceil(36 * sc), yaw = 1 - .16 * abs(sin(t * 2.1 + cx * .02));
       for (var y = -R; y &lt;= R; y++) for (var x = -R; x &lt;= R; x++) {
         var u = (x * c + y * s) / sc / yaw, v = (-x * s + y * c) / sc, n = u / RW;
+        if (n &gt; 1.05 || n &lt; -1.05 || v &gt; RH + 8 || v &lt; -RH - 8) continue;
         v += n * n * puff;                                             // the wind bends the wings back
         var e = abs(n) + abs(v) / RH, col = 0;
         if (e &lt;= 1) {
@@ -5115,11 +5143,11 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
     var MINE = [&quot;#FF2E74&quot;, &quot;#FFC83D&quot;, &quot;#FFF3D6&quot;, &quot;#FF2E74&quot;, &quot;#D91A5C&quot;, &quot;#EDA91E&quot;], THEIRS = [&quot;#19C3E6&quot;, &quot;#FF8A1F&quot;, &quot;#FFFFFF&quot;, &quot;#19C3E6&quot;, &quot;#0E9CC4&quot;, &quot;#DE6C08&quot;],
       FAR = [[&quot;#FF8A1F&quot;, &quot;#FFF3D6&quot;, &quot;#FF8A1F&quot;, &quot;#FFF3D6&quot;, &quot;#D96C0B&quot;, &quot;#D8CDB4&quot;], [&quot;#A3E635&quot;, &quot;#19C3E6&quot;, &quot;#A3E635&quot;, &quot;#19C3E6&quot;, &quot;#7DB81C&quot;, &quot;#0E9CC4&quot;], [&quot;#FFC83D&quot;, &quot;#FF5A6E&quot;, &quot;#FFC83D&quot;, &quot;#FF5A6E&quot;, &quot;#D9A21C&quot;, &quot;#D93C50&quot;]];
 
-    function line(ax, ay, bx, by, sag, c, alpha, wave) {
+    function line(ax, ay, bx, by, sag, c, alpha, wave, fade) {
       var n = Math.ceil(max(abs(ax - bx), abs(ay - by)) * 1.3) + 2, mx = (ax + bx) / 2, my = (ay + by) / 2 + sag, lx, ly;
       for (var i = 0; i &lt;= n; i++) {
         var q = i / n, r = 1 - q, x = Math.floor(r * r * ax + 2 * r * q * mx + q * q * bx), y = Math.floor(r * r * ay + 2 * r * q * my + q * q * by + (wave || 0) * sin(q * 9 - t * 14) * q * r * 4);
-        if (x !== lx || y !== ly) put(x, y, c, alpha);
+        if (x !== lx || y !== ly) put(x, y, c, fade ? alpha * max(0, 1 - q / fade) : alpha);
         lx = x; ly = y;
       }
     }
@@ -5158,9 +5186,9 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
         patang(196 - q, 20 + (i * 53 % 46) + 5 * sin(t * .7 + i * 2), .25 * sin(t * .9 + i), .3 + i % 2 * .08, FAR[i % 3], .6 * clamp(min(q, sky - 16 - q) / 12, 0, 1), 3);
       }
       if (riv.on) {
-        if (!riv.cut) line(riv.x, riv.y, -OX - 30, 175, 10, &quot;#BFEFFF&quot;, .55);
-        else line(riv.x + 3, riv.y, riv.x + 24 + 8 * sin(t * 5), riv.y + 38, -6, &quot;#BFEFFF&quot;, .55, 3);
-        patang(riv.x, riv.y, riv.a, .92, THEIRS, clamp((5.4 - (riv.cut ? t - riv.cut : 0)) / 1.2, 0, 1), 4 + 2 * sin(t * 9));
+        if (!riv.cut) line(riv.x, riv.y, -OX - 30, 175, 10, &quot;#BFEFFF&quot;, .7, 0, clamp(190 / (riv.x + OX + 30), .3, .6));      // its flyer is out of sight, so the string fades away
+        else line(riv.x + 3, riv.y, riv.x + 24 + 8 * sin(t * 5), riv.y + 38, -6, &quot;#BFEFFF&quot;, .55, 3, 1.3);
+        patang(riv.x, riv.y, riv.a, .92, THEIRS, clamp((4.4 - (riv.cut ? t - riv.cut : 0)) / 1.2, 0, 1), 4 + 2 * sin(t * 9));
       }
       patang(kx.v, ky.v, ka.v, size, MINE, 1, 3 + taut.v * 4 + 1.2 * sin(t * 10));
       var bx = kx.v + sin(ka.v) * 4 * size, by = ky.v - cos(ka.v) * 4 * size;
@@ -5204,7 +5232,7 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
   function layout() {
     var box = art.getBoundingClientRect(), text = document.createRange(), end = 0, hero = art.parentNode.getBoundingClientRect(), px = box.width * SHARE;
     if (!px) return;
-    var w = Math.max(196, Math.min(460, Math.floor((box.right - hero.left) / px)));
+    var w = Math.max(196, Math.min(900, Math.floor((box.right - hero.left) / px)));
     document.querySelectorAll(&quot;.hero h1 span&quot;).forEach(function (n) { text.selectNodeContents(n); end = Math.max(end, text.getBoundingClientRect().right); });
     var edge = w - Math.round((box.right - Math.max(end, hero.left)) / px);
     if (w + &quot;:&quot; + edge !== lastW) {
@@ -6353,13 +6381,13 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
         riv.on = 1; w = ease((p - 7) / 1.9);
         x = mix(-OX - 40, 90, w) ; y = mix(46, 30, w) - 8 * sin(w * PI);
         if (fight) { x += 7 * sin((p - 8.6) * 4.2 + PI); y += 5 * cos((p - 8.6) * 4.2 + PI) * ease((p - 8.6) * 2); }
-        riv.a += (clamp((x - riv.x) / dt * .006, -.7, .7) + .12 * sin(t * 3.1) - riv.a) * dt * 6; riv.x = x; riv.y = y; riv.vx = 10; riv.vy = -16;
+        riv.a += (clamp((x - riv.x) / dt * .006, -.7, .7) + .12 * sin(t * 3.1) - riv.a) * dt * 6; riv.x = x; riv.y = y; riv.vx = -30; riv.vy = 6;
       } else if (riv.on) {
         if (!riv.cut) { riv.cut = t; var h = hand(), q = cross(h.x, h.y, kx.v, ky.v, riv.x, riv.y, -OX - 30, 175) || { x: 78, y: 50 }; flash = { x: q.x, y: q.y, t: t }; }
         w = t - riv.cut;
-        riv.vx += (-46 - riv.vx) * dt * 1.4; riv.vy += (15 - riv.vy) * dt * 1.5;
+        riv.vx += (-25 - riv.vx) * dt * 1.4; riv.vy += (31 - riv.vy) * dt * 1.5;
         riv.x += (riv.vx + 26 * cos(w * 3.4)) * dt; riv.y += (riv.vy + 9 * sin(w * 6.8)) * dt; riv.a = 1.0 * sin(w * 3.4) - .5 * min(1, w);
-        if (riv.x &lt; -OX - 60 || w &gt; 5.4) riv.on = 0;
+        if (riv.x &lt; -OX - 60 || w &gt; 4.4) riv.on = 0;
       }
     }
 
@@ -6380,13 +6408,19 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
       if (c &amp;&amp; (b &amp;&amp; b !== &quot;D&quot; || c === &quot;K&quot; &amp;&amp; u &gt; -2.2 &amp;&amp; u &lt; 23 &amp;&amp; v &gt; 8)) return c;
       return b;
     }
+    var SP = new Float32Array(81 * 4);       // the spine for this frame, worked out once: x, y, cos, sin
     function body() {
-      for (var y = Math.floor(hipY - TALL * 1.15); y &lt; hipY + 8; y++) for (var x = Math.floor(hipX - 46); x &lt; hipX + 62; x++) {
-        var s = (hipY - y) / (TALL * squash.v), q, k, o;
-        for (k = 0; k &lt; 3; k++) { q = spine(s); o = (x + .5 - q.x) * cos(q.a) + (y + .5 - q.y) * sin(q.a); s += -((x + .5 - q.x) * -sin(q.a) + (y + .5 - q.y) * cos(q.a)) / (TALL * squash.v); }
-        if (s &lt; -.02 || s &gt; 1.02) continue;
-        var c = skin(o * squash.v / 2 + 10.5, (1 - s) * ROWS);
-        if (c) put(x, y, PAL[c]);
+      var k, q, x, y, n, o, i, c, len = TALL * squash.v, lo = 1e9, hi = -1e9;
+      for (k = 0; k &lt; 81; k++) { q = spine((k - 8) / 64); SP[k * 4] = q.x; SP[k * 4 + 1] = q.y; SP[k * 4 + 2] = cos(q.a); SP[k * 4 + 3] = sin(q.a); lo = min(lo, q.x); hi = max(hi, q.x); }
+      for (y = Math.floor(hipY - len - 6); y &lt; hipY + 8; y++) for (x = Math.floor(lo - 27); x &lt; hi + 27; x++) {
+        var s = (hipY - y) / len;
+        for (k = 0; k &lt; 2; k++) {
+          i = clamp(Math.round(s * 64) + 8, 0, 80) * 4; n = (x + .5 - SP[i]) * SP[i + 3] - (y + .5 - SP[i + 1]) * SP[i + 2];
+          s = ((i &gt;&gt; 2) - 8) / 64 + n / len;
+        }
+        if (s &lt; 0 || s &gt; 1) continue;
+        o = (x + .5 - SP[i]) * SP[i + 2] + (y + .5 - SP[i + 1]) * SP[i + 3];
+        if (c = skin(o * squash.v / 2 + 10.5, (1 - s) * ROWS)) put(x, y, PAL[c]);
       }
     }
 
@@ -6411,6 +6445,7 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
       var RW = 25, RH = 23, c = cos(a), s = sin(a), R = Math.ceil(36 * sc), yaw = 1 - .16 * abs(sin(t * 2.1 + cx * .02));
       for (var y = -R; y &lt;= R; y++) for (var x = -R; x &lt;= R; x++) {
         var u = (x * c + y * s) / sc / yaw, v = (-x * s + y * c) / sc, n = u / RW;
+        if (n &gt; 1.05 || n &lt; -1.05 || v &gt; RH + 8 || v &lt; -RH - 8) continue;
         v += n * n * puff;                                             // the wind bends the wings back
         var e = abs(n) + abs(v) / RH, col = 0;
         if (e &lt;= 1) {
@@ -6431,11 +6466,11 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
     var MINE = [&quot;#FF2E74&quot;, &quot;#FFC83D&quot;, &quot;#FFF3D6&quot;, &quot;#FF2E74&quot;, &quot;#D91A5C&quot;, &quot;#EDA91E&quot;], THEIRS = [&quot;#19C3E6&quot;, &quot;#FF8A1F&quot;, &quot;#FFFFFF&quot;, &quot;#19C3E6&quot;, &quot;#0E9CC4&quot;, &quot;#DE6C08&quot;],
       FAR = [[&quot;#FF8A1F&quot;, &quot;#FFF3D6&quot;, &quot;#FF8A1F&quot;, &quot;#FFF3D6&quot;, &quot;#D96C0B&quot;, &quot;#D8CDB4&quot;], [&quot;#A3E635&quot;, &quot;#19C3E6&quot;, &quot;#A3E635&quot;, &quot;#19C3E6&quot;, &quot;#7DB81C&quot;, &quot;#0E9CC4&quot;], [&quot;#FFC83D&quot;, &quot;#FF5A6E&quot;, &quot;#FFC83D&quot;, &quot;#FF5A6E&quot;, &quot;#D9A21C&quot;, &quot;#D93C50&quot;]];
 
-    function line(ax, ay, bx, by, sag, c, alpha, wave) {
+    function line(ax, ay, bx, by, sag, c, alpha, wave, fade) {
       var n = Math.ceil(max(abs(ax - bx), abs(ay - by)) * 1.3) + 2, mx = (ax + bx) / 2, my = (ay + by) / 2 + sag, lx, ly;
       for (var i = 0; i &lt;= n; i++) {
         var q = i / n, r = 1 - q, x = Math.floor(r * r * ax + 2 * r * q * mx + q * q * bx), y = Math.floor(r * r * ay + 2 * r * q * my + q * q * by + (wave || 0) * sin(q * 9 - t * 14) * q * r * 4);
-        if (x !== lx || y !== ly) put(x, y, c, alpha);
+        if (x !== lx || y !== ly) put(x, y, c, fade ? alpha * max(0, 1 - q / fade) : alpha);
         lx = x; ly = y;
       }
     }
@@ -6474,9 +6509,9 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
         patang(196 - q, 20 + (i * 53 % 46) + 5 * sin(t * .7 + i * 2), .25 * sin(t * .9 + i), .3 + i % 2 * .08, FAR[i % 3], .6 * clamp(min(q, sky - 16 - q) / 12, 0, 1), 3);
       }
       if (riv.on) {
-        if (!riv.cut) line(riv.x, riv.y, -OX - 30, 175, 10, &quot;#BFEFFF&quot;, .55);
-        else line(riv.x + 3, riv.y, riv.x + 24 + 8 * sin(t * 5), riv.y + 38, -6, &quot;#BFEFFF&quot;, .55, 3);
-        patang(riv.x, riv.y, riv.a, .92, THEIRS, clamp((5.4 - (riv.cut ? t - riv.cut : 0)) / 1.2, 0, 1), 4 + 2 * sin(t * 9));
+        if (!riv.cut) line(riv.x, riv.y, -OX - 30, 175, 10, &quot;#BFEFFF&quot;, .7, 0, clamp(190 / (riv.x + OX + 30), .3, .6));      // its flyer is out of sight, so the string fades away
+        else line(riv.x + 3, riv.y, riv.x + 24 + 8 * sin(t * 5), riv.y + 38, -6, &quot;#BFEFFF&quot;, .55, 3, 1.3);
+        patang(riv.x, riv.y, riv.a, .92, THEIRS, clamp((4.4 - (riv.cut ? t - riv.cut : 0)) / 1.2, 0, 1), 4 + 2 * sin(t * 9));
       }
       patang(kx.v, ky.v, ka.v, size, MINE, 1, 3 + taut.v * 4 + 1.2 * sin(t * 10));
       var bx = kx.v + sin(ka.v) * 4 * size, by = ky.v - cos(ka.v) * 4 * size;
@@ -6520,7 +6555,7 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
   function layout() {
     var box = art.getBoundingClientRect(), text = document.createRange(), end = 0, hero = art.parentNode.getBoundingClientRect(), px = box.width * SHARE;
     if (!px) return;
-    var w = Math.max(196, Math.min(460, Math.floor((box.right - hero.left) / px)));
+    var w = Math.max(196, Math.min(900, Math.floor((box.right - hero.left) / px)));
     document.querySelectorAll(&quot;.hero h1 span&quot;).forEach(function (n) { text.selectNodeContents(n); end = Math.max(end, text.getBoundingClientRect().right); });
     var edge = w - Math.round((box.right - Math.max(end, hero.left)) / px);
     if (w + &quot;:&quot; + edge !== lastW) {
@@ -7669,13 +7704,13 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
         riv.on = 1; w = ease((p - 7) / 1.9);
         x = mix(-OX - 40, 90, w) ; y = mix(46, 30, w) - 8 * sin(w * PI);
         if (fight) { x += 7 * sin((p - 8.6) * 4.2 + PI); y += 5 * cos((p - 8.6) * 4.2 + PI) * ease((p - 8.6) * 2); }
-        riv.a += (clamp((x - riv.x) / dt * .006, -.7, .7) + .12 * sin(t * 3.1) - riv.a) * dt * 6; riv.x = x; riv.y = y; riv.vx = 10; riv.vy = -16;
+        riv.a += (clamp((x - riv.x) / dt * .006, -.7, .7) + .12 * sin(t * 3.1) - riv.a) * dt * 6; riv.x = x; riv.y = y; riv.vx = -30; riv.vy = 6;
       } else if (riv.on) {
         if (!riv.cut) { riv.cut = t; var h = hand(), q = cross(h.x, h.y, kx.v, ky.v, riv.x, riv.y, -OX - 30, 175) || { x: 78, y: 50 }; flash = { x: q.x, y: q.y, t: t }; }
         w = t - riv.cut;
-        riv.vx += (-46 - riv.vx) * dt * 1.4; riv.vy += (15 - riv.vy) * dt * 1.5;
+        riv.vx += (-25 - riv.vx) * dt * 1.4; riv.vy += (31 - riv.vy) * dt * 1.5;
         riv.x += (riv.vx + 26 * cos(w * 3.4)) * dt; riv.y += (riv.vy + 9 * sin(w * 6.8)) * dt; riv.a = 1.0 * sin(w * 3.4) - .5 * min(1, w);
-        if (riv.x &lt; -OX - 60 || w &gt; 5.4) riv.on = 0;
+        if (riv.x &lt; -OX - 60 || w &gt; 4.4) riv.on = 0;
       }
     }
 
@@ -7696,13 +7731,19 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
       if (c &amp;&amp; (b &amp;&amp; b !== &quot;D&quot; || c === &quot;K&quot; &amp;&amp; u &gt; -2.2 &amp;&amp; u &lt; 23 &amp;&amp; v &gt; 8)) return c;
       return b;
     }
+    var SP = new Float32Array(81 * 4);       // the spine for this frame, worked out once: x, y, cos, sin
     function body() {
-      for (var y = Math.floor(hipY - TALL * 1.15); y &lt; hipY + 8; y++) for (var x = Math.floor(hipX - 46); x &lt; hipX + 62; x++) {
-        var s = (hipY - y) / (TALL * squash.v), q, k, o;
-        for (k = 0; k &lt; 3; k++) { q = spine(s); o = (x + .5 - q.x) * cos(q.a) + (y + .5 - q.y) * sin(q.a); s += -((x + .5 - q.x) * -sin(q.a) + (y + .5 - q.y) * cos(q.a)) / (TALL * squash.v); }
-        if (s &lt; -.02 || s &gt; 1.02) continue;
-        var c = skin(o * squash.v / 2 + 10.5, (1 - s) * ROWS);
-        if (c) put(x, y, PAL[c]);
+      var k, q, x, y, n, o, i, c, len = TALL * squash.v, lo = 1e9, hi = -1e9;
+      for (k = 0; k &lt; 81; k++) { q = spine((k - 8) / 64); SP[k * 4] = q.x; SP[k * 4 + 1] = q.y; SP[k * 4 + 2] = cos(q.a); SP[k * 4 + 3] = sin(q.a); lo = min(lo, q.x); hi = max(hi, q.x); }
+      for (y = Math.floor(hipY - len - 6); y &lt; hipY + 8; y++) for (x = Math.floor(lo - 27); x &lt; hi + 27; x++) {
+        var s = (hipY - y) / len;
+        for (k = 0; k &lt; 2; k++) {
+          i = clamp(Math.round(s * 64) + 8, 0, 80) * 4; n = (x + .5 - SP[i]) * SP[i + 3] - (y + .5 - SP[i + 1]) * SP[i + 2];
+          s = ((i &gt;&gt; 2) - 8) / 64 + n / len;
+        }
+        if (s &lt; 0 || s &gt; 1) continue;
+        o = (x + .5 - SP[i]) * SP[i + 2] + (y + .5 - SP[i + 1]) * SP[i + 3];
+        if (c = skin(o * squash.v / 2 + 10.5, (1 - s) * ROWS)) put(x, y, PAL[c]);
       }
     }
 
@@ -7727,6 +7768,7 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
       var RW = 25, RH = 23, c = cos(a), s = sin(a), R = Math.ceil(36 * sc), yaw = 1 - .16 * abs(sin(t * 2.1 + cx * .02));
       for (var y = -R; y &lt;= R; y++) for (var x = -R; x &lt;= R; x++) {
         var u = (x * c + y * s) / sc / yaw, v = (-x * s + y * c) / sc, n = u / RW;
+        if (n &gt; 1.05 || n &lt; -1.05 || v &gt; RH + 8 || v &lt; -RH - 8) continue;
         v += n * n * puff;                                             // the wind bends the wings back
         var e = abs(n) + abs(v) / RH, col = 0;
         if (e &lt;= 1) {
@@ -7747,11 +7789,11 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
     var MINE = [&quot;#FF2E74&quot;, &quot;#FFC83D&quot;, &quot;#FFF3D6&quot;, &quot;#FF2E74&quot;, &quot;#D91A5C&quot;, &quot;#EDA91E&quot;], THEIRS = [&quot;#19C3E6&quot;, &quot;#FF8A1F&quot;, &quot;#FFFFFF&quot;, &quot;#19C3E6&quot;, &quot;#0E9CC4&quot;, &quot;#DE6C08&quot;],
       FAR = [[&quot;#FF8A1F&quot;, &quot;#FFF3D6&quot;, &quot;#FF8A1F&quot;, &quot;#FFF3D6&quot;, &quot;#D96C0B&quot;, &quot;#D8CDB4&quot;], [&quot;#A3E635&quot;, &quot;#19C3E6&quot;, &quot;#A3E635&quot;, &quot;#19C3E6&quot;, &quot;#7DB81C&quot;, &quot;#0E9CC4&quot;], [&quot;#FFC83D&quot;, &quot;#FF5A6E&quot;, &quot;#FFC83D&quot;, &quot;#FF5A6E&quot;, &quot;#D9A21C&quot;, &quot;#D93C50&quot;]];
 
-    function line(ax, ay, bx, by, sag, c, alpha, wave) {
+    function line(ax, ay, bx, by, sag, c, alpha, wave, fade) {
       var n = Math.ceil(max(abs(ax - bx), abs(ay - by)) * 1.3) + 2, mx = (ax + bx) / 2, my = (ay + by) / 2 + sag, lx, ly;
       for (var i = 0; i &lt;= n; i++) {
         var q = i / n, r = 1 - q, x = Math.floor(r * r * ax + 2 * r * q * mx + q * q * bx), y = Math.floor(r * r * ay + 2 * r * q * my + q * q * by + (wave || 0) * sin(q * 9 - t * 14) * q * r * 4);
-        if (x !== lx || y !== ly) put(x, y, c, alpha);
+        if (x !== lx || y !== ly) put(x, y, c, fade ? alpha * max(0, 1 - q / fade) : alpha);
         lx = x; ly = y;
       }
     }
@@ -7790,9 +7832,9 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
         patang(196 - q, 20 + (i * 53 % 46) + 5 * sin(t * .7 + i * 2), .25 * sin(t * .9 + i), .3 + i % 2 * .08, FAR[i % 3], .6 * clamp(min(q, sky - 16 - q) / 12, 0, 1), 3);
       }
       if (riv.on) {
-        if (!riv.cut) line(riv.x, riv.y, -OX - 30, 175, 10, &quot;#BFEFFF&quot;, .55);
-        else line(riv.x + 3, riv.y, riv.x + 24 + 8 * sin(t * 5), riv.y + 38, -6, &quot;#BFEFFF&quot;, .55, 3);
-        patang(riv.x, riv.y, riv.a, .92, THEIRS, clamp((5.4 - (riv.cut ? t - riv.cut : 0)) / 1.2, 0, 1), 4 + 2 * sin(t * 9));
+        if (!riv.cut) line(riv.x, riv.y, -OX - 30, 175, 10, &quot;#BFEFFF&quot;, .7, 0, clamp(190 / (riv.x + OX + 30), .3, .6));      // its flyer is out of sight, so the string fades away
+        else line(riv.x + 3, riv.y, riv.x + 24 + 8 * sin(t * 5), riv.y + 38, -6, &quot;#BFEFFF&quot;, .55, 3, 1.3);
+        patang(riv.x, riv.y, riv.a, .92, THEIRS, clamp((4.4 - (riv.cut ? t - riv.cut : 0)) / 1.2, 0, 1), 4 + 2 * sin(t * 9));
       }
       patang(kx.v, ky.v, ka.v, size, MINE, 1, 3 + taut.v * 4 + 1.2 * sin(t * 10));
       var bx = kx.v + sin(ka.v) * 4 * size, by = ky.v - cos(ka.v) * 4 * size;
@@ -7836,7 +7878,7 @@ a.frame:hover,.ph-step:hover,.ph-allbtn:hover{background:var(--card-hi)!importan
   function layout() {
     var box = art.getBoundingClientRect(), text = document.createRange(), end = 0, hero = art.parentNode.getBoundingClientRect(), px = box.width * SHARE;
     if (!px) return;
-    var w = Math.max(196, Math.min(460, Math.floor((box.right - hero.left) / px)));
+    var w = Math.max(196, Math.min(900, Math.floor((box.right - hero.left) / px)));
     document.querySelectorAll(&quot;.hero h1 span&quot;).forEach(function (n) { text.selectNodeContents(n); end = Math.max(end, text.getBoundingClientRect().right); });
     var edge = w - Math.round((box.right - Math.max(end, hero.left)) / px);
     if (w + &quot;:&quot; + edge !== lastW) {
