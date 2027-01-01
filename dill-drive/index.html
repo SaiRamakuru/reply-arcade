@@ -809,7 +809,7 @@ function proj(wy,wz,cx,cy){const Z=wz-position,sc=CAMD/Z;return{x:W/2-sc*cx*Kv,y
 function poly(col,x1,y1,x2,y2,x3,y3,x4,y4){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.lineTo(x4,y4);ctx.closePath();ctx.fill();}
 function ridge(col,base,amp,scale,shift,salt){
   ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,H);
-  for(let x=0;x<=W;x+=2){const v=noise((x+shift)/scale,salt)*0.6+noise((x+shift)/(scale*0.37),salt+1)*0.4;ctx.lineTo(x,Math.round(base-amp*(0.55+0.45*v)));}
+  for(let x=0;x<=W+1;x+=2){const v=noise((x+shift)/scale,salt)*0.6+noise((x+shift)/(scale*0.37),salt+1)*0.4;ctx.lineTo(x,Math.round(base-amp*(0.55+0.45*v)));}
   ctx.lineTo(W,H);ctx.closePath();ctx.fill();
 }
 function drawSky(p){
