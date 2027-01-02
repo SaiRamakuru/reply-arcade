@@ -74,6 +74,14 @@
       } },
     "pickle-airport": { box: "#pasb", name: function () { return "Pickle Airport"; }, score: drop },
     // Pickle Dilemma has no right answer: the brag is your pick and how many agree.
+    // Odd Pickle Out: line 2 is "<squares> n/500 oddness[ · k Golden Gherkin(s)]".
+    "odd-pickle-out": { box: "#opsb", name: function () { return "Odd Pickle Out"; }, score: function () { return null; },
+      brag: function (t) {
+        var m = /(\d+)\/500 oddness/.exec(t), g = /Golden Gherkin/.test(t);
+        if (!m) return "Can you name the answer nobody else does? Odd Pickle Out 🥒🌟";
+        return g ? "Found a Golden Gherkin on Odd Pickle Out 🌟🥒 " + m[1] + "/500 oddness. Name what nobody else does."
+          : "I scored " + m[1] + "/500 oddness on Odd Pickle Out 🥒 Name the movies and cricketers nobody else thinks of.";
+      } },
     "pickle-dilemma": { box: "#pdsb", name: function () { return "Pickle Dilemma"; }, score: function () { return null; },
       brag: function (t) {
         var m = /^I picked: (.+?) \((\d+)% agree\)$/m.exec(t);

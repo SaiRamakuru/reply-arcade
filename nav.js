@@ -22,6 +22,7 @@
     { slug: "pickle-wrapped", name: "Pickle Wrapped 2026", icon: "🎁", blurb: "2026 in 34 drops. Holiday season." },
     { slug: "pickle-jars", name: "Pickle Jars", icon: "🫙", blurb: "Sort 16 films into 4 jars." },
     { slug: "pickle-dilemma", name: "Pickle Dilemma", icon: "⚖️", blurb: "Pick one. Defend it." },
+    { slug: "odd-pickle-out", name: "Odd Pickle Out", icon: "🌟", blurb: "Name the answer nobody else does." },
     { slug: "higher-or-lower", name: "Higher or Lower", icon: "💰", blurb: "Box office, creators, songs, leaders: which is bigger?" },
     { slug: "reel-pickle", name: "Reel Pickle", icon: "🎬", blurb: "Guess the movie from clue tiles.",
       modes: [{ label: "Telugu", hash: "telugu" }, { label: "Hindi", hash: "hindi" }, { label: "Tamil", hash: "tamil" },
