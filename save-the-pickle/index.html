@@ -234,7 +234,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
     <p>Just for fun. An unofficial fan game made by Pickle Arcade. Not affiliated with, endorsed by or connected to any film studio, producer or actor. Film titles belong to their owners. No posters or logos are used.</p>
   </footer>
 </div>
-<script src="../drops.js?v=ux5"></script>
+<script src="../drops.js?v=fin1"></script>
 <script>
 /* Shared helpers for the Pickle picks games (Dec 16). Every finished round's share box starts "<Game> · #N" (today's drop),
    so brag.js gives +2 Pickle Points once per drop. Repeat rounds in the same drop are free play. */
@@ -253,6 +253,7 @@ var PK = (function () {
   // One flat result card: headline, big number, one line, then Again (primary) / Play other games / Brag. Share text sits in a hidden box.
   function result(o) {
     var a = $("act-area");
+    if (!o.seen) (window.paDone = window.paDone || []).push("save-the-pickle");   // one finished game, replays too (points.js logs it)
     a.innerHTML = '<section class="nres result" aria-label="Result">' +
       '<p class="nres-h">' + esc(o.head) + '</p><p class="score">' + esc(o.big) + '</p><p class="nres-sub">' + esc(o.sub) + "</p>" +
       '<div class="pk-acts"><button type="button" class="pk-act pri" id="again"><span class="l">' + esc(o.again || "Play again ▸") + '</span><span class="s">' +
@@ -525,7 +526,7 @@ var PK = (function () {
 })();
 
 </script>
-<script src="../points.js" defer></script>
+<script src="../points.js?v=fin1" defer></script>
 <script src="../tv-button.js" defer></script>
 <script src="../nav.js" defer></script>
 <script src="../push.js" defer></script>

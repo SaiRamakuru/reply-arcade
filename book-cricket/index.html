@@ -231,7 +231,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
     <p>Just for fun. An unofficial fan game inspired by games we grew up with. Not connected to any phone, computer, toy or notebook company.</p>
   </footer>
 </div>
-<script src="../drops.js?v=ux5"></script>
+<script src="../drops.js?v=fin1"></script>
 <script>
 /* Pickle Book Cricket. Each drop sets one target from a pickle XI (the same for everyone). The flips themselves are random, like the real thing.
    Left page is even. Its last digit: 0 out, 2/4/6 runs, 8 a no-ball (1 run, the ball doesn't count). 2 overs, 3 wickets.
@@ -314,6 +314,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   }
 
   function finish() {
+    (window.paDone = window.paDone || []).push("book-cricket");
     st.done = true; $("book").disabled = true;
     var won = st.runs >= TARGET, tie = !won && st.runs === TARGET - 1;
     var head, sub;
@@ -349,7 +350,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 })();
 
 </script>
-<script src="../points.js" defer></script>
+<script src="../points.js?v=fin1" defer></script>
 <script src="../tv-button.js" defer></script>
 <script src="../nav.js" defer></script>
 <script src="../push.js" defer></script>

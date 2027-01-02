@@ -227,7 +227,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   </footer>
 </div>
 
-<script src="../drops.js?v=ux5"></script>
+<script src="../drops.js?v=fin1"></script>
 <script>
 /* Pickle Wrapped 2026: the season's drops. Each drop is one slice of 2026 with 5 questions.
    a = index of the right answer in o. f = the one-line fact shown after. Facts checked Dec 6, 2026. */
@@ -563,7 +563,7 @@ function replay(open) {
   stage.querySelectorAll(".wrep button").forEach(b => b.onclick = () => one(+b.dataset.n));
   function one(n) {
     const q = item(n), box = document.getElementById("wr1"); if (!q.qs) return;
-    quiz(box, q, res => { box.innerHTML = '<section class="result">' + card(q, res) + '<p class="howto">Replays are just for fun, so no points.</p></section>'; });
+    quiz(box, q, res => { (window.paDone = window.paDone || []).push("pickle-wrapped"); box.innerHTML = '<section class="result">' + card(q, res) + '<p class="howto">Replays are just for fun, so no points.</p></section>'; });
   }
   { let n0 = FIRST; while (n0 < LAST && S.get("drop:" + n0, null)) n0++; one(n0); }   // no entry gate: first unplayed drop opens right away
   strip(0);
@@ -612,7 +612,7 @@ const NOW = D.dropNow();
 if (NOW < FIRST || NOW > LAST) document.getElementById("dayno").parentNode.hidden = true;
 if (NOW < FIRST) teaser(); else if (NOW > LAST) replay(); else season();
 </script>
-<script src="../points.js" defer></script>
+<script src="../points.js?v=fin1" defer></script>
 <script src="../tv-button.js" defer></script>
 <script src="../nav.js" defer></script>
 <script src="../push.js" defer></script>

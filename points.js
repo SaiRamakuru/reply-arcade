@@ -292,6 +292,37 @@
       S.del("reg"); return register().then(send);
     }).catch(function () { return null; });
   }
+  /* ---- every finished game adds one to the finish log, replays and Earlier drops too ----
+     Games call (window.paDone = window.paDone || []).push("game-slug") at the moment a game ends; "" means "this page's game".
+     The log holds the game's name and the time, nothing about the player. It never touches points or boards.
+     Each finish carries a random id, so a retry can't count twice. One that couldn't be sent waits here for the next visit. ---- */
+  var BOX = "finish-box", lastDone = 0;
+  function uuid() {
+    try { if (crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    var a = new Uint8Array(16), h = "";
+    try { crypto.getRandomValues(a); } catch (e) { for (var j = 0; j < 16; j++) a[j] = Math.floor(Math.random() * 256); }
+    a[6] = a[6] & 15 | 64; a[8] = a[8] & 63 | 128;
+    for (var i = 0; i < 16; i++) h += (i === 4 || i === 6 || i === 8 || i === 10 ? "-" : "") + (a[i] + 256).toString(16).slice(1);
+    return h;
+  }
+  function boxed() { var b = S.get(BOX, []); return Array.isArray(b) ? b : []; }
+  function sendFinish(f) {
+    fetch(RPC + "pa_finish", { method: "POST", keepalive: true, headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_id: f.id, p_game: f.game }) })
+      .then(function (r) { if (r.ok || (r.status >= 400 && r.status < 500 && r.status !== 429 && r.status !== 408)) S.set(BOX, boxed().filter(function (x) { return x && x.id !== f.id; })); }, function () {});
+  }
+  function done(game) {
+    game = String(game || location.pathname.split("/").filter(Boolean)[0] || "").toLowerCase();
+    if (!/^[a-z0-9-]{2,40}$/.test(game) || /^baby/.test(game)) return;
+    var t = Date.now(); if (Math.abs(t - lastDone) < 500) return; lastDone = t;   // one ending can't report twice
+    if (!LIVE) { S.set("mock-finishes", S.get("mock-finishes", 0) + 1); return; }
+    var f = { id: uuid(), game: game }, b = boxed(); b.push(f); S.set(BOX, b.slice(-50)); sendFinish(f);
+  }
+  (function () {
+    if (LIVE) { boxed().forEach(function (f) { if (f && f.id && f.game) sendFinish(f); }); }
+    var early = Array.isArray(window.paDone) ? window.paDone : [];
+    window.paDone = { push: done };
+    early.forEach(done);
+  })();
   /* ---- a database call as this player (code and secret added), for game features like Pickle Dilemma votes.
      Off the live site it rejects, so the game uses its own in-browser stand-in. ---- */
   function asPlayer(fn, args) {

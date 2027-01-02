@@ -240,7 +240,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   </footer>
 </div>
 
-<script src="../drops.js?v=ux5"></script>
+<script src="../drops.js?v=fin1"></script>
 <script>
 /* Dunesday Brine-Off: a daily countdown to Dune: Part Three and Avengers: Doomsday (US Dec 18, 2026).
    One 5-question drop a day at 11:30 AM ET, Fri Dec 11 (drop #41) to release day Fri Dec 18 (drop #55).
@@ -378,6 +378,7 @@ function play(e) {
     const nx = el.querySelector(".wnext"); nx.disabled = false; nx.focus({ preventScroll: true });
   }
   function done() {
+    (window.paDone = window.paDone || []).push("dunesday");
     const p = picks.filter((k, j) => k === e.qs[j].a).length, g = picks.map((k, j) => k === e.qs[j].a ? "🟩" : "🟥").join("");
     const first = !S.get("ep:" + e.id, null);
     if (first) S.set("ep:" + e.id, { p, g, x: picks });
@@ -417,7 +418,7 @@ const deep = EPS.find(x => "#" + x.id === location.hash);
 const fresh = EPS.filter(open).reverse().find(e => !S.get("ep:" + e.id, null));
 if (deep && open(deep)) play(deep); else if (fresh) play(fresh); else home();
 </script>
-<script src="../points.js" defer></script>
+<script src="../points.js?v=fin1" defer></script>
 <script src="../tv-button.js" defer></script>
 <script src="../nav.js" defer></script>
 <script src="../push.js" defer></script>

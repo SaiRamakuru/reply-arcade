@@ -231,7 +231,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
     <p>Just for fun. An unofficial fan game inspired by games we grew up with. Not connected to any phone, computer, toy or notebook company.</p>
   </footer>
 </div>
-<script src="../drops.js?v=ux5"></script>
+<script src="../drops.js?v=fin1"></script>
 <script>
 /* Brinesweeper. 9x9, 10 brine jars. Each drop's board comes from the drop number, laid out after your first tap so that tap
    and its neighbours are always safe (same first square = same board for everyone).
@@ -319,6 +319,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   }
 
   function end(won) {
+    (window.paDone = window.paDone || []).push("brinesweeper");
     b.over = true; b.won = won; clearInterval(timer); tick();
     if (won) for (var i = 0; i < CELLS; i++) if (b.jar[i]) b.flag[i] = true;
     drawAll();
@@ -404,7 +405,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 })();
 
 </script>
-<script src="../points.js" defer></script>
+<script src="../points.js?v=fin1" defer></script>
 <script src="../tv-button.js" defer></script>
 <script src="../nav.js" defer></script>
 <script src="../push.js" defer></script>

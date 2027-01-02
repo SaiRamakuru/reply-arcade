@@ -518,6 +518,7 @@ function useHint() {
   g.hint = s; saveDaily(); render(false);
 }
 function finish() {
+  (window.paDone = window.paDone || []).push("baseball-cards");   // one finished game (points.js logs it)
   if (g.win) store.set("wins", store.get("wins", 0) + 1);
   if (isToday(g.n)) {             // earlier drops are practice: they don't touch the streak
     const s = store.get("streak", { n: 0, last: 0 });
@@ -641,7 +642,7 @@ function fromHash() {
 window.addEventListener("hashchange", fromHash);
 fromHash();
 </script>
-<script src="../points.js" defer></script>
+<script src="../points.js?v=fin1" defer></script>
 <script src="../tv-button.js" defer></script>
 <script src="../nav.js" defer></script>
 <script src="../push.js" defer></script>

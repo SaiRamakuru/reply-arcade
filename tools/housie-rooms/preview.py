@@ -18,7 +18,7 @@ window.HOUSIE_API = makeHousieMock({ store: window.localStorage });
   window.HOUSIE_PREVIEW = true;
 })();
 """
-s = s.replace('<script src="../drops.js?v=ux5"></script>', "<script>" + drops + "</script><script>" + mock + glue + "</script>")
+s = s.replace('<script src="../drops.js?v=fin1"></script>', "<script>" + drops + "</script><script>" + mock + glue + "</script>")
 s = re.sub(r'<script src="\.\./[^"]*"[^>]*></script>\n?', "", s)
 s = re.sub(r"<script data-goatcounter[\s\S]*?</script>\n?", "", s)
 s = s.replace("<title>Pickle Housie · Pickle Arcade</title>", "<title>Pickle Housie rooms (preview) · Pickle Arcade</title>\n"

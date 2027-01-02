@@ -301,6 +301,7 @@
       else o.play(el, q, n, function (r) {
         if (saved(n)) return;
         store.set("drop:" + n, r);
+        (window.paDone = window.paDone || []).push("");   // one finished game; points.js reads which game from the address
         bump(n, r.p > 0);
         if (o.onView) o.onView(n, today, streak());
         el.innerHTML = resultHTML(n, q, r); wireResult(n); if (o.reel) el.classList.add("swipe");

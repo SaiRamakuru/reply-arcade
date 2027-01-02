@@ -230,7 +230,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
     <p>Just for fun. An unofficial fan game inspired by games we grew up with. Not connected to any phone, computer, toy or notebook company.</p>
   </footer>
 </div>
-<script src="../drops.js?v=ux5"></script>
+<script src="../drops.js?v=fin1"></script>
 <script>
 /* Jar Pet. One pickle per browser, kept in localStorage. Three bars (Food, Fun, Clean, 0 to 4) run down while you're away:
    Food 1 per 3 hours, Fun 1 per 4 hours, Clean 1 per 5 hours (a brine puddle appears for each lost Clean point).
@@ -440,6 +440,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   }
   function checkIn() {
     if (checkedNow() || !full()) return;
+    (window.paDone = window.paDone || []).push("jar-pet");
     var before = stage();
     P.checks.push(N); if (P.checks.length > 400) P.checks = P.checks.slice(-400);
     save(); paint();
@@ -475,7 +476,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 })();
 
 </script>
-<script src="../points.js" defer></script>
+<script src="../points.js?v=fin1" defer></script>
 <script src="../tv-button.js" defer></script>
 <script src="../nav.js" defer></script>
 <script src="../push.js" defer></script>

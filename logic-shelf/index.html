@@ -240,7 +240,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
     <p>Just for fun, made by Pickle Arcade. Puzzle rules after Simon Tatham&#x27;s Portable Puzzle Collection (MIT licence). Not connected to any company or brand.</p>
   </footer>
 </div>
-<script src="../drops.js?v=ux5"></script>
+<script src="../drops.js?v=fin1"></script>
 <script>
 /* Shared helpers for the Pickle picks games (Dec 16). Every finished round's share box starts "<Game> · #N" (today's drop),
    so brag.js gives +2 Pickle Points once per drop. Repeat rounds in the same drop are free play. */
@@ -259,6 +259,7 @@ var PK = (function () {
   // One flat result card: headline, big number, one line, then Again (primary) / Play other games / Brag. Share text sits in a hidden box.
   function result(o) {
     var a = $("act-area");
+    if (!o.seen) (window.paDone = window.paDone || []).push("logic-shelf");   // one finished game, replays too (points.js logs it)
     a.innerHTML = '<section class="nres result" aria-label="Result">' +
       '<p class="nres-h">' + esc(o.head) + '</p><p class="score">' + esc(o.big) + '</p><p class="nres-sub">' + esc(o.sub) + "</p>" +
       '<div class="pk-acts"><button type="button" class="pk-act pri" id="again"><span class="l">' + esc(o.again || "Play again ▸") + '</span><span class="s">' +
@@ -541,10 +542,10 @@ var PK = (function () {
     } else { draw(); tabs(); }
     save();
   }
-  function finish() {
+  function finish(seen) {
     var T = total();
     tip("");
-    PK.result({ box: "lssb", name: "Pickle Logic Shelf", slug: "logic-shelf",
+    PK.result({ seen: seen, box: "lssb", name: "Pickle Logic Shelf", slug: "logic-shelf",
       head: st.mode === "daily" ? "Shelf cleared! All three jars filled." : "Free-play shelf cleared!", big: fmt(T),
       sub: SHORT.map(function (n, i) { return n + " " + fmt(st.t[i]); }).join(" · ") + ".",
       line: "🫙 3/3 jars · " + fmt(T), again: "Free-play shelf ▸", againSub: "Three fresh puzzles, no points", onAgain: freePlay });
@@ -597,14 +598,14 @@ var PK = (function () {
   // ---------- start: board is live on load ----------
   loadDaily();
   show(cur);
-  if (st.fin) finish();
+  if (st.fin) finish(true);
   timer = setInterval(tick, 1000);
   // test hooks (used by our own jsdom test only)
   window.__LS = { state: function () { return st; }, cur: function () { return cur; }, pickSet: pickSet, puzzles: puzzles, rot: rot, show: show };
 })();
 
 </script>
-<script src="../points.js" defer></script>
+<script src="../points.js?v=fin1" defer></script>
 <script src="../tv-button.js" defer></script>
 <script src="../nav.js" defer></script>
 <script src="../push.js" defer></script>

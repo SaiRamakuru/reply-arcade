@@ -3,7 +3,7 @@ const R = '/home/claude/reply-arcade/';
 const mk = require('/mnt/project-files/pickle-housie-rooms/mock-server.js');
 let shift = 0; const api = mk({ now: () => Date.now() + shift, lag: 5 });
 let html = fs.readFileSync(R + 'pickle-housie/index.html', 'utf8');
-html = html.replace('<script src="../drops.js?v=ux5"></script>', '<script>' + fs.readFileSync(R + 'drops.js', 'utf8') + '</script>');
+html = html.replace('<script src="../drops.js?v=fin1"></script>', '<script>' + fs.readFileSync(R + 'drops.js', 'utf8') + '</script>');
 html = html.replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g, '').replace(/<script data-goatcounter[\s\S]*?<\/script>/, '');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function open(q, tok) {

@@ -1123,6 +1123,7 @@ function endRide(dry,arrived){
     else note='Your best run is '+best.run.toFixed(2)+' km.';}
   else{best.chill+=km;note='You have cruised '+best.chill.toFixed(1)+' km in chill rides so far.';}
   store.set('dilldrive.best',best);fmtBest();
+  (window.paDone=window.paDone||[]).push('dill-drive');
   try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'finished/dill-drive',title:'Finished run: Dill Drive',event:true});}catch(e){}
   $('overTitle').textContent=mode==='run'?(dry?"Tank's dry":'Run over'):'Ride over';
   const rmi=route?Math.min(route.len*(route.loop?1e6:1),segU(Math.max(0,(position+PLAYERZ)/SEG-RSTART))):0;
@@ -1327,7 +1328,7 @@ requestAnimationFrame(frame);
 })();
 </script>
 
-<script src="../points.js" defer></script>
+<script src="../points.js?v=fin1" defer></script>
 <script data-goatcounter="https://picklearcade.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 <script src="../ux.js?v=ux6" defer></script>

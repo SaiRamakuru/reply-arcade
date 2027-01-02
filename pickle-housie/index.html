@@ -281,7 +281,7 @@ button.ph-cell{cursor:pointer}
     <p>Just for fun. An unofficial fan game made by Pickle Arcade. Not connected to any company or brand.</p>
   </footer>
 </div>
-<script src="../drops.js?v=ux5"></script>
+<script src="../drops.js?v=fin1"></script>
 <script>
 /* Shared helpers for the Pickle picks games (Dec 16). Every finished round's share box starts "<Game> · #N" (today's drop),
    so brag.js gives +2 Pickle Points once per drop. Repeat rounds in the same drop are free play. */
@@ -300,6 +300,7 @@ var PK = (function () {
   // One flat result card: headline, big number, one line, then Again (primary) / Play other games / Brag. Share text sits in a hidden box.
   function result(o) {
     var a = $("act-area");
+    if (!o.seen) (window.paDone = window.paDone || []).push("pickle-housie");   // one finished game, replays too (points.js logs it)
     a.innerHTML = '<section class="nres result" aria-label="Result">' +
       '<p class="nres-h">' + esc(o.head) + '</p><p class="score">' + esc(o.big) + '</p><p class="nres-sub">' + esc(o.sub) + "</p>" +
       '<div class="pk-acts"><button type="button" class="pk-act pri" id="again"><span class="l">' + esc(o.again || "Play again ▸") + '</span><span class="s">' +
@@ -507,12 +508,16 @@ var PKCast = (function () {
     cur.done = true; save();
     var won = PRIZES.filter(function (p) { return cur.won[p[0]]; }).map(function (p) { return p[1].replace(" 🏠", ""); });
     var ph = phase(now()), wait = ph.calling ? ROUND - (now() - ph.idx * ROUND) : ph.breakLeft;
-    PK.result({ box: "phsb", name: "Pickle Housie", slug: "pickle-housie",
+    PK.result({ seen: !cur.tap, box: "phsb", name: "Pickle Housie", slug: "pickle-housie",
       head: cur.won.full ? "Full House!" : won.length ? "Prizes in the jar!" : "The house pickles got there first!", big: won.length + "/5 prizes",
       sub: won.length ? "You won: " + won.join(", ") + "." : "No prizes this time. Claim fast: a new round starts every 5 minutes.",
       line: (cur.won.full ? "🏠 Full House" : "🎟 " + won.length + "/5 prizes"),
       again: "Next round ▸", againSub: "Starts in about " + Math.max(1, Math.round(wait / 60000)) + " min", onAgain: function () {} });
   }
+  // Solo rounds roll on by themselves. A round counts as played only if the player tapped or typed while it was live, so a tab left open adds nothing.
+  ["pointerdown", "keydown"].forEach(function (t) {
+    document.addEventListener(t, function () { var ph = phase(now()); if (cur && !cur.done && !cur.tap && ph.calling && cur.idx === ph.idx) { cur.tap = 1; save(); } }, true);
+  });
   function update() {
     var ph = phase(now()), want = ph.calling ? ph.idx : ph.idx + 1;
     if (!cur) load(want);
@@ -813,7 +818,8 @@ var PKCast = (function () {
     var mine = real.filter(function (p) { return V.me && p.seat === V.me.seat; }).map(function (p) { return NAMES[p.prize].replace(" 🏠", ""); });
     var list = real.concat(house).map(function (p) { return "<li><b>" + esc(NAMES[p.prize].replace(" 🏠", "")) + "</b> " + who(p) + ' <small>call ' + p.call + "</small></li>"; }).join("");
     var playedIt = !!(V.me && V.me.ticket);
-    PK.result({ box: "phsb", name: "Pickle Housie", slug: "pickle-housie",
+    var gkey = CODE + ":" + V.game, seen = !playedIt || S.get("rdone", "") === gkey; if (playedIt) S.set("rdone", gkey);   // a reload of the same results is not a new finish
+    PK.result({ seen: seen, box: "phsb", name: "Pickle Housie", slug: "pickle-housie",
       head: mine.indexOf("Full House") >= 0 ? "Full House!" : mine.length ? "Prizes in the jar!" : "Game " + V.game + " is over",
       big: mine.length + "/5 prizes", sub: mine.length ? "You won: " + mine.join(", ") + "." : (playedIt ? "No prizes for you this time." : "You joined after this game started."),
       line: (mine.indexOf("Full House") >= 0 ? "🏠 Full House" : "🎟 " + mine.length + "/5 prizes") + " in a room of " + V.n,
@@ -851,7 +857,7 @@ var PKCast = (function () {
 })();
 
 </script>
-<script src="../points.js" defer></script>
+<script src="../points.js?v=fin1" defer></script>
 <script src="../tv-button.js" defer></script>
 <script src="../nav.js" defer></script>
 <script src="../push.js" defer></script>
